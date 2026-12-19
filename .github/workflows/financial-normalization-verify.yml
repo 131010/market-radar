@@ -93,7 +93,8 @@ jobs:
                   "unmapped_field_count": len((r.get("normalized_data") or {}).get("unmapped") or {}),
                   "warning_count": len((r.get("normalized_data") or {}).get("warnings") or [])
               } for r in rows
-              ], indent=2, default=str))
+              ]
+          }, indent=2, default=str))
           if failures:
               raise SystemExit(1)
           PY
