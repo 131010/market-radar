@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/financial_normalization.py'
+      - 'scripts/backfill_financial_normalization.py'
       - '.github/workflows/financial-normalization-backfill.yml'
   workflow_dispatch:
     inputs:
