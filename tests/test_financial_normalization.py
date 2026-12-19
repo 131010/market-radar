@@ -120,6 +120,99 @@ class FinancialNormalisationTests(unittest.TestCase):
         self.assertEqual(cash["metrics"]["capital_expenditure"],-263589000)
         self.assertEqual(cash["unmapped"],{})
 
+
+    def test_v12_income_and_cash_flow_long_tail_aliases(self):
+        income = normalize_statement_row({"statement":"income","currency":"INR","unit":"provider_native","data":{
+            "Otherunder Preferred Stock Dividend":0,
+            "Interest Income Non Operating":16040000,
+            "Other Special Charges":-6064000,
+            "Rent And Landing Fees":57139000,
+            "Rent Expense Supplemental":73210000,
+            "Write Off":1809000,
+            "Amortization":664800000,
+            "Net Income Discontinuous Operations":0,
+            "Net Income Extraordinary":0,
+            "Reconciled Depreciation":205278000,
+            "Salaries And Wages":318594700000,
+        }})
+        self.assertEqual(income["metrics"]["preferred_stock_dividends"],0)
+        self.assertEqual(income["metrics"]["interest_income_non_operating"],16040000)
+        self.assertEqual(income["metrics"]["other_special_charges"],-6064000)
+        self.assertEqual(income["metrics"]["rent_and_landing_fees"],57139000)
+        self.assertEqual(income["metrics"]["rent_expense_supplemental"],73210000)
+        self.assertEqual(income["metrics"]["write_off_expense"],1809000)
+        self.assertEqual(income["metrics"]["amortization_expense"],664800000)
+        self.assertEqual(income["metrics"]["net_income_discontinued_operations"],0)
+        self.assertEqual(income["metrics"]["net_income_extraordinary"],0)
+        self.assertEqual(income["metrics"]["depreciation_amortisation"],205278000)
+        self.assertEqual(income["metrics"]["salaries_and_wages"],318594700000)
+
+        cash = normalize_statement_row({"statement":"cash_flow","currency":"INR","unit":"provider_native","data":{
+            "Change In Inventory":175356000,
+            "Gain Loss On Investment Securities":60866000,
+            "Amortization Cash Flow":4342000,
+            "Provisionand Write Offof Assets":-4804000,
+            "Common Stock Issuance":7157900000,
+            "Long Term Debt Issuance":48109000,
+            "Dividends Received Cfi":-44108000,
+            "Common Stock Dividend Paid":-5900400000,
+            "Deferred Tax":0,
+            "Interest Paid Cfo":-9453300000,
+        }})
+        self.assertEqual(cash["metrics"]["cash_flow_change_inventory"],175356000)
+        self.assertEqual(cash["metrics"]["cash_flow_gain_loss_investment_securities"],60866000)
+        self.assertEqual(cash["metrics"]["cash_flow_amortization"],4342000)
+        self.assertEqual(cash["metrics"]["cash_flow_provision_write_off_assets"],-4804000)
+        self.assertEqual(cash["metrics"]["cash_flow_common_stock_issuance"],7157900000)
+        self.assertEqual(cash["metrics"]["cash_flow_long_term_debt_issuance"],48109000)
+        self.assertEqual(cash["metrics"]["cash_flow_dividends_received_investing"],-44108000)
+        self.assertEqual(cash["metrics"]["cash_flow_common_stock_dividend_paid"],-5900400000)
+        self.assertEqual(cash["metrics"]["cash_flow_deferred_tax"],0)
+        self.assertEqual(cash["metrics"]["cash_flow_interest_paid_operating"],-9453300000)
+        self.assertEqual(cash["unmapped"],{})
+
+    def test_v12_balance_sheet_high_frequency_fields(self):
+        raw = {
+            "Payables":707111000,
+            "Investmentin Financial Assets":168640000,
+            "Current Debt":1283741000,
+            "Other Receivables":5335000,
+            "Current Provisions":1398000,
+            "Prepaid Assets":82736000,
+            "Machinery Furniture Equipment":2909165000,
+            "Long Term Provisions":14748000,
+            "Non Current Deferred Taxes Liabilities":274142000,
+            "Total Tax Payable":11488000,
+            "Current Capital Lease Obligation":48651000,
+            "Finished Goods":250466000,
+            "Raw Materials":1171897000,
+            "Minority Interest":32362000,
+            "Work In Process":268300000,
+            "Dividends Payable":364000,
+        }
+        result = normalize_statement_row({"statement":"balance_sheet","currency":"INR","unit":"provider_native","data":raw})
+        expected = {
+            "payables":707111000,
+            "investment_in_financial_assets":168640000,
+            "current_debt":1283741000,
+            "other_receivables":5335000,
+            "current_provisions":1398000,
+            "prepaid_assets":82736000,
+            "machinery_furniture_equipment":2909165000,
+            "long_term_provisions":14748000,
+            "non_current_deferred_tax_liabilities":274142000,
+            "total_tax_payable":11488000,
+            "current_capital_lease_obligation":48651000,
+            "finished_goods":250466000,
+            "raw_materials":1171897000,
+            "minority_interest":32362000,
+            "work_in_process":268300000,
+            "dividends_payable":364000,
+        }
+        for metric, value in expected.items():
+            self.assertEqual(result["metrics"][metric],value,metric)
+        self.assertEqual(result["unmapped"],{})
+
     def test_aliases_resolve_deterministically(self):
         self.assertEqual(ALIAS_TO_METRIC["accounts payable"],"accounts_payable")
 
