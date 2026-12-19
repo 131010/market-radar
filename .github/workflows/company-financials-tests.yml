@@ -35,7 +35,7 @@ jobs:
           python-version: '3.11'
           cache: pip
       - name: Install dependencies
-        run: pip install requests nse-xbrl==0.1.1 pandas yfinance
+        run: pip install requests nse-xbrl==0.1.1 pandas yfinance pypdf
       - name: Run NSE financial mapping and transport tests
         run: python -m unittest discover -s tests -p 'test_financial_normalization.py' -v
       - name: Run existing NSE financial tests
