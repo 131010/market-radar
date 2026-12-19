@@ -1,7 +1,7 @@
 """Backfill canonical financial classifications without re-fetching providers.
 
 Writes are batched by primary key to avoid one HTTP request per statement row.
-Only id, normalized_data, and normalization_version are sent in each upsert.
+Existing row fields are preserved; only normalised fields are changed.
 """
 import argparse
 import sys
@@ -42,7 +42,7 @@ def main():
     while True:
         rows = execute_with_retry(
             lambda: client.table("company_financial_statements").select(
-                "id,statement,period_type,basis,period_end,currency,unit,data"
+                "*"
             ).order("id").range(offset, offset + PAGE_SIZE - 1).execute().data or [],
             f"Read page at offset {offset}",
         )
@@ -51,8 +51,11 @@ def main():
 
         pending = []
         for row in rows:
+            # Upsert requires the existing NOT NULL columns to be present.
+            # Start with the complete stored row so no provider/source fields
+            # are accidentally replaced with NULL, then change only these two.
             pending.append({
-                "id": row["id"],
+                **row,
                 "normalized_data": normalize_statement_row(row),
                 "normalization_version": SCHEMA_VERSION,
             })
