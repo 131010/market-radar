@@ -57,7 +57,8 @@ def main():
                 "normalization_version": SCHEMA_VERSION,
             })
 
-            if len(pending) >= WRITE_BATCH_SIZE:
+            batch_target = min(WRITE_BATCH_SIZE, args.limit - updated) if args.limit else WRITE_BATCH_SIZE
+            if len(pending) >= batch_target:
                 batch = pending
                 execute_with_retry(
                     lambda batch=batch: client.table("company_financial_statements")
