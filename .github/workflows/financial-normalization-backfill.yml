@@ -18,7 +18,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: financial-normalization-backfill
+  group: financial-normalization-backfill-v1-4
+  cancel-in-progress: true
   cancel-in-progress: false
 
 jobs:
