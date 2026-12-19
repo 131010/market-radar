@@ -216,5 +216,66 @@ class FinancialNormalisationTests(unittest.TestCase):
     def test_aliases_resolve_deterministically(self):
         self.assertEqual(ALIAS_TO_METRIC["accounts payable"],"accounts_payable")
 
+
+    def test_v13_high_frequency_exact_aliases(self):
+        balance = normalize_statement_row({"statement":"balance_sheet","currency":"INR","unit":"provider_native","data":{
+            "Long Term Equity Investment":100,
+            "Investment Properties":200,
+            "Financial Assets Designatedas Fair Value Through Profitor Loss Total":300,
+            "Non Current Deferred Revenue":400,
+            "Other Inventories":500,
+            "Assets Held For Sale Current":600,
+            "Investmentsin Associatesat Cost":700,
+            "Hedging Assets Current":800,
+            "Tradeand Other Payables Non Current":900,
+            "Held To Maturity Securities":1000,
+            "Investmentsin Joint Venturesat Cost":1100,
+            "Derivative Product Liabilities":1200,
+            "Fixed Assets Revaluation Reserve":1300,
+            "Investmentsin Subsidiariesat Cost":1400,
+            "Investments In Other Ventures Under Equity Method":1500,
+            "Non Current Accrued Expenses":1600,
+            "Trading Securities":1700,
+            "Net Loan":1800,
+            "Receivables":1900,
+            "Line Of Credit":2000,
+            "Commercial Paper":2100,
+        }})
+        self.assertEqual(balance["metrics"]["long_term_investments"],100)
+        self.assertEqual(balance["metrics"]["properties"],200)
+        self.assertEqual(balance["metrics"]["investments"],1700)
+        self.assertEqual(balance["metrics"]["other_non_current_liabilities"],1600)
+        self.assertEqual(balance["metrics"]["inventories"],500)
+        self.assertEqual(balance["metrics"]["other_current_assets"],800)
+        self.assertEqual(balance["metrics"]["advances"],1800)
+        self.assertEqual(balance["metrics"]["other_receivables"],1900)
+        self.assertEqual(balance["metrics"]["current_debt"],2000)
+        self.assertEqual(balance["metrics"]["current_borrowings"],2100)
+        self.assertEqual(balance["unmapped"],{})
+
+        cash = normalize_statement_row({"statement":"cash_flow","currency":"INR","unit":"provider_native","data":{
+            "Cash Flow From Continuing Operating Activities":100,
+            "Cash Flow From Continuing Investing Activities":-20,
+            "Cash Flow From Continuing Financing Activities":30,
+            "Depreciation Amortization Depletion":40,
+            "Deferred Income Tax":5,
+            "Change In Payables And Accrued Expense":6,
+            "Changes In Account Receivables":-7,
+            "Amortization Of Intangibles":8,
+            "Proceeds From Stock Option Exercised":9,
+            "Dividend Paid Cfo":-10,
+        }})
+        self.assertEqual(cash["metrics"]["operating_cash_flow"],100)
+        self.assertEqual(cash["metrics"]["investing_cash_flow"],-20)
+        self.assertEqual(cash["metrics"]["financing_cash_flow"],30)
+        self.assertEqual(cash["metrics"]["cash_flow_depreciation_amortisation"],40)
+        self.assertEqual(cash["metrics"]["cash_flow_deferred_tax"],5)
+        self.assertEqual(cash["metrics"]["cash_flow_change_payable"],6)
+        self.assertEqual(cash["metrics"]["cash_flow_change_receivables"],-7)
+        self.assertEqual(cash["metrics"]["cash_flow_amortization"],8)
+        self.assertEqual(cash["metrics"]["cash_flow_issuance_of_capital_stock"],9)
+        self.assertEqual(cash["metrics"]["cash_flow_dividends_paid"],-10)
+        self.assertEqual(cash["unmapped"],{})
+
 if __name__ == "__main__":
     unittest.main()
