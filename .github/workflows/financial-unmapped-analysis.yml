@@ -1,0 +1,35 @@
+name: Analyse unmapped financial fields
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/analyze_financial_unmapped.py'
+      - '.github/workflows/financial-unmapped-analysis.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: financial-unmapped-analysis
+  cancel-in-progress: false
+
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      PYTHONPATH: scripts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Profile unmapped fields across all financial statements
+        run: python scripts/analyze_financial_unmapped.py
