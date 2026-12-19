@@ -44,7 +44,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TRIGGER_CREATED_AT="${{ github.event.workflow_run.created_at }}"
-          ACTIVE_BACKFILLS=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/financial-normalization-backfill.yml/runs?per_page=50" --jq --arg created "$TRIGGER_CREATED_AT" '[.workflow_runs[] | select((.status == "queued" or .status == "in_progress") and .created_at > $created)] | length')
+          BACKFILL_RUNS=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/financial-normalization-backfill.yml/runs?per_page=50")
+          ACTIVE_BACKFILLS=$(printf '%s' "$BACKFILL_RUNS" | jq --arg created "$TRIGGER_CREATED_AT" '[.workflow_runs[] | select((.status == "queued" or .status == "in_progress") and .created_at > $created)] | length')
           echo "Newer active backfills: $ACTIVE_BACKFILLS"
           if [ "$ACTIVE_BACKFILLS" -gt 0 ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
