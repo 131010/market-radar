@@ -131,6 +131,8 @@ METRICS = {
 "additional_paid_in_capital":("balance_sheet","equity","Additional Paid-in Capital","currency"),
 "restricted_cash":("balance_sheet","cash_and_bank","Restricted Cash","currency"),
 "gross_accounts_receivable":("balance_sheet","other_assets","Gross Accounts Receivable","currency"),
+"cash_flow_net_income_continuing_operations":("cash_flow","operating","Net Income from Continuing Operations","currency"),
+"cash_flow_depreciation":("cash_flow","operating","Depreciation","currency"),
 "cash_flow_beginning_position":("cash_flow","cash_reconciliation","Beginning Cash Position","currency"),
 "cash_flow_ending_position":("cash_flow","cash_reconciliation","End Cash Position","currency"),
 "cash_flow_changes_in_cash":("cash_flow","cash_reconciliation","Changes in Cash","currency"),
@@ -279,6 +281,9 @@ ALIASES = {
 "additional_paid_in_capital":["additional paid in capital"],
 "restricted_cash":["restricted cash"],
 "gross_accounts_receivable":["gross accounts receivable"],
+"cash_flow_net_income_continuing_operations":["net income from continuing operations"],
+"cash_flow_depreciation":["depreciation"],
+"depreciation_amortisation":["depreciation and amortization"],
 "cash_flow_beginning_position":["beginning cash position"],
 "cash_flow_ending_position":["end cash position"],
 "cash_flow_changes_in_cash":["changes in cash"],
@@ -324,6 +329,12 @@ for metric, aliases in ALIASES.items():
     for alias in aliases:
         ALIAS_TO_METRIC.setdefault(_key(alias), metric)
 
+STATEMENT_ALIAS_TO_METRIC = {name: {} for name in ("income", "balance_sheet", "cash_flow")}
+for metric, (statement, _section, _label, _kind) in METRICS.items():
+    STATEMENT_ALIAS_TO_METRIC[statement].setdefault(_key(metric), metric)
+    for alias in ALIASES.get(metric, []):
+        STATEMENT_ALIAS_TO_METRIC[statement].setdefault(_key(alias), metric)
+
 
 def normalize_statement_row(row):
     """Return canonical metrics, section groupings, unknown fields and warnings."""
@@ -331,7 +342,7 @@ def normalize_statement_row(row):
     raw = row.get("data") if isinstance(row.get("data"), dict) else {}
     candidates, unmapped, warnings = defaultdict(list), {}, []
     for name, value in raw.items():
-        metric = ALIAS_TO_METRIC.get(_key(name))
+        metric = STATEMENT_ALIAS_TO_METRIC.get(statement, {}).get(_key(name), ALIAS_TO_METRIC.get(_key(name)))
         if metric is None or METRICS[metric][0] != statement:
             unmapped[str(name)] = value
         else:
