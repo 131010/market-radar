@@ -1,4 +1,4 @@
-name: Verify financial normalisation pilot
+name: Verify financial normalisation coverage
 
 on:
   push:
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       limit:
-        description: 'Number of earliest records to verify'
+        description: 'Maximum records to verify per statement type'
         required: true
         default: '10'
         type: string
@@ -38,12 +38,12 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Verify stored normalised payloads
+      - name: Verify stored normalised payloads across all statements
         env:
           VERIFY_LIMIT: ${{ inputs.limit || '10' }}
         run: |
           python - <<'PY'
-          import json, os, sys
+          import json, os
           import mdlib
           from financial_normalization import normalize_statement_row, SCHEMA_VERSION
 
@@ -52,54 +52,67 @@ jobs:
               raise SystemExit("VERIFY_LIMIT must be at least 1")
 
           client = mdlib.supabase_client()
-          rows = client.table("company_financial_statements").select(
-              "id,statement,period_type,basis,period_end,currency,unit,data,normalized_data,normalization_version"
-          ).order("id").limit(limit).execute().data or []
+          statement_types = ("income", "balance_sheet", "cash_flow")
+          failures, records, zero_metric_records = [], [], []
+          total = 0
 
-          if len(rows) != limit:
-              raise SystemExit(f"Expected {limit} rows, found {len(rows)}")
+          for statement in statement_types:
+              rows = client.table("company_financial_statements").select(
+                  "id,statement,period_type,basis,period_end,currency,unit,data,normalized_data,normalization_version"
+              ).eq("statement", statement).order("id").limit(limit).execute().data or []
+              if not rows:
+                  failures.append(f"No records found for statement type: {statement}")
+                  continue
 
-          failures = []
-          for row in rows:
-              rid = row.get("id")
-              raw = row.get("data")
-              stored = row.get("normalized_data")
-              if not isinstance(raw, dict):
-                  failures.append(f"{rid}: original data is not a JSON object")
-                  continue
-              if not isinstance(stored, dict) or not stored:
-                  failures.append(f"{rid}: normalized_data is empty or invalid")
-                  continue
-              if row.get("normalization_version") != SCHEMA_VERSION:
-                  failures.append(f"{rid}: version mismatch ({row.get('normalization_version')!r})")
-              expected = normalize_statement_row(row)
-              if stored != expected:
-                  failures.append(f"{rid}: stored normalisation differs from deterministic recomputation")
-              if stored.get("unmapped") is None:
-                  failures.append(f"{rid}: unmapped source fields are missing")
-              if stored.get("statement") != row.get("statement"):
-                  failures.append(f"{rid}: statement type mismatch")
-              if stored.get("period_end") != row.get("period_end"):
-                  failures.append(f"{rid}: period_end mismatch")
-              if stored.get("currency") != row.get("currency"):
-                  failures.append(f"{rid}: currency mismatch")
+              for row in rows:
+                  total += 1
+                  rid, raw, stored = row.get("id"), row.get("data"), row.get("normalized_data")
+                  if not isinstance(raw, dict):
+                      failures.append(f"{rid}: original data is not a JSON object")
+                      continue
+                  if not isinstance(stored, dict) or not stored:
+                      failures.append(f"{rid}: normalized_data is empty or invalid")
+                      continue
+                  if row.get("normalization_version") != SCHEMA_VERSION:
+                      failures.append(f"{rid}: version mismatch ({row.get('normalization_version')!r})")
+                  expected = normalize_statement_row(row)
+                  if stored != expected:
+                      failures.append(f"{rid}: stored normalisation differs from deterministic recomputation")
+                  if stored.get("unmapped") is None:
+                      failures.append(f"{rid}: unmapped source fields are missing")
+                  for field in ("statement", "period_end", "currency"):
+                      if stored.get(field) != row.get(field):
+                          failures.append(f"{rid}: {field} mismatch")
+                  mapped_count = len(stored.get("metrics") or {})
+                  if mapped_count == 0:
+                      zero_metric_records.append({
+                          "id": rid, "statement": statement,
+                          "period_end": row.get("period_end"),
+                          "period_type": row.get("period_type"),
+                          "provider": row.get("provider"),
+                          "raw_data": raw,
+                          "normalizer_unmapped": stored.get("unmapped"),
+                      })
+                  records.append({
+                      "id": rid, "statement": statement,
+                      "period_type": row.get("period_type"),
+                      "period_end": row.get("period_end"),
+                      "currency": row.get("currency"),
+                      "source_unit": row.get("unit"),
+                      "raw_field_count": len(raw),
+                      "mapped_metric_count": mapped_count,
+                      "unmapped_field_count": len(stored.get("unmapped") or {}),
+                      "warning_count": len(stored.get("warnings") or []),
+                  })
 
           print(json.dumps({
-              "checked_rows": len(rows),
+              "checked_rows": total,
+              "sample_limit_per_statement": limit,
               "schema_version": SCHEMA_VERSION,
               "failed_checks": failures,
               "status": "PASS" if not failures else "FAIL",
-              "records": [{
-                  "id": r.get("id"),
-                  "statement": r.get("statement"),
-                  "period_end": r.get("period_end"),
-                  "currency": r.get("currency"),
-                  "raw_field_count": len(r.get("data") or {}),
-                  "mapped_metric_count": len((r.get("normalized_data") or {}).get("metrics") or {}),
-                  "unmapped_field_count": len((r.get("normalized_data") or {}).get("unmapped") or {}),
-                  "warning_count": len((r.get("normalized_data") or {}).get("warnings") or [])
-              } for r in rows
-              ]
+              "records": records,
+              "zero_metric_records_for_investigation": zero_metric_records,
           }, indent=2, default=str))
           if failures:
               raise SystemExit(1)
