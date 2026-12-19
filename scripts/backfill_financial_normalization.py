@@ -39,6 +39,7 @@ def main():
     client = mdlib.supabase_client()
     updated = 0
     last_id = None
+    first_id = None
 
     while True:
         def read_page():
@@ -54,6 +55,8 @@ def main():
         if not rows:
             break
 
+        if first_id is None:
+            first_id = rows[0]["id"]
         pending = []
         for row in rows:
             # Upsert requires the existing NOT NULL columns to be present.
@@ -97,7 +100,7 @@ def main():
         if len(rows) < PAGE_SIZE:
             break
 
-    print(f"Completed: {updated} existing financial statement rows normalised.")
+    print(json_summary := f"Completed: {updated} existing financial statement rows normalised; id range {first_id}–{last_id}; schema {SCHEMA_VERSION}.")
 
 
 if __name__ == "__main__":
