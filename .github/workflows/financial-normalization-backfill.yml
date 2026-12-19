@@ -1,6 +1,11 @@
 name: Backfill financial statement normalisation
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/financial_normalization.py'
+      - '.github/workflows/financial-normalization-backfill.yml'
   workflow_dispatch:
     inputs:
       limit:
@@ -37,4 +42,4 @@ jobs:
           test -n "$SUPABASE_URL" || (echo "SUPABASE_URL secret is missing" && exit 1)
           test -n "$SUPABASE_SECRET_KEY" || (echo "SUPABASE_SECRET_KEY secret is missing" && exit 1)
       - name: Backfill existing financial statement rows
-        run: python scripts/backfill_financial_normalization.py --limit "${{ inputs.limit }}"
+        run: python scripts/backfill_financial_normalization.py --limit "${{ inputs.limit || '0' }}"
