@@ -68,7 +68,7 @@ jobs:
 
           client = mdlib.supabase_client()
           statement_types = ("income", "balance_sheet", "cash_flow")
-          page_size = 500
+          page_size = 100
           failures = []
           failure_count = 0
           zero_metric_count = 0
@@ -79,7 +79,7 @@ jobs:
           nonlocal_zero = [0]
 
           for statement in statement_types:
-              offset = 0
+              last_id = None
               checked = 0
               mapped_total = 0
               unmapped_total = 0
@@ -89,10 +89,13 @@ jobs:
                   current_page_size = min(page_size, limit - checked) if limit else page_size
                   if current_page_size <= 0:
                       break
-                  rows = client.table("company_financial_statements").select(
+                  query = client.table("company_financial_statements").select(
                       "id,statement,period_type,basis,period_end,currency,unit,provider,data,normalized_data,normalization_version"
-                  ).eq("statement", statement).order("id").range(
-                      offset, offset + current_page_size - 1
+                  ).eq("statement", statement)
+                  if last_id is not None:
+                      query = query.gt("id", last_id)
+                  rows = query.order("id").range(
+                      0, current_page_size - 1
                   ).execute().data or []
                   if not rows:
                       break
@@ -142,7 +145,7 @@ jobs:
                                   "unmapped_fields": list((stored.get("unmapped") or {}).keys())[:20],
                               })
 
-                  offset += len(rows)
+                  last_id = rows[-1]["id"]
                   if len(rows) < current_page_size:
                       break
 
