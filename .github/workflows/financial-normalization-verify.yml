@@ -1,0 +1,99 @@
+name: Verify financial normalisation pilot
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Number of earliest records to verify'
+        required: true
+        default: '10'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: financial-normalization-verify
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Verify stored normalised payloads
+        env:
+          VERIFY_LIMIT: ${{ inputs.limit }}
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          import mdlib
+          from financial_normalization import normalize_statement_row, SCHEMA_VERSION
+
+          limit = int(os.environ.get("VERIFY_LIMIT", "10"))
+          if limit < 1:
+              raise SystemExit("VERIFY_LIMIT must be at least 1")
+
+          client = mdlib.supabase_client()
+          rows = client.table("company_financial_statements").select(
+              "id,statement,period_type,basis,period_end,currency,unit,data,normalized_data,normalization_version"
+          ).order("id").limit(limit).execute().data or []
+
+          if len(rows) != limit:
+              raise SystemExit(f"Expected {limit} rows, found {len(rows)}")
+
+          failures = []
+          for row in rows:
+              rid = row.get("id")
+              raw = row.get("data")
+              stored = row.get("normalized_data")
+              if not isinstance(raw, dict):
+                  failures.append(f"{rid}: original data is not a JSON object")
+                  continue
+              if not isinstance(stored, dict) or not stored:
+                  failures.append(f"{rid}: normalized_data is empty or invalid")
+                  continue
+              if row.get("normalization_version") != SCHEMA_VERSION:
+                  failures.append(f"{rid}: version mismatch ({row.get('normalization_version')!r})")
+              expected = normalize_statement_row(row)
+              if stored != expected:
+                  failures.append(f"{rid}: stored normalisation differs from deterministic recomputation")
+              if stored.get("unmapped") is None:
+                  failures.append(f"{rid}: unmapped source fields are missing")
+              if stored.get("statement") != row.get("statement"):
+                  failures.append(f"{rid}: statement type mismatch")
+              if stored.get("period_end") != row.get("period_end"):
+                  failures.append(f"{rid}: period_end mismatch")
+              if stored.get("currency") != row.get("currency"):
+                  failures.append(f"{rid}: currency mismatch")
+
+          print(json.dumps({
+              "checked_rows": len(rows),
+              "schema_version": SCHEMA_VERSION,
+              "failed_checks": failures,
+              "status": "PASS" if not failures else "FAIL",
+              "records": [{
+                  "id": r.get("id"),
+                  "statement": r.get("statement"),
+                  "period_end": r.get("period_end"),
+                  "currency": r.get("currency"),
+                  "raw_field_count": len(r.get("data") or {}),
+                  "mapped_metric_count": len((r.get("normalized_data") or {}).get("metrics") or {}),
+                  "unmapped_field_count": len((r.get("normalized_data") or {}).get("unmapped") or {}),
+                  "warning_count": len((r.get("normalized_data") or {}).get("warnings") or [])
+              } for r in rows
+              ], indent=2, default=str))
+          if failures:
+              raise SystemExit(1)
+          PY
