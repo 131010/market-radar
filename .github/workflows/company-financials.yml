@@ -71,3 +71,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run company-financials.yml --ref main -f limit=50 -f force=false -f refresh_hours=168 -f backfill=true
+
+      - name: Backfill canonical financial data after the final universe batch
+        if: success() && steps.refresh.outputs.batch_selected != '50' && (github.event_name == 'push' || github.event_name == 'schedule' || inputs.backfill == true) && !inputs.symbols
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run financial-normalization-backfill.yml --ref main -f limit=0
