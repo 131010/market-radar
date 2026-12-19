@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: financial-normalization-verify
@@ -36,7 +37,22 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: pip install -r requirements.txt
+      - name: Skip stale verification if another backfill is queued or running
+        id: guard
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ACTIVE_BACKFILLS=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/financial-normalization-backfill.yml/runs?per_page=20" --jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress")] | length')
+          echo "Active backfills: $ACTIVE_BACKFILLS"
+          if [ "$ACTIVE_BACKFILLS" -gt 0 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "A newer backfill is pending or running; its completion will trigger verification."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Verify stored normalised payloads across all statements
+        if: steps.guard.outputs.skip != 'true'
         env:
           VERIFY_LIMIT: ${{ inputs.limit || '100' }}
         run: |
