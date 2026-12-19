@@ -34,6 +34,15 @@ class FinancialNormalisationTests(unittest.TestCase):
             "data":{"CashFlowsFromUsedInOperatingActivities":200,"Capital Expenditure":-50}})
         self.assertIn("operating",cash["sections"])
         self.assertIn("investing",cash["sections"])
+    def test_legacy_depreciation_and_impairment_fields_are_classified(self):
+        result=normalize_statement_row({"statement":"income","currency":"INR","unit":"provider_native","data":{
+            "Impairment Of Capital Assets":20601000,
+            "Depreciation Income Statement":136719000,
+            "Depreciation And Amortization In Income Statement":136719000}})
+        self.assertEqual(result["metrics"]["impairment_loss"],20601000)
+        self.assertEqual(result["metrics"]["depreciation_amortisation"],136719000)
+        self.assertEqual(len(result["warnings"]),1)
+        self.assertEqual(result["warnings"][0]["type"],"duplicate_alias")
     def test_overlapping_cash_metrics_are_never_added(self):
         result=normalize_statement_row({"statement":"balance_sheet","data":{
             "Cash And Cash Equivalents":100,"Cash Cash Equivalents And Short Term Investments":180}})
