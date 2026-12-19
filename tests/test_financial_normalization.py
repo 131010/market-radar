@@ -23,6 +23,8 @@ class FinancialNormalisationTests(unittest.TestCase):
         self.assertEqual(result["metrics"]["lease_liabilities"],203700000000)
         self.assertIn("Mystery Field",result["unmapped"])
         self.assertEqual(result["value_unit"],"INR")
+        by_metric = {item["metric"]:item for items in result["sections"].values() for item in items}
+        self.assertEqual(by_metric["accounts_payable"]["unit"],"INR")
         self.assertEqual(row["data"],raw)
     def test_income_and_cash_flow_classification(self):
         income=normalize_statement_row({"statement":"income","currency":"INR","unit":"provider_native",
@@ -79,6 +81,7 @@ class FinancialNormalisationTests(unittest.TestCase):
         self.assertEqual(by_metric["basic_average_shares"]["unit"],"shares")
         self.assertEqual(by_metric["tax_rate_for_calculations"]["unit"],"ratio")
         self.assertEqual(by_metric["dividend_per_share"]["unit"],"INR_per_share")
+        self.assertEqual(by_metric["gross_profit"]["unit"],"provider_native")
         self.assertEqual(raw["Gross Profit"],3484491000)
 
     def test_expanded_balance_sheet_metrics_remain_distinct(self):
