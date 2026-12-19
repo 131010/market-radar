@@ -2,7 +2,7 @@
 import re
 from collections import defaultdict
 
-SCHEMA_VERSION = "1.3"
+SCHEMA_VERSION = "1.4"
 
 # metric: (statement, section, display label, value kind)
 METRICS = {
@@ -524,17 +524,23 @@ def normalize_statement_row(row):
             warnings.append({"type":"duplicate_alias","metric":metric,
                 "source_fields":[x[0] for x in choices],"selected_field":choices[0][0],
                 "ignored_fields":[x[0] for x in choices[1:]]})
+    source_unit = row.get("unit") or "provider_native"
+    value_unit = ("INR" if row.get("currency") == "INR" and "absolute inr" in source_unit.lower() else "provider_native")
     sections = {}
     for metric, value in metrics.items():
         _, section, label, kind = METRICS[metric]
+        metric_unit = (
+            str(row.get("currency") or "unknown") + "_per_share" if kind == "per_share"
+            else "shares" if kind == "shares"
+            else "ratio" if kind == "ratio"
+            else value_unit
+        )
         sections.setdefault(section, []).append({"metric":metric,"label":label,
-            "value":value,"value_type":kind,
-            "unit":(str(row.get("currency") or "unknown")+"_per_share" if kind == "per_share" else ("shares" if kind == "shares" else ("ratio" if kind == "ratio" else (row.get("currency") or "provider_native"))))})
+            "value":value,"value_type":kind,"unit":metric_unit})
     for items in sections.values():
         items.sort(key=lambda item:item["label"].lower())
-    source_unit = row.get("unit") or "provider_native"
     return {"schema_version":SCHEMA_VERSION,"statement":statement,
         "currency":row.get("currency"),"source_unit":source_unit,
-        "value_unit":("INR" if row.get("currency")=="INR" and "absolute inr" in source_unit.lower() else "provider_native"),
+        "value_unit":value_unit,
         "period_end":row.get("period_end"),"basis":row.get("basis"),
         "metrics":metrics,"sections":sections,"unmapped":unmapped,"warnings":warnings}
