@@ -43,8 +43,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          ACTIVE_BACKFILLS=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/financial-normalization-backfill.yml/runs?per_page=20" --jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress")] | length')
-          echo "Active backfills: $ACTIVE_BACKFILLS"
+          TRIGGER_CREATED_AT="${{ github.event.workflow_run.created_at }}"
+          ACTIVE_BACKFILLS=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/financial-normalization-backfill.yml/runs?per_page=50" --jq --arg created "$TRIGGER_CREATED_AT" '[.workflow_runs[] | select((.status == "queued" or .status == "in_progress") and .created_at > $created)] | length')
+          echo "Newer active backfills: $ACTIVE_BACKFILLS"
           if [ "$ACTIVE_BACKFILLS" -gt 0 ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
             echo "A newer backfill is pending or running; its completion will trigger verification."
