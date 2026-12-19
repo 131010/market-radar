@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mdlib
 from financial_normalization import normalize_statement_row
 
-PAGE_SIZE = 500
+PAGE_SIZE = 100
 STATEMENTS = ("income", "balance_sheet", "cash_flow")
 
 
@@ -19,11 +19,15 @@ def main():
     provider_counts = {name: Counter() for name in STATEMENTS}
     totals = Counter()
     offset = 0
+    last_id = None
 
     while True:
-        rows = client.table("company_financial_statements").select(
+        query = client.table("company_financial_statements").select(
             "id,symbol,statement,period_type,period_end,provider,data,unit,currency,basis"
-        ).order("id").range(offset, offset + PAGE_SIZE - 1).execute().data or []
+        )
+        if last_id is not None:
+            query = query.gt("id", last_id)
+        rows = query.order("id").range(0, PAGE_SIZE - 1).execute().data or []
         if not rows:
             break
         for row in rows:
@@ -45,7 +49,8 @@ def main():
                         "value": value,
                     })
         offset += len(rows)
-        print(f"Scanned {offset} rows...", flush=True)
+        last_id = rows[-1]["id"]
+        print(f"Scanned {offset} rows; last id {last_id}...", flush=True)
         if len(rows) < PAGE_SIZE:
             break
 
