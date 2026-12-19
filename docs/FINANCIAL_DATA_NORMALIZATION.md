@@ -5,7 +5,7 @@ The financial statement table keeps the original provider payload in `data` and 
 
 ## Data contract
 - `data`: unchanged provider field names and numeric values; audit/source of truth.
-- `normalized_data.schema_version`: currently `1.1`.
+- `normalized_data.schema_version`: currently `1.2`.
 - `normalized_data.metrics`: canonical metric key to original numeric value.
 - `normalized_data.sections`: grouped display-ready metric metadata (label, value, value type, unit).
 - `normalized_data.unmapped`: raw fields not yet mapped. Nothing is discarded.
