@@ -7,12 +7,15 @@ on:
       - '.github/workflows/financial-normalization-verify.yml'
       - 'scripts/financial_normalization.py'
       - 'scripts/mdlib.py'
+  workflow_run:
+    workflows: ["Backfill financial statement normalisation"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       limit:
         description: 'Maximum records to verify per statement type'
         required: true
-        default: '10'
+        default: '100'
         type: string
 
 permissions:
@@ -24,6 +27,7 @@ concurrency:
 
 jobs:
   verify:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -40,7 +44,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Verify stored normalised payloads across all statements
         env:
-          VERIFY_LIMIT: ${{ inputs.limit || '10' }}
+          VERIFY_LIMIT: ${{ inputs.limit || '100' }}
         run: |
           python - <<'PY'
           import json, os
