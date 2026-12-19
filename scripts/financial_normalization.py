@@ -307,7 +307,7 @@ ALIASES = {
 "other_comprehensive_income":["other comprehensive income"],"total_comprehensive_income":["total comprehensive income"],
 "basic_eps":["basic eps","basic earnings loss per share from continuing operations","basic earnings per share"],
 "diluted_eps":["diluted eps","diluted earnings loss per share from continuing operations","diluted earnings per share"],
-"operating_cash_flow":["operating cash flow","cash flow from operating activities","cash flows from used in operating activities","cashflowsfromusedinoperatingactivities","total cash from operating activities","cash flow from continuing operating activities","cash flows from used in operating activities direct"],
+"operating_cash_flow":["operating cash flow","cash flow from operating activities","cash flows from used in operating activities","cashflowsfromusedinoperatingactivities","total cash from operating activities","cash flow from continuing operating activities","cash flows from used in operating activities direct","cash flowsfromusedin operating activities direct"],
 "investing_cash_flow":["investing cash flow","cash flow from investing activities","cash flows from used in investing activities","total cash from investing activities","cash flow from continuing investing activities"],
 "financing_cash_flow":["financing cash flow","cash flow from financing activities","cash flows from used in financing activities","total cash from financing activities","cash flow from continuing financing activities"],
 "capital_expenditure":["capital expenditure","capital expenditures","capex","purchase of ppe","purchase of property plant equipment"],
