@@ -5,7 +5,7 @@ The financial statement table keeps the original provider payload in `data` and 
 
 ## Data contract
 - `data`: unchanged provider field names and numeric values; audit/source of truth.
-- `normalized_data.schema_version`: currently `1.0`.
+- `normalized_data.schema_version`: currently `1.1`.
 - `normalized_data.metrics`: canonical metric key to original numeric value.
 - `normalized_data.sections`: grouped display-ready metric metadata (label, value, value type, unit).
 - `normalized_data.unmapped`: raw fields not yet mapped. Nothing is discarded.
@@ -23,7 +23,7 @@ The financial statement table keeps the original provider payload in `data` and 
 
 ## Categories
 - Balance Sheet: equity, borrowings, other liabilities, cash and bank, investments, fixed assets, other assets.
-- Profit & Loss: revenue, expenses, profitability, tax, comprehensive income, per-share metrics.
+- Profit & Loss: revenue, expenses, profitability, tax, comprehensive income, per-share metrics and share-count data.
 - Cash Flow: operating, investing, financing, cash reconciliation.
 
 ## Deployment order
