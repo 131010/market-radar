@@ -1,6 +1,9 @@
 name: Verify financial normalisation coverage
 
 on:
+  push:
+    paths:
+      - ".github/workflows/financial-normalization-verify.yml"
   workflow_run:
     workflows: ["Backfill financial statement normalisation"]
     types: [completed]
