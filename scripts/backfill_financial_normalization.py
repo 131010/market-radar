@@ -11,7 +11,7 @@ sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(_
 import mdlib
 from financial_normalization import normalize_statement_row, SCHEMA_VERSION
 
-PAGE_SIZE = 500
+PAGE_SIZE = 100
 WRITE_BATCH_SIZE = 100
 MAX_RETRIES = 4
 
@@ -37,14 +37,19 @@ def main():
     parser.add_argument("--limit", type=int, default=0, help="Maximum rows; 0 means all")
     args = parser.parse_args()
     client = mdlib.supabase_client()
-    offset = updated = 0
+    updated = 0
+    last_id = None
 
     while True:
+        def read_page():
+            query = client.table("company_financial_statements").select("*")
+            if last_id is not None:
+                query = query.gt("id", last_id)
+            return query.order("id").range(0, PAGE_SIZE - 1).execute().data or []
+
         rows = execute_with_retry(
-            lambda: client.table("company_financial_statements").select(
-                "*"
-            ).order("id").range(offset, offset + PAGE_SIZE - 1).execute().data or [],
-            f"Read page at offset {offset}",
+            read_page,
+            f"Read next page after id {last_id or '(start)'}",
         )
         if not rows:
             break
@@ -84,8 +89,8 @@ def main():
             )
             updated += len(batch)
 
-        offset += len(rows)
-        print(f"Backfilled {updated} rows so far.", flush=True)
+        last_id = rows[-1]["id"]
+        print(f"Backfilled {updated} rows so far; last id {last_id}.", flush=True)
         if args.limit and updated >= args.limit:
             print(f"Backfilled {updated} financial statement rows.")
             return
