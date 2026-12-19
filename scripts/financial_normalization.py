@@ -296,7 +296,7 @@ ALIASES = {
 "change_in_inventories":["change in inventories","changes in inventories of finished goods work in progress and stock in trade"],
 "employee_benefits_expense":["employee benefits expense","employee benefit expense"],
 "finance_costs":["finance costs","interest expense","interest expense non operating"],
-"depreciation_amortisation":["depreciation amortisation","depreciation and amortisation","depreciation depletion and amortisation expense","depreciation","depreciation income statement","depreciation and amortization in income statement","depreciation and amortization"],
+"depreciation_amortisation":["depreciation amortisation","depreciation and amortisation","depreciation depletion and amortisation expense","depreciation","depreciation income statement","depreciation and amortization in income statement","depreciation and amortization","reconciled depreciation","depreciation amortization depletion income statement"],
 "impairment_loss":["impairment of capital assets"],
 "other_expenses":["other expenses"],"total_expenses":["total expenses","total operating expenses"],
 "operating_profit":["operating profit","operating income"],"ebitda":["ebitda","normalized ebitda"],"ebit":["ebit"],
