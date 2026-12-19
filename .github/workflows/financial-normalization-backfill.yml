@@ -1,0 +1,40 @@
+name: Backfill financial statement normalisation
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Maximum rows to backfill (10 for pilot; 0 for all rows)'
+        required: true
+        default: '10'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: financial-normalization-backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install project dependencies
+        run: pip install -r requirements.txt
+      - name: Validate required Supabase configuration
+        run: |
+          test -n "$SUPABASE_URL" || (echo "SUPABASE_URL secret is missing" && exit 1)
+          test -n "$SUPABASE_SECRET_KEY" || (echo "SUPABASE_SECRET_KEY secret is missing" && exit 1)
+      - name: Backfill existing financial statement rows
+        run: python scripts/backfill_financial_normalization.py --limit "${{ inputs.limit }}"
