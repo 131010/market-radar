@@ -136,9 +136,18 @@ async function buildPortfolio(env) {
     getJson(DATA_URL, {"Accept":"application/json"}),
     (async()=>{const r=await fetch(UNIVERSE_URL);if(!r.ok)throw new Error("Could not load NSE symbol/ISIN master.");return r.text();})()
   ]);
-  const holdings = Array.isArray(holdingsPayload) ? holdingsPayload :
-    (holdingsPayload.holdings || holdingsPayload.data?.holdings || holdingsPayload.data || []);
-  if (!Array.isArray(holdings)) throw new Error("Unexpected Groww holdings response format.");
+  if (holdingsPayload?.status === "FAILURE") {
+    const detail = holdingsPayload.error?.message || holdingsPayload.error?.code || "Groww returned FAILURE for the holdings request.";
+    throw new Error("Groww holdings API failed: " + detail);
+  }
+  // Groww's documented REST response nests the array at payload.holdings.
+  // Retain fallbacks for older/alternate response shapes.
+  const holdings = Array.isArray(holdingsPayload?.payload?.holdings) ? holdingsPayload.payload.holdings :
+    Array.isArray(holdingsPayload?.holdings) ? holdingsPayload.holdings :
+    Array.isArray(holdingsPayload?.data?.holdings) ? holdingsPayload.data.holdings :
+    Array.isArray(holdingsPayload?.data) ? holdingsPayload.data :
+    Array.isArray(holdingsPayload) ? holdingsPayload : null;
+  if (!Array.isArray(holdings)) throw new Error("Unexpected Groww holdings response format; expected payload.holdings array.");
   const lines = csvText.trim().split(/\r?\n/);
   const header = parseCsvLine(lines.shift());
   const isinIdx = header.indexOf("ISIN NUMBER"), symbolIdx = header.indexOf("SYMBOL");
