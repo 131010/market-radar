@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 from unittest.mock import patch
-from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_eji_listing_open
+from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_eji_listing_open
 
 class IPOIngestTests(unittest.TestCase):
     def test_nse_dates(self):
@@ -62,6 +62,38 @@ class IPOIngestTests(unittest.TestCase):
         self.assertEqual(rows[0]["gmp"], 45.0)
         self.assertEqual(rows[0]["gmp_pct"], 18.37)
         self.assertEqual(rows[0]["gmp_implied_price"], 290.0)
+
+    def test_exact_issue_gmp_lookup_uses_symbol_and_open_date(self):
+        class FakeResponse:
+            status_code = 200
+            def raise_for_status(self):
+                return None
+            def json(self):
+                return {"status":"success","data":{"symbol":"ABC","latest":{
+                    "gmp":22.0,"gmpPct":8.8,"impliedPrice":272.0,
+                    "asOf":"2026-12-20T10:00:00","source":"investorgain.com"
+                }}}
+        with patch.dict("os.environ", {"EJI_API_KEY":"test-key"}):
+            with patch("ipo.ingest.requests.get", return_value=FakeResponse()) as get:
+                result = fetch_gmp_for_open(None, [{
+                    "symbol":"ABC","company_name":"ABC Limited","start_date":"2026-12-17"
+                }])
+        self.assertEqual(result["ABC"]["gmp"], 22.0)
+        self.assertEqual(result["ABC"]["implied_price"], 272.0)
+        self.assertEqual(get.call_args.kwargs["params"], {"openDate":"2026-12-17"})
+        self.assertTrue(get.call_args.args[0].endswith("/api/ipo/ABC/gmp"))
+
+    def test_exact_issue_gmp_lookup_keeps_missing_values_blank(self):
+        class FakeResponse:
+            status_code = 200
+            def raise_for_status(self):
+                return None
+            def json(self):
+                return {"status":"success","data":{"symbol":"ABC","latest":{"gmp":None}}}
+        with patch.dict("os.environ", {"EJI_API_KEY":"test-key"}):
+            with patch("ipo.ingest.requests.get", return_value=FakeResponse()):
+                result = fetch_gmp_for_open(None, [{"symbol":"ABC","start_date":"2026-12-17"}])
+        self.assertEqual(result, {})
 
     def test_eji_listing_price_fallback_reads_nse_listing_open(self):
         class FakeResponse:
