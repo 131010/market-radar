@@ -46,7 +46,7 @@ jobs:
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
-      - name: Compare 13 companies with Screener consolidated statements
+      - name: Compare up to 15 companies with Screener consolidated statements
         id: screener
         if: steps.guard.outputs.skip != 'true'
         run: python scripts/validate_financial_normalization_screener.py
