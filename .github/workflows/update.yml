@@ -12,6 +12,7 @@ on:
       - 'scripts/**'
       - 'requirements.txt'
       - 'tests/**'
+      - 'ipo/**'
       - 'docs/EXTERNAL_SCHEDULER.md'
   schedule:
     # Re-registered 30 Nov 2026: every 90 minutes on less-congested UTC minutes.
