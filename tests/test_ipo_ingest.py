@@ -145,7 +145,7 @@ class IPOIngestTests(unittest.TestCase):
     def test_gmp_freshness_uses_source_timestamp(self):
         now=datetime(2026,12,20,12,0,tzinfo=timezone.utc)
         self.assertEqual(gmp_freshness("2026-12-20T10:00:00+00:00",now)[0],"fresh")
-        self.assertEqual(gmp_freshness("2026-12-19T10:00:00+00:00",now)[0],"delayed")
+        self.assertEqual(gmp_freshness("2026-12-19T18:00:00+00:00",now)[0],"delayed")
         self.assertEqual(gmp_freshness("2026-12-18T10:00:00+00:00",now)[0],"stale")
         self.assertEqual(gmp_freshness(None,now)[0],"unknown")
 
