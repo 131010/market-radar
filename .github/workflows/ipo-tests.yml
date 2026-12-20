@@ -1,0 +1,29 @@
+name: Validate IPO ingestion
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ipo/ingest.py"
+      - "ipo/ipo.js"
+      - "tests/test_ipo_ingest.py"
+      - ".github/workflows/ipo-tests.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ipo-ingestion-tests
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Check dashboard JavaScript
+        run: node --check ipo/ipo.js
+      - name: Run IPO ingestion unit tests
+        run: python -m unittest tests.test_ipo_ingest -v
