@@ -1706,6 +1706,8 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
       <div class="ipo-filters">
         <input id="ipoSearch" type="search" placeholder="Search company or symbol…" oninput="ipoRender()" aria-label="Search IPOs">
         <select id="ipoSegment" onchange="ipoRender()" aria-label="Filter by issue segment"><option value="all">All issues</option><option value="Mainboard">Mainboard</option><option value="SME">SME</option></select>
+        <select id="ipoStatus" aria-label="Filter by issue status"><option value="all">All statuses</option><option value="open">Open</option><option value="pre_apply">Pre-Apply</option></select>
+        <select id="ipoSort" aria-label="Sort IPOs"><option value="gmp_desc">GMP: highest first</option><option value="gmp_asc">GMP: lowest first</option><option value="close_soon">Closing soon</option><option value="gain_desc">Listing gain: highest first</option><option value="name_asc">Company A–Z</option></select>
         <button class="ipo-refresh" onclick="ipoLoad(true)">↻ Refresh</button>
       </div>
     </div>
