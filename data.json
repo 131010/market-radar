@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T18:34:55.904301+00:00",
+  "generated_at": "2026-12-20T18:46:27.367537+00:00",
   "universe_count": 3248,
   "market": {
     "regime": "calm",
@@ -30584,41 +30584,41 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 18,
-      "latency_ms": 164,
+      "latency_ms": 99,
       "detail": "18 headlines"
     },
     {
       "name": "Moneycontrol",
-      "status": "ok",
+      "status": "warn",
       "count": 0,
-      "latency_ms": 485,
+      "latency_ms": 372,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
-      "count": 94,
-      "latency_ms": 346,
-      "detail": "94 headlines"
+      "count": 89,
+      "latency_ms": 409,
+      "detail": "89 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
-      "count": 34,
-      "latency_ms": 124,
-      "detail": "34 headlines"
+      "count": 35,
+      "latency_ms": 67,
+      "detail": "35 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 90,
+      "latency_ms": 99,
       "detail": "35 headlines"
     }
   ],
   "scorecard": {
     "status": "ready",
-    "total_tracked": 598,
+    "total_tracked": 599,
     "matured_count": 412,
     "early_avg_5d": 1.19,
     "early_avg_15d": 1.19,
@@ -37161,6 +37161,582 @@
       ]
     },
     {
+      "symbol": "GODREJAGRO",
+      "name": "Godrej Agrovet Limited",
+      "sector": "Consumer Defensive",
+      "event": "Management",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 1,
+      "heat": 5,
+      "news_age_days": 0,
+      "usual_move": 2.7,
+      "priced_in": 0,
+      "price": 567.5,
+      "rsi": 41.8,
+      "d50": -4.4,
+      "d200": -4.1,
+      "high_gap": 16.1,
+      "volume_x": 1.0,
+      "vol_persist": false,
+      "close_str": 0.67,
+      "move_since_news": 0.0,
+      "nifty_move": 0.0,
+      "alpha_since_news": 0.0,
+      "pre_news_move": -1.5,
+      "pre_news_vol_x": 0.5,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 6.0,
+      "quality_score": 7.5,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 23.11,
+          "own": 17.5,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 0.77,
+          "own": 0.59,
+          "own_years": 3,
+          "peer": null,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": 2.71,
+          "own": 2.35,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 6.3,
+          "own": 5.3,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 3,
+        "to": 4,
+        "bp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "roce": [
+          23.1,
+          15.0
+        ],
+        "margin": [
+          6.3,
+          14.0
+        ],
+        "debt": [
+          73,
+          75
+        ],
+        "cf": [
+          100,
+          70
+        ],
+        "val": [
+          86,
+          65
+        ]
+      },
+      "peers": [],
+      "pe": 23.3,
+      "pe_peer": null,
+      "series": [
+        100.0,
+        102.93,
+        103.55,
+        102.0,
+        101.75,
+        101.63,
+        100.93,
+        100.57,
+        100.85,
+        99.32,
+        99.3,
+        98.41,
+        97.55,
+        96.47,
+        95.53,
+        97.85
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-11-20",
+          "o": 577.5,
+          "h": 587.0,
+          "l": 576.5,
+          "c": 583.15,
+          "v": 54144
+        },
+        {
+          "d": "2026-11-23",
+          "o": 583.15,
+          "h": 585.75,
+          "l": 576.7,
+          "c": 580.3,
+          "v": 51093
+        },
+        {
+          "d": "2026-11-25",
+          "o": 583.0,
+          "h": 586.05,
+          "l": 552.9,
+          "c": 575.25,
+          "v": 302511
+        },
+        {
+          "d": "2026-11-26",
+          "o": 576.6,
+          "h": 581.85,
+          "l": 569.0,
+          "c": 579.7,
+          "v": 106534
+        },
+        {
+          "d": "2026-11-27",
+          "o": 578.0,
+          "h": 583.5,
+          "l": 572.4,
+          "c": 579.95,
+          "v": 96304
+        },
+        {
+          "d": "2026-11-30",
+          "o": 580.0,
+          "h": 604.15,
+          "l": 572.75,
+          "c": 596.95,
+          "v": 340876
+        },
+        {
+          "d": "2026-12-01",
+          "o": 596.95,
+          "h": 606.15,
+          "l": 591.1,
+          "c": 600.55,
+          "v": 185512
+        },
+        {
+          "d": "2026-12-02",
+          "o": 595.0,
+          "h": 600.0,
+          "l": 588.55,
+          "c": 591.55,
+          "v": 56315
+        },
+        {
+          "d": "2026-12-03",
+          "o": 591.0,
+          "h": 592.9,
+          "l": 582.55,
+          "c": 590.1,
+          "v": 114314
+        },
+        {
+          "d": "2026-12-04",
+          "o": 590.1,
+          "h": 596.5,
+          "l": 587.1,
+          "c": 589.4,
+          "v": 69944
+        },
+        {
+          "d": "2026-12-07",
+          "o": 588.0,
+          "h": 590.2,
+          "l": 579.1,
+          "c": 585.35,
+          "v": 97794
+        },
+        {
+          "d": "2026-12-08",
+          "o": 585.0,
+          "h": 589.7,
+          "l": 579.15,
+          "c": 583.25,
+          "v": 67229
+        },
+        {
+          "d": "2026-12-09",
+          "o": 580.1,
+          "h": 598.95,
+          "l": 540.1,
+          "c": 584.9,
+          "v": 194357
+        },
+        {
+          "d": "2026-12-10",
+          "o": 578.8,
+          "h": 587.7,
+          "l": 575.15,
+          "c": 576.0,
+          "v": 38784
+        },
+        {
+          "d": "2026-12-11",
+          "o": 576.0,
+          "h": 581.4,
+          "l": 569.1,
+          "c": 575.9,
+          "v": 52528
+        },
+        {
+          "d": "2026-12-14",
+          "o": 575.9,
+          "h": 580.4,
+          "l": 569.65,
+          "c": 570.7,
+          "v": 60631
+        },
+        {
+          "d": "2026-12-15",
+          "o": 573.0,
+          "h": 578.15,
+          "l": 564.0,
+          "c": 565.75,
+          "v": 46104
+        },
+        {
+          "d": "2026-12-16",
+          "o": 565.0,
+          "h": 569.45,
+          "l": 558.6,
+          "c": 559.5,
+          "v": 71565
+        },
+        {
+          "d": "2026-12-17",
+          "o": 559.5,
+          "h": 562.95,
+          "l": 552.05,
+          "c": 554.0,
+          "v": 98660
+        },
+        {
+          "d": "2026-12-18",
+          "o": 560.0,
+          "h": 574.15,
+          "l": 554.0,
+          "c": 567.5,
+          "v": 107658
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Godrej Agrovet passes 70% of cost rise to consumers, keeps capex plans: CEO",
+          "source": "Zerodha Pulse",
+          "link": "https://www.business-standard.com/companies/news/godrej-agrovet-passes-70-of-cost-rise-to-consumers-keeps-capex-plans-ceo-126122000397_1.html",
+          "published": "2026-12-20T10:27:44+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "IDBI",
+      "name": "IDBI Bank Limited",
+      "sector": "Financial Services",
+      "event": "Other",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 1,
+      "heat": 5,
+      "news_age_days": 0,
+      "usual_move": null,
+      "priced_in": null,
+      "price": 74.83,
+      "rsi": 37.8,
+      "d50": -5.2,
+      "d200": -7.7,
+      "high_gap": 35.5,
+      "volume_x": 1.0,
+      "vol_persist": false,
+      "close_str": 0.75,
+      "move_since_news": 0.0,
+      "nifty_move": 0.0,
+      "alpha_since_news": 0.0,
+      "pre_news_move": -1.1,
+      "pre_news_vol_x": 0.23,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 2.5,
+      "quality_score": 8.3,
+      "quality": [
+        {
+          "label": "Return on equity",
+          "now": 13.43,
+          "own": 10.57,
+          "own_years": 3,
+          "peer": 12.67,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Return on assets",
+          "now": 1.97,
+          "own": 1.52,
+          "own_years": 3,
+          "peer": 3.54,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Net profit margin",
+          "now": 48.87,
+          "own": 33.58,
+          "own_years": 3,
+          "peer": 30.59,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 3,
+        "to": 3,
+        "bp": 2,
+        "tp": 3
+      },
+      "metrics": {
+        "roce": [
+          13.4,
+          12.7
+        ],
+        "margin": [
+          48.9,
+          30.6
+        ],
+        "debt": [
+          75,
+          75
+        ],
+        "cf": [
+          70,
+          70
+        ],
+        "val": [
+          98,
+          68
+        ]
+      },
+      "peers": [
+        "360ONE",
+        "AADHARHFC",
+        "AAVAS",
+        "ABCAPITAL"
+      ],
+      "pe": 9.9,
+      "pe_peer": 20.1,
+      "series": [
+        100.0,
+        99.79,
+        98.8,
+        98.1,
+        97.38,
+        98.86,
+        98.4,
+        98.63,
+        98.0,
+        98.27,
+        97.79,
+        97.05,
+        97.19,
+        96.08,
+        95.66,
+        96.75
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-11-20",
+          "o": 79.29,
+          "h": 80.04,
+          "l": 78.82,
+          "c": 79.98,
+          "v": 6074753
+        },
+        {
+          "d": "2026-11-23",
+          "o": 80.14,
+          "h": 80.29,
+          "l": 78.35,
+          "c": 78.44,
+          "v": 3046648
+        },
+        {
+          "d": "2026-11-25",
+          "o": 79.0,
+          "h": 79.34,
+          "l": 77.8,
+          "c": 78.03,
+          "v": 2844207
+        },
+        {
+          "d": "2026-11-26",
+          "o": 78.03,
+          "h": 78.6,
+          "l": 77.5,
+          "c": 77.83,
+          "v": 2249502
+        },
+        {
+          "d": "2026-11-27",
+          "o": 77.9,
+          "h": 78.59,
+          "l": 77.23,
+          "c": 77.34,
+          "v": 2267155
+        },
+        {
+          "d": "2026-11-30",
+          "o": 77.61,
+          "h": 77.99,
+          "l": 77.07,
+          "c": 77.18,
+          "v": 2290115
+        },
+        {
+          "d": "2026-12-01",
+          "o": 77.5,
+          "h": 77.8,
+          "l": 76.3,
+          "c": 76.41,
+          "v": 3523213
+        },
+        {
+          "d": "2026-12-02",
+          "o": 76.35,
+          "h": 76.5,
+          "l": 75.66,
+          "c": 75.87,
+          "v": 3183770
+        },
+        {
+          "d": "2026-12-03",
+          "o": 75.88,
+          "h": 76.11,
+          "l": 74.66,
+          "c": 75.31,
+          "v": 12558163
+        },
+        {
+          "d": "2026-12-04",
+          "o": 75.26,
+          "h": 76.76,
+          "l": 75.05,
+          "c": 76.46,
+          "v": 4979514
+        },
+        {
+          "d": "2026-12-07",
+          "o": 76.45,
+          "h": 76.9,
+          "l": 75.81,
+          "c": 76.1,
+          "v": 2545805
+        },
+        {
+          "d": "2026-12-08",
+          "o": 76.1,
+          "h": 76.79,
+          "l": 75.97,
+          "c": 76.28,
+          "v": 2462029
+        },
+        {
+          "d": "2026-12-09",
+          "o": 76.15,
+          "h": 76.6,
+          "l": 75.61,
+          "c": 75.79,
+          "v": 2129985
+        },
+        {
+          "d": "2026-12-10",
+          "o": 76.04,
+          "h": 77.69,
+          "l": 75.52,
+          "c": 76.0,
+          "v": 6640664
+        },
+        {
+          "d": "2026-12-11",
+          "o": 75.8,
+          "h": 76.17,
+          "l": 75.2,
+          "c": 75.63,
+          "v": 2261430
+        },
+        {
+          "d": "2026-12-14",
+          "o": 76.0,
+          "h": 76.0,
+          "l": 74.91,
+          "c": 75.06,
+          "v": 2113174
+        },
+        {
+          "d": "2026-12-15",
+          "o": 75.16,
+          "h": 75.78,
+          "l": 75.02,
+          "c": 75.17,
+          "v": 2136415
+        },
+        {
+          "d": "2026-12-16",
+          "o": 75.12,
+          "h": 75.58,
+          "l": 74.07,
+          "c": 74.31,
+          "v": 2780015
+        },
+        {
+          "d": "2026-12-17",
+          "o": 74.26,
+          "h": 74.31,
+          "l": 73.2,
+          "c": 73.98,
+          "v": 2290612
+        },
+        {
+          "d": "2026-12-18",
+          "o": 74.2,
+          "h": 75.22,
+          "l": 73.65,
+          "c": 74.83,
+          "v": 3478340
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "PSU Disinvestment Hits 8-Year High At Rs 60,262 Crore; IDBI Bank Sale Emerges Marquee Deal",
+          "source": "Zerodha Pulse",
+          "link": "https://www.ndtvprofit.com/business/psu-disinvestment-hits-8-year-high-at-rs-60-262-crore-idbi-bank-sale-emerges-marquee-deal-12491536#publisher=newsstand",
+          "published": "2026-12-20T17:37:15+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
       "symbol": "UNIMECH",
       "name": "Unimech Aerospace and Manufacturing Limited",
       "sector": "Industrials",
@@ -38614,13 +39190,15 @@
           "roundup": false
         }
       ]
-    },
+    }
+  ],
+  "silent_stocks": [
     {
       "symbol": "RADHIKAJWE",
       "name": "Radhika Jeweltech Limited",
       "sector": "Consumer Cyclical",
       "event": "Price move",
-      "mode": "heat",
+      "mode": "silent",
       "mentions": 1,
       "sources": 1,
       "heat": 5,
@@ -38904,9 +39482,7 @@
           "roundup": false
         }
       ]
-    }
-  ],
-  "silent_stocks": [
+    },
     {
       "symbol": "SCML",
       "name": "Sharp Chucks and Machines Limited",
