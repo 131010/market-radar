@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch and normalise IPO data from NSE's public IPO endpoints."""
 from __future__ import annotations
-import csv, io, json, re, sys, zipfile
+import csv, io, json, os, re, sys, zipfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -186,6 +186,50 @@ def compact_issue_size(value):
             return f"{total/100000:,.2f} lakh shares"
     return text[:64] + ("…" if len(text) > 64 else "")
 
+def fetch_gmp(s):
+    """Fetch the latest unofficial GMP snapshots from EJI; missing rows stay null."""
+    api_key = os.environ.get("EJI_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("EJI_API_KEY secret is not configured")
+    response = requests.get("https://fin.ejiapi.com/api/ipo/gmp",
+        params={"days": 90}, headers={"x-api-key": api_key, "Accept": "application/json"},
+        timeout=30)
+    response.raise_for_status()
+    body = response.json()
+    if not isinstance(body, dict) or body.get("status") != "success":
+        raise RuntimeError("EJI GMP API returned an unsuccessful response")
+    rows = body.get("data")
+    if not isinstance(rows, list):
+        raise RuntimeError("EJI GMP API response did not contain a data list")
+    result = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        symbol = str(row.get("symbol") or "").strip().upper()
+        latest = row.get("latest") if isinstance(row.get("latest"), dict) else row
+        if not symbol or not isinstance(latest, dict):
+            continue
+        gmp = number(latest.get("gmp"))
+        if gmp is None:
+            continue
+        result[symbol] = {
+            "gmp": round(gmp, 2),
+            "gmp_pct": number(latest.get("gmpPct")),
+            "implied_price": number(latest.get("impliedPrice")),
+            "as_of": latest.get("asOf"),
+            "source": latest.get("source") or row.get("source") or "EJI API (unofficial)"
+        }
+    return result
+
+def attach_gmp(rows, gmp_by_symbol):
+    for row in rows:
+        item = gmp_by_symbol.get(str(row.get("symbol") or "").strip().upper())
+        row["gmp"] = item.get("gmp") if item else None
+        row["gmp_pct"] = item.get("gmp_pct") if item else None
+        row["gmp_implied_price"] = item.get("implied_price") if item else None
+        row["gmp_as_of"] = item.get("as_of") if item else None
+        row["gmp_source"] = item.get("source") if item else None
+
 def normalise_open(s,current,upcoming):
     merged={}
     for row in current:
@@ -267,9 +311,23 @@ def main():
         try: results[label]=as_list(get_json(s,path,params));print(f"{label}: {len(results[label])} rows")
         except Exception as exc: results[label]=[];errors.append(f"{label}: {type(exc).__name__}: {str(exc)[:250]}");print(errors[-1],file=sys.stderr)
     if not any(results.values()): raise RuntimeError("All NSE IPO endpoints failed; preserving last good data file")
-    payload={"generated_at_utc":datetime.now(timezone.utc).isoformat(),"as_of_date":TODAY.isoformat(),"source":"NSE public IPO endpoints",
-      "open":normalise_open(s,results["current"],results["upcoming"]),"closed":normalise_closed(s,results["past"]),
-      "source_errors":errors,"notes":{"closed_visibility_days":30,"listing_gain_basis":"NSE listing-day opening price less issue price; upper price band is used if final issue price is not published.","gmp":"Not integrated; no source with suitable reuse permission is currently configured."}}
+    open_rows=normalise_open(s,results["current"],results["upcoming"])
+    closed_rows=normalise_closed(s,results["past"])
+    gmp_status="unavailable"
+    try:
+        gmp_by_symbol=fetch_gmp(s)
+        attach_gmp(open_rows,gmp_by_symbol)
+        attach_gmp(closed_rows,gmp_by_symbol)
+        gmp_status=f"Loaded {len(gmp_by_symbol)} latest GMP records from EJI; figures are unofficial."
+    except Exception as exc:
+        attach_gmp(open_rows,{})
+        attach_gmp(closed_rows,{})
+        errors.append(f"EJI GMP: {type(exc).__name__}: {str(exc)[:250]}")
+        gmp_status="GMP feed unavailable; no values are shown rather than carrying stale figures."
+        print(errors[-1],file=sys.stderr)
+    payload={"generated_at_utc":datetime.now(timezone.utc).isoformat(),"as_of_date":TODAY.isoformat(),"source":"NSE public IPO endpoints + EJI API GMP (unofficial)",
+      "open":open_rows,"closed":closed_rows,
+      "source_errors":errors,"notes":{"closed_visibility_days":30,"listing_gain_basis":"NSE listing-day opening price less issue price; upper price band is used if final issue price is not published.","gmp":gmp_status,"gmp_warning":"GMP is unofficial, off-exchange and may be wrong, late or missing. Source: investorgain.com via EJI API."}}
     OUT.parent.mkdir(parents=True,exist_ok=True);tmp=OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding="utf-8");tmp.replace(OUT)
     print(f"Wrote {OUT}: open={len(payload['open'])}, closed={len(payload['closed'])}, errors={len(errors)}")
