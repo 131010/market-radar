@@ -42,5 +42,14 @@ jobs:
             exit 0
           fi
           git commit -m "Refresh IPO dashboard data"
-          git pull --rebase origin feature/ipo-intelligence
-          git push origin HEAD:feature/ipo-intelligence
+          for attempt in 1 2 3 4 5; do
+            git fetch origin feature/ipo-intelligence
+            git rebase origin/feature/ipo-intelligence
+            if git push origin HEAD:feature/ipo-intelligence; then
+              exit 0
+            fi
+            echo "Push race on attempt \${attempt}; retrying after fetching the latest branch."
+            sleep 2
+          done
+          echo "Could not push refreshed IPO data after 5 attempts."
+          exit 1
