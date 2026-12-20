@@ -206,7 +206,16 @@ def main():
         "companies_failed": len(report["companies"]) - passed,
         "status": "PASS" if passed >= 10 and passed == len(report["companies"]) else "FAIL",
     }
+    report_json = json.dumps(report, ensure_ascii=False, indent=2)
+    with open("screener-financial-validation-report.json", "w", encoding="utf-8") as handle:
+        handle.write(report_json + "\\n")
     print("SCREENER_VALIDATION_REPORT=" + json.dumps(report, ensure_ascii=False), flush=True)
+    summary = report["summary"]
+    with open(__import__("os").environ.get("GITHUB_STEP_SUMMARY", "/dev/null"), "a", encoding="utf-8") as handle:
+        handle.write(f"## Screener validation: {summary['status']}\\n\\n")
+        handle.write(f"- Companies passed: {summary['companies_passed']} / {summary['companies_tested']}\\n")
+        handle.write(f"- Period: {PERIOD_END} (Screener {SCREENER_PERIOD})\\n")
+        handle.write("- Unit: INR crore; absolute tolerance ₹2 crore or 1.5%, whichever is higher.\\n")
     if report["summary"]["status"] != "PASS":
         raise SystemExit(1)
 
