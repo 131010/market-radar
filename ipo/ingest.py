@@ -4,12 +4,13 @@ from __future__ import annotations
 import csv, io, json, re, sys, zipfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 import requests
 
 BASE="https://www.nseindia.in"
 OUT=Path("ipo/data.json")
 UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
-TODAY=date.today()
+TODAY=datetime.now(ZoneInfo("Asia/Kolkata")).date()
 
 def parse_date(value):
     if not value or str(value).strip() in {"-","—","NA","N/A"}: return None
