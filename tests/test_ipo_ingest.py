@@ -172,6 +172,26 @@ class IPOIngestTests(unittest.TestCase):
         new={"gmp":12,"as_of":"2026-12-20T10:00:00Z","source":"IPO Guru"}
         self.assertEqual(merge_gmp_feeds({"NAME:ABC":old},{"NAME:ABC":new})["NAME:ABC"]["gmp"],12)
 
+    def test_older_exact_issue_quote_cannot_overwrite_newer_bulk_quote(self):
+        bulk={"gmp":26,"as_of":"2026-12-20T10:30:00+05:30","source":"InvestorGain bulk"}
+        exact_old={"gmp":21,"as_of":"2026-12-17T08:02:00+05:30","source":"InvestorGain exact"}
+        merged=merge_gmp_feeds({"ABC":bulk},{"ABC":exact_old})
+        self.assertEqual(merged["ABC"]["gmp"],26)
+        self.assertEqual(merged["ABC"]["as_of"],bulk["as_of"])
+
+    def test_newer_exact_issue_quote_replaces_older_bulk_quote(self):
+        bulk={"gmp":21,"as_of":"2026-12-17T08:02:00+05:30","source":"InvestorGain bulk"}
+        exact_new={"gmp":26,"as_of":"2026-12-20T10:30:00+05:30","source":"InvestorGain exact"}
+        merged=merge_gmp_feeds({"ABC":bulk},{"ABC":exact_new})
+        self.assertEqual(merged["ABC"]["gmp"],26)
+        self.assertEqual(merged["ABC"]["as_of"],exact_new["as_of"])
+
+    def test_undated_quote_cannot_overwrite_dated_quote(self):
+        dated={"gmp":26,"as_of":"2026-12-20T10:30:00+05:30","source":"EJI"}
+        undated={"gmp":21,"as_of":None,"source":"IPO Guru"}
+        merged=merge_gmp_feeds({"ABC":dated},{"ABC":undated})
+        self.assertEqual(merged["ABC"]["gmp"],26)
+
     def test_history_deduplicates_source_timestamp(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory
