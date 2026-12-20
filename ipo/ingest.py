@@ -268,7 +268,7 @@ def fetch_ipoguru_gmp():
     """Optional licensed IPO Guru collection feed; one bulk call per refresh."""
     api_key=os.environ.get("IPOGURU_API_KEY","").strip()
     if not api_key: return {}
-    response=requests.get("https://www.ipoguru.in/api/v2/gmp",params={"status":"open"},
+    response=requests.get("https://www.ipoguru.in/api/v2/gmp",
         headers={"X-API-KEY":api_key,"Accept":"application/json"},timeout=25)
     response.raise_for_status()
     body=response.json()
@@ -342,7 +342,7 @@ def attach_history(rows, history):
 
 def fetch_yahoo_listing_open(symbol, listing):
     """Fallback to the exact listing-day daily opening print on Yahoo Finance."""
-    if not symbol or not listing: return None
+    if not symbol or not listing or listing>TODAY: return None
     start=int(datetime.combine(listing,datetime.min.time(),tzinfo=timezone.utc).timestamp())
     end=start+3*86400
     for suffix in (".NS",".BO"):
@@ -568,12 +568,12 @@ def normalise_closed(s,past):
         segment="SME" if str(row.get("securityType","")).upper()=="SME" else "Mainboard"
         low,high=parse_band(row.get("priceRange") or row.get("issuePrice"));issue=number(row.get("issuePrice"))
         if issue is None: issue=high
-        listing_price=fetch_listing_open(s,sym,listing,"SM" if segment=="SME" else "EQ") if listing else None
+        listing_price=fetch_listing_open(s,sym,listing,"SM" if segment=="SME" else "EQ") if listing and listing<=TODAY else None
         listing_price_source="NSE bhavcopy" if listing_price is not None else None
-        if listing_price is None and listing:
+        if listing_price is None and listing and listing<=TODAY:
             listing_price=fetch_yahoo_listing_open(sym,listing)
             if listing_price is not None: listing_price_source="Yahoo Finance historical daily open"
-        if listing_price is None and listing:
+        if listing_price is None and listing and listing<=TODAY:
             listing_price=fetch_eji_listing_open(sym,listing)
             if listing_price is not None: listing_price_source="EJI API (NSE listing performance)"
         gain,gain_pct=listing_gain(issue,listing_price)
