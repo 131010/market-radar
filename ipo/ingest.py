@@ -207,12 +207,16 @@ def normalise_bse_row(row):
     symbol = str(row.get("Symbol") or row.get("Scrip_Code") or row.get("ScripCode") or "").strip()
     band = row.get("Price_Band") or row.get("PriceBand") or row.get("Issue_Price")
     low, high = parse_band(band)
+    lot = number(row.get("Lot_Size") or row.get("LotSize") or row.get("Market_Lot") or row.get("Minimum_Lot"))
+    issue_size_raw = row.get("Issue_Size") or row.get("IssueSize") or row.get("Issue_Size_Rs")
+    issue_kind = classify_issue(row)
     return {"company_name":name,"symbol":symbol or None,"segment":"SME" if "SME" in platform else "Mainboard",
       "exchange":"BSE","exchanges":["BSE"],"start_date":start.isoformat(),"end_date":end.isoformat(),
-      "price_low":low,"price_high":high,"price_band":band,"lot_size":None,"min_investment":None,
-      "issue_type":row.get("Issue_Type") or "IPO","issue_category":"IPO",
-      "status":"pre_apply" if start > TODAY else "open","issue_size":None,"issue_size_raw":None,
-      "subscription_total":None,"subscription_categories":[],
+      "price_low":low,"price_high":high,"price_band":band,"lot_size":int(lot) if lot else None,
+      "min_investment":round(high*lot,2) if high and lot else None,
+      "issue_type":row.get("Issue_Type") or issue_kind,"issue_category":issue_kind,
+      "status":"pre_apply" if start > TODAY else "open","issue_size":compact_issue_size(issue_size_raw),
+      "issue_size_raw":issue_size_raw,"subscription_total":None,"subscription_categories":[],
       "source_url":"https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx?id=1&Type=p"}
 
 def compact_issue_size(value):
@@ -457,7 +461,7 @@ def main():
     s=make_session();errors=[];results={}
     specs=[("current","/api/ipo-current-issue",None),("upcoming","/api/all-upcoming-issues",{"category":"ipo"}),
       ("past","/api/public-past-issues",{"from_date":(TODAY-timedelta(days=60)).strftime("%d-%m-%Y"),"to_date":TODAY.strftime("%d-%m-%Y"),"security_type":"all"}),
-      ("invits","/api/all-upcoming-issues-ofs-invits",None),("reits","/api/all-upcoming-issues-ofs-reits",None)]
+      ("invits","/api/all-upcoming-issues",{"category":"invits"}),("reits","/api/all-upcoming-issues",{"category":"reits"})]
     for label,path,params in specs:
         try: results[label]=as_list(get_json(s,path,params));print(f"{label}: {len(results[label])} rows")
         except Exception as exc: results[label]=[];errors.append(f"{label}: {type(exc).__name__}: {str(exc)[:250]}");print(errors[-1],file=sys.stderr)
@@ -498,7 +502,7 @@ def main():
         print(errors[-1],file=sys.stderr)
     payload={"generated_at_utc":datetime.now(timezone.utc).isoformat(),"as_of_date":TODAY.isoformat(),"source":"NSE and BSE public issue endpoints + EJI API GMP (unofficial)",
       "open":open_rows,"closed":closed_rows,
-      "source_errors":errors,"notes":{"closed_visibility_days":30,"listing_gain_basis":"NSE listing-day opening price less issue price; upper price band is used if final issue price is not published.","gmp":gmp_status,"gmp_warning":"GMP is unofficial, off-exchange and may be wrong, late or missing. Source: investorgain.com via EJI API.","open_statuses":"Open issues are accepting bids; Pre-Apply issues are upcoming and not yet accepting bids.","exchange_coverage":"NSE Mainboard/SME, BSE Mainboard/SME, and NSE InvIT/REIT issue feeds."}}
+      "source_errors":errors,"notes":{"closed_visibility_days":30,"listing_gain_basis":"NSE listing-day opening price less issue price; upper price band is used if final issue price is not published.","gmp":gmp_status,"gmp_warning":"GMP is unofficial, off-exchange and may be wrong, late or missing. Source: investorgain.com via EJI API.","open_statuses":"Open issues are accepting bids; Pre-Apply issues are upcoming and not yet accepting bids.","exchange_coverage":"NSE and BSE Mainboard/SME issues, plus NSE InvIT/REIT category feeds."}}
     OUT.parent.mkdir(parents=True,exist_ok=True);tmp=OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding="utf-8");tmp.replace(OUT)
     print(f"Wrote {OUT}: open={len(payload['open'])}, closed={len(payload['closed'])}, errors={len(errors)}")
