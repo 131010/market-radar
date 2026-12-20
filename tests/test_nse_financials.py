@@ -161,6 +161,46 @@ class NSEFinancialMappingTests(unittest.TestCase):
             [("income", "annual"), ("balance_sheet", "annual"), ("cash_flow", "quarterly")],
         )
 
+    def test_nse_homepage_outage_opens_batch_circuit_breaker(self):
+        from unittest.mock import patch
+        import requests
+        import scripts.nse_financials as nse_module
+
+        class BrokenSession:
+            def __init__(self):
+                self.headers = {}
+                self.calls = 0
+            def request(self, *args, **kwargs):
+                self.calls += 1
+                raise requests.exceptions.ReadTimeout("NSE homepage unavailable")
+            def close(self):
+                pass
+
+        sessions = []
+        def make_session():
+            session = BrokenSession()
+            sessions.append(session)
+            return session
+
+        old_failures = nse_module._NSE_HOME_FAILURES
+        old_open = nse_module._NSE_CIRCUIT_OPEN
+        try:
+            nse_module._NSE_HOME_FAILURES = 0
+            nse_module._NSE_CIRCUIT_OPEN = False
+            with patch("requests.Session", side_effect=make_session):
+                _, first_error = nse_module.fetch_nse_annual_statements("ONE", "One Ltd", "cookie=x")
+                _, second_error = nse_module.fetch_nse_annual_statements("TWO", "Two Ltd", "cookie=x")
+                _, third_error = nse_module.fetch_nse_annual_statements("THREE", "Three Ltd", "cookie=x")
+            self.assertIn("Integrated Filing failed", first_error)
+            self.assertIn("Integrated Filing failed", second_error)
+            self.assertIn("circuit breaker open", third_error)
+            self.assertEqual(len(sessions), 2)
+            self.assertEqual(sessions[0].calls, 2)
+            self.assertEqual(sessions[1].calls, 2)
+        finally:
+            nse_module._NSE_HOME_FAILURES = old_failures
+            nse_module._NSE_CIRCUIT_OPEN = old_open
+
     def test_nse_missing_cookie_is_reported_without_network(self):
         import scripts.nse_financials as nse_module
         rows, error = nse_module.fetch_nse_annual_statements("TESTCO", "Test Company", "")
