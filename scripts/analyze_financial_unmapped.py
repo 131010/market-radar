@@ -71,7 +71,7 @@ def main():
         }
     report_json = json.dumps(report, indent=2, default=str)
     with open("unmapped-financial-fields-report.json", "w", encoding="utf-8") as handle:
-        handle.write(report_json + "\\n")
+        handle.write(report_json + "\n")
     print("UNMAPPED_FIELD_PROFILE_JSON_BEGIN")
     print(report_json)
     print("UNMAPPED_FIELD_PROFILE_JSON_END")
