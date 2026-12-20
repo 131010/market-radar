@@ -75,7 +75,7 @@ jobs:
 
           client = mdlib.supabase_client()
           statement_types = ("income", "balance_sheet", "cash_flow")
-          page_size = 100
+          page_size = 500
           failures = []
           diff_samples = []
           failure_count = 0
