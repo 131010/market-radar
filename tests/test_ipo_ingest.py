@@ -286,4 +286,12 @@ class IPOIngestTests(unittest.TestCase):
         self.assertEqual(len(second),1)
         self.assertEqual(second[0]["listing_price"],121)
 
+
+    def test_attach_gmp_derives_missing_percentage_and_implied_price(self):
+        rows=[{"symbol":"ABC","company_name":"ABC Limited","price_high":200}]
+        attach_gmp(rows,{"ABC":{"gmp":10,"gmp_pct":None,"implied_price":None,
+            "as_of":"2026-12-20T10:00:00Z","source":"EJI"}})
+        self.assertEqual(rows[0]["gmp_pct"],5.0)
+        self.assertEqual(rows[0]["gmp_implied_price"],210.0)
+
 if __name__=="__main__": unittest.main()
