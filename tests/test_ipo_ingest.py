@@ -155,7 +155,7 @@ class IPOIngestTests(unittest.TestCase):
         self.assertTrue(should_fetch_ipoguru_gmp(datetime(2026,12,21,21,17,tzinfo=timezone.utc),"schedule"))
         self.assertFalse(should_fetch_ipoguru_gmp(datetime(2026,12,21,1,17,tzinfo=timezone.utc),"schedule"))
         self.assertTrue(should_fetch_ipoguru_gmp(datetime(2026,12,21,0,59,tzinfo=timezone.utc),"schedule"))
-        self.assertFalse(should_fetch_ipoguru_gmp(datetime(2026,12,21,3,17,tzinfo=timezone.utc),"schedule"))
+        self.assertFalse(should_fetch_ipoguru_gmp(datetime(2026,12,21,2,17,tzinfo=timezone.utc),"schedule"))
         self.assertFalse(should_fetch_ipoguru_gmp(datetime(2026,12,21,1,47,tzinfo=timezone.utc),"workflow_dispatch"))
         self.assertFalse(should_fetch_ipoguru_gmp(datetime(2026,12,21,0,17,tzinfo=timezone.utc),"push"))
 
