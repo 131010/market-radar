@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "17,47 * * * *"
   push:
-    branches: [main, feature/ipo-intelligence-complete]
+    branches: [main]
     paths:
       - "ipo/ingest.py"
       - "ipo/ipo.js"
@@ -18,7 +18,7 @@ permissions:
 concurrency:
   # Must exactly match update.yml: both workflows commit to main and can
   # otherwise race while writing the shared Pages/data snapshot.
-  group: ${{ github.ref == 'refs/heads/main' && 'market-radar-update' || 'ipo-feature-validation' }}
+  group: market-radar-update
   cancel-in-progress: false
 jobs:
   refresh:
