@@ -15,7 +15,7 @@ permissions:
   contents: write
 concurrency:
   group: ipo-dashboard-refresh
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -30,6 +30,15 @@ jobs:
         run: node --check ipo/ipo.js
       - name: Validate IPO calculations
         run: python -m unittest tests.test_ipo_ingest -v
+      - name: Verify EJI API key is configured
+        env:
+          EJI_API_KEY: ${{ secrets.EJI_API_KEY }}
+        run: |
+          if [ -z "$EJI_API_KEY" ]; then
+            echo "::error::Repository Actions secret EJI_API_KEY is empty or unavailable to this workflow."
+            exit 1
+          fi
+          echo "EJI_API_KEY is present (value hidden)."
       - name: Fetch NSE IPO and EJI GMP data
         env:
           EJI_API_KEY: ${{ secrets.EJI_API_KEY }}
