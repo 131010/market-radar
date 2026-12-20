@@ -74,6 +74,7 @@ jobs:
           statement_types = ("income", "balance_sheet", "cash_flow")
           page_size = 100
           failures = []
+          diff_samples = []
           failure_count = 0
           zero_metric_count = 0
           zero_metric_samples = []
@@ -127,6 +128,37 @@ jobs:
                       expected = normalize_statement_row(row)
                       if stored != expected:
                           fail(f"{rid}: stored normalisation differs from deterministic recomputation")
+                          if len(diff_samples) < 10:
+                              def first_diff(left, right, path="$"):
+                                  if type(left) is not type(right) and not (
+                                      isinstance(left, (int, float)) and not isinstance(left, bool)
+                                      and isinstance(right, (int, float)) and not isinstance(right, bool)
+                                  ):
+                                      return {"path": path, "stored_type": type(left).__name__,
+                                              "expected_type": type(right).__name__,
+                                              "stored": repr(left)[:240], "expected": repr(right)[:240]}
+                                  if isinstance(left, dict) and isinstance(right, dict):
+                                      for key in sorted(set(left) | set(right)):
+                                          if key not in left or key not in right:
+                                              return {"path": f"{path}.{key}", "stored_has_key": key in left,
+                                                      "expected_has_key": key in right}
+                                          result = first_diff(left[key], right[key], f"{path}.{key}")
+                                          if result:
+                                              return result
+                                      return None
+                                  if isinstance(left, list) and isinstance(right, list):
+                                      if len(left) != len(right):
+                                          return {"path": path, "stored_length": len(left), "expected_length": len(right)}
+                                      for index, (a, b) in enumerate(zip(left, right)):
+                                          result = first_diff(a, b, f"{path}[{index}]")
+                                          if result:
+                                              return result
+                                      return None
+                                  if left != right:
+                                      return {"path": path, "stored": repr(left)[:240], "expected": repr(right)[:240]}
+                                  return None
+                              diff_samples.append({"id": rid, "statement": statement,
+                                                   "difference": first_diff(stored, expected)})
                       if stored.get("unmapped") is None:
                           fail(f"{rid}: unmapped source fields are missing")
                       for field in ("statement", "period_end", "currency"):
@@ -171,6 +203,7 @@ jobs:
               "schema_version": SCHEMA_VERSION,
               "failed_check_count": failure_count,
               "failed_checks_sample": failures,
+              "normalization_diff_samples": diff_samples,
               "zero_metric_record_count": zero_metric_count,
               "zero_metric_record_samples": zero_metric_samples,
               "by_statement": summaries,
