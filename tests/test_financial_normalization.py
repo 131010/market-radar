@@ -343,8 +343,20 @@ class FinancialNormalisationTests(unittest.TestCase):
             "statement": "balance_sheet", "currency": "INR", "unit": "provider_native",
             "data": distinct,
         })
-        self.assertEqual(result["unmapped"], distinct)
-        self.assertEqual(result["metrics"], {})
+        expected_metrics = {
+            "long_term_investments", "investment_properties", "other_inventories",
+            "assets_held_for_sale_current", "investments_in_associates_at_cost",
+            "hedging_assets_current", "non_current_trade_payables",
+            "held_to_maturity_securities", "investments_in_joint_ventures_at_cost",
+            "derivative_product_liabilities", "fixed_assets_revaluation_reserve",
+            "investments_in_subsidiaries_at_cost",
+            "investments_in_other_ventures_equity_method",
+            "non_current_accrued_expenses", "trading_securities", "net_loans",
+            "receivables", "line_of_credit",
+        }
+        self.assertEqual(result["unmapped"], {})
+        self.assertEqual(set(result["metrics"]), expected_metrics)
+        self.assertEqual(sorted(result["metrics"].values()), sorted(distinct.values()))
 
 if __name__ == "__main__":
     unittest.main()
