@@ -63,6 +63,43 @@ class IPOIngestTests(unittest.TestCase):
         self.assertEqual(rows[0]["gmp_pct"], 18.37)
         self.assertEqual(rows[0]["gmp_implied_price"], 290.0)
 
+    def test_eji_bulk_feed_keeps_newest_duplicate_quote(self):
+        class FakeResponse:
+            def raise_for_status(self): return None
+            def json(self):
+                return {"status":"success","data":[
+                    {"name":"Carlsberg India","symbol":"CARLSBERG",
+                     "gmp":90,"gmpPct":21.18,"impliedPrice":515,
+                     "asOf":"2026-12-20T04:12:00"},
+                    {"name":"Carlsberg India Limited","symbol":"CARLSBERG",
+                     "gmp":106,"gmpPct":24.94,"impliedPrice":531,
+                     "asOf":"2026-12-17T08:02:00"}
+                ]}
+        with patch.dict("os.environ", {"EJI_API_KEY":"test-key"}):
+            with patch("ipo.ingest.requests.get", return_value=FakeResponse()):
+                result = fetch_gmp(None)
+        self.assertEqual(result["CARLSBERG"]["gmp"], 90)
+        self.assertEqual(result["NAME:CARLSBERG"]["gmp"], 90)
+        self.assertEqual(result["NAME:CARLSBERG"]["as_of"], "2026-12-20T04:12:00")
+
+    def test_eji_bulk_feed_accepts_flat_and_nested_timestamp_fields(self):
+        class FakeResponse:
+            def raise_for_status(self): return None
+            def json(self):
+                return {"status":"success","data":[
+                    {"name":"Example Limited","symbol":"EXAMPLE","gmp":12,
+                     "asOf":"2026-12-20T10:00:00"},
+                    {"name":"Nested Limited","symbol":"NESTED","latest":{
+                     "gmp":15,"gmpPct":5,"impliedPrice":315,
+                     "asOf":"2026-12-20T11:00:00","source":"investorgain.com"}}
+                ]}
+        with patch.dict("os.environ", {"EJI_API_KEY":"test-key"}):
+            with patch("ipo.ingest.requests.get", return_value=FakeResponse()):
+                result=fetch_gmp(None)
+        self.assertEqual(result["EXAMPLE"]["as_of"], "2026-12-20T10:00:00")
+        self.assertEqual(result["NESTED"]["gmp"], 15)
+        self.assertEqual(result["NESTED"]["as_of"], "2026-12-20T11:00:00")
+
     def test_exact_issue_gmp_lookup_uses_symbol_and_open_date(self):
         class FakeResponse:
             status_code = 200
