@@ -1682,7 +1682,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 <main id="page-ipo" class="page">
   <section class="ipo-page">
     <div class="ipo-head">
-      <div><div class="eyebrow">PRIMARY MARKET · NSE DATA</div><h1>IPO Intelligence</h1><p>Track open issues and recently closed IPOs with verified issue details and actual listing performance.</p></div>
+      <div><div class="eyebrow">PRIMARY MARKET · NSE + EJI DATA</div><h1>IPO Intelligence</h1><p>Track open issues, unofficial grey-market premium and recently closed IPOs with actual listing performance.</p></div>
       <div class="ipo-updated" id="ipoUpdated">Loading IPO data…</div>
     </div>
     <div class="ipo-kpis" id="ipoKpis">
@@ -1703,14 +1703,14 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
       </div>
     </div>
     <div id="ipoOpenPanel" class="ipo-panel" role="tabpanel" aria-labelledby="ipoTabOpen">
-      <div class="ipo-panel-head"><div><h2>Currently open</h2><p>Issues accepting applications. Subscription data is sourced from NSE where published.</p></div><span class="ipo-source">Source: NSE</span></div>
+      <div class="ipo-panel-head"><div><h2>Currently open</h2><p>Issues accepting applications. Subscription data is sourced from NSE. GMP is an unofficial off-exchange indication, not a listing forecast.</p></div><span class="ipo-source">NSE · EJI GMP</span></div>
       <div id="ipoOpenTable" class="ipo-table-wrap"><div class="ipo-loading">Loading current IPOs…</div></div>
     </div>
     <div id="ipoClosedPanel" class="ipo-panel" role="tabpanel" aria-labelledby="ipoTabClosed" hidden>
       <div class="ipo-panel-head"><div><h2>Recently closed</h2><p>Only IPOs whose issue closing date falls within the last 30 days are shown. Listing gains use actual exchange listing-day opening prices when available.</p></div><span class="ipo-source">30-day visibility</span></div>
       <div id="ipoClosedTable" class="ipo-table-wrap"><div class="ipo-loading">Loading recently closed IPOs…</div></div>
     </div>
-    <div class="ipo-footnote"><b>Data notes:</b> Issue information and subscription are sourced from NSE public disclosures. Listing gain is calculated as listing-day opening price minus the issue price (upper price band where a final issue price is not published). Missing values are shown as pending, never estimated. GMP is not displayed until a source with suitable reuse permission is available. Data may be delayed; verify details in the exchange offer documents before applying.</div>
+    <div class="ipo-footnote"><b>Data notes:</b> Issue information and subscription are sourced from NSE public disclosures. Listing gain is calculated as listing-day opening price minus the issue price (upper price band where a final issue price is not published). GMP is an unofficial grey-market premium sourced from investorgain.com via EJI API; it is not an exchange-traded price, listing forecast or investment advice. GMP may be wrong, late or unavailable; missing values are left blank and are never carried forward. GMP timestamp is shown in IST. Data may be delayed; verify details in the exchange offer documents before applying.</div>
   </section>
 </main>
 
