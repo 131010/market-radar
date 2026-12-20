@@ -1,6 +1,6 @@
 import unittest
 from datetime import date
-from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain
+from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size
 
 class IPOIngestTests(unittest.TestCase):
     def test_nse_dates(self):
@@ -17,6 +17,15 @@ class IPOIngestTests(unittest.TestCase):
         self.assertTrue(retention_ok(date(2026,12,20),today))
         self.assertFalse(retention_ok(date(2026,11,19),today))
         self.assertFalse(retention_ok(date(2026,12,21),today))
+    def test_only_ipo_records(self):
+        self.assertTrue(is_ipo_row({"companyName":"Example Limited","issueType":"Fresh Issue"}))
+        self.assertFalse(is_ipo_row({"companyName":"Example InvIT Trust","issueType":"Fresh Issue"}))
+        self.assertFalse(is_ipo_row({"companyName":"Example Limited","issueType":"NCD"}))
+
+    def test_compact_issue_size(self):
+        self.assertEqual(compact_issue_size("Rs. 6,999.84 Lakhs"), "₹70.00 Cr")
+        self.assertEqual(compact_issue_size("Initial public offer of 86,418,887 Equity Shares (including anchor allocation)"), "864.19 lakh shares")
+
     def test_listing_gain(self):
         self.assertEqual(listing_gain(100,125),(25,25.0))
         self.assertEqual(listing_gain(100,90),(-10,-10.0))
