@@ -1,7 +1,7 @@
 import unittest
 from datetime import date, datetime, timedelta, timezone
 from unittest.mock import patch
-from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_eji_listing_open, normalise_bse_row, classify_issue, normalise_open, parse_gmp_timestamp, gmp_freshness, fetch_ipoguru_gmp, merge_gmp_feeds, record_gmp_history, attach_history, fetch_yahoo_listing_open, record_listing_history, calculate_gmp_accuracy
+from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_eji_listing_open, normalise_bse_row, classify_issue, normalise_open, parse_gmp_timestamp, gmp_freshness, fetch_ipoguru_gmp, should_fetch_ipoguru_gmp, merge_gmp_feeds, record_gmp_history, attach_history, fetch_yahoo_listing_open, record_listing_history, calculate_gmp_accuracy
 
 class IPOIngestTests(unittest.TestCase):
     def test_nse_dates(self):
@@ -148,6 +148,14 @@ class IPOIngestTests(unittest.TestCase):
         self.assertEqual(gmp_freshness("2026-12-19T18:00:00+00:00",now)[0],"delayed")
         self.assertEqual(gmp_freshness("2026-12-18T10:00:00+00:00",now)[0],"stale")
         self.assertEqual(gmp_freshness(None,now)[0],"unknown")
+
+    def test_ipoguru_free_tier_schedule_is_limited_to_eight_calls_daily(self):
+        from datetime import datetime, timezone
+        self.assertTrue(should_fetch_ipoguru_gmp(datetime(2026,12,21,0,17,tzinfo=timezone.utc),"schedule"))
+        self.assertTrue(should_fetch_ipoguru_gmp(datetime(2026,12,21,21,17,tzinfo=timezone.utc),"schedule"))
+        self.assertFalse(should_fetch_ipoguru_gmp(datetime(2026,12,21,1,17,tzinfo=timezone.utc),"schedule"))
+        self.assertFalse(should_fetch_ipoguru_gmp(datetime(2026,12,21,0,47,tzinfo=timezone.utc),"schedule"))
+        self.assertTrue(should_fetch_ipoguru_gmp(datetime(2026,12,21,1,47,tzinfo=timezone.utc),"workflow_dispatch"))
 
     def test_ipoguru_bulk_feed_normalisation(self):
         class FakeResponse:

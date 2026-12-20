@@ -31,7 +31,11 @@ Each successful refresh stores timestamped observations in `ipo/gmp-history.json
 
 Freshness uses the source timestamp: fresh (up to 6 hours), delayed (over 6 and up to 24 hours), stale (over 24 hours), or unknown (no usable timestamp). A newly generated dashboard file does not make an old quote fresh.
 
-The default feed remains EJI (InvestorGain-derived). An optional second provider is supported through an Actions secret or variable named `IPOGURU_API_KEY`. It is called once per refresh through IPO Guru's bulk `/api/v2/gmp?status=open` endpoint; the newest timestamped quote wins and quotes are not averaged. IPO Guru requires attribution wherever its data is displayed. Its free tier is limited to 10 requests/day and is for evaluation/non-commercial use; production use requires an appropriate plan. No API key is committed to the repository.
+The default feed remains EJI (InvestorGain-derived), so it is not an independent confirmation of InvestorGain quotes. Configure an independent IPO Guru API key as the GitHub Actions secret `IPOGURU_API_KEY` (or an Actions variable with that name) to enable the second provider. Get a key from [IPO Guru's developer portal](https://www.ipoguru.in/ipo-gmp-details-developer-api); the key must stay server-side and must never be committed to this repository.
+
+IPO Guru is queried through its bulk `/api/v2/gmp` endpoint without a status filter so open and upcoming issues can be returned. Its source timestamp is compared with EJI's timestamp per issuer; the newest timestamped quote wins and quotes are never averaged. Scheduled runs are limited to eight IPO Guru calls per day (one every three hours), below the free tier's 10-call daily quota. Manual or push-triggered runs can make additional calls, so avoid repeated manual runs on the free tier. IPO Guru attribution is required wherever its data is displayed. Its free tier is for evaluation/non-commercial use; check its terms and obtain the appropriate plan before commercial or production use. No API key is committed to the repository.
+
+If `IPOGURU_API_KEY` is absent, the workflow logs an explicit warning and EJI remains the only GMP source; a green workflow does not mean independent GMP coverage is enabled. A fresh dashboard generation timestamp never changes an old quote's source timestamp.
 
 Listing-day opening-price fallback order: NSE bhavcopy/historical endpoint, Yahoo Finance exact-date daily open, then EJI listing performance. Each value carries its source basis; missing values remain blank.
 

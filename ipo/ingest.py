@@ -276,10 +276,29 @@ def gmp_freshness(value, now=None):
     age=max(0.0,(now-stamp).total_seconds()/3600)
     return ("fresh" if age<=6 else "delayed" if age<=24 else "stale"),round(age,2)
 
+def should_fetch_ipoguru_gmp(now=None, event=None):
+    """Stay within IPO Guru's free-tier quota: at most eight scheduled calls/day.
+
+    The workflow is scheduled at minutes 17 and 47 every hour. Use only the
+    :17 run every three hours (8 calls/day); manual and push-triggered runs
+    remain available for deliberate testing or immediate refreshes.
+    """
+    event = event if event is not None else os.environ.get("GITHUB_EVENT_NAME", "")
+    if event != "schedule":
+        return True
+    now = now or datetime.now(timezone.utc)
+    return now.hour % 3 == 0 and now.minute < 30
+
+
 def fetch_ipoguru_gmp():
-    """Optional licensed IPO Guru collection feed; one bulk call per refresh."""
+    """Fetch IPO Guru's independent bulk GMP snapshot when a key is configured."""
     api_key=os.environ.get("IPOGURU_API_KEY","").strip()
-    if not api_key: return {}
+    if not api_key:
+        print("IPOGURU_API_KEY is not configured; only EJI (InvestorGain-derived) GMP is available.", file=sys.stderr)
+        return {}
+    if not should_fetch_ipoguru_gmp():
+        print("IPO Guru request skipped to stay within the free-tier daily quota.")
+        return {}
     response=requests.get("https://www.ipoguru.in/api/v2/gmp",
         headers={"X-API-KEY":api_key,"Accept":"application/json"},timeout=25)
     response.raise_for_status()
@@ -290,14 +309,18 @@ def fetch_ipoguru_gmp():
     for row in body["data"]:
         if not isinstance(row,dict): continue
         block=row.get("gmp") if isinstance(row.get("gmp"),dict) else {}
-        value=number(block.get("price")); name_key=company_key(row.get("name"))
+        value=number(block.get("price"))
+        name_key=company_key(row.get("name"))
         if value is None or not name_key: continue
         raw_as_of=block.get("updated_at") or block.get("updated_at_label")
         parsed_as_of=parse_gmp_timestamp(raw_as_of)
-        result["NAME:"+name_key]={"gmp":round(value,2),"gmp_pct":number(block.get("percentage")),
+        # Preserve provider timestamps and attribution; never stamp fetch time.
+        result["NAME:"+name_key]={"gmp":round(value,2),
+            "gmp_pct":number(block.get("percentage")),
             "implied_price":number(block.get("estimated_listing_price")),
             "as_of":parsed_as_of.isoformat() if parsed_as_of else raw_as_of,
-            "source":"IPO Guru","source_url":row.get("web_url") or "https://www.ipoguru.in/ipo-gmp"}
+            "source":"IPO Guru",
+            "source_url":row.get("web_url") or "https://www.ipoguru.in/ipo-gmp"}
     return result
 
 def merge_gmp_feeds(primary, secondary):

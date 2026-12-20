@@ -49,6 +49,17 @@ jobs:
           else
             echo "EJI_API_KEY is present (value hidden)."
           fi
+      - name: Check independent IPO Guru GMP provider
+        env:
+          IPOGURU_API_KEY: ${{ secrets.IPOGURU_API_KEY || vars.IPOGURU_API_KEY }}
+        run: |
+          if [ -z "$IPOGURU_API_KEY" ]; then
+            echo "::warning::IPOGURU_API_KEY is not configured. GMP currently relies only on EJI (InvestorGain-derived); add an IPO Guru API key for independent quote coverage."
+            echo "## Independent GMP source not configured" >> "$GITHUB_STEP_SUMMARY"
+            echo "EJI is InvestorGain-derived. Add IPOGURU_API_KEY as an Actions secret or variable to enable the independent IPO Guru feed. Scheduled calls are capped at eight/day for the free-tier quota." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "IPO Guru API key is present (value hidden); scheduled calls are quota-limited."
+          fi
       - name: Fetch NSE and BSE IPO, InvIT, REIT and GMP data
         env:
           EJI_API_KEY: ${{ secrets.EJI_API_KEY || vars.EJI_API_KEY }}
