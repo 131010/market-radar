@@ -87,6 +87,16 @@ def screener_tables(symbol):
             if df.empty or len(df.columns) < 2:
                 continue
             columns = list(df.columns)
+            flattened_columns = [str(col).lower() for col in columns]
+            # Screener pages also contain quarterly tables with a Mar 2026
+            # column. Require a long annual history (Mar 2015 + Mar 2026) so
+            # quarterly March values can never be compared with annual rows.
+            has_annual_history = (
+                any("mar 2015" in col or "mar 2016" in col for col in flattened_columns)
+                and any(SCREENER_PERIOD.lower() in col for col in flattened_columns)
+            )
+            if not has_annual_history:
+                continue
             date_index = next((i for i, col in enumerate(columns)
                                if SCREENER_PERIOD.lower() in str(col).lower()), None)
             if date_index is None:
