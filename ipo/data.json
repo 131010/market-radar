@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-20T17:18:08.233349+00:00",
+  "generated_at_utc": "2026-12-20T17:20:14.436506+00:00",
   "as_of_date": "2026-12-20",
   "source": "NSE and BSE public issue endpoints + EJI API GMP (unofficial)",
   "open": [
@@ -514,8 +514,8 @@
       "issue_type": "IPO",
       "issue_category": "IPO",
       "status": "open",
-      "issue_size": null,
-      "issue_size_raw": null,
+      "issue_size": "1796800",
+      "issue_size_raw": 1796800,
       "subscription_total": null,
       "subscription_categories": [],
       "source_url": "https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx?id=1&Type=p",
@@ -601,8 +601,8 @@
       "issue_type": "IPO",
       "issue_category": "IPO",
       "status": "pre_apply",
-      "issue_size": null,
-      "issue_size_raw": null,
+      "issue_size": "4608000",
+      "issue_size_raw": 4608000,
       "subscription_total": null,
       "subscription_categories": [],
       "source_url": "https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx?id=1&Type=p",
@@ -1321,16 +1321,13 @@
       "gmp_source": "investorgain.com"
     }
   ],
-  "source_errors": [
-    "invits: HTTPError: 404 Client Error: Not Found for url: https://www.nseindia.in/not-found",
-    "reits: HTTPError: 404 Client Error: Not Found for url: https://www.nseindia.in/not-found"
-  ],
+  "source_errors": [],
   "notes": {
     "closed_visibility_days": 30,
     "listing_gain_basis": "NSE listing-day opening price less issue price; upper price band is used if final issue price is not published.",
     "gmp": "Loaded 74 latest GMP records from EJI; matched 5/13 open IPOs; figures are unofficial.",
     "gmp_warning": "GMP is unofficial, off-exchange and may be wrong, late or missing. Source: investorgain.com via EJI API.",
     "open_statuses": "Open issues are accepting bids; Pre-Apply issues are upcoming and not yet accepting bids.",
-    "exchange_coverage": "NSE Mainboard/SME, BSE Mainboard/SME, and NSE InvIT/REIT issue feeds."
+    "exchange_coverage": "NSE and BSE Mainboard/SME issues, plus NSE InvIT/REIT category feeds."
   }
 }
