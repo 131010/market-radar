@@ -1,0 +1,47 @@
+name: IPO source probe (read-only)
+
+# Feasibility probe only: GET requests, no database access, no secrets.
+# Runs on pushes to the IPO feature branch that touch the probe, or manually.
+on:
+  push:
+    branches: [feature/ipo-intelligence]
+    paths:
+      - "ipo/probe/**"
+      - ".github/workflows/ipo-probe.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ipo-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/ipo-intelligence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4 lxml
+      - name: Run probe
+        run: python ipo/probe/probe.py
+      - name: Commit report to the feature branch
+        if: always()
+        run: |
+          mkdir -p ipo/probe-results
+          git config user.name "ipo-probe-bot"
+          git config user.email "ipo-probe-bot@users.noreply.github.com"
+          git add -A ipo/probe-results
+          if git diff --cached --quiet; then
+            echo "No probe report was generated; nothing to commit."
+            exit 0
+          fi
+          git commit -m "IPO probe results (read-only, run ${GITHUB_RUN_ID})"
+          git pull --rebase origin feature/ipo-intelligence
+          git push origin HEAD:feature/ipo-intelligence

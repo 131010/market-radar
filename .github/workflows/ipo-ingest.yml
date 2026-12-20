@@ -1,0 +1,57 @@
+name: Refresh IPO dashboard data
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */2 * * *"
+  push:
+    branches: [feature/ipo-intelligence]
+    paths:
+      - "ipo/ingest.py"
+      - "ipo/ipo.js"
+      - "index.html"
+      - ".github/workflows/ipo-ingest.yml"
+      - "tests/test_ipo_ingest.py"
+permissions:
+  contents: write
+concurrency:
+  group: ipo-dashboard-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/ipo-intelligence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Syntax-check dashboard JavaScript
+        run: node --check ipo/ipo.js
+      - name: Validate IPO calculations
+        run: python -m unittest tests.test_ipo_ingest -v
+      - name: Fetch NSE IPO data
+        run: python ipo/ingest.py
+      - name: Commit refreshed data
+        run: |
+          git config user.name "ipo-data-bot"
+          git config user.email "ipo-data-bot@users.noreply.github.com"
+          git add ipo/data.json
+          if git diff --cached --quiet; then
+            echo "IPO data unchanged."
+            exit 0
+          fi
+          git commit -m "Refresh IPO dashboard data"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin feature/ipo-intelligence
+            git rebase origin/feature/ipo-intelligence
+            if git push origin HEAD:feature/ipo-intelligence; then
+              exit 0
+            fi
+            echo "Push race on attempt \${attempt}; retrying after fetching the latest branch."
+            sleep 2
+          done
+          echo "Could not push refreshed IPO data after 5 attempts."
+          exit 1

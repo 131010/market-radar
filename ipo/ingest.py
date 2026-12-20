@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""Fetch and normalise IPO data from NSE's public IPO endpoints."""
+from __future__ import annotations
+import csv, io, json, re, sys, zipfile
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+import requests
+
+BASE="https://www.nseindia.in"
+OUT=Path("ipo/data.json")
+UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
+TODAY=datetime.now(ZoneInfo("Asia/Kolkata")).date()
+
+def parse_date(value):
+    if not value or str(value).strip() in {"-","—","NA","N/A"}: return None
+    value=str(value).strip()
+    for fmt in ("%d-%b-%Y","%d-%B-%Y","%d-%m-%Y","%Y-%m-%d","%Y-%m-%d %H:%M:%S","%d-%b-%y"):
+        try: return datetime.strptime(value,fmt).date()
+        except ValueError: pass
+    return None
+
+def number(value):
+    if value is None or str(value).strip() in {"","-","—","NA","N/A"}: return None
+    try: return float(str(value).replace(",","").replace("₹","").strip())
+    except (TypeError,ValueError): return None
+
+def parse_band(value):
+    if not value: return None,None
+    nums=re.findall(r"\d+(?:,\d{3})*(?:\.\d+)?",str(value).replace(",",""))
+    if not nums: return None,None
+    vals=[float(x) for x in nums]
+    return (vals[0],vals[-1]) if len(vals)>1 else (vals[0],vals[0])
+
+def retention_ok(end_date,today=None):
+    today=today or TODAY
+    return end_date is not None and timedelta(0)<=today-end_date<timedelta(days=30)
+
+def listing_gain(issue_price,listing_price):
+    if issue_price is None or listing_price is None or issue_price<=0: return None,None
+    gain=round(listing_price-issue_price,2)
+    return gain,round(gain/issue_price*100,2)
+
+def make_session():
+    s=requests.Session()
+    s.headers.update({"User-Agent":UA,"Accept":"application/json, text/plain, */*","Accept-Language":"en-IN,en;q=0.9","Referer":BASE+"/market-data/all-upcoming-issues-ipo"})
+    s.get(BASE+"/market-data/all-upcoming-issues-ipo",timeout=25)
+    return s
+
+def get_json(s,path,params=None):
+    r=s.get(BASE+path,params=params,timeout=30);r.raise_for_status()
+    d=r.json()
+    if isinstance(d,dict) and d.get("error"): raise RuntimeError(str(d["error"])[:250])
+    return d
+
+def as_list(data):
+    if isinstance(data,list): return data
+    if isinstance(data,dict):
+        for k in ("data","records","result"):
+            if isinstance(data.get(k),list): return data[k]
+    return []
+
+def subscription_categories(detail):
+    out=[];seen=set();candidates=[]
+    if isinstance(detail,dict):
+        active=detail.get("activeCat")
+        if isinstance(active,dict): candidates.extend(active.get("dataList") or [])
+        candidates.extend(detail.get("bidDetails") or [])
+    for row in candidates:
+        if not isinstance(row,dict): continue
+        name=row.get("category")
+        if not name or str(name).lower()=="category" or "total" in str(name).lower(): continue
+        key=str(name).strip()
+        if key in seen: continue
+        seen.add(key);times=number(row.get("noOfTotalMeant"))
+        if times is None: times=number(row.get("noOfTime"))
+        out.append({"name":key,"times":round(times,2) if times is not None else None})
+    return out
+
+BHAVCOPY_CACHE = {}
+
+def _open_from_rows(rows, symbol, series):
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        sym = str(row.get("SYMBOL") or row.get("TckrSymb") or "").strip().upper()
+        ser = str(row.get("SERIES") or row.get("SctySrs") or "").strip().upper()
+        if sym != str(symbol).strip().upper():
+            continue
+        if ser and ser not in {series.upper(), "EQ", "SM"}:
+            continue
+        op = number(row.get("OPEN_PRICE") or row.get("OpnPric") or row.get("OPEN") or row.get("open"))
+        if op is not None:
+            return round(op, 2)
+    return None
+
+def fetch_listing_open(s, symbol, listing, series):
+    """Get the actual NSE listing-day opening price from the exchange bhavcopy."""
+    if not symbol or not listing:
+        return None
+    cache_key = listing.isoformat()
+    if cache_key not in BHAVCOPY_CACHE:
+        found = {}
+        ddmmyyyy = listing.strftime("%d%m%Y")
+        yyyymmdd = listing.strftime("%Y%m%d")
+        headers = {"User-Agent": UA, "Accept": "*/*", "Referer": "https://www.nseindia.com/"}
+        urls = [
+            f"https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_{ddmmyyyy}.csv",
+            f"https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_{yyyymmdd}_F_0000.csv.zip",
+        ]
+        for url in urls:
+            try:
+                response = s.get(url, headers=headers, timeout=20)
+                if response.status_code != 200 or not response.content:
+                    continue
+                if url.endswith(".zip"):
+                    with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
+                        name = next((n for n in archive.namelist() if n.lower().endswith(".csv")), None)
+                        if not name:
+                            continue
+                        content = archive.read(name).decode("utf-8-sig", errors="replace")
+                else:
+                    content = response.content.decode("utf-8-sig", errors="replace")
+                reader = csv.DictReader(io.StringIO(content))
+                found = {}
+                for raw_row in reader:
+                    row = {str(k).strip(): (v.strip() if isinstance(v, str) else v)
+                           for k, v in raw_row.items() if k is not None}
+                    sym = str(row.get("SYMBOL") or row.get("TckrSymb") or "").strip().upper()
+                    if sym:
+                        found[sym] = row
+                if found:
+                    break
+            except Exception as exc:
+                print(f"Bhavcopy lookup skipped for {listing}: {exc}", file=sys.stderr)
+        BHAVCOPY_CACHE[cache_key] = found
+    row = BHAVCOPY_CACHE[cache_key].get(str(symbol).strip().upper())
+    if row:
+        value = _open_from_rows([row], symbol, series)
+        if value is not None:
+            return value
+    # Fallback to NSE's current historical endpoint; the older /historical/cm route is retired.
+    try:
+        hist_url = "https://www.nseindia.com/api/historicalOR/cm/equity"
+        date_text = listing.strftime("%d-%m-%Y")
+        response = s.get(hist_url, params={"symbol": symbol, "series": json.dumps([series]),
+                            "from": date_text, "to": date_text},
+                         headers={"Referer": f"https://www.nseindia.com/get-quotes/equity?symbol={symbol}"},
+                         timeout=15)
+        if response.ok:
+            data = response.json()
+            rows = data.get("data", []) if isinstance(data, dict) else []
+            for item in rows:
+                if isinstance(item, dict):
+                    opening = number(item.get("CH_OPENING_PRICE") or item.get("OPEN") or item.get("open"))
+                    if opening is not None:
+                        return round(opening, 2)
+    except Exception as exc:
+        print(f"Historical listing-price lookup skipped for {symbol}: {exc}", file=sys.stderr)
+    return None
+
+def is_ipo_row(row):
+    name = str(row.get("companyName") or row.get("company") or "").strip()
+    issue_type = str(row.get("issueType") or "").strip()
+    text = name + " " + issue_type
+    if re.search(r"\b(InvIT|REIT|FPO|NCD|debenture|rights issue|municipal bond)\b", text, re.I):
+        return False
+    return True
+
+def compact_issue_size(value):
+    if not value:
+        return None
+    text = str(value).replace('"', "").strip()
+    amount = re.search(r"Rs\.?\s*([\d,.]+)\s*(million|mn|lakhs?|lakh|crore|cr)\b", text, re.I)
+    if amount:
+        n = number(amount.group(1))
+        unit = amount.group(2).lower()
+        if n is not None:
+            crore = n / 10 if unit in {"million", "mn"} else n / 100 if unit in {"lakh", "lakhs"} else n
+            return f"₹{crore:,.2f} Cr"
+    share_text = re.split(r"\(\s*including anchor", text, flags=re.I)[0]
+    shares = re.findall(r"([\d,]+)\s+Equity Shares", share_text, re.I)
+    if shares:
+        total = sum(number(x) or 0 for x in shares)
+        if total:
+            return f"{total/100000:,.2f} lakh shares"
+    return text[:64] + ("…" if len(text) > 64 else "")
+
+def normalise_open(s,current,upcoming):
+    merged={}
+    for row in current:
+        if not is_ipo_row(row): continue
+        sym=row.get("symbol") or row.get("oldSymbol") or row.get("companyName")
+        if sym:
+            key=str(sym).upper()
+            if key not in merged or str(row.get("category","")).lower()=="total": merged[key]=dict(row)
+    for row in upcoming:
+        if not is_ipo_row(row): continue
+        start=parse_date(row.get("issueStartDate") or row.get("orderStartDate"));end=parse_date(row.get("issueEndDate") or row.get("orderEndDate"))
+        if not start or not end or not start<=TODAY<=end: continue
+        sym=row.get("symbol") or row.get("companyName")
+        if sym: merged.setdefault(str(sym).upper(),dict(row))
+    result=[]
+    for sym,row in merged.items():
+        start=parse_date(row.get("issueStartDate") or row.get("orderStartDate"));end=parse_date(row.get("issueEndDate") or row.get("orderEndDate"))
+        if start and end and not start<=TODAY<=end: continue
+        segment="SME" if str(row.get("series","")).upper() in {"SME","SM"} or str(row.get("segment","")).upper()=="SME" else "Mainboard"
+        low,high=parse_band(row.get("issuePrice"));detail={}
+        try: detail=get_json(s,"/api/ipo-detail",{"symbol":sym,"series":"SME" if segment=="SME" else "EQ"})
+        except Exception as exc: print(f"Detail lookup skipped for {sym}: {exc}",file=sys.stderr)
+        cats=subscription_categories(detail);total=None
+        active=detail.get("activeCat") if isinstance(detail,dict) else {}
+        for cat in active.get("dataList",[]) if isinstance(active,dict) else []:
+            if isinstance(cat,dict) and "total" in str(cat.get("category","")).lower():
+                total=number(cat.get("noOfTotalMeant"));break
+        if total is None: total=number(row.get("noOfTotalMeantcons")) or number(row.get("noOfTime"))
+        lot=None;issue_size=None;info=detail.get("issueInfo",{}) if isinstance(detail,dict) else {}
+        info_values={}
+        for item in info.get("dataList",[]) if isinstance(info,dict) else []:
+            if not isinstance(item,dict): continue
+            title=str(item.get("title") or item.get("label") or "").strip()
+            value=item.get("value")
+            if title and value not in (None,""): info_values.setdefault(title.lower(),str(value).strip())
+        bid_lot=info_values.get("bid lot") or info_values.get("lot size")
+        if bid_lot:
+            match=re.search(r"\d[\d,]*",bid_lot)
+            lot=number(match.group(0)) if match else None
+        issue_size=info_values.get("issue size")
+        result.append({"company_name":row.get("companyName") or sym,"symbol":sym,"segment":segment,"exchange":"NSE",
+          "start_date":start.isoformat() if start else None,"end_date":end.isoformat() if end else None,
+          "price_low":low,"price_high":high,"price_band":row.get("issuePrice") or None,
+          "lot_size":int(lot) if lot else None,"min_investment":round(high*lot,2) if high and lot else None,
+          "issue_type":row.get("issueType"),"issue_size":compact_issue_size(issue_size),"issue_size_raw":issue_size,"subscription_total":round(total,2) if total is not None else None,
+          "subscription_categories":cats,"source_url":BASE+"/market-data/all-upcoming-issues-ipo"})
+    return sorted(result,key=lambda x:(x["end_date"] or "9999",x["company_name"].lower()))
+
+def normalise_closed(s,past):
+    result=[];seen=set()
+    for row in past:
+        if not is_ipo_row(row): continue
+        security_type=str(row.get("securityType","")).upper()
+        if security_type and not re.search(r"(EQ|BE|SME|MAIN|EQUITY)",security_type): continue
+        end=parse_date(row.get("ipoEndDate") or row.get("issueEndDate"))
+        if not retention_ok(end): continue
+        sym=row.get("symbol") or row.get("oldSymbol");listing=parse_date(row.get("listingDate"))
+        dedupe=(str(sym or "").upper(),end.isoformat(),str(row.get("companyName") or row.get("company") or "").strip().lower())
+        if dedupe in seen: continue
+        seen.add(dedupe)
+        segment="SME" if str(row.get("securityType","")).upper()=="SME" else "Mainboard"
+        low,high=parse_band(row.get("priceRange") or row.get("issuePrice"));issue=number(row.get("issuePrice"))
+        if issue is None: issue=high
+        listing_price=fetch_listing_open(s,sym,listing,"SM" if segment=="SME" else "EQ") if listing else None
+        gain,gain_pct=listing_gain(issue,listing_price)
+        start=parse_date(row.get("ipoStartDate"))
+        result.append({"company_name":row.get("companyName") or row.get("company") or sym or "Unknown IPO","symbol":sym,
+          "segment":segment,"exchange":"NSE","start_date":start.isoformat() if start else None,"end_date":end.isoformat(),
+          "issue_price":issue,"price_low":low,"price_high":high,"listing_date":listing.isoformat() if listing else None,
+          "listing_price":listing_price,"listing_price_basis":"NSE listing-day opening price" if listing_price is not None else None,
+          "listing_gain":gain,"listing_gain_pct":gain_pct,"source_url":BASE+"/market-data/all-upcoming-issues-ipo"})
+    return sorted(result,key=lambda x:x["end_date"],reverse=True)
+
+def main():
+    s=make_session();errors=[];results={}
+    specs=[("current","/api/ipo-current-issue",None),("upcoming","/api/all-upcoming-issues",{"category":"ipo"}),
+      ("past","/api/public-past-issues",{"from_date":(TODAY-timedelta(days=60)).strftime("%d-%m-%Y"),"to_date":TODAY.strftime("%d-%m-%Y"),"security_type":"all"})]
+    for label,path,params in specs:
+        try: results[label]=as_list(get_json(s,path,params));print(f"{label}: {len(results[label])} rows")
+        except Exception as exc: results[label]=[];errors.append(f"{label}: {type(exc).__name__}: {str(exc)[:250]}");print(errors[-1],file=sys.stderr)
+    if not any(results.values()): raise RuntimeError("All NSE IPO endpoints failed; preserving last good data file")
+    payload={"generated_at_utc":datetime.now(timezone.utc).isoformat(),"as_of_date":TODAY.isoformat(),"source":"NSE public IPO endpoints",
+      "open":normalise_open(s,results["current"],results["upcoming"]),"closed":normalise_closed(s,results["past"]),
+      "source_errors":errors,"notes":{"closed_visibility_days":30,"listing_gain_basis":"NSE listing-day opening price less issue price; upper price band is used if final issue price is not published.","gmp":"Not integrated; no source with suitable reuse permission is currently configured."}}
+    OUT.parent.mkdir(parents=True,exist_ok=True);tmp=OUT.with_suffix(".tmp")
+    tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding="utf-8");tmp.replace(OUT)
+    print(f"Wrote {OUT}: open={len(payload['open'])}, closed={len(payload['closed'])}, errors={len(errors)}")
+
+if __name__=="__main__": main()
