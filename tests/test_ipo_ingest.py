@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 from unittest.mock import patch
-from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_eji_listing_open
+from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_eji_listing_open, normalise_bse_row, classify_issue, normalise_open
 
 class IPOIngestTests(unittest.TestCase):
     def test_nse_dates(self):
@@ -106,6 +106,34 @@ class IPOIngestTests(unittest.TestCase):
                 result = fetch_eji_listing_open("ABC", date(2026,12,18))
         self.assertEqual(result, 125.5)
 
+    def test_invits_and_reits_are_classified_not_filtered(self):
+        self.assertTrue(is_ipo_row({"companyName":"NDR InvIT Trust","issueType":"InvIT"}))
+        self.assertEqual(classify_issue({"companyName":"NDR InvIT Trust"}), "InvIT")
+        self.assertEqual(classify_issue({"companyName":"Example REIT"}), "REIT")
+
+    def test_bse_pre_apply_row_normalisation(self):
+        with patch("ipo.ingest.TODAY", date(2026, 12, 20)):
+            row = normalise_bse_row({"Scrip_Name":"Apar Advertisers Limited","Start_Dt":"2026-12-22T00:00:00","End_Dt":"2026-12-24T00:00:00","eXCHANGE_PLATFORM":"SME","Price_Band":"Rs. 71 - 75"})
+        self.assertEqual(row["exchange"], "BSE")
+        self.assertEqual(row["segment"], "SME")
+        self.assertEqual(row["status"], "pre_apply")
+        self.assertEqual(row["price_low"], 71.0)
+
+    def test_nse_upcoming_pre_apply_is_retained(self):
+        class FakeSession: pass
+        with patch("ipo.ingest.TODAY", date(2026, 12, 20)), patch("ipo.ingest.get_json", return_value={}):
+            rows = normalise_open(FakeSession(), [], [{"companyName":"Ecofuel Systems India Limited","symbol":"ECOFUEL","issueStartDate":"21-Dec-2026","issueEndDate":"23-Dec-2026","issuePrice":"Rs. 90 - 95"}])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["status"], "pre_apply")
+
+    def test_cross_listed_bse_issue_merges_with_nse_issue(self):
+        class FakeSession: pass
+        bse = {"Scrip_Name":"Example Limited","Start_Dt":"2026-12-20T00:00:00","End_Dt":"2026-12-22T00:00:00","eXCHANGE_PLATFORM":"Mainboard","Price_Band":"100 - 110"}
+        with patch("ipo.ingest.TODAY", date(2026, 12, 20)), patch("ipo.ingest.get_json", return_value={}):
+            rows = normalise_open(FakeSession(), [], [{"companyName":"Example Limited","symbol":"EXAMPLE","issueStartDate":"20-Dec-2026","issueEndDate":"22-Dec-2026","issuePrice":"100 - 110"}], [bse])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["exchange"], "BSE/NSE")
+        self.assertEqual(rows[0]["exchanges"], ["BSE", "NSE"])
     def test_listing_gain(self):
         self.assertEqual(listing_gain(100,125),(25,25.0))
         self.assertEqual(listing_gain(100,90),(-10,-10.0))
