@@ -46,7 +46,7 @@ jobs:
           fi
       - name: Fetch NSE IPO and EJI GMP data
         env:
-          EJI_API_KEY: ${{ secrets.EJI_API_KEY }}
+          EJI_API_KEY: ${{ secrets.EJI_API_KEY || vars.EJI_API_KEY }}
         run: python ipo/ingest.py
       - name: Commit refreshed data
         run: |
