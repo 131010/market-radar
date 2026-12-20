@@ -155,13 +155,15 @@ class IPOIngestTests(unittest.TestCase):
             def json(self):
                 return {"success":True,"data":[{"name":"Example IPO Limited",
                     "web_url":"https://www.ipoguru.in/ipo/example",
-                    "gmp":{"price":"12.5","percentage":"5.0","estimated_listing_price":262.5,
-                           "updated_at":"2026-12-20T10:00:00Z"}}]}
+                    "gmp":{"price":"12.5","percentage":"5.0%","estimated_listing_price":262.5,
+                           "updated_at_label":"20 Dec, 11:05 AM IST"}}]}
         with patch.dict("os.environ",{"IPOGURU_API_KEY":"test-key"}):
             with patch("ipo.ingest.requests.get",return_value=FakeResponse()) as get:
                 result=fetch_ipoguru_gmp()
         self.assertEqual(result["NAME:EXAMPLEIPO"]["gmp"],12.5)
         self.assertEqual(result["NAME:EXAMPLEIPO"]["source"],"IPO Guru")
+        self.assertEqual(result["NAME:EXAMPLEIPO"]["gmp_pct"],5.0)
+        self.assertTrue(result["NAME:EXAMPLEIPO"]["as_of"].startswith("2026-12-20T"))
         self.assertIn("X-API-KEY",get.call_args.kwargs["headers"])
         self.assertNotIn("params",get.call_args.kwargs)
 

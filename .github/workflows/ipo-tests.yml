@@ -1,7 +1,7 @@
 name: Validate IPO ingestion
 on:
   push:
-    branches: [main, feature/ipo-intelligence-complete]
+    branches: [main, feature/ipo-intelligence-complete, feature/ipo-gmp-api-hardening]
     paths:
       - "ipo/ingest.py"
       - "ipo/ipo.js"

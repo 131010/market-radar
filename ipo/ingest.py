@@ -25,7 +25,7 @@ def parse_date(value):
 
 def number(value):
     if value is None or str(value).strip() in {"","-","—","NA","N/A"}: return None
-    try: return float(str(value).replace(",","").replace("₹","").strip())
+    try: return float(str(value).replace(",","").replace("₹","").replace("%","").strip())
     except (TypeError,ValueError): return None
 
 def parse_band(value):
@@ -251,11 +251,23 @@ def company_key(value):
 
 def parse_gmp_timestamp(value):
     if not value: return None
+    raw=str(value).strip()
     try:
-        dt=datetime.fromisoformat(str(value).replace("Z","+00:00"))
+        dt=datetime.fromisoformat(raw.replace("Z","+00:00"))
         if dt.tzinfo is None: dt=dt.replace(tzinfo=ZoneInfo("Asia/Kolkata"))
         return dt.astimezone(timezone.utc)
-    except (TypeError,ValueError): return None
+    except (TypeError,ValueError):
+        pass
+    formats=(("%d %b %Y, %I:%M %p IST",True),("%d %b, %I:%M %p IST",False),
+             ("%d %b %Y %I:%M %p IST",True),("%d %b, %I:%M %p",False))
+    for fmt,has_year in formats:
+        try:
+            dt=datetime.strptime(raw,fmt)
+            if not has_year: dt=dt.replace(year=TODAY.year)
+            return dt.replace(tzinfo=ZoneInfo("Asia/Kolkata")).astimezone(timezone.utc)
+        except ValueError:
+            continue
+    return None
 
 def gmp_freshness(value, now=None):
     stamp=parse_gmp_timestamp(value)
@@ -280,8 +292,11 @@ def fetch_ipoguru_gmp():
         block=row.get("gmp") if isinstance(row.get("gmp"),dict) else {}
         value=number(block.get("price")); name_key=company_key(row.get("name"))
         if value is None or not name_key: continue
+        raw_as_of=block.get("updated_at") or block.get("updated_at_label")
+        parsed_as_of=parse_gmp_timestamp(raw_as_of)
         result["NAME:"+name_key]={"gmp":round(value,2),"gmp_pct":number(block.get("percentage")),
-            "implied_price":number(block.get("estimated_listing_price")),"as_of":block.get("updated_at"),
+            "implied_price":number(block.get("estimated_listing_price")),
+            "as_of":parsed_as_of.isoformat() if parsed_as_of else raw_as_of,
             "source":"IPO Guru","source_url":row.get("web_url") or "https://www.ipoguru.in/ipo-gmp"}
     return result
 
