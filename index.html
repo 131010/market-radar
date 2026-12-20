@@ -1064,14 +1064,24 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 .ipo-panel-head p{font:400 13px/1.5 var(--b);color:#9bb0c9;margin:0;max-width:720px}
 .ipo-showing{font:500 12px var(--m);color:#8fa6c2;white-space:nowrap;font-variant-numeric:tabular-nums}
 
-/* Readable Card Grid (Default) */
-.ipo-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
-.ipo-card{display:flex;flex-direction:column;gap:16px;padding:20px 22px;border-radius:14px;border:1px solid #1f3148;background:#0c1726;min-width:0;transition:border-color .18s ease,transform .18s ease,background .18s ease}
+/* Readable Single-Column Card List (Default: 1 IPO per row) */
+.ipo-card-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:stretch}
+.ipo-card{display:flex;flex-direction:column;gap:16px;padding:20px 24px;border-radius:14px;border:1px solid #1f3148;background:#0c1726;min-width:0;transition:border-color .18s ease,transform .18s ease,background .18s ease}
 .ipo-card:hover{border-color:#355278;background:#0f1d30;transform:translateY(-1px)}
 .ipo-card.is-gmp-pos{border-color:rgba(37,194,129,.28)}
 .ipo-card.is-gmp-pos:hover{border-color:rgba(37,194,129,.52)}
 .ipo-card.is-gmp-neg{border-color:rgba(240,100,105,.28)}
 .ipo-card.is-highlighted{border-color:#3e95ff;box-shadow:0 0 0 2px rgba(62,149,255,.35)}
+@media(min-width:981px){
+  .ipo-card{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,.9fr);grid-template-areas:"head gmp" "facts gmp" "sub gmp" "foot foot";column-gap:26px;row-gap:14px;align-items:start}
+  .ipo-card-head{grid-area:head}
+  .ipo-facts{grid-area:facts}
+  .ipo-sub-block{grid-area:sub}
+  .ipo-gmp-band{grid-area:gmp;align-self:stretch;justify-content:center}
+  .ipo-card-foot{grid-area:foot;margin-top:0;padding-top:12px;border-top:1px solid rgba(255,255,255,.06)}
+  .ipo-card .ipo-facts{border-bottom:0;padding-bottom:2px}
+  .ipo-card .ipo-gmp-rs{font-size:30px}
+}
 
 .ipo-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
 .ipo-card-id{min-width:0}
