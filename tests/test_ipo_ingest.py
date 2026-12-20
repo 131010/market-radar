@@ -113,11 +113,13 @@ class IPOIngestTests(unittest.TestCase):
 
     def test_bse_pre_apply_row_normalisation(self):
         with patch("ipo.ingest.TODAY", date(2026, 12, 20)):
-            row = normalise_bse_row({"Scrip_Name":"Apar Advertisers Limited","Start_Dt":"2026-12-22T00:00:00","End_Dt":"2026-12-24T00:00:00","eXCHANGE_PLATFORM":"SME","Price_Band":"Rs. 71 - 75"})
+            row = normalise_bse_row({"Scrip_Name":"Apar Advertisers Limited","Start_Dt":"2026-12-22T00:00:00","End_Dt":"2026-12-24T00:00:00","eXCHANGE_PLATFORM":"SME","Price_Band":"Rs. 71 - 75","Lot_Size":1600})
         self.assertEqual(row["exchange"], "BSE")
         self.assertEqual(row["segment"], "SME")
         self.assertEqual(row["status"], "pre_apply")
         self.assertEqual(row["price_low"], 71.0)
+        self.assertEqual(row["lot_size"], 1600)
+        self.assertEqual(row["min_investment"], 120000.0)
 
     def test_nse_upcoming_pre_apply_is_retained(self):
         class FakeSession: pass
