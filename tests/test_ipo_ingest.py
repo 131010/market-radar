@@ -1,7 +1,7 @@
 import unittest
 from datetime import date, datetime, timedelta, timezone
 from unittest.mock import patch
-from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_eji_listing_open, normalise_bse_row, classify_issue, normalise_open, parse_gmp_timestamp, gmp_freshness, fetch_ipoguru_gmp, merge_gmp_feeds, record_gmp_history, attach_history, fetch_yahoo_listing_open, record_listing_history, calculate_gmp_accuracy, record_listing_history, calculate_gmp_accuracy, record_listing_history, calculate_gmp_accuracy
+from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_eji_listing_open, normalise_bse_row, classify_issue, normalise_open, parse_gmp_timestamp, gmp_freshness, fetch_ipoguru_gmp, merge_gmp_feeds, record_gmp_history, attach_history, fetch_yahoo_listing_open, record_listing_history, calculate_gmp_accuracy
 
 class IPOIngestTests(unittest.TestCase):
     def test_nse_dates(self):
@@ -219,68 +219,6 @@ class IPOIngestTests(unittest.TestCase):
             row={"symbol":"ABC","listing_date":"2026-12-18","listing_price":120,
                  "listing_gain":20,"listing_gain_pct":20}
             first=record_listing_history([row],path)
-            row["listing_price"]=121
-            second=record_listing_history([row],path)
-        self.assertEqual(len(second),1)
-        self.assertEqual(second[0]["listing_price"],121)
-
-
-    def test_gmp_accuracy_uses_only_pre_listing_quote(self):
-        from pathlib import Path
-        from tempfile import TemporaryDirectory
-        rows=[{"company_name":"Example Limited","symbol":"ABC","segment":"Mainboard",
-            "issue_price":100,"listing_date":"2026-12-18","listing_price":120,
-            "listing_price_basis":"NSE bhavcopy","listing_gain":20,"listing_gain_pct":20}]
-        observations=[
-            {"symbol":"ABC","as_of":"2026-12-17T10:00:00+05:30","gmp":12},
-            {"symbol":"ABC","as_of":"2026-12-18T10:00:00+05:30","gmp":40}
-        ]
-        with TemporaryDirectory() as d:
-            archive=record_listing_history(rows,Path(d)/"listing-history.json")
-            summary=calculate_gmp_accuracy(archive,observations)
-        self.assertEqual(summary["sample_size"],1)
-        self.assertEqual(summary["directional_accuracy_pct"],100.0)
-        self.assertEqual(summary["avg_absolute_error_per_share"],8.0)
-
-    def test_listing_history_archive_updates_existing_listing(self):
-        from pathlib import Path
-        from tempfile import TemporaryDirectory
-        with TemporaryDirectory() as d:
-            path=Path(d)/"listing-history.json"
-            row={"symbol":"ABC","listing_date":"2026-12-18","listing_price":120,
-                 "listing_gain":20,"listing_gain_pct":20}
-            record_listing_history([row],path)
-            row["listing_price"]=121
-            second=record_listing_history([row],path)
-        self.assertEqual(len(second),1)
-        self.assertEqual(second[0]["listing_price"],121)
-
-
-    def test_gmp_accuracy_uses_only_pre_listing_quote(self):
-        from pathlib import Path
-        from tempfile import TemporaryDirectory
-        rows=[{"company_name":"Example Limited","symbol":"ABC","segment":"Mainboard",
-            "issue_price":100,"listing_date":"2026-12-18","listing_price":120,
-            "listing_price_basis":"NSE bhavcopy","listing_gain":20,"listing_gain_pct":20}]
-        observations=[
-            {"symbol":"ABC","as_of":"2026-12-17T10:00:00+05:30","gmp":12},
-            {"symbol":"ABC","as_of":"2026-12-18T10:00:00+05:30","gmp":40}
-        ]
-        with TemporaryDirectory() as d:
-            archive=record_listing_history(rows,Path(d)/"listing-history.json")
-            summary=calculate_gmp_accuracy(archive,observations)
-        self.assertEqual(summary["sample_size"],1)
-        self.assertEqual(summary["directional_accuracy_pct"],100.0)
-        self.assertEqual(summary["avg_absolute_error_per_share"],8.0)
-
-    def test_listing_history_archive_updates_existing_listing(self):
-        from pathlib import Path
-        from tempfile import TemporaryDirectory
-        with TemporaryDirectory() as d:
-            path=Path(d)/"listing-history.json"
-            row={"symbol":"ABC","listing_date":"2026-12-18","listing_price":120,
-                 "listing_gain":20,"listing_gain_pct":20}
-            record_listing_history([row],path)
             row["listing_price"]=121
             second=record_listing_history([row],path)
         self.assertEqual(len(second),1)
