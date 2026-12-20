@@ -7,6 +7,9 @@ on:
       - 'scripts/financial_normalization.py'
       - 'scripts/backfill_financial_normalization.py'
       - '.github/workflows/financial-normalization-backfill.yml'
+  workflow_run:
+    workflows: ["Refresh NSE company financial statements"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       limit:
@@ -17,6 +20,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: financial-normalization-backfill-v1-5
@@ -24,6 +28,7 @@ concurrency:
 
 jobs:
   backfill:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -42,5 +47,22 @@ jobs:
         run: |
           test -n "$SUPABASE_URL" || (echo "SUPABASE_URL secret is missing" && exit 1)
           test -n "$SUPABASE_SECRET_KEY" || (echo "SUPABASE_SECRET_KEY secret is missing" && exit 1)
+      - name: Wait for active refreshes and earlier backfills to finish
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          while true; do
+            REFRESH_RUNS=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/company-financials.yml/runs?per_page=50")
+            ACTIVE_REFRESHES=$(printf '%s' "$REFRESH_RUNS" | jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress")] | length')
+            BACKFILL_RUNS=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/financial-normalization-backfill.yml/runs?per_page=50")
+            ACTIVE_OTHER_BACKFILLS=$(printf '%s' "$BACKFILL_RUNS" | jq --arg current "${GITHUB_RUN_ID}" '[.workflow_runs[] | select((.status == "queued" or .status == "in_progress") and (.id | tostring) != $current)] | length')
+            echo "Active refreshes: $ACTIVE_REFRESHES; other active backfills: $ACTIVE_OTHER_BACKFILLS"
+            if [ "$ACTIVE_REFRESHES" -eq 0 ] && [ "$ACTIVE_OTHER_BACKFILLS" -eq 0 ]; then
+              break
+            fi
+            echo "Waiting 30 seconds for database writers to finish..."
+            sleep 30
+          done
       - name: Backfill existing financial statement rows
         run: python scripts/backfill_financial_normalization.py --limit "${{ inputs.limit || '0' }}"
