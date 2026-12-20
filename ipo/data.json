@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-20T17:00:25.363473+00:00",
+  "generated_at_utc": "2026-12-20T17:10:02.179252+00:00",
   "as_of_date": "2026-12-20",
   "source": "NSE public IPO endpoints + EJI API GMP (unofficial)",
   "open": [
@@ -74,11 +74,11 @@
         }
       ],
       "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
-      "gmp": null,
-      "gmp_pct": null,
-      "gmp_implied_price": null,
-      "gmp_as_of": null,
-      "gmp_source": null
+      "gmp": 26.0,
+      "gmp_pct": 3.17,
+      "gmp_implied_price": 845.0,
+      "gmp_as_of": "2026-12-17T08:02:00",
+      "gmp_source": "investorgain.com"
     },
     {
       "company_name": "Carlsberg India Limited",
@@ -151,11 +151,11 @@
         }
       ],
       "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
-      "gmp": null,
-      "gmp_pct": null,
-      "gmp_implied_price": null,
-      "gmp_as_of": null,
-      "gmp_source": null
+      "gmp": 90.0,
+      "gmp_pct": 21.18,
+      "gmp_implied_price": 515.0,
+      "gmp_as_of": "2026-12-17T08:02:00",
+      "gmp_source": "investorgain.com"
     },
     {
       "company_name": "Harit Industries Limited",
@@ -378,11 +378,11 @@
         }
       ],
       "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
-      "gmp": null,
-      "gmp_pct": null,
-      "gmp_implied_price": null,
-      "gmp_as_of": null,
-      "gmp_source": null
+      "gmp": 5.0,
+      "gmp_pct": 3.27,
+      "gmp_implied_price": 158.0,
+      "gmp_as_of": "2026-12-17T08:02:00",
+      "gmp_source": "investorgain.com"
     },
     {
       "company_name": "Anjali Labtech Limited",
@@ -455,11 +455,11 @@
         }
       ],
       "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
-      "gmp": null,
-      "gmp_pct": null,
-      "gmp_implied_price": null,
-      "gmp_as_of": null,
-      "gmp_source": null
+      "gmp": 303.0,
+      "gmp_pct": 56.22,
+      "gmp_implied_price": 842.0,
+      "gmp_as_of": "2026-12-17T08:02:00",
+      "gmp_source": "investorgain.com"
     }
   ],
   "closed": [
@@ -1084,7 +1084,7 @@
   "notes": {
     "closed_visibility_days": 30,
     "listing_gain_basis": "NSE listing-day opening price less issue price; upper price band is used if final issue price is not published.",
-    "gmp": "Loaded 69 latest GMP records from EJI; figures are unofficial.",
+    "gmp": "Loaded 73 latest GMP records from EJI; matched 4/6 open IPOs; figures are unofficial.",
     "gmp_warning": "GMP is unofficial, off-exchange and may be wrong, late or missing. Source: investorgain.com via EJI API."
   }
 }
