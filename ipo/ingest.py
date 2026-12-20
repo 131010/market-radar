@@ -15,7 +15,7 @@ TODAY=datetime.now(ZoneInfo("Asia/Kolkata")).date()
 def parse_date(value):
     if not value or str(value).strip() in {"-","—","NA","N/A"}: return None
     value=str(value).strip()
-    for fmt in ("%d-%b-%Y","%d-%B-%Y","%d-%m-%Y","%Y-%m-%d","%Y-%m-%d %H:%M:%S","%d-%b-%y"):
+    for fmt in ("%d-%b-%Y","%d-%B-%Y","%d-%m-%Y","%Y-%m-%d","%Y-%m-%d %H:%M:%S","%Y-%m-%dT%H:%M:%S","%d-%b-%y"):
         try: return datetime.strptime(value,fmt).date()
         except ValueError: pass
     return None
@@ -183,11 +183,36 @@ def fetch_eji_listing_open(symbol, listing):
 
 def is_ipo_row(row):
     name = str(row.get("companyName") or row.get("company") or "").strip()
-    issue_type = str(row.get("issueType") or "").strip()
+    issue_type = str(row.get("issueType") or row.get("Issue_Type") or "").strip()
     text = name + " " + issue_type
-    if re.search(r"\b(InvIT|REIT|FPO|NCD|debenture|rights issue|municipal bond)\b", text, re.I):
+    # InvITs and REITs are valid listed-market public issues; classify rather than drop them.
+    if re.search(r"\\b(FPO|NCD|debenture|rights issue|municipal bond)\\b", text, re.I):
         return False
     return True
+
+def classify_issue(row):
+    text = " ".join(str(row.get(k) or "") for k in ("companyName", "company", "issueType", "securityType", "Issue_Type", "Scrip_Name"))
+    if re.search(r"\\bInvIT\\b|Infrastructure Investment Trust", text, re.I): return "InvIT"
+    if re.search(r"\\bREIT\\b|Real Estate Investment Trust", text, re.I): return "REIT"
+    return "IPO"
+
+def normalise_bse_row(row):
+    name = str(row.get("Scrip_Name") or row.get("Company_Name") or row.get("Issuer_Name") or "").strip()
+    if not name: return None
+    start = parse_date(row.get("Start_Dt") or row.get("Issue_Start_Date") or row.get("Open_Date"))
+    end = parse_date(row.get("End_Dt") or row.get("Issue_End_Date") or row.get("Close_Date"))
+    if not start or not end or end < TODAY: return None
+    platform = str(row.get("eXCHANGE_PLATFORM") or row.get("Exchange_Platform") or "").upper()
+    symbol = str(row.get("Symbol") or row.get("Scrip_Code") or row.get("ScripCode") or "").strip()
+    band = row.get("Price_Band") or row.get("PriceBand") or row.get("Issue_Price")
+    low, high = parse_band(band)
+    return {"company_name":name,"symbol":symbol or None,"segment":"SME" if "SME" in platform else "Mainboard",
+      "exchange":"BSE","exchanges":["BSE"],"start_date":start.isoformat(),"end_date":end.isoformat(),
+      "price_low":low,"price_high":high,"price_band":band,"lot_size":None,"min_investment":None,
+      "issue_type":row.get("Issue_Type") or "IPO","issue_category":"IPO",
+      "status":"pre_apply" if start > TODAY else "open","issue_size":None,"issue_size_raw":None,
+      "subscription_total":None,"subscription_categories":[],
+      "source_url":"https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx?id=1&Type=p"}
 
 def compact_issue_size(value):
     if not value:
