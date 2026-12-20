@@ -69,23 +69,49 @@ function safeEqual(a, b) {
   for (let i=0;i<Math.max(x.length,y.length);i++) diff |= (x[i]||0) ^ (y[i]||0);
   return diff === 0;
 }
-async function growwToken(env) {
-  // Cache is edge-local; cache key changes at UTC date boundary. The token
-  // itself is never returned to the browser.
-  const cache = caches.default;
-  const ist = new Date(Date.now() + 330 * 60 * 1000);
-  const cacheKey = new Request("https://portfolio-token-cache.internal/" + ist.toISOString().slice(0,10) + "-" + (ist.getUTCHours() >= 6 ? "post6" : "pre6"));
-  const hit = await cache.match(cacheKey);
-  if (hit) return (await hit.json()).access_token;
-
-  const timestamp = String(Math.floor(Date.now() / 1000));
-  const checksumBytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(env.GROWW_API_SECRET + timestamp));
-  const checksum = Array.from(new Uint8Array(checksumBytes), b => b.toString(16).padStart(2,"0")).join("");
-  const res = await fetch(BASE + "/v1/token/api/access", {
-    method:"POST",
-    headers:{"Authorization":"Bearer " + env.GROWW_API_KEY,"Content-Type":"application/json","Accept":"application/json","X-API-VERSION":"1.0"},
-    body:JSON.stringify({key_type:"approval",checksum,timestamp})
-  });
+function decodeBase32(input) {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  const clean = String(input || "").replace(/=+$/g, "").replace(/\\s+/g, "").toUpperCase();
+  let bits = 0, value = 0;
+  const out = [];
+  for (const ch of clean) {
+    const n = alphabet.indexOf(ch);
+    if (n < 0) throw new Error("GROWW_TOTP_SECRET must be a valid Base32 secret.");
+    value = (value << 5) | n;
+    bits += 5;
+    if (bits >= 8) {
+      out.push((value >>> (bits - 8)) & 255);
+      bits -= 8;
+    }
+  }
+  if (!out.length) throw new Error("GROWW_TOTP_SECRET is empty or invalid.");
+  return new Uint8Array(out);
+}
+async function generateTotp(secret) {
+  const key = await crypto.subtle.importKey("raw", decodeBase32(secret), {name:"HMAC",hash:"SHA-1"}, false, ["sign"]);
+  const counter = Math.floor(Date.now() / 30000);
+  const msg = new Uint8Array(8);
+  let n = counter;
+  for (let i = 7; i >= 0; i--) { msg[i] = n & 255; n = Math.floor(n / 256); }
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, msg));
+  const offset = mac[mac.length - 1] & 15;
+  const binary = ((mac[offset] & 127) << 24) | ((mac[offset + 1] & 255) << 16) |
+    ((mac[offset + 2] & 255) << 8) | (mac[offset + 3] & 255);
+  return String(binary % 1000000).padStart(6, "0");
+}
+async function requestGrowwToken(env, mode) {
+  let headers, payload;
+  if (mode === "totp") {
+    headers = {"Authorization":"Bearer " + env.GROWW_TOTP_TOKEN,"Content-Type":"application/json","Accept":"application/json","X-API-VERSION":"1.0"};
+    payload = {key_type:"totp",totp:await generateTotp(env.GROWW_TOTP_SECRET)};
+  } else {
+    const timestamp = String(Math.floor(Date.now() / 1000));
+    const checksumBytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(env.GROWW_API_SECRET + timestamp));
+    const checksum = Array.from(new Uint8Array(checksumBytes), b => b.toString(16).padStart(2,"0")).join("");
+    headers = {"Authorization":"Bearer " + env.GROWW_API_KEY,"Content-Type":"application/json","Accept":"application/json","X-API-VERSION":"1.0"};
+    payload = {key_type:"approval",checksum,timestamp};
+  }
+  const res = await fetch(BASE + "/v1/token/api/access", {method:"POST",headers,body:JSON.stringify(payload)});
   const body = await res.json().catch(()=>({}));
   const token = body.access_token || body.token || body.data?.access_token || body.payload?.token;
   if (!res.ok || !token) {
@@ -93,20 +119,45 @@ async function growwToken(env) {
     const detail = (typeof upstreamError === "string" && upstreamError) ||
       upstreamError?.message || body.message || body.msg ||
       (upstreamError && JSON.stringify(upstreamError)) ||
-      (body.status === "FAILURE" ? "Groww rejected the API-key authentication request." : "No access token returned. Check API key, API secret and daily approval on Groww Cloud API Keys Page.");
+      (body.status === "FAILURE" ? "Groww rejected the " + mode + " authentication request." : "No access token returned.");
     const code = upstreamError?.code || body.code;
-    throw new Error("Groww token request failed (" + res.status + ")" + (code ? " [" + code + "]" : "") + ": " + detail);
+    throw new Error("Groww " + mode + " token request failed (" + res.status + ")" + (code ? " [" + code + "]" : "") + ": " + detail);
   }
-  // Groww invalidates API tokens at 06:00 IST. Do not cache across that boundary.
-  const istNow = new Date(Date.now() + 330 * 60 * 1000);
-  const nextSix = new Date(Date.UTC(istNow.getUTCFullYear(), istNow.getUTCMonth(), istNow.getUTCDate(), 6, 0, 0));
-  if (istNow.getUTCHours() >= 6) nextSix.setUTCDate(nextSix.getUTCDate() + 1);
-  const secondsToBoundary = Math.max(1, Math.floor((nextSix.getTime() - istNow.getTime()) / 1000) - 60);
-  const ttl = Math.min(TOKEN_CACHE_SECONDS, secondsToBoundary);
-  await cache.put(cacheKey, new Response(JSON.stringify({access_token:token}), {
-    headers:{"content-type":"application/json","cache-control":"public, max-age="+ttl}
-  }));
   return token;
+}
+async function growwToken(env) {
+  // Prefer TOTP when configured; retain approval authentication as rollback.
+  const hasTotp = Boolean(env.GROWW_TOTP_TOKEN && env.GROWW_TOTP_SECRET);
+  const modes = hasTotp ? ["totp","approval"] : ["approval"];
+  const ist = new Date(Date.now() + 330 * 60 * 1000);
+  const dateWindow = ist.toISOString().slice(0,10) + "-" + (ist.getUTCHours() >= 6 ? "post6" : "pre6");
+  const cache = caches.default;
+
+  let token, selectedMode, lastError;
+  for (const mode of modes) {
+    const cacheKey = new Request("https://portfolio-token-cache.internal/" + dateWindow + "-" + mode);
+    const hit = await cache.match(cacheKey);
+    if (hit) return (await hit.json()).access_token;
+    try {
+      token = await requestGrowwToken(env, mode);
+      selectedMode = mode;
+      // Groww invalidates API tokens at 06:00 IST. Do not cache across that boundary.
+      const istNow = new Date(Date.now() + 330 * 60 * 1000);
+      const nextSix = new Date(Date.UTC(istNow.getUTCFullYear(), istNow.getUTCMonth(), istNow.getUTCDate(), 6, 0, 0));
+      if (istNow.getUTCHours() >= 6) nextSix.setUTCDate(nextSix.getUTCDate() + 1);
+      const secondsToBoundary = Math.max(1, Math.floor((nextSix.getTime() - istNow.getTime()) / 1000) - 60);
+      const ttl = Math.min(TOKEN_CACHE_SECONDS, secondsToBoundary);
+      await cache.put(cacheKey, new Response(JSON.stringify({access_token:token}), {
+        headers:{"content-type":"application/json","cache-control":"public, max-age="+ttl}
+      }));
+      return token;
+    } catch (e) {
+      lastError = e;
+      // If TOTP is rejected, try the existing approval flow once as a safe fallback.
+      if (mode !== "totp") break;
+    }
+  }
+  throw lastError || new Error("Groww authentication failed.");
 }
 async function getJson(url, headers = {}) {
   const res = await fetch(url, {headers});
