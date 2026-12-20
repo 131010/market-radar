@@ -239,7 +239,7 @@ def normalise_closed(s,past):
     for row in past:
         if not is_ipo_row(row): continue
         security_type=str(row.get("securityType","")).upper()
-        if security_type not in {"EQ","BE","SME","MAINBOARD"}: continue
+        if not re.search(r"(EQ|BE|SME|MAIN|EQUITY)",security_type): continue
         end=parse_date(row.get("ipoEndDate") or row.get("issueEndDate"))
         if not retention_ok(end): continue
         sym=row.get("symbol") or row.get("oldSymbol");listing=parse_date(row.get("listingDate"))
