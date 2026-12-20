@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch and normalise IPO data from NSE's public IPO endpoints."""
 from __future__ import annotations
-import json, re, sys
+import csv, io, json, re, sys, zipfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import requests
@@ -76,18 +76,81 @@ def subscription_categories(detail):
         out.append({"name":key,"times":round(times,2) if times is not None else None})
     return out
 
-def fetch_listing_open(s,symbol,listing,series):
-    if not symbol or not listing: return None
+BHAVCOPY_CACHE = {}
+
+def _open_from_rows(rows, symbol, series):
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        sym = str(row.get("SYMBOL") or row.get("TckrSymb") or "").strip().upper()
+        ser = str(row.get("SERIES") or row.get("SctySrs") or "").strip().upper()
+        if sym != str(symbol).strip().upper():
+            continue
+        if ser and ser not in {series.upper(), "EQ", "SM"}:
+            continue
+        op = number(row.get("OPEN_PRICE") or row.get("OpnPric") or row.get("OPEN") or row.get("open"))
+        if op is not None:
+            return round(op, 2)
+    return None
+
+def fetch_listing_open(s, symbol, listing, series):
+    """Get the actual NSE listing-day opening price from the exchange bhavcopy."""
+    if not symbol or not listing:
+        return None
+    cache_key = listing.isoformat()
+    if cache_key not in BHAVCOPY_CACHE:
+        found = {}
+        ddmmyyyy = listing.strftime("%d%m%Y")
+        yyyymmdd = listing.strftime("%Y%m%d")
+        headers = {"User-Agent": UA, "Accept": "*/*", "Referer": "https://www.nseindia.com/"}
+        urls = [
+            f"https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_{ddmmyyyy}.csv",
+            f"https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_{yyyymmdd}_F_0000.csv.zip",
+        ]
+        for url in urls:
+            try:
+                response = s.get(url, headers=headers, timeout=20)
+                if response.status_code != 200 or not response.content:
+                    continue
+                if url.endswith(".zip"):
+                    with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
+                        name = next((n for n in archive.namelist() if n.lower().endswith(".csv")), None)
+                        if not name:
+                            continue
+                        content = archive.read(name).decode("utf-8-sig", errors="replace")
+                else:
+                    content = response.content.decode("utf-8-sig", errors="replace")
+                reader = csv.DictReader(io.StringIO(content))
+                found = {str(row.get("SYMBOL") or row.get("TckrSymb") or "").strip().upper(): row
+                         for row in reader if (row.get("SYMBOL") or row.get("TckrSymb"))}
+                if found:
+                    break
+            except Exception as exc:
+                print(f"Bhavcopy lookup skipped for {listing}: {exc}", file=sys.stderr)
+        BHAVCOPY_CACHE[cache_key] = found
+    row = BHAVCOPY_CACHE[cache_key].get(str(symbol).strip().upper())
+    if row:
+        value = _open_from_rows([row], symbol, series)
+        if value is not None:
+            return value
+    # Fallback to NSE's current historical endpoint; the older /historical/cm route is retired.
     try:
-        txt=listing.strftime("%d-%m-%Y")
-        d=get_json(s,"/api/historicalOR/cm/equity",{"symbol":symbol,"series":json.dumps([series]),"from":txt,"to":txt})
-        rows=as_list(d.get("data") if isinstance(d,dict) else d)
-        if not rows: rows=as_list(d)
-        for row in rows:
-            if isinstance(row,dict):
-                op=number(row.get("CH_OPENING_PRICE") or row.get("OPEN") or row.get("open"))
-                if op is not None: return round(op,2)
-    except Exception as exc: print(f"Listing-price lookup skipped for {symbol}: {exc}",file=sys.stderr)
+        hist_url = "https://www.nseindia.com/api/historicalOR/cm/equity"
+        date_text = listing.strftime("%d-%m-%Y")
+        response = s.get(hist_url, params={"symbol": symbol, "series": json.dumps([series]),
+                            "from": date_text, "to": date_text},
+                         headers={"Referer": f"https://www.nseindia.com/get-quotes/equity?symbol={symbol}"},
+                         timeout=15)
+        if response.ok:
+            data = response.json()
+            rows = data.get("data", []) if isinstance(data, dict) else []
+            for item in rows:
+                if isinstance(item, dict):
+                    opening = number(item.get("CH_OPENING_PRICE") or item.get("OPEN") or item.get("open"))
+                    if opening is not None:
+                        return round(opening, 2)
+    except Exception as exc:
+        print(f"Historical listing-price lookup skipped for {symbol}: {exc}", file=sys.stderr)
     return None
 
 def normalise_open(s,current,upcoming):
