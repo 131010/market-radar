@@ -463,8 +463,11 @@ def attach_gmp(rows, gmp_by_symbol):
         candidates=[x for x in candidates if isinstance(x,dict)]
         item=max(candidates,key=lambda x:parse_gmp_timestamp(x.get("as_of")) or datetime.min.replace(tzinfo=timezone.utc)) if candidates else None
         row["gmp"] = item.get("gmp") if item else None
-        row["gmp_pct"] = item.get("gmp_pct") if item else None
-        row["gmp_implied_price"] = item.get("implied_price") if item else None
+        issue_price=number(row.get("price_high") or row.get("issue_price"))
+        derived_pct=round(row["gmp"]/issue_price*100,2) if row["gmp"] is not None and issue_price and issue_price>0 else None
+        derived_implied=round(issue_price+row["gmp"],2) if row["gmp"] is not None and issue_price else None
+        row["gmp_pct"] = item.get("gmp_pct") if item and item.get("gmp_pct") is not None else derived_pct
+        row["gmp_implied_price"] = item.get("implied_price") if item and item.get("implied_price") is not None else derived_implied
         row["gmp_as_of"] = item.get("as_of") if item else None
         row["gmp_source"] = item.get("source") if item else None
         row["gmp_source_url"] = item.get("source_url") if item else None
