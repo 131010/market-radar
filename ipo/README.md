@@ -34,3 +34,8 @@ Freshness uses the source timestamp: fresh (up to 6 hours), delayed (over 6 and 
 The default feed remains EJI (InvestorGain-derived). An optional second provider is supported through an Actions secret or variable named `IPOGURU_API_KEY`. It is called once per refresh through IPO Guru's bulk `/api/v2/gmp?status=open` endpoint; the newest timestamped quote wins and quotes are not averaged. IPO Guru requires attribution wherever its data is displayed. Its free tier is limited to 10 requests/day and is for evaluation/non-commercial use; production use requires an appropriate plan. No API key is committed to the repository.
 
 Listing-day opening-price fallback order: NSE bhavcopy/historical endpoint, Yahoo Finance exact-date daily open, then EJI listing performance. Each value carries its source basis; missing values remain blank.
+
+
+## Listing history and GMP accuracy
+
+Verified listing-day opening prices are archived separately in `ipo/listing-history.json` for five years. The dashboard computes GMP direction accuracy and average absolute rupee error only when a timestamped GMP observation exists strictly before the IPO's listing date. The sample size is always displayed; no accuracy statistic is inferred from post-listing or undated GMP values. This historical sample will build as new IPOs list and as timestamped history becomes available.
