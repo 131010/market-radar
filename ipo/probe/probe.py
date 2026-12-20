@@ -76,7 +76,7 @@ def robots(base, test_paths):
 
 
 LEGAL_LINK = re.compile(r"terms|disclaim|privacy|conditions|legal|copyright|policy", re.I)
-SCAN = re.compile(r"scrap|crawl|spider|\\brobot|automat|\\bbots?\\b|reproduc|redistribut|republish|"
+SCAN = re.compile(r"scrap|crawl|spider|\brobot|automat|\bbots?\b|reproduc|redistribut|republish|"
                   r"re-publish|commercial|copyright|permission|prohibit|terms of (use|service)|"
                   r"\bapi\b|data feed|licen[cs]e", re.I)
 
