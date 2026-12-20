@@ -149,14 +149,17 @@ def db_rows(client, symbol):
         start += 100
     # Prefer explicitly consolidated NSE filings; never silently compare a
     # standalone filing with Screener's consolidated figures.
+    best_selected, best_basis = {}, None
     for basis in ("nse_consolidated", "nse_standalone"):
         selected = {}
         for row in rows:
             if row.get("basis") == basis:
                 selected[row["statement"]] = row
-        if selected:
+        if len(selected) > len(best_selected):
+            best_selected, best_basis = selected, basis
+        if len(selected) == len(CHECKS):
             return selected, basis
-    return {}, None
+    return best_selected, best_basis
 
 
 def main():
