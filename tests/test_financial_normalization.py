@@ -232,6 +232,64 @@ class FinancialNormalisationTests(unittest.TestCase):
         self.assertEqual(a["metrics"]["total_equity"], 100)
         self.assertEqual(a["warnings"][0]["selected_field"], "Common Stock Equity")
 
+    def test_long_tail_balance_sheet_aliases_are_classified(self):
+        row = {
+            "statement": "balance_sheet",
+            "data": {
+                "Long Term Equity Investment": 1,
+                "Current Deferred Taxes Liabilities": 2,
+                "Investment Properties": 3,
+                "Financial Assets Designated as Fair Value Through Profit or Loss Total": 4,
+                "Non Current Deferred Revenue": 5,
+                "Other Inventories": 6,
+                "Assets Held For Sale Current": 7,
+                "Investmentsin Associatesat Cost": 8,
+                "Hedging Assets Current": 9,
+                "Tradeand Other Payables Non Current": 10,
+                "Treasury Shares Number": 11,
+            },
+        }
+        normalized = normalize_statement_row(row)
+        expected = {
+            "long_term_investments", "current_deferred_tax_liabilities",
+            "investment_properties", "financial_assets_fvpl",
+            "non_current_deferred_revenue", "other_inventories",
+            "assets_held_for_sale_current", "investments_in_associates_at_cost",
+            "hedging_assets_current", "non_current_trade_payables",
+            "treasury_shares_number",
+        }
+        self.assertTrue(expected.issubset(normalized["metrics"].keys()))
+        self.assertEqual(normalized["unmapped"], {})
+        self.assertEqual(normalized["sections"]["equity"][0]["unit"], "shares")
+
+    def test_long_tail_cash_flow_aliases_are_classified(self):
+        row = {
+            "statement": "cash_flow",
+            "data": {
+                "Other Cash Adjustment Inside Changein Cash": 1,
+                "Preferred Stock Dividend Paid": 2,
+                "Dividend Received Cfo": 3,
+                "Operating Gains Losses": 4,
+                "Change In Other Working Capital": 5,
+                "Other Cash Paymentsfrom Operating Activities": 6,
+                "Asset Impairment Charge": 7,
+                "Interest Paid Supplemental Data": 8,
+            },
+        }
+        normalized = normalize_statement_row(row)
+        expected = {
+            "cash_flow_other_adjustment_inside_cash_change",
+            "cash_flow_preferred_stock_dividend_paid",
+            "cash_flow_dividend_received_operating",
+            "cash_flow_operating_gains_losses",
+            "cash_flow_change_other_working_capital",
+            "cash_flow_other_cash_payments_operating",
+            "cash_flow_asset_impairment_charge",
+            "cash_flow_interest_paid_supplemental",
+        }
+        self.assertTrue(expected.issubset(normalized["metrics"].keys()))
+        self.assertEqual(normalized["unmapped"], {})
+
     def test_aliases_resolve_deterministically(self):
         self.assertEqual(ALIAS_TO_METRIC["accounts payable"],"accounts_payable")
 
