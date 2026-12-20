@@ -1,0 +1,51 @@
+name: Validate financial statements against Screener
+
+on:
+  workflow_run:
+    workflows: ["Verify financial normalisation coverage"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: financial-screener-validation
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Skip validation while financial database writes are active
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BACKFILL_RUNS=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/financial-normalization-backfill.yml/runs?per_page=50")
+          REFRESH_RUNS=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/company-financials.yml/runs?per_page=50")
+          ACTIVE_BACKFILLS=$(printf '%s' "$BACKFILL_RUNS" | jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress")] | length')
+          ACTIVE_REFRESHES=$(printf '%s' "$REFRESH_RUNS" | jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress")] | length')
+          echo "Active backfills: $ACTIVE_BACKFILLS; active refreshes: $ACTIVE_REFRESHES"
+          if [ "$ACTIVE_BACKFILLS" -gt 0 ] || [ "$ACTIVE_REFRESHES" -gt 0 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "A later verification will trigger this comparison after writes finish."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Compare 13 companies with Screener consolidated statements
+        if: steps.guard.outputs.skip != 'true'
+        run: python scripts/validate_financial_normalization_screener.py
