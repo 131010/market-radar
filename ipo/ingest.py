@@ -301,13 +301,24 @@ def fetch_ipoguru_gmp():
     return result
 
 def merge_gmp_feeds(primary, secondary):
-    """Choose the newest timestamped quote; do not average incompatible dealer quotes."""
+    """Keep the newest source-timestamped quote for each key.
+
+    A dated quote always outranks an undated quote. If both are dated, the
+    later source timestamp wins regardless of which endpoint returned it.
+    If neither is dated, retain the primary value rather than guessing.
+    """
     merged=dict(primary or {})
     for key,candidate in (secondary or {}).items():
+        if not isinstance(candidate,dict) or number(candidate.get("gmp")) is None:
+            continue
         current=merged.get(key)
-        if not current: merged[key]=candidate; continue
-        a=parse_gmp_timestamp(current.get("as_of")); b=parse_gmp_timestamp(candidate.get("as_of"))
-        if b and (not a or b>a): merged[key]=candidate
+        if not isinstance(current,dict) or number(current.get("gmp")) is None:
+            merged[key]=candidate
+            continue
+        current_stamp=parse_gmp_timestamp(current.get("as_of"))
+        candidate_stamp=parse_gmp_timestamp(candidate.get("as_of"))
+        if candidate_stamp and (not current_stamp or candidate_stamp>current_stamp):
+            merged[key]=candidate
     return merged
 
 def record_gmp_history(rows, path=HISTORY_OUT, now=None):
@@ -696,9 +707,11 @@ def main():
     try:
         eji_feed=fetch_gmp(s)
         exact_gmp=fetch_gmp_for_open(s,open_rows)
-        eji_feed.update(exact_gmp)
+        # Never let an older per-IPO response overwrite a newer bulk snapshot.
+        # Both feeds are reconciled by the provider's source timestamp.
+        eji_feed=merge_gmp_feeds(eji_feed,exact_gmp)
         gmp_by_symbol=merge_gmp_feeds(gmp_by_symbol,eji_feed)
-        print(f"EJI GMP feed loaded {len(eji_feed)} keyed records.")
+        print(f"EJI GMP feed loaded {len(eji_feed)} keyed records ({len(exact_gmp)} exact-symbol lookups).")
     except Exception as exc:
         message=f"EJI GMP: {type(exc).__name__}: {str(exc)[:220]}"
         errors.append(message);print(message,file=sys.stderr)
