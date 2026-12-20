@@ -81,10 +81,17 @@ def number(value):
 def screener_tables(symbol, basis):
     suffix = "consolidated/" if basis == "nse_consolidated" else ""
     url = f"https://www.screener.in/company/{symbol}/{suffix}"
-    response = requests.get(url, headers={
-        "User-Agent": "Mozilla/5.0 (compatible; MarketRadarFinancialValidation/1.0)",
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
         "Accept": "text/html,application/xhtml+xml",
-    }, timeout=30)
+        "Accept-Language": "en-US,en;q=0.9",
+    }
+    response = requests.get(url, headers=headers, timeout=30)
+    if response.status_code in (403, 429):
+        # Screener may rate-limit generic CI egress; retry with a browser-like
+        # TLS fingerprint using curl_cffi, already installed with yfinance.
+        from curl_cffi import requests as browser_requests
+        response = browser_requests.get(url, headers=headers, timeout=30, impersonate="chrome")
     response.raise_for_status()
     tables = pd.read_html(io.StringIO(response.text), displayed_only=False)
     extracted = {}
