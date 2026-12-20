@@ -35,10 +35,10 @@ jobs:
         run: python -m unittest tests.test_ipo_ingest -v
       - name: Verify EJI API key is configured
         env:
-          EJI_API_KEY: ${{ secrets.EJI_API_KEY }}
+          EJI_API_KEY: ${{ secrets.EJI_API_KEY || vars.EJI_API_KEY }}
         run: |
           if [ -z "$EJI_API_KEY" ]; then
-            echo "::error::Repository Actions secret EJI_API_KEY is empty or unavailable to this workflow."
+            echo "::error::EJI_API_KEY is unavailable. Configure it as an Actions secret or Actions variable named EJI_API_KEY, at repository or github-pages environment scope."
             exit 1
           fi
           echo "EJI_API_KEY is present (value hidden)."
