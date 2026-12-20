@@ -16,9 +16,9 @@ on:
 permissions:
   contents: write
 concurrency:
-  # Share the production queue with the main refresh so Pages deployments and
-  # commits from the two workflows never race each other.
-  group: ipo-data-ingestion
+  # Must exactly match update.yml: both workflows commit to main and can
+  # otherwise race while writing the shared Pages/data snapshot.
+  group: market-radar-update
   cancel-in-progress: false
 jobs:
   refresh:
