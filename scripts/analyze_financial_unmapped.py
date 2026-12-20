@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mdlib
 from financial_normalization import normalize_statement_row
 
-PAGE_SIZE = 100
+PAGE_SIZE = 500
 STATEMENTS = ("income", "balance_sheet", "cash_flow")
 
 
@@ -69,9 +69,18 @@ def main():
                 for field, count in counts[statement].most_common()
             ],
         }
+    report_json = json.dumps(report, indent=2, default=str)
+    with open("unmapped-financial-fields-report.json", "w", encoding="utf-8") as handle:
+        handle.write(report_json + "\\n")
     print("UNMAPPED_FIELD_PROFILE_JSON_BEGIN")
-    print(json.dumps(report, indent=2, default=str))
+    print(report_json)
     print("UNMAPPED_FIELD_PROFILE_JSON_END")
+    for statement, details in report["statements"].items():
+        print(
+            f"UNMAPPED_SUMMARY {statement}: "
+            f"{details['unmapped_field_occurrences']} occurrences across "
+            f"{details['unique_unmapped_field_count']} fields"
+        )
 
 
 if __name__ == "__main__":
