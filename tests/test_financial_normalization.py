@@ -216,6 +216,22 @@ class FinancialNormalisationTests(unittest.TestCase):
             self.assertEqual(result["metrics"][metric],value,metric)
         self.assertEqual(result["unmapped"],{})
 
+
+    def test_duplicate_alias_selection_is_independent_of_json_key_order(self):
+        first = {
+            "statement": "balance_sheet", "currency": "INR",
+            "data": {"Common Stock Equity": 100, "common_stock_equity": 110},
+        }
+        second = {
+            "statement": "balance_sheet", "currency": "INR",
+            "data": {"common_stock_equity": 110, "Common Stock Equity": 100},
+        }
+        a = normalize_statement_row(first)
+        b = normalize_statement_row(second)
+        self.assertEqual(a, b)
+        self.assertEqual(a["metrics"]["total_equity"], 110)
+        self.assertEqual(a["warnings"][0]["selected_field"], "common_stock_equity")
+
     def test_aliases_resolve_deterministically(self):
         self.assertEqual(ALIAS_TO_METRIC["accounts payable"],"accounts_payable")
 
