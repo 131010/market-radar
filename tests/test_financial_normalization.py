@@ -249,6 +249,7 @@ class FinancialNormalisationTests(unittest.TestCase):
             ("cash_flow", "Changes In Account Receivables", "cash_flow_change_receivables"),
             ("cash_flow", "Amortization Of Intangibles", "cash_flow_amortization"),
             ("cash_flow", "Cash Flowsfromusedin Operating Activities Direct", "operating_cash_flow"),
+            ("cash_flow", "Net Cash Flow", "net_change_in_cash"),
         ]
         for statement, field, metric in cases:
             with self.subTest(field=field):
