@@ -40,6 +40,8 @@ COMPANIES = [
 
 CHECKS = {
     "balance_sheet": {
+        "share_capital": ("Equity Capital",),
+        "reserves": ("Reserves",),
         "total_assets": ("Total Assets",),
     },
     "income": {
@@ -50,6 +52,7 @@ CHECKS = {
         "operating_cash_flow": ("Cash from Operating Activity",),
         "investing_cash_flow": ("Cash from Investing Activity",),
         "financing_cash_flow": ("Cash from Financing Activity",),
+        "net_change_in_cash": ("Net Cash Flow",),
     },
 }
 
