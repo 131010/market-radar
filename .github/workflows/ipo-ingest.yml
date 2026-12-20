@@ -10,6 +10,7 @@ on:
       - "ipo/ipo.js"
       - "index.html"
       - ".github/workflows/ipo-ingest.yml"
+      - ".github/workflows/update.yml"
       - "tests/test_ipo_ingest.py"
 permissions:
   contents: write
