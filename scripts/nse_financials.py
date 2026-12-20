@@ -19,6 +19,11 @@ INTEGRATED_FILING_URL = (
     "https://www.nseindia.in/companies-listing/corporate-integrated-filing"
 )
 
+# Avoid repeating a known NSE-wide homepage outage for every issuer in a batch.
+_NSE_HOME_FAILURE_LIMIT = 2
+_NSE_HOME_FAILURES = 0
+_NSE_CIRCUIT_OPEN = False
+
 
 def _iso_date(value):
     if value is None:
@@ -144,8 +149,12 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
     import requests
     from nse_xbrl import FilingResult
 
+    global _NSE_HOME_FAILURES, _NSE_CIRCUIT_OPEN
+
     if not cookie:
         return [], "NSE_COOKIE is not configured; NSE source skipped"
+    if _NSE_CIRCUIT_OPEN:
+        return [], "NSE source circuit breaker open after repeated homepage failures; Yahoo fallback will be used"
 
     logger = logging.getLogger(__name__)
     # GitHub secrets can contain copied header line breaks. HTTP header values
@@ -206,7 +215,19 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
 
     try:
         logger.info("NSE %s: starting .in session bootstrap", symbol)
-        home = request("GET", f"{NSE_BASE}/", timeout=(8, 15))
+        try:
+            home = request("GET", f"{NSE_BASE}/", timeout=(8, 15))
+            _NSE_HOME_FAILURES = 0
+        except Exception:
+            _NSE_HOME_FAILURES += 1
+            if _NSE_HOME_FAILURES >= _NSE_HOME_FAILURE_LIMIT:
+                _NSE_CIRCUIT_OPEN = True
+                logger.error(
+                    "NSE homepage circuit breaker opened after %d consecutive issuer failures; "
+                    "remaining issuers will use Yahoo fallback without repeating the timeout",
+                    _NSE_HOME_FAILURES,
+                )
+            raise
         logger.info("NSE %s: NSE .in homepage established (HTTP %s)", symbol, home.status_code)
 
         page = request("GET", INTEGRATED_FILING_URL, timeout=(8, 18))
