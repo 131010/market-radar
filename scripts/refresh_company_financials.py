@@ -1,8 +1,19 @@
-"""Refresh statements for every active NSE issuer using complementary sources.
+"""Refresh statements for every active NSE issuer that can have financials.
 
 NSE XBRL is preferred. Yahoo fills statement/period categories absent from NSE;
 a partial NSE response must not suppress otherwise available Yahoo statements.
 Empty responses never become zeroes.
+
+ETFs and indices are excluded: funds do not publish company financial
+statements, so including them only produced permanent false "error" rows.
+
+Refresh status reflects the data actually obtained, not NSE availability:
+  success  - rows written and no Yahoo errors
+  partial  - rows written but some Yahoo statement requests failed
+  error    - nothing written and Yahoo requests failed
+  no_data  - nothing written and no provider error (e.g. no statements exist)
+An NSE outage is recorded in the error text for diagnosis but no longer
+downgrades otherwise healthy Yahoo-sourced symbols.
 """
 import argparse
 import os
@@ -31,7 +42,22 @@ STATEMENTS = (
 PROVIDER = "Yahoo Finance via yfinance"
 PAGE_SIZE = 500
 YAHOO_REQUEST_TIMEOUT_SECONDS = 25
-NSE_REQUEST_TIMEOUT_SECONDS = 150
+NSE_REQUEST_TIMEOUT_SECONDS = 60
+# After this many consecutive NSE outages in one run, skip NSE for the rest of
+# the run instead of waiting out the timeout for every remaining issuer.
+NSE_MAX_CONSECUTIVE_FAILURES = 3
+NSE_OUTAGE_MARKERS = (
+    "Integrated Filing failed",
+    "circuit breaker",
+    "NSE_COOKIE",
+    "was not JSON",
+    "NSE XBRL:",
+)
+
+
+def is_nse_outage(message):
+    """True for source-wide failures; False for company-specific 'no filings'."""
+    return bool(message) and any(marker in message for marker in NSE_OUTAGE_MARKERS)
 
 
 @contextmanager
@@ -144,7 +170,13 @@ def main():
         stocks = []
         start = 0
         while True:
-            page = client.table("stocks").select("symbol,company_name").eq("exchange", "NSE").eq("active", True).order("symbol").range(start, start + PAGE_SIZE - 1).execute().data or []
+            # ETFs and indices never publish company financial statements.
+            page = (
+                client.table("stocks").select("symbol,company_name")
+                .eq("exchange", "NSE").eq("active", True)
+                .or_("security_type.is.null,security_type.in.(equity,sme)")
+                .order("symbol").range(start, start + PAGE_SIZE - 1).execute().data or []
+            )
             stocks.extend(page)
             if len(page) < PAGE_SIZE:
                 break
@@ -191,6 +223,7 @@ def main():
     total_written = 0
     successes = 0
     failures = 0
+    nse_consecutive_failures = 0
     try:
         for index, stock in enumerate(selected, 1):
             symbol = stock["symbol"]
@@ -198,20 +231,29 @@ def main():
             try:
                 print(f"[{index}/{len(selected)}] Starting {symbol}", flush=True)
                 rows = []
-                errors = []
-                print(f"  {symbol}: fetching NSE Integrated Filing XBRL first (up to {NSE_REQUEST_TIMEOUT_SECONDS}s)", flush=True)
-                try:
-                    with request_deadline(NSE_REQUEST_TIMEOUT_SECONDS):
-                        nse_rows, nse_error = fetch_nse_annual_statements(
-                            symbol, stock.get("company_name") or symbol, os.environ.get("NSE_COOKIE", "")
-                        )
-                    rows.extend(nse_rows)
-                    if nse_error:
-                        errors.append(nse_error)
-                    print(f"  {symbol}: NSE XBRL returned {len(nse_rows)} statement-period rows", flush=True)
-                except Exception as exc:
-                    errors.append(f"NSE XBRL: {type(exc).__name__}: {str(exc)[:180]}")
-                    print(f"  {symbol}: NSE XBRL skipped: {type(exc).__name__}: {str(exc)[:120]}", flush=True)
+                yahoo_errors = []
+                nse_note = None
+                if nse_consecutive_failures >= NSE_MAX_CONSECUTIVE_FAILURES:
+                    nse_note = "NSE skipped for this run after repeated outages; Yahoo used"
+                    print(f"  {symbol}: {nse_note}", flush=True)
+                else:
+                    print(f"  {symbol}: fetching NSE Integrated Filing XBRL first (up to {NSE_REQUEST_TIMEOUT_SECONDS}s)", flush=True)
+                    try:
+                        with request_deadline(NSE_REQUEST_TIMEOUT_SECONDS):
+                            nse_rows, nse_error = fetch_nse_annual_statements(
+                                symbol, stock.get("company_name") or symbol, os.environ.get("NSE_COOKIE", "")
+                            )
+                        rows.extend(nse_rows)
+                        nse_note = nse_error
+                        if nse_rows:
+                            nse_consecutive_failures = 0
+                        elif is_nse_outage(nse_error):
+                            nse_consecutive_failures += 1
+                        print(f"  {symbol}: NSE XBRL returned {len(nse_rows)} statement-period rows", flush=True)
+                    except Exception as exc:
+                        nse_note = f"NSE XBRL: {type(exc).__name__}: {str(exc)[:180]}"
+                        nse_consecutive_failures += 1
+                        print(f"  {symbol}: NSE XBRL skipped: {type(exc).__name__}: {str(exc)[:120]}", flush=True)
 
                 # Fill each missing statement/frequency category independently.
                 # An NSE income row must not prevent Yahoo from supplying an
@@ -226,7 +268,6 @@ def main():
                         if (row["statement"], row["period_type"]) in missing
                     ]
                     rows = missing_statement_fallback(rows, fallback_rows)
-                    errors.extend(yahoo_errors)
                     print(f"  {symbol}: Yahoo supplied {len(fallback_rows)} rows for missing categories", flush=True)
                 else:
                     print(f"  {symbol}: NSE supplied all six statement/frequency categories; Yahoo not needed", flush=True)
@@ -241,13 +282,18 @@ def main():
                         batch, on_conflict="symbol,statement,period_type,basis,period_end"
                     ).execute()
                     written += len(result.data or batch)
+                # Status reflects the data obtained. NSE outages are diagnostic
+                # notes only and never downgrade a symbol that Yahoo served.
                 status = (
-                    "success" if written and not errors else
+                    "success" if written and not yahoo_errors else
                     "partial" if written else
-                    "error" if errors else
+                    "error" if yahoo_errors else
                     "no_data"
                 )
-                error_text = "; ".join(errors)[:1000] if errors else None
+                error_parts = list(yahoo_errors)
+                if nse_note:
+                    error_parts.append(f"NSE note: {nse_note}")
+                error_text = "; ".join(error_parts)[:1000] if error_parts else None
                 state_update = {
                     "symbol": symbol,
                     "last_attempt_at": attempted,
@@ -282,7 +328,7 @@ def main():
         mdlib.record_freshness(
             client, "company_financial_statements", PROVIDER, "delayed",
             rows=total_written, symbols=successes,
-            notes=f"Attempted {len(selected)} active NSE symbols; failures/no-data are tracked separately. NSE Integrated Filing XBRL primary; Yahoo Finance fallback."
+            notes=f"Attempted {len(selected)} active NSE equity/SME symbols (ETFs and indices excluded); failures/no-data are tracked separately. NSE Integrated Filing XBRL primary; Yahoo Finance fallback."
         )
         mdlib.finish_run(client, run_id, "success", total_written)
     except Exception as exc:
