@@ -349,53 +349,78 @@ def attach_gmp(rows, gmp_by_symbol):
             matched += 1
     return matched
 
-def normalise_open(s,current,upcoming):
-    merged={}
-    for row in current:
-        if not is_ipo_row(row): continue
-        sym=row.get("symbol") or row.get("oldSymbol") or row.get("companyName")
-        if sym:
-            key=str(sym).upper()
-            if key not in merged or str(row.get("category","")).lower()=="total": merged[key]=dict(row)
-    for row in upcoming:
-        if not is_ipo_row(row): continue
-        start=parse_date(row.get("issueStartDate") or row.get("orderStartDate"));end=parse_date(row.get("issueEndDate") or row.get("orderEndDate"))
-        if not start or not end or not start<=TODAY<=end: continue
-        sym=row.get("symbol") or row.get("companyName")
-        if sym: merged.setdefault(str(sym).upper(),dict(row))
-    result=[]
-    for sym,row in merged.items():
-        start=parse_date(row.get("issueStartDate") or row.get("orderStartDate"));end=parse_date(row.get("issueEndDate") or row.get("orderEndDate"))
-        if start and end and not start<=TODAY<=end: continue
-        segment="SME" if str(row.get("series","")).upper() in {"SME","SM"} or str(row.get("segment","")).upper()=="SME" else "Mainboard"
-        low,high=parse_band(row.get("issuePrice"));detail={}
-        try: detail=get_json(s,"/api/ipo-detail",{"symbol":sym,"series":"SME" if segment=="SME" else "EQ"})
-        except Exception as exc: print(f"Detail lookup skipped for {sym}: {exc}",file=sys.stderr)
-        cats=subscription_categories(detail);total=None
-        active=detail.get("activeCat") if isinstance(detail,dict) else {}
-        for cat in active.get("dataList",[]) if isinstance(active,dict) else []:
-            if isinstance(cat,dict) and "total" in str(cat.get("category","")).lower():
-                total=number(cat.get("noOfTotalMeant"));break
-        if total is None: total=number(row.get("noOfTotalMeantcons")) or number(row.get("noOfTime"))
-        lot=None;issue_size=None;info=detail.get("issueInfo",{}) if isinstance(detail,dict) else {}
-        info_values={}
-        for item in info.get("dataList",[]) if isinstance(info,dict) else []:
-            if not isinstance(item,dict): continue
-            title=str(item.get("title") or item.get("label") or "").strip()
-            value=item.get("value")
-            if title and value not in (None,""): info_values.setdefault(title.lower(),str(value).strip())
-        bid_lot=info_values.get("bid lot") or info_values.get("lot size")
-        if bid_lot:
-            match=re.search(r"\d[\d,]*",bid_lot)
-            lot=number(match.group(0)) if match else None
-        issue_size=info_values.get("issue size")
-        result.append({"company_name":row.get("companyName") or sym,"symbol":sym,"segment":segment,"exchange":"NSE",
+def normalise_open(s, current, upcoming, bse_issues=None, invits=None, reits=None):
+    merged = {}
+    # Keep active issues and future issues (Pre-Apply); exclude issues whose
+    # bidding window has already ended.
+    for row in (current or []) + (upcoming or []) + (invits or []) + (reits or []):
+        if not isinstance(row, dict) or not is_ipo_row(row): continue
+        start = parse_date(row.get("issueStartDate") or row.get("orderStartDate") or row.get("ipoStartDate"))
+        end = parse_date(row.get("issueEndDate") or row.get("orderEndDate") or row.get("ipoEndDate"))
+        if end and end < TODAY: continue
+        sym = row.get("symbol") or row.get("oldSymbol") or row.get("companyName") or row.get("company")
+        if not sym: continue
+        row = dict(row); row["_start"] = start; row["_end"] = end
+        key = company_key(row.get("companyName") or row.get("company") or sym) or str(sym).upper()
+        if key not in merged: merged[key] = row
+        else:
+            for field, value in row.items():
+                if merged[key].get(field) in (None, "") and value not in (None, ""): merged[key][field] = value
+
+    result = []
+    for key, row in merged.items():
+        start = row.get("_start") or parse_date(row.get("issueStartDate") or row.get("orderStartDate") or row.get("ipoStartDate"))
+        end = row.get("_end") or parse_date(row.get("issueEndDate") or row.get("orderEndDate") or row.get("ipoEndDate"))
+        if end and end < TODAY: continue
+        segment = "SME" if str(row.get("series", "")).upper() in {"SME", "SM"} or str(row.get("segment", "")).upper() == "SME" else "Mainboard"
+        issue_kind = classify_issue(row)
+        sym = str(row.get("symbol") or row.get("oldSymbol") or row.get("companyName") or row.get("company") or key)
+        low, high = parse_band(row.get("issuePrice") or row.get("priceRange"))
+        detail = {}
+        if issue_kind == "IPO":
+            try: detail = get_json(s, "/api/ipo-detail", {"symbol":sym,"series":"SME" if segment == "SME" else "EQ"})
+            except Exception as exc: print(f"Detail lookup skipped for {sym}: {exc}", file=sys.stderr)
+        cats = subscription_categories(detail); total = None
+        active = detail.get("activeCat") if isinstance(detail, dict) else {}
+        for cat in active.get("dataList", []) if isinstance(active, dict) else []:
+            if isinstance(cat, dict) and "total" in str(cat.get("category", "")).lower(): total = number(cat.get("noOfTotalMeant")); break
+        if total is None: total = number(row.get("noOfTotalMeantcons")) or number(row.get("noOfTime"))
+        info = detail.get("issueInfo", {}) if isinstance(detail, dict) else {}; info_values = {}
+        for item in info.get("dataList", []) if isinstance(info, dict) else []:
+            if isinstance(item, dict):
+                title = str(item.get("title") or item.get("label") or "").strip(); value = item.get("value")
+                if title and value not in (None, ""): info_values.setdefault(title.lower(), str(value).strip())
+        bid_lot = info_values.get("bid lot") or info_values.get("lot size")
+        match = re.search(r"\\d[\\d,]*", bid_lot) if bid_lot else None
+        lot = number(match.group(0)) if match else number(row.get("lotSize") or row.get("lot_size"))
+        issue_size = info_values.get("issue size")
+        result.append({"company_name":row.get("companyName") or row.get("company") or sym,"symbol":sym,
+          "segment":segment,"exchange":"NSE","exchanges":["NSE"],
           "start_date":start.isoformat() if start else None,"end_date":end.isoformat() if end else None,
-          "price_low":low,"price_high":high,"price_band":row.get("issuePrice") or None,
+          "price_low":low,"price_high":high,"price_band":row.get("issuePrice") or row.get("priceRange") or None,
           "lot_size":int(lot) if lot else None,"min_investment":round(high*lot,2) if high and lot else None,
-          "issue_type":row.get("issueType"),"issue_size":compact_issue_size(issue_size),"issue_size_raw":issue_size,"subscription_total":round(total,2) if total is not None else None,
-          "subscription_categories":cats,"source_url":BASE+"/market-data/all-upcoming-issues-ipo"})
-    return sorted(result,key=lambda x:(x["end_date"] or "9999",x["company_name"].lower()))
+          "issue_type":row.get("issueType") or issue_kind,"issue_category":issue_kind,
+          "status":"pre_apply" if start and start > TODAY else "open",
+          "issue_size":compact_issue_size(issue_size),"issue_size_raw":issue_size,
+          "subscription_total":round(total,2) if total is not None else None,"subscription_categories":cats,
+          "source_url":BASE+"/market-data/all-upcoming-issues-ipo"})
+
+    # BSE's public issue endpoint includes BSE Mainboard and SME. Merge cross-listed
+    # issues by normalized company name so each issuer appears only once.
+    for raw in bse_issues or []:
+        if not isinstance(raw, dict): continue
+        bse = normalise_bse_row(raw)
+        if not bse: continue
+        key = company_key(bse["company_name"])
+        existing = next((x for x in result if company_key(x["company_name"]) == key), None)
+        if existing:
+            exchanges = set(existing.get("exchanges") or [existing.get("exchange", "NSE")]); exchanges.add("BSE")
+            existing["exchanges"] = sorted(exchanges); existing["exchange"] = "/".join(existing["exchanges"])
+            for field in ("symbol","price_low","price_high","price_band","lot_size","start_date","end_date"):
+                if existing.get(field) in (None, "") and bse.get(field) not in (None, ""): existing[field] = bse[field]
+            if existing.get("status") != "open" and bse["status"] == "open": existing["status"] = "open"
+        else: result.append(bse)
+    return sorted(result, key=lambda x:(x["start_date"] or "9999",x["company_name"].lower()))
 
 def normalise_closed(s,past):
     result=[];seen=set()
