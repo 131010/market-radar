@@ -27,7 +27,7 @@ OUT_DIR = os.path.join("ipo", "probe-results")
 
 # ----------------------------------------------------------------- helpers
 def snip(s, n=300):
-    return re.sub(r"\\s+", " ", s or "").strip()[:n]
+    return re.sub(r"\s+", " ", s or "").strip()[:n]
 
 
 def fetch(url, ua=ID_UA, headers=None, session=None, timeout=30):
@@ -78,7 +78,7 @@ def robots(base, test_paths):
 LEGAL_LINK = re.compile(r"terms|disclaim|privacy|conditions|legal|copyright|policy", re.I)
 SCAN = re.compile(r"scrap|crawl|spider|\\brobot|automat|\\bbots?\\b|reproduc|redistribut|republish|"
                   r"re-publish|commercial|copyright|permission|prohibit|terms of (use|service)|"
-                  r"\\bapi\\b|data feed|licen[cs]e", re.I)
+                  r"\bapi\b|data feed|licen[cs]e", re.I)
 
 
 def scan_text(txt, limit=12, width=170):
@@ -162,9 +162,9 @@ def cf_decode(hexstr):
         return None
 
 
-GMP_RE = re.compile(r"(-?[\\d,]+(?:\\.\\d+)?)\\s*@\\s*₹?\\s*([\\d,]+(?:\\.\\d+)?)")
-PCT_RE = re.compile(r"\\((-?[\\d.]+)%\\)")
-UPD_RE = re.compile(r"\\d{1,2}-[A-Z][a-z]{2}\\s+\\d{1,2}:\\d{2}")
+GMP_RE = re.compile(r"(-?[\d,]+(?:\.\d+)?)\s*@\s*₹?\s*([\d,]+(?:\.\d+)?)")
+PCT_RE = re.compile(r"\((-?[\d.]+)%\)")
+UPD_RE = re.compile(r"\d{1,2}-[A-Z][a-z]{2}\s+\d{1,2}:\d{2}")
 
 
 def num(s):
