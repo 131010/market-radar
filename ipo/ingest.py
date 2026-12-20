@@ -9,6 +9,8 @@ import requests
 
 BASE="https://www.nseindia.in"
 OUT=Path("ipo/data.json")
+HISTORY_OUT=Path("ipo/gmp-history.json")
+LISTING_HISTORY_OUT=Path("ipo/listing-history.json")
 UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
 TODAY=datetime.now(ZoneInfo("Asia/Kolkata")).date()
 
@@ -246,6 +248,121 @@ def company_key(value):
             key = key[:-len(suffix)]
     return key
 
+
+def parse_gmp_timestamp(value):
+    if not value: return None
+    try:
+        dt=datetime.fromisoformat(str(value).replace("Z","+00:00"))
+        if dt.tzinfo is None: dt=dt.replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+        return dt.astimezone(timezone.utc)
+    except (TypeError,ValueError): return None
+
+def gmp_freshness(value, now=None):
+    stamp=parse_gmp_timestamp(value)
+    if stamp is None: return "unknown",None
+    now=now or datetime.now(timezone.utc)
+    age=max(0.0,(now-stamp).total_seconds()/3600)
+    return ("fresh" if age<=6 else "delayed" if age<=24 else "stale"),round(age,2)
+
+def fetch_ipoguru_gmp():
+    """Optional licensed IPO Guru collection feed; one bulk call per refresh."""
+    api_key=os.environ.get("IPOGURU_API_KEY","").strip()
+    if not api_key: return {}
+    response=requests.get("https://www.ipoguru.in/api/v2/gmp",
+        headers={"X-API-KEY":api_key,"Accept":"application/json"},timeout=25)
+    response.raise_for_status()
+    body=response.json()
+    if not isinstance(body,dict) or body.get("success") is not True or not isinstance(body.get("data"),list):
+        raise RuntimeError("IPO Guru GMP API returned an unexpected response")
+    result={}
+    for row in body["data"]:
+        if not isinstance(row,dict): continue
+        block=row.get("gmp") if isinstance(row.get("gmp"),dict) else {}
+        value=number(block.get("price")); name_key=company_key(row.get("name"))
+        if value is None or not name_key: continue
+        result["NAME:"+name_key]={"gmp":round(value,2),"gmp_pct":number(block.get("percentage")),
+            "implied_price":number(block.get("estimated_listing_price")),"as_of":block.get("updated_at"),
+            "source":"IPO Guru","source_url":row.get("web_url") or "https://www.ipoguru.in/ipo-gmp"}
+    return result
+
+def merge_gmp_feeds(primary, secondary):
+    """Choose the newest timestamped quote; do not average incompatible dealer quotes."""
+    merged=dict(primary or {})
+    for key,candidate in (secondary or {}).items():
+        current=merged.get(key)
+        if not current: merged[key]=candidate; continue
+        a=parse_gmp_timestamp(current.get("as_of")); b=parse_gmp_timestamp(candidate.get("as_of"))
+        if b and (not a or b>a): merged[key]=candidate
+    return merged
+
+def record_gmp_history(rows, path=HISTORY_OUT, now=None):
+    """Persist timestamped GMP observations; deduplicate repeated source timestamps."""
+    now=now or datetime.now(timezone.utc)
+    try: saved=json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    except (OSError,ValueError): saved={}
+    observations=saved.get("observations",[]) if isinstance(saved,dict) else []
+    if not isinstance(observations,list): observations=[]
+    cutoff=now-timedelta(days=365)
+    observations=[p for p in observations if isinstance(p,dict) and
+        (parse_gmp_timestamp(p.get("captured_at")) or now)>=cutoff]
+    for row in rows:
+        if row.get("gmp") is None: continue
+        symbol=str(row.get("symbol") or "").strip().upper()
+        identity=symbol or ("NAME:"+company_key(row.get("company_name")))
+        if not identity: continue
+        point={"key":identity,"company_name":row.get("company_name"),"symbol":symbol or None,
+            "captured_at":now.isoformat(),"as_of":row.get("gmp_as_of"),"gmp":round(float(row["gmp"]),2),
+            "gmp_pct":row.get("gmp_pct"),"source":row.get("gmp_source"),"segment":row.get("segment")}
+        stamp=point["as_of"] or point["captured_at"]
+        found=next((i for i,p in enumerate(observations) if p.get("key")==identity and
+            (p.get("as_of") or p.get("captured_at"))==stamp and p.get("source")==point["source"]),None)
+        if found is None: observations.append(point)
+        else: observations[found]=point
+    observations.sort(key=lambda p:p.get("captured_at",""))
+    by_key={}
+    for point in observations: by_key.setdefault(point["key"],[]).append(point)
+    for key,points in by_key.items():
+        if len(points)>1500:
+            keep={id(p) for p in points[-1500:]}
+            observations=[p for p in observations if p.get("key")!=key or id(p) in keep]
+    path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"version":1,"retention_days":365,"observations":observations},ensure_ascii=False,indent=2),encoding="utf-8")
+    tmp.replace(path)
+    return by_key
+
+def attach_history(rows, history):
+    for row in rows:
+        symbol=str(row.get("symbol") or "").strip().upper()
+        identity=symbol or ("NAME:"+company_key(row.get("company_name")))
+        points=(history or {}).get(identity,[])
+        row["gmp_history"]=[{"as_of":p.get("as_of"),"captured_at":p.get("captured_at"),
+            "gmp":p.get("gmp"),"gmp_pct":p.get("gmp_pct"),"source":p.get("source")} for p in points[-180:]]
+    return rows
+
+def fetch_yahoo_listing_open(symbol, listing):
+    """Fallback to the exact listing-day daily opening print on Yahoo Finance."""
+    if not symbol or not listing or listing>TODAY: return None
+    start=int(datetime.combine(listing,datetime.min.time(),tzinfo=timezone.utc).timestamp())
+    end=start+3*86400
+    for suffix in (".NS",".BO"):
+        try:
+            ticker=str(symbol).strip().upper()+suffix
+            response=requests.get("https://query1.finance.yahoo.com/v8/finance/chart/"+ticker,
+                params={"period1":start,"period2":end,"interval":"1d"},
+                headers={"User-Agent":UA,"Accept":"application/json"},timeout=15)
+            response.raise_for_status()
+            result=((response.json().get("chart") or {}).get("result") or [None])[0]
+            if not isinstance(result,dict): continue
+            quote=(((result.get("indicators") or {}).get("quote") or [{}])[0])
+            for stamp,opening in zip(result.get("timestamp") or [],quote.get("open") or []):
+                if datetime.fromtimestamp(stamp,ZoneInfo("Asia/Kolkata")).date()==listing:
+                    value=number(opening)
+                    if value is not None: return round(value,2)
+        except Exception as exc:
+            print(f"Yahoo listing-price fallback skipped for {symbol}{suffix}: {type(exc).__name__}: {str(exc)[:140]}",file=sys.stderr)
+    return None
+
 def fetch_gmp(s):
     """Fetch the latest unofficial GMP snapshots from EJI; missing rows stay null."""
     api_key = os.environ.get("EJI_API_KEY", "").strip()
@@ -341,15 +458,23 @@ def fetch_gmp_for_open(s, rows):
 def attach_gmp(rows, gmp_by_symbol):
     matched = 0
     for row in rows:
-        item = gmp_by_symbol.get(str(row.get("symbol") or "").strip().upper())
-        if not item:
-            name_key = company_key(row.get("company_name"))
-            item = gmp_by_symbol.get("NAME:" + name_key) if name_key else None
+        name_key=company_key(row.get("company_name"))
+        candidates=[gmp_by_symbol.get(str(row.get("symbol") or "").strip().upper()),
+            gmp_by_symbol.get("NAME:"+name_key) if name_key else None]
+        candidates=[x for x in candidates if isinstance(x,dict)]
+        item=max(candidates,key=lambda x:parse_gmp_timestamp(x.get("as_of")) or datetime.min.replace(tzinfo=timezone.utc)) if candidates else None
         row["gmp"] = item.get("gmp") if item else None
-        row["gmp_pct"] = item.get("gmp_pct") if item else None
-        row["gmp_implied_price"] = item.get("implied_price") if item else None
+        issue_price=number(row.get("price_high") or row.get("issue_price"))
+        derived_pct=round(row["gmp"]/issue_price*100,2) if row["gmp"] is not None and issue_price and issue_price>0 else None
+        derived_implied=round(issue_price+row["gmp"],2) if row["gmp"] is not None and issue_price else None
+        row["gmp_pct"] = item.get("gmp_pct") if item and item.get("gmp_pct") is not None else derived_pct
+        row["gmp_implied_price"] = item.get("implied_price") if item and item.get("implied_price") is not None else derived_implied
         row["gmp_as_of"] = item.get("as_of") if item else None
         row["gmp_source"] = item.get("source") if item else None
+        row["gmp_source_url"] = item.get("source_url") if item else None
+        freshness,age=gmp_freshness(item.get("as_of")) if item else ("unavailable",None)
+        row["gmp_freshness"] = freshness
+        row["gmp_age_hours"] = age
         if item and item.get("gmp") is not None:
             matched += 1
     return matched
@@ -443,9 +568,12 @@ def normalise_closed(s,past):
         segment="SME" if str(row.get("securityType","")).upper()=="SME" else "Mainboard"
         low,high=parse_band(row.get("priceRange") or row.get("issuePrice"));issue=number(row.get("issuePrice"))
         if issue is None: issue=high
-        listing_price=fetch_listing_open(s,sym,listing,"SM" if segment=="SME" else "EQ") if listing else None
+        listing_price=fetch_listing_open(s,sym,listing,"SM" if segment=="SME" else "EQ") if listing and listing<=TODAY else None
         listing_price_source="NSE bhavcopy" if listing_price is not None else None
-        if listing_price is None and listing:
+        if listing_price is None and listing and listing<=TODAY:
+            listing_price=fetch_yahoo_listing_open(sym,listing)
+            if listing_price is not None: listing_price_source="Yahoo Finance historical daily open"
+        if listing_price is None and listing and listing<=TODAY:
             listing_price=fetch_eji_listing_open(sym,listing)
             if listing_price is not None: listing_price_source="EJI API (NSE listing performance)"
         gain,gain_pct=listing_gain(issue,listing_price)
@@ -456,6 +584,68 @@ def normalise_closed(s,past):
           "listing_price":listing_price,"listing_price_basis":listing_price_source,
           "listing_gain":gain,"listing_gain_pct":gain_pct,"source_url":BASE+"/market-data/all-upcoming-issues-ipo"})
     return sorted(result,key=lambda x:x["end_date"],reverse=True)
+
+
+def record_listing_history(rows, path=LISTING_HISTORY_OUT):
+    """Keep a durable archive of verified listing-day opening prices."""
+    try: saved=json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    except (OSError,ValueError): saved={}
+    records=saved.get("listings",[]) if isinstance(saved,dict) else []
+    if not isinstance(records,list): records=[]
+    index={(str(x.get("symbol") or "").upper(),x.get("listing_date")):i
+        for i,x in enumerate(records) if isinstance(x,dict)}
+    for row in rows:
+        if row.get("listing_price") is None or not row.get("listing_date"): continue
+        key=(str(row.get("symbol") or "").upper(),row.get("listing_date"))
+        record={k:row.get(k) for k in ("company_name","symbol","segment","exchange","issue_price",
+            "listing_date","listing_price","listing_price_basis","listing_gain","listing_gain_pct")}
+        if key in index: records[index[key]]=record
+        else: index[key]=len(records);records.append(record)
+    records.sort(key=lambda x:x.get("listing_date") or "")
+    cutoff=(TODAY-timedelta(days=5*365)).isoformat()
+    records=[x for x in records if x.get("listing_date") and x["listing_date"]>=cutoff]
+    path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"version":1,"retention_years":5,"listings":records},ensure_ascii=False,indent=2),encoding="utf-8")
+    tmp.replace(path)
+    return records
+
+def calculate_gmp_accuracy(listings, observations):
+    """Compare the last timestamped pre-listing GMP with actual listing-day opening gain."""
+    samples=[]
+    for listing in listings:
+        if listing.get("listing_price") is None or listing.get("listing_gain") is None: continue
+        symbol=str(listing.get("symbol") or "").strip().upper()
+        if not symbol: continue
+        listing_day=parse_date(listing.get("listing_date"))
+        if not listing_day: continue
+        cutoff=datetime.combine(listing_day,datetime.min.time(),tzinfo=ZoneInfo("Asia/Kolkata")).astimezone(timezone.utc)
+        candidates=[]
+        for point in observations:
+            if str(point.get("symbol") or "").strip().upper()!=symbol or point.get("gmp") is None: continue
+            stamp=parse_gmp_timestamp(point.get("as_of") or point.get("captured_at"))
+            if stamp and stamp<cutoff: candidates.append((stamp,point))
+        if not candidates: continue
+        _,point=max(candidates,key=lambda x:x[0])
+        predicted=float(point["gmp"]);actual=float(listing["listing_gain"])
+        direction=(predicted>0 and actual>0) or (predicted<0 and actual<0) or (predicted==0 and actual==0)
+        samples.append({"symbol":symbol,"segment":listing.get("segment"),
+            "gmp":round(predicted,2),"actual_listing_gain":round(actual,2),
+            "absolute_error":round(abs(predicted-actual),2),"direction_correct":direction})
+    if not samples:
+        return {"sample_size":0,"directional_accuracy_pct":None,
+            "avg_absolute_error_per_share":None,"by_segment":{}}
+    by_segment={}
+    for segment in ("Mainboard","SME"):
+        group=[x for x in samples if x.get("segment")==segment]
+        if group:
+            by_segment[segment]={"sample_size":len(group),
+                "directional_accuracy_pct":round(sum(x["direction_correct"] for x in group)/len(group)*100,2),
+                "avg_absolute_error_per_share":round(sum(x["absolute_error"] for x in group)/len(group),2)}
+    return {"sample_size":len(samples),
+        "directional_accuracy_pct":round(sum(x["direction_correct"] for x in samples)/len(samples)*100,2),
+        "avg_absolute_error_per_share":round(sum(x["absolute_error"] for x in samples)/len(samples),2),
+        "by_segment":by_segment,"method":"Latest timestamped GMP strictly before listing date vs actual listing-day opening premium."}
 
 def main():
     s=make_session();errors=[];results={}
@@ -483,26 +673,55 @@ def main():
     if not any(results.values()) and not bse_issues: raise RuntimeError("All NSE and BSE IPO endpoints failed; preserving last good data file")
     open_rows=normalise_open(s,results["current"],results["upcoming"],bse_issues,results["invits"],results["reits"])
     closed_rows=normalise_closed(s,results["past"])
-    gmp_status="unavailable"
+    gmp_status="unavailable";gmp_by_symbol={};exact_gmp={}
     try:
-        gmp_by_symbol=fetch_gmp(s)
-        # Prefer exact symbol + issue-date lookups; the bulk feed often has
-        # symbol=null for SME IPOs and names do not always match NSE labels.
+        eji_feed=fetch_gmp(s)
         exact_gmp=fetch_gmp_for_open(s,open_rows)
-        gmp_by_symbol.update(exact_gmp)
-        matched_open=attach_gmp(open_rows,gmp_by_symbol)
-        attach_gmp(closed_rows,gmp_by_symbol)
-        print(f"Open IPO GMP matched: {matched_open}/{len(open_rows)} (exact symbol lookups: {len(exact_gmp)}).")
-        gmp_status=f"Loaded {len(gmp_by_symbol)} latest GMP records from EJI; matched {matched_open}/{len(open_rows)} open IPOs; figures are unofficial."
+        eji_feed.update(exact_gmp)
+        gmp_by_symbol=merge_gmp_feeds(gmp_by_symbol,eji_feed)
+        print(f"EJI GMP feed loaded {len(eji_feed)} keyed records.")
     except Exception as exc:
-        attach_gmp(open_rows,{})
-        attach_gmp(closed_rows,{})
-        errors.append(f"EJI GMP: {type(exc).__name__}: {str(exc)[:250]}")
-        gmp_status="GMP feed unavailable; no values are shown rather than carrying stale figures."
-        print(errors[-1],file=sys.stderr)
-    payload={"generated_at_utc":datetime.now(timezone.utc).isoformat(),"as_of_date":TODAY.isoformat(),"source":"NSE and BSE public issue endpoints + EJI API GMP (unofficial)",
+        message=f"EJI GMP: {type(exc).__name__}: {str(exc)[:220]}"
+        errors.append(message);print(message,file=sys.stderr)
+    try:
+        ipoguru_feed=fetch_ipoguru_gmp()
+        gmp_by_symbol=merge_gmp_feeds(gmp_by_symbol,ipoguru_feed)
+        if ipoguru_feed: print(f"IPO Guru GMP feed loaded {len(ipoguru_feed)} issues.")
+    except Exception as exc:
+        message=f"IPO Guru GMP: {type(exc).__name__}: {str(exc)[:220]}"
+        errors.append(message);print(message,file=sys.stderr)
+    matched_open=attach_gmp(open_rows,gmp_by_symbol)
+    attach_gmp(closed_rows,gmp_by_symbol)
+    print(f"Open IPO GMP matched: {matched_open}/{len(open_rows)} (EJI exact symbol lookups: {len(exact_gmp)}).")
+    fresh_count=sum(1 for x in open_rows if x.get("gmp") is not None and x.get("gmp_freshness")=="fresh")
+    delayed_count=sum(1 for x in open_rows if x.get("gmp") is not None and x.get("gmp_freshness")=="delayed")
+    stale_count=sum(1 for x in open_rows if x.get("gmp") is not None and x.get("gmp_freshness")=="stale")
+    if gmp_by_symbol:
+        gmp_status=f"Matched {matched_open}/{len(open_rows)} open issues; {fresh_count} fresh, {delayed_count} delayed, {stale_count} stale. EJI and optional IPO Guru feeds; unofficial."
+    else:
+        gmp_status="No GMP provider returned usable data; values are left unavailable."
+    history_by_key=record_gmp_history(open_rows+closed_rows)
+    attach_history(open_rows,history_by_key);attach_history(closed_rows,history_by_key)
+    listing_archive=record_listing_history(closed_rows)
+    all_gmp_observations=[point for points in history_by_key.values() for point in points]
+    gmp_accuracy=calculate_gmp_accuracy(listing_archive,all_gmp_observations)
+    payload={"generated_at_utc":datetime.now(timezone.utc).isoformat(),"as_of_date":TODAY.isoformat(),
+      "source":"NSE/BSE public issue endpoints; EJI and optional IPO Guru GMP feeds (unofficial)",
       "open":open_rows,"closed":closed_rows,
-      "source_errors":errors,"notes":{"closed_visibility_days":30,"listing_gain_basis":"NSE listing-day opening price less issue price; upper price band is used if final issue price is not published.","gmp":gmp_status,"gmp_warning":"GMP is unofficial, off-exchange and may be wrong, late or missing. Source: investorgain.com via EJI API.","open_statuses":"Open issues are accepting bids; Pre-Apply issues are upcoming and not yet accepting bids.","exchange_coverage":"NSE and BSE Mainboard/SME issues, plus NSE InvIT/REIT category feeds."}}
+      "gmp_accuracy":gmp_accuracy,
+      "gmp_summary":{"matched":sum(1 for x in open_rows if x.get("gmp") is not None),
+        "fresh":sum(1 for x in open_rows if x.get("gmp_freshness")=="fresh"),
+        "delayed":sum(1 for x in open_rows if x.get("gmp_freshness")=="delayed"),
+        "stale":sum(1 for x in open_rows if x.get("gmp_freshness")=="stale"),
+        "missing":sum(1 for x in open_rows if x.get("gmp") is None)},
+      "source_errors":errors,"notes":{"closed_visibility_days":30,
+        "listing_gain_basis":"Listing-day opening price less issue price; upper price band is used if final issue price is not published.",
+        "gmp":gmp_status,
+        "gmp_warning":"GMP is unofficial, off-exchange, unverified and may be wrong, late or missing. Always inspect the source timestamp.",
+        "gmp_history":"Timestamped observations retained for 365 days; duplicate source timestamps are deduplicated.",
+        "gmp_sources":"EJI (InvestorGain-derived) and optional IPO Guru API. IPO Guru attribution is required when its API is enabled.",
+        "open_statuses":"Open issues are accepting bids; Pre-Apply issues are upcoming and not yet accepting bids.",
+        "exchange_coverage":"NSE and BSE Mainboard/SME issues, plus NSE InvIT/REIT category feeds."}}
     OUT.parent.mkdir(parents=True,exist_ok=True);tmp=OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding="utf-8");tmp.replace(OUT)
     print(f"Wrote {OUT}: open={len(payload['open'])}, closed={len(payload['closed'])}, errors={len(errors)}")

@@ -1,7 +1,7 @@
 import unittest
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from unittest.mock import patch
-from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_eji_listing_open, normalise_bse_row, classify_issue, normalise_open
+from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_eji_listing_open, normalise_bse_row, classify_issue, normalise_open, parse_gmp_timestamp, gmp_freshness, fetch_ipoguru_gmp, merge_gmp_feeds, record_gmp_history, attach_history, fetch_yahoo_listing_open, record_listing_history, calculate_gmp_accuracy
 
 class IPOIngestTests(unittest.TestCase):
     def test_nse_dates(self):
@@ -140,5 +140,97 @@ class IPOIngestTests(unittest.TestCase):
         self.assertEqual(listing_gain(100,125),(25,25.0))
         self.assertEqual(listing_gain(100,90),(-10,-10.0))
         self.assertEqual(listing_gain(None,90),(None,None))
+
+
+    def test_gmp_freshness_uses_source_timestamp(self):
+        now=datetime(2026,12,20,12,0,tzinfo=timezone.utc)
+        self.assertEqual(gmp_freshness("2026-12-20T10:00:00+00:00",now)[0],"fresh")
+        self.assertEqual(gmp_freshness("2026-12-19T18:00:00+00:00",now)[0],"delayed")
+        self.assertEqual(gmp_freshness("2026-12-18T10:00:00+00:00",now)[0],"stale")
+        self.assertEqual(gmp_freshness(None,now)[0],"unknown")
+
+    def test_ipoguru_bulk_feed_normalisation(self):
+        class FakeResponse:
+            def raise_for_status(self): return None
+            def json(self):
+                return {"success":True,"data":[{"name":"Example IPO Limited",
+                    "web_url":"https://www.ipoguru.in/ipo/example",
+                    "gmp":{"price":"12.5","percentage":"5.0","estimated_listing_price":262.5,
+                           "updated_at":"2026-12-20T10:00:00Z"}}]}
+        with patch.dict("os.environ",{"IPOGURU_API_KEY":"test-key"}):
+            with patch("ipo.ingest.requests.get",return_value=FakeResponse()) as get:
+                result=fetch_ipoguru_gmp()
+        self.assertEqual(result["NAME:EXAMPLEIPO"]["gmp"],12.5)
+        self.assertEqual(result["NAME:EXAMPLEIPO"]["source"],"IPO Guru")
+        self.assertIn("X-API-KEY",get.call_args.kwargs["headers"])
+        self.assertNotIn("params",get.call_args.kwargs)
+
+    def test_newest_timestamped_gmp_feed_wins(self):
+        old={"gmp":10,"as_of":"2026-12-19T10:00:00Z","source":"EJI"}
+        new={"gmp":12,"as_of":"2026-12-20T10:00:00Z","source":"IPO Guru"}
+        self.assertEqual(merge_gmp_feeds({"NAME:ABC":old},{"NAME:ABC":new})["NAME:ABC"]["gmp"],12)
+
+    def test_history_deduplicates_source_timestamp(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        now=datetime(2026,12,20,12,0,tzinfo=timezone.utc)
+        rows=[{"symbol":"ABC","company_name":"ABC Limited","segment":"Mainboard","gmp":10,
+            "gmp_pct":5,"gmp_as_of":"2026-12-20T10:00:00Z","gmp_source":"EJI"}]
+        with TemporaryDirectory() as d:
+            path=Path(d)/"history.json"
+            record_gmp_history(rows,path,now)
+            saved=record_gmp_history(rows,path,now+timedelta(minutes=30))
+            self.assertEqual(len(saved["ABC"]),1)
+            attach_history(rows,saved)
+            self.assertEqual(rows[0]["gmp_history"][0]["gmp"],10)
+
+    def test_yahoo_listing_open_exact_date(self):
+        class FakeResponse:
+            def raise_for_status(self): return None
+            def json(self):
+                stamp=int(datetime(2026,12,18,tzinfo=timezone.utc).timestamp())
+                return {"chart":{"result":[{"timestamp":[stamp],
+                    "indicators":{"quote":[{"open":[125.5]}]}}]}}
+        with patch("ipo.ingest.requests.get",return_value=FakeResponse()):
+            self.assertEqual(fetch_yahoo_listing_open("ABC",date(2026,12,18)),125.5)
+
+
+    def test_gmp_accuracy_uses_only_pre_listing_quote(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        rows=[{"company_name":"Example Limited","symbol":"ABC","segment":"Mainboard",
+            "issue_price":100,"listing_date":"2026-12-18","listing_price":120,
+            "listing_price_basis":"NSE bhavcopy","listing_gain":20,"listing_gain_pct":20}]
+        observations=[
+            {"symbol":"ABC","as_of":"2026-12-17T10:00:00+05:30","gmp":12},
+            {"symbol":"ABC","as_of":"2026-12-18T10:00:00+05:30","gmp":40}
+        ]
+        with TemporaryDirectory() as d:
+            archive=record_listing_history(rows,Path(d)/"listing-history.json")
+            summary=calculate_gmp_accuracy(archive,observations)
+        self.assertEqual(summary["sample_size"],1)
+        self.assertEqual(summary["directional_accuracy_pct"],100.0)
+        self.assertEqual(summary["avg_absolute_error_per_share"],8.0)
+
+    def test_listing_history_archive_updates_existing_listing(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as d:
+            path=Path(d)/"listing-history.json"
+            row={"symbol":"ABC","listing_date":"2026-12-18","listing_price":120,
+                 "listing_gain":20,"listing_gain_pct":20}
+            first=record_listing_history([row],path)
+            row["listing_price"]=121
+            second=record_listing_history([row],path)
+        self.assertEqual(len(second),1)
+        self.assertEqual(second[0]["listing_price"],121)
+
+
+    def test_attach_gmp_derives_missing_percentage_and_implied_price(self):
+        rows=[{"symbol":"ABC","company_name":"ABC Limited","price_high":200}]
+        attach_gmp(rows,{"ABC":{"gmp":10,"gmp_pct":None,"implied_price":None,
+            "as_of":"2026-12-20T10:00:00Z","source":"EJI"}})
+        self.assertEqual(rows[0]["gmp_pct"],5.0)
+        self.assertEqual(rows[0]["gmp_implied_price"],210.0)
 
 if __name__=="__main__": unittest.main()
