@@ -2,7 +2,7 @@
 import re
 from collections import defaultdict
 
-SCHEMA_VERSION = "1.7"
+SCHEMA_VERSION = "1.8"
 
 # metric: (statement, section, display label, value kind)
 METRICS = {
