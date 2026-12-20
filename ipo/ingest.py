@@ -33,7 +33,7 @@ def parse_band(value):
 
 def retention_ok(end_date,today=None):
     today=today or TODAY
-    return end_date is not None and timedelta(0)<=today-end_date<=timedelta(days=30)
+    return end_date is not None and timedelta(0)<=today-end_date<timedelta(days=30)
 
 def listing_gain(issue_price,listing_price):
     if issue_price is None or listing_price is None or issue_price<=0: return None,None
