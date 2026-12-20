@@ -163,6 +163,7 @@ class IPOIngestTests(unittest.TestCase):
         self.assertEqual(result["NAME:EXAMPLEIPO"]["gmp"],12.5)
         self.assertEqual(result["NAME:EXAMPLEIPO"]["source"],"IPO Guru")
         self.assertIn("X-API-KEY",get.call_args.kwargs["headers"])
+        self.assertNotIn("params",get.call_args.kwargs)
 
     def test_newest_timestamped_gmp_feed_wins(self):
         old={"gmp":10,"as_of":"2026-12-19T10:00:00Z","source":"EJI"}
