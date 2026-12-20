@@ -855,7 +855,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 .dash-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:11px}
 .dash-section-head h2{font-size:16px;margin:0}
 .dash-link{border:0;background:none;color:#79b5ff;font:600 11px var(--b);padding:5px 0;cursor:pointer}
-.dash-index-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.dash-index-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .dash-index{min-width:0;padding:14px;background:#101b2b;border:1px solid var(--line);border-radius:11px}
 .dash-index small{display:block;color:var(--mut);font-size:10px;font-weight:650;letter-spacing:.06em}
 .dash-index strong{display:block;font:700 clamp(17px,1.8vw,23px) var(--m);margin:10px 0 4px;white-space:nowrap}
@@ -1695,6 +1695,8 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
       <div class="ipo-kpi"><small>Average listing gain</small><b id="ipoAvgGain">—</b></div>
       <div class="ipo-kpi"><small>Open IPOs with GMP</small><b id="ipoGmpCoverage">—</b></div>
       <div class="ipo-kpi"><small>Fresh GMP readings</small><b id="ipoGmpFresh">—</b></div>
+      <div class="ipo-kpi"><small>GMP direction accuracy</small><b id="ipoGmpAccuracy">—</b><small id="ipoGmpAccuracyMeta">Building historical sample</small></div>
+      <div class="ipo-kpi"><small>Average GMP error / share</small><b id="ipoGmpError">—</b></div>
     </div>
     <div class="ipo-toolbar">
       <div class="ipo-tabs" role="tablist" aria-label="IPO status">
