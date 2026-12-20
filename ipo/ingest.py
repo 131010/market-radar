@@ -412,8 +412,8 @@ def fetch_yahoo_listing_open(symbol, listing):
             print(f"Yahoo listing-price fallback skipped for {symbol}{suffix}: {type(exc).__name__}: {str(exc)[:140]}",file=sys.stderr)
     return None
 
-def fetch_gmp(s):
-    """Fetch the latest unofficial GMP snapshots from EJI; missing rows stay null."""
+def fetch_gmp(s, open_rows=None):
+    """Fetch latest EJI GMP and emit safe, issuer-level diagnostics for open IPOs."""
     api_key = os.environ.get("EJI_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("EJI_API_KEY secret is not configured")
@@ -427,6 +427,24 @@ def fetch_gmp(s):
     rows = body.get("data")
     if not isinstance(rows, list):
         raise RuntimeError("EJI GMP API response did not contain a data list")
+    print(f"EJI bulk response: rows={len(rows)}, top_level_keys={sorted(str(k) for k in body.keys())}.")
+    open_symbols = {str(x.get("symbol") or "").strip().upper() for x in (open_rows or [])}
+    open_names = {company_key(x.get("company_name")) for x in (open_rows or [])}
+    for raw in rows:
+        if not isinstance(raw, dict):
+            continue
+        raw_symbol = str(raw.get("symbol") or "").strip().upper()
+        raw_name = company_key(raw.get("name") or raw.get("company"))
+        if raw_symbol in open_symbols or (raw_name and raw_name in open_names):
+            latest_raw = raw.get("latest") if isinstance(raw.get("latest"), dict) else raw
+            print("EJI_BULK_CANDIDATE " + json.dumps({
+                "symbol": raw.get("symbol"), "name": raw.get("name") or raw.get("company"),
+                "row_keys": sorted(str(k) for k in raw.keys()),
+                "latest_keys": sorted(str(k) for k in latest_raw.keys()) if isinstance(latest_raw, dict) else [],
+                "gmp": latest_raw.get("gmp") if isinstance(latest_raw, dict) else None,
+                "as_of": latest_raw.get("asOf") if isinstance(latest_raw, dict) else None,
+                "source": latest_raw.get("source") if isinstance(latest_raw, dict) else None
+            }, ensure_ascii=False, default=str))
     result = {}
     for row in rows:
         if not isinstance(row, dict):
@@ -484,10 +502,22 @@ def fetch_gmp_for_open(s, rows):
                 timeout=20,
             )
             if response.status_code == 404:
-                print(f"EJI GMP not found for {symbol}; checking bulk feed.")
+                print(f"EJI_EXACT symbol={symbol} status=404 open_date={params.get('openDate')}")
                 continue
             response.raise_for_status()
             body = response.json()
+            data_preview = body.get("data") if isinstance(body, dict) else None
+            latest_preview = data_preview.get("latest") if isinstance(data_preview, dict) and isinstance(data_preview.get("latest"), dict) else data_preview
+            print("EJI_EXACT " + json.dumps({
+                "symbol": symbol, "status": response.status_code,
+                "body_keys": sorted(str(k) for k in body.keys()) if isinstance(body, dict) else [],
+                "data_keys": sorted(str(k) for k in data_preview.keys()) if isinstance(data_preview, dict) else [],
+                "latest_keys": sorted(str(k) for k in latest_preview.keys()) if isinstance(latest_preview, dict) else [],
+                "gmp": latest_preview.get("gmp") if isinstance(latest_preview, dict) else None,
+                "as_of": latest_preview.get("asOf") if isinstance(latest_preview, dict) else None,
+                "source": latest_preview.get("source") if isinstance(latest_preview, dict) else None,
+                "open_date": params.get("openDate")
+            }, ensure_ascii=False, default=str))
             if not isinstance(body, dict) or body.get("status") != "success":
                 continue
             data = body.get("data")
@@ -735,7 +765,8 @@ def main():
     closed_rows=normalise_closed(s,results["past"])
     gmp_status="unavailable";gmp_by_symbol={};exact_gmp={}
     try:
-        eji_feed=fetch_gmp(s)
+        print('OPEN_IPO_ISSUERS ' + json.dumps([{'name': x.get('company_name'), 'symbol': x.get('symbol'), 'start_date': x.get('start_date')} for x in open_rows], ensure_ascii=False, default=str))
+        eji_feed=fetch_gmp(s, open_rows)
         exact_gmp=fetch_gmp_for_open(s,open_rows)
         # Never let an older per-IPO response overwrite a newer bulk snapshot.
         # Both feeds are reconciled by the provider's source timestamp.
