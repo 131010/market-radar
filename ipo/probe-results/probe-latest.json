@@ -1,9 +1,9 @@
 {
- "started_at_utc": "2026-12-20T15:40:08.461231Z",
+ "started_at_utc": "2026-12-20T15:45:12.604103Z",
  "runner": {
   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
-  "github_run_id": "50645102362",
-  "github_sha": "b1bca0a3ecec78e02103833658c6a75bfaf2081b"
+  "github_run_id": "50645713503",
+  "github_sha": "25271a5a093c13ab47097ee4b355da04b6fdf2fc"
  },
  "note": "Read-only GET probe. No database access. No secrets used.",
  "sections": {
@@ -14,7 +14,7 @@
     "final_url": "https://www.investorgain.com/robots.txt",
     "content_type": "text/plain; charset=UTF-8",
     "bytes": 250,
-    "secs": 0.1,
+    "secs": 0.28,
     "server": "cloudflare",
     "blocked_marker": false,
     "text": "# Content Signals\nUser-agent: *\nContent-Signal: search=yes,ai-input=yes,ai-train=no\nAllow: /\n\n# Block training-focused crawlers only\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: Bytespider\nDisallow: /\n\nSitemap: https://www.investorgain.com/sitemap.xml\n",
@@ -284,9 +284,9 @@
     }
    ],
    "name_cell_html_samples": [
-    "<td class=\"bg-2-\" data-label=\"Name\" style=\"text-align:left\"><div class=\"report-td\"><div class=\"mono-num\"><a href=\"/gmp/govindah-nutrition-ipo/2002/\" target=\"_parent\" title=\"Govindah Nutrition\">Govindah Nutrition</a> <span class=\"badge rounded-pill bg-secondary d-inline ms-2\">BSE SME</span><span class=\"text-danger d-inline ms-2\"><small style=\"font-size: 12px;\"><b><a class=\"__cf_email__\" data-cfemail=\"82cec2b3b6b0acb6b2\" href=\"/cdn-cgi/l/email-protection\">[email protected]</a> (-20%)</b></small></span></div></div></td>",
-    "<td class=\"bg-2-\" data-label=\"Name\" style=\"text-align:left\"><div class=\"report-td\"><div class=\"mono-num\"><a href=\"/gmp/atomberg-technologies-ipo/2381/\" target=\"_parent\" title=\"Atomberg Technologies\">Atomberg Technologies</a> <span class=\"badge rounded-pill bg-secondary d-inline ms-2\">IPO</span><span class=\"text-success d-inline ms-2\"><small style=\"font-size: 12px;\"><b><a class=\"__cf_email__\" data-cfemail=\"612d215057574f5151\" href=\"/cdn-cgi/l/email-protection\">[email protected]</a> (30.71%)</b></small></span></div></div></td>",
-    "<td class=\"bg-2-\" data-label=\"Name\" style=\"text-align:left\"><div class=\"report-td\"><div class=\"mono-num\"><a href=\"/gmp/oyo-ipo/2095/\" target=\"_parent\" title=\"OYO\">OYO</a> <span class=\"badge rounded-pill bg-secondary d-inline ms-2\">IPO</span><span class=\"text-success d-inline ms-2\"><small style=\"font-size: 12px;\"><b><a class=\"__cf_email__\" data-cfemail=\"307c7001031e0500\" href=\"/cdn-cgi/l/email-protection\">[email protected]</a> (3.85%)</b></small></span></div></div></td>"
+    "<td class=\"bg-2-\" data-label=\"Name\" style=\"text-align:left\"><div class=\"report-td\"><div class=\"mono-num\"><a href=\"/gmp/govindah-nutrition-ipo/2002/\" target=\"_parent\" title=\"Govindah Nutrition\">Govindah Nutrition</a> <span class=\"badge rounded-pill bg-secondary d-inline ms-2\">BSE SME</span><span class=\"text-danger d-inline ms-2\"><small style=\"font-size: 12px;\"><b><a class=\"__cf_email__\" data-cfemail=\"a5e9e59491978b9195\" href=\"/cdn-cgi/l/email-protection\">[email protected]</a> (-20%)</b></small></span></div></div></td>",
+    "<td class=\"bg-2-\" data-label=\"Name\" style=\"text-align:left\"><div class=\"report-td\"><div class=\"mono-num\"><a href=\"/gmp/atomberg-technologies-ipo/2381/\" target=\"_parent\" title=\"Atomberg Technologies\">Atomberg Technologies</a> <span class=\"badge rounded-pill bg-secondary d-inline ms-2\">IPO</span><span class=\"text-success d-inline ms-2\"><small style=\"font-size: 12px;\"><b><a class=\"__cf_email__\" data-cfemail=\"4e020e7f7878607e7e\" href=\"/cdn-cgi/l/email-protection\">[email protected]</a> (30.71%)</b></small></span></div></div></td>",
+    "<td class=\"bg-2-\" data-label=\"Name\" style=\"text-align:left\"><div class=\"report-td\"><div class=\"mono-num\"><a href=\"/gmp/oyo-ipo/2095/\" target=\"_parent\" title=\"OYO\">OYO</a> <span class=\"badge rounded-pill bg-secondary d-inline ms-2\">IPO</span><span class=\"text-success d-inline ms-2\"><small style=\"font-size: 12px;\"><b><a class=\"__cf_email__\" data-cfemail=\"91ddd1a0a2bfa4a1\" href=\"/cdn-cgi/l/email-protection\">[email protected]</a> (3.85%)</b></small></span></div></div></td>"
    ],
    "xhr_candidates_in_source": [],
    "xhr_tests": [],
@@ -296,7 +296,7 @@
     "final_url": "https://www.investorgain.com/gmp/transline-technologies-ipo/1863/",
     "content_type": "text/html; charset=utf-8",
     "bytes": 62028,
-    "secs": 0.05,
+    "secs": 0.04,
     "server": "cloudflare",
     "blocked_marker": false,
     "tables": []
@@ -307,7 +307,7 @@
      "final_url": "https://www.investorgain.com/",
      "content_type": "text/html; charset=utf-8",
      "bytes": 168008,
-     "secs": 0.06,
+     "secs": 0.04,
      "server": "cloudflare",
      "blocked_marker": false
     },
@@ -323,7 +323,7 @@
       "final_url": "https://www.investorgain.com/article/disclaimer-and-privacy-statement/250/",
       "content_type": "text/html; charset=utf-8",
       "bytes": 102020,
-      "secs": 0.04,
+      "secs": 0.23,
       "server": "cloudflare",
       "blocked_marker": false,
       "text_chars": 8941,
@@ -340,7 +340,7 @@
       "final_url": "https://www.investorgain.com/article/about-investorgaincom/1/",
       "content_type": "text/html; charset=utf-8",
       "bytes": 89875,
-      "secs": 0.05,
+      "secs": 0.27,
       "server": "cloudflare",
       "blocked_marker": false,
       "text_chars": 6068,
@@ -352,7 +352,7 @@
       "final_url": "https://www.investorgain.com/article/disclaimer/4/",
       "content_type": "text/html; charset=utf-8",
       "bytes": 124009,
-      "secs": 0.05,
+      "secs": 0.22,
       "server": "cloudflare",
       "blocked_marker": false,
       "text_chars": 8182,
@@ -360,7 +360,7 @@
      }
     ]
    },
-   "_secs": 0.5
+   "_secs": 1.3
   },
   "nse": {
    "robots": {
@@ -369,7 +369,7 @@
     "final_url": "https://www.nseindia.in/robots.txt",
     "content_type": "text/plain; charset=utf-8",
     "bytes": 96,
-    "secs": 0.11,
+    "secs": 0.17,
     "server": "Apache",
     "blocked_marker": false,
     "text": "User-agent: *\nAllow: /\nDisallow: /market-data-test\nSitemap: https://www.nseindia.com/sitemap.xml",
@@ -385,7 +385,7 @@
     "final_url": "https://www.nseindia.com/",
     "content_type": "text/html",
     "bytes": 370,
-    "secs": 0.06,
+    "secs": 0.04,
     "server": "AkamaiGHost",
     "blocked_marker": true,
     "cookies_set": []
@@ -395,7 +395,7 @@
     "final_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
     "content_type": "text/html; charset=utf-8",
     "bytes": 318122,
-    "secs": 0.47,
+    "secs": 0.4,
     "server": "Apache",
     "blocked_marker": false
    },
@@ -405,7 +405,7 @@
      "final_url": "https://www.nseindia.in/api/ipo-current-issue",
      "content_type": "application/json; charset=utf-8",
      "bytes": 4123,
-     "secs": 0.4,
+     "secs": 0.06,
      "server": "Apache",
      "blocked_marker": false,
      "head": "[{\"companyName\":\"APPL Containers Limited\",\"issueEndDate\":\"21-Dec-2026\",\"issuePrice\":\"Rs.774 to Rs.819\",\"issueSize\":\"2621500\",\"issueStartDate\":\"17-Dec-2026\",\"iss",
@@ -448,7 +448,7 @@
      "final_url": "https://www.nseindia.in/api/all-upcoming-issues?category=ipo",
      "content_type": "application/json; charset=utf-8",
      "bytes": 1452,
-     "secs": 0.33,
+     "secs": 0.07,
      "server": "Apache",
      "blocked_marker": false,
      "head": "[{\"companyName\":\"Eco Fuel Systems (India) Limited\",\"issueEndDate\":\"23-Dec-2026\",\"issuePrice\":\"Rs.102 to Rs.108\",\"issueSize\":\"6002400\",\"issueStartDate\":\"21-Dec-2",
@@ -482,7 +482,7 @@
      "final_url": "https://www.nseindia.in/api/public-past-issues?from_date=01-01-2026&to_date=20-12-2026&security_type=all",
      "content_type": "application/json; charset=utf-8",
      "bytes": 72912,
-     "secs": 0.47,
+     "secs": 0.38,
      "server": "Apache",
      "blocked_marker": false,
      "head": "[{\"companyName\":\"Alps Digital Devices Limited\",\"ipoEndDate\":\"17-DEC-2026\",\"ipoStartDate\":\"15-DEC-2026\",\"issuePrice\":\"-\",\"issueType\":\"Fresh Issue\",\"listingDate\":",
@@ -513,8 +513,8 @@
      "status": 404,
      "final_url": "https://www.nseindia.in/not-found",
      "content_type": "text/html; charset=utf-8",
-     "bytes": 302631,
-     "secs": 0.63,
+     "bytes": 302632,
+     "secs": 0.9,
      "server": "Apache",
      "blocked_marker": false,
      "head": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edg"
@@ -524,7 +524,7 @@
      "final_url": "https://www.nseindia.in/api/ipo-detail?symbol=APPLCONTNR&series=EQ",
      "content_type": "application/json; charset=utf-8",
      "bytes": 20863,
-     "secs": 0.32,
+     "secs": 0.29,
      "server": "Apache",
      "blocked_marker": false,
      "head": "{\"companyName\":\"APPLCONTNR\",\"metaInfo\":{},\"bidDetails\":[{\"category\":\"Qualified Institutional Buyers(QIBs)\",\"noOfSharesOffered\":\"749000\",\"noOfTime\":\"3.7058611481",
@@ -661,7 +661,7 @@
      "final_url": "https://www.nseindia.in/api/ipo-active-category?symbol=APPLCONTNR",
      "content_type": "application/json; charset=utf-8",
      "bytes": 2670,
-     "secs": 0.33,
+     "secs": 0.05,
      "server": "Apache",
      "blocked_marker": false,
      "head": "{\"dataList\":[{\"category\":\"Category\",\"noOfShareOffered\":\"No.of shares offered/reserved\",\"noOfSharesBid\":\"No. of shares bid for\",\"noOfTotalMeant\":\"No. of times of",
@@ -706,7 +706,7 @@
     "legal_urls_found": [],
     "pages": []
    },
-   "_secs": 3.2
+   "_secs": 2.4
   },
   "bse": {
    "robots_www": {
@@ -715,7 +715,7 @@
     "final_url": "https://www.bseindia.com/robots.txt",
     "content_type": "text/html",
     "bytes": 16612,
-    "secs": 0.06,
+    "secs": 0.08,
     "server": null,
     "blocked_marker": false,
     "note": "no usable robots.txt (non-200 or HTML response)"
@@ -726,7 +726,7 @@
     "final_url": "https://api.bseindia.com/robots.txt",
     "content_type": "text/html",
     "bytes": 384,
-    "secs": 0.04,
+    "secs": 0.05,
     "server": null,
     "blocked_marker": true,
     "note": "no usable robots.txt (non-200 or HTML response)"
@@ -737,7 +737,7 @@
      "final_url": "https://www.bseindia.com/markets/publicIssues/CurrentIssues",
      "content_type": "text/html",
      "bytes": 16612,
-     "secs": 0.81,
+     "secs": 0.75,
      "server": null,
      "blocked_marker": false,
      "script_count": 5
@@ -747,7 +747,7 @@
      "final_url": "https://www.bseindia.com/markets/publicIssues/BSEIPO",
      "content_type": "text/html",
      "bytes": 16612,
-     "secs": 0.66,
+     "secs": 0.56,
      "server": null,
      "blocked_marker": false,
      "script_count": 5
@@ -761,7 +761,7 @@
      "final_url": "https://www.bseindia.com/",
      "content_type": "text/html",
      "bytes": 16800,
-     "secs": 0.34,
+     "secs": 0.42,
      "server": null,
      "blocked_marker": false
     },
@@ -777,7 +777,7 @@
     "final_url": "https://www.sebi.gov.in/robots.txt",
     "content_type": "text/plain; charset=UTF-8",
     "bytes": 101,
-    "secs": 1.37,
+    "secs": 0.92,
     "server": "Apache",
     "blocked_marker": false,
     "text": "User-agent: *\r\nDisallow: \r\nDisallow: /js\r\nDisallow: /hindi/js\r\nDisallow: /css\r\nDisallow: /hindi/css\r\n",
@@ -792,7 +792,7 @@
     "final_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
     "content_type": "text/html;charset=UTF-8",
     "bytes": 46020,
-    "secs": 1.2,
+    "secs": 1.84,
     "server": "Apache",
     "blocked_marker": false,
     "public_issue_links_sample": [
@@ -804,9 +804,654 @@
      "Carlsberg India Limited - RHP"
     ]
    },
-   "_secs": 2.6
+   "_secs": 2.8
   },
   "alt_gmp_sites": {
+   "https://ipomaster.net": {
+    "robots": {
+     "url": "https://ipomaster.net/robots.txt",
+     "status": 200,
+     "final_url": "https://ipomaster.net/robots.txt",
+     "content_type": "text/plain",
+     "bytes": 24,
+     "secs": 0.72,
+     "server": "Apache",
+     "blocked_marker": false,
+     "text": "User-agent: *\nDisallow:\n",
+     "allowed_for_*": {
+      "/ipo-gmp": true,
+      "/gmp": true,
+      "/ipo/": true
+     },
+     "crawl_delay": null
+    },
+    "page": {
+     "status": 200,
+     "final_url": "https://ipomaster.net/ipo-gmp",
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 150189,
+     "secs": 1.27,
+     "server": "Apache",
+     "blocked_marker": false
+    },
+    "rows": [
+     [
+      "Krishna Buildspace IPO Mainboard BSE,NSE",
+      "₹7",
+      "+5.15%",
+      "₹143",
+      "+₹770",
+      "—",
+      "₹136",
+      "₹134.64 Cr",
+      "22 Dec – 24 Dec 2026"
+     ],
+     [
+      "Supreet Chemicals IPO Mainboard BSE,NSE",
+      "₹10",
+      "+7.04%",
+      "₹152",
+      "+₹1,050",
+      "—",
+      "₹142",
+      "₹400.00 Cr",
+      "22 Dec – 24 Dec 2026"
+     ],
+     [
+      "Sagar Defence Engineering IPO Mainboard BSE,NSE",
+      "₹4.5",
+      "+4.59%",
+      "₹102.5",
+      "+₹688.5",
+      "—",
+      "₹98",
+      "₹3,409.50 Cr",
+      "22 Dec – 24 Dec 2026"
+     ],
+     [
+      "Maharaja Polyfab IPO SME BSE",
+      "₹0",
+      "0.00%",
+      "₹84",
+      "₹0",
+      "—",
+      "₹84",
+      "₹47.47 Cr",
+      "22 Dec – 24 Dec 2026"
+     ],
+     [
+      "Ecofuel Systems India IPO SME NSE",
+      "₹0",
+      "0.00%",
+      "₹108",
+      "₹0",
+      "—",
+      "₹108",
+      "₹64.83 Cr",
+      "21 Dec – 23 Dec 2026"
+     ],
+     [
+      "Neptune Holidays IPO SME BSE",
+      "₹0",
+      "0.00%",
+      "₹72",
+      "₹0",
+      "—",
+      "₹72",
+      "₹33.18 Cr",
+      "21 Dec – 23 Dec 2026"
+     ],
+     [
+      "Anjali Labtech IPO Mainboard BSE,NSE Open",
+      "₹266",
+      "+49.35%",
+      "₹805",
+      "+₹7,182",
+      "3.06x",
+      "₹539",
+      "₹1,100.00 Cr",
+      "18 Dec – 22 Dec 2026"
+     ],
+     [
+      "Apar Advertisers IPO SME BSE Open",
+      "₹1",
+      "+1.33%",
+      "₹76",
+      "+₹1,600",
+      "1.67x",
+      "₹75",
+      "₹18.74 Cr",
+      "18 Dec – 22 Dec 2026"
+     ],
+     [
+      "Harit Industries IPO SME NSE Open",
+      "₹1",
+      "+0.83%",
+      "₹121",
+      "+₹1,200",
+      "1.68x",
+      "₹120",
+      "₹70.00 Cr",
+      "17 Dec – 21 Dec 2026"
+     ],
+     [
+      "Ujin Pharma IPO Mainboard BSE,NSE Open",
+      "₹6",
+      "+3.92%",
+      "₹159",
+      "+₹540",
+      "1.41x",
+      "₹153",
+      "₹293.02 Cr",
+      "17 Dec – 21 Dec 2026"
+     ],
+     [
+      "Hotel Polo Towers IPO Mainboard BSE,NSE Open",
+      "₹0",
+      "0.00%",
+      "₹268",
+      "₹0",
+      "0.09x",
+      "₹268",
+      "₹418.00 Cr",
+      "17 Dec – 21 Dec 2026"
+     ],
+     [
+      "Appl Containers IPO Mainboard BSE,NSE Open",
+      "₹31",
+      "+3.79%",
+      "₹850",
+      "+₹558",
+      "3.73x",
+      "₹819",
+      "₹306.72 Cr",
+      "17 Dec – 21 Dec 2026"
+     ],
+     [
+      "Carlsberg India IPO Mainboard BSE,NSE Open",
+      "₹89",
+      "+20.94%",
+      "₹514",
+      "+₹3,115",
+      "2.32x",
+      "₹425",
+      "₹3,672.80 Cr",
+      "17 Dec – 21 Dec 2026"
+     ],
+     [
+      "Svatantra Microfin IPO Mainboard BSE,NSE",
+      "₹1.5",
+      "+1.36%",
+      "₹111.5",
+      "+₹204",
+      "2.45x",
+      "₹110",
+      "₹2,116.21 Cr",
+      "16 Dec – 18 Dec 2026"
+     ],
+     [
+      "Sillverton Industries IPO Mainboard BSE,NSE",
+      "₹2",
+      "+2.78%",
+      "₹74",
+      "+₹416",
+      "7.67x",
+      "₹72",
+      "₹425.00 Cr",
+      "16 Dec – 18 Dec 2026"
+     ],
+     [
+      "Alps Digital Devices IPO SME NSE",
+      "₹2",
+      "+1.69%",
+      "₹120",
+      "+₹2,400",
+      "15.42x",
+      "₹118",
+      "₹56.75 Cr",
+      "15 Dec – 17 Dec 2026"
+     ],
+     [
+      "Dasra Healthcare IPO SME NSE",
+      "₹2",
+      "+1.03%",
+      "₹196",
+      "+₹1,200",
+      "2.18x",
+      "₹194",
+      "₹72.75 Cr",
+      "15 Dec – 17 Dec 2026"
+     ],
+     [
+      "Meta Tech Ventures IPO SME BSE",
+      "₹4",
+      "+5.19%",
+      "₹81",
+      "+₹6,400",
+      "64.69x",
+      "₹77",
+      "₹16.18 Cr",
+      "15 Dec – 17 Dec 2026"
+     ],
+     [
+      "Paptech Corp IPO SME BSE",
+      "₹0",
+      "0.00%",
+      "₹100",
+      "₹0",
+      "1.18x",
+      "₹100",
+      "₹39.96 Cr",
+      "15 Dec – 17 Dec 2026"
+     ],
+     [
+      "Govindah Nutrition IPO SME BSE",
+      "₹1",
+      "+0.56%",
+      "₹179",
+      "+₹800",
+      "2.24x",
+      "₹178",
+      "₹72.08 Cr",
+      "11 Dec – 15 Dec 2026"
+     ]
+    ],
+    "tables": [
+     {
+      "headers": [
+       "IPO",
+       "GMP",
+       "GMP %",
+       "Est. listing",
+       "Gain / lot",
+       "Subs.",
+       "Price",
+       "Size",
+       "Dates"
+      ],
+      "row_count": 20,
+      "sample_rows": [
+       [
+        "Krishna Buildspace IPO Mainboard BSE,NSE",
+        "₹7",
+        "+5.15%",
+        "₹143",
+        "+₹770",
+        "—",
+        "₹136",
+        "₹134.64 Cr",
+        "22 Dec – 24 Dec 2026"
+       ],
+       [
+        "Supreet Chemicals IPO Mainboard BSE,NSE",
+        "₹10",
+        "+7.04%",
+        "₹152",
+        "+₹1,050",
+        "—",
+        "₹142",
+        "₹400.00 Cr",
+        "22 Dec – 24 Dec 2026"
+       ],
+       [
+        "Sagar Defence Engineering IPO Mainboard BSE,NSE",
+        "₹4.5",
+        "+4.59%",
+        "₹102.5",
+        "+₹688.5",
+        "—",
+        "₹98",
+        "₹3,409.50 Cr",
+        "22 Dec – 24 Dec 2026"
+       ],
+       [
+        "Maharaja Polyfab IPO SME BSE",
+        "₹0",
+        "0.00%",
+        "₹84",
+        "₹0",
+        "—",
+        "₹84",
+        "₹47.47 Cr",
+        "22 Dec – 24 Dec 2026"
+       ],
+       [
+        "Ecofuel Systems India IPO SME NSE",
+        "₹0",
+        "0.00%",
+        "₹108",
+        "₹0",
+        "—",
+        "₹108",
+        "₹64.83 Cr",
+        "21 Dec – 23 Dec 2026"
+       ],
+       [
+        "Neptune Holidays IPO SME BSE",
+        "₹0",
+        "0.00%",
+        "₹72",
+        "₹0",
+        "—",
+        "₹72",
+        "₹33.18 Cr",
+        "21 Dec – 23 Dec 2026"
+       ],
+       [
+        "Anjali Labtech IPO Mainboard BSE,NSE Open",
+        "₹266",
+        "+49.35%",
+        "₹805",
+        "+₹7,182",
+        "3.06x",
+        "₹539",
+        "₹1,100.00 Cr",
+        "18 Dec – 22 Dec 2026"
+       ],
+       [
+        "Apar Advertisers IPO SME BSE Open",
+        "₹1",
+        "+1.33%",
+        "₹76",
+        "+₹1,600",
+        "1.67x",
+        "₹75",
+        "₹18.74 Cr",
+        "18 Dec – 22 Dec 2026"
+       ],
+       [
+        "Harit Industries IPO SME NSE Open",
+        "₹1",
+        "+0.83%",
+        "₹121",
+        "+₹1,200",
+        "1.68x",
+        "₹120",
+        "₹70.00 Cr",
+        "17 Dec – 21 Dec 2026"
+       ],
+       [
+        "Ujin Pharma IPO Mainboard BSE,NSE Open",
+        "₹6",
+        "+3.92%",
+        "₹159",
+        "+₹540",
+        "1.41x",
+        "₹153",
+        "₹293.02 Cr",
+        "17 Dec – 21 Dec 2026"
+       ],
+       [
+        "Hotel Polo Towers IPO Mainboard BSE,NSE Open",
+        "₹0",
+        "0.00%",
+        "₹268",
+        "₹0",
+        "0.09x",
+        "₹268",
+        "₹418.00 Cr",
+        "17 Dec – 21 Dec 2026"
+       ],
+       [
+        "Appl Containers IPO Mainboard BSE,NSE Open",
+        "₹31",
+        "+3.79%",
+        "₹850",
+        "+₹558",
+        "3.73x",
+        "₹819",
+        "₹306.72 Cr",
+        "17 Dec – 21 Dec 2026"
+       ],
+       [
+        "Carlsberg India IPO Mainboard BSE,NSE Open",
+        "₹89",
+        "+20.94%",
+        "₹514",
+        "+₹3,115",
+        "2.32x",
+        "₹425",
+        "₹3,672.80 Cr",
+        "17 Dec – 21 Dec 2026"
+       ],
+       [
+        "Svatantra Microfin IPO Mainboard BSE,NSE",
+        "₹1.5",
+        "+1.36%",
+        "₹111.5",
+        "+₹204",
+        "2.45x",
+        "₹110",
+        "₹2,116.21 Cr",
+        "16 Dec – 18 Dec 2026"
+       ],
+       [
+        "Sillverton Industries IPO Mainboard BSE,NSE",
+        "₹2",
+        "+2.78%",
+        "₹74",
+        "+₹416",
+        "7.67x",
+        "₹72",
+        "₹425.00 Cr",
+        "16 Dec – 18 Dec 2026"
+       ],
+       [
+        "Alps Digital Devices IPO SME NSE",
+        "₹2",
+        "+1.69%",
+        "₹120",
+        "+₹2,400",
+        "15.42x",
+        "₹118",
+        "₹56.75 Cr",
+        "15 Dec – 17 Dec 2026"
+       ],
+       [
+        "Dasra Healthcare IPO SME NSE",
+        "₹2",
+        "+1.03%",
+        "₹196",
+        "+₹1,200",
+        "2.18x",
+        "₹194",
+        "₹72.75 Cr",
+        "15 Dec – 17 Dec 2026"
+       ],
+       [
+        "Meta Tech Ventures IPO SME BSE",
+        "₹4",
+        "+5.19%",
+        "₹81",
+        "+₹6,400",
+        "64.69x",
+        "₹77",
+        "₹16.18 Cr",
+        "15 Dec – 17 Dec 2026"
+       ],
+       [
+        "Paptech Corp IPO SME BSE",
+        "₹0",
+        "0.00%",
+        "₹100",
+        "₹0",
+        "1.18x",
+        "₹100",
+        "₹39.96 Cr",
+        "15 Dec – 17 Dec 2026"
+       ],
+       [
+        "Govindah Nutrition IPO SME BSE",
+        "₹1",
+        "+0.56%",
+        "₹179",
+        "+₹800",
+        "2.24x",
+        "₹178",
+        "₹72.08 Cr",
+        "11 Dec – 15 Dec 2026"
+       ]
+      ]
+     }
+    ],
+    "detail_links": [
+     {
+      "name": "Krishna Buildspace IPO",
+      "url": "https://ipomaster.net/ipo/krishna-buildspace-ipo/gmp"
+     },
+     {
+      "name": "Supreet Chemicals IPO",
+      "url": "https://ipomaster.net/ipo/supreet-chemicals-ipo/gmp"
+     },
+     {
+      "name": "Sagar Defence Engineering IPO",
+      "url": "https://ipomaster.net/ipo/sagar-defence-engineering-ipo/gmp"
+     },
+     {
+      "name": "Maharaja Polyfab IPO",
+      "url": "https://ipomaster.net/ipo/maharaja-polyfab-ipo/gmp"
+     },
+     {
+      "name": "Ecofuel Systems India IPO",
+      "url": "https://ipomaster.net/ipo/ecofuel-systems-india-ipo/gmp"
+     },
+     {
+      "name": "Neptune Holidays IPO",
+      "url": "https://ipomaster.net/ipo/neptune-holidays-ipo/gmp"
+     },
+     {
+      "name": "Anjali Labtech IPO",
+      "url": "https://ipomaster.net/ipo/anjali-labtech-ipo/gmp"
+     },
+     {
+      "name": "Apar Advertisers IPO",
+      "url": "https://ipomaster.net/ipo/apar-advertisers-ipo/gmp"
+     },
+     {
+      "name": "Harit Industries IPO",
+      "url": "https://ipomaster.net/ipo/harit-industries-ipo/gmp"
+     },
+     {
+      "name": "Ujin Pharma IPO",
+      "url": "https://ipomaster.net/ipo/ujin-pharma-ipo/gmp"
+     },
+     {
+      "name": "Hotel Polo Towers IPO",
+      "url": "https://ipomaster.net/ipo/hotel-polo-towers-ipo/gmp"
+     },
+     {
+      "name": "Appl Containers IPO",
+      "url": "https://ipomaster.net/ipo/appl-containers-ipo/gmp"
+     },
+     {
+      "name": "Carlsberg India IPO",
+      "url": "https://ipomaster.net/ipo/carlsberg-india-ipo/gmp"
+     },
+     {
+      "name": "Svatantra Microfin IPO",
+      "url": "https://ipomaster.net/ipo/svatantra-microfin-ipo/gmp"
+     },
+     {
+      "name": "Sillverton Industries IPO",
+      "url": "https://ipomaster.net/ipo/sillverton-industries-ipo/gmp"
+     },
+     {
+      "name": "Alps Digital Devices IPO",
+      "url": "https://ipomaster.net/ipo/alps-digital-devices-ipo/gmp"
+     },
+     {
+      "name": "Dasra Healthcare IPO",
+      "url": "https://ipomaster.net/ipo/dasra-healthcare-ipo/gmp"
+     },
+     {
+      "name": "Meta Tech Ventures IPO",
+      "url": "https://ipomaster.net/ipo/meta-tech-ventures-ipo/gmp"
+     },
+     {
+      "name": "Paptech Corp IPO",
+      "url": "https://ipomaster.net/ipo/paptech-corp-ipo/gmp"
+     },
+     {
+      "name": "Govindah Nutrition IPO",
+      "url": "https://ipomaster.net/ipo/govindah-nutrition-ipo/gmp"
+     }
+    ],
+    "page_text_sample": "IPO GMP Today: Live Grey Market Premium of Upcoming &amp; Current IPOs | IPO Master Skip to content I PO M aster GMP · Subscription IPOs Browse IPOs Open now Bidding today Upcoming IPOs Dates and price bands Closed & listed Listing gains Mainboard NSE & BSE main board SME NSE Emerge & BSE SME Live data GMP today Grey market premium Subscription status Live QIB, NII, retail Allotment status Registrar links Reports Top 10 by listing gain Top 10 by issue size Lead managers Registrars All IPOs → Applied for an IPO? Check your allotment status in one click Direct registrar links, refund and listing dates for every current IPO. Allotment status → IPO GMP Subscription Allotment FAQs Search IPOs Get the app Menu IPO GMP Subscription Allotment FAQs IPOs Open now Upcoming IPOs Closed & listed Mainboard SME Reports Top 10 by listing gain Top 10 by issue size Lead managers Registrars Get the IPO Master app Quick Open IPOs Upcoming SME IPOs IPOs 2026 Top gainers Lead managers Home / IPO GMP Sun, 20 Dec 2026 | Grey market premium, updated daily IPO GMP Today: Live Grey Market Premium Stay updated with the Live IPO GMP Today (Grey Market Premium) for the latest upcoming and current IPOs. Track th",
+    "legal": {
+     "home": {
+      "status": 200,
+      "final_url": "https://ipomaster.net/",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 321339,
+      "secs": 1.41,
+      "server": "Apache",
+      "blocked_marker": false
+     },
+     "legal_urls_found": [
+      "https://ipomaster.net/legal/privacy-policy",
+      "https://ipomaster.net/legal/terms-of-use",
+      "https://ipomaster.net/legal/disclaimer"
+     ],
+     "pages": [
+      {
+       "url": "https://ipomaster.net/legal/privacy-policy",
+       "status": 200,
+       "final_url": "https://ipomaster.net/legal/privacy-policy",
+       "content_type": "text/html; charset=utf-8",
+       "bytes": 53266,
+       "secs": 1.08,
+       "server": "Apache",
+       "blocked_marker": false,
+       "text_chars": 8671,
+       "keyword_contexts": [
+        "ligated not to disclose or use the information for any other purpose. Security We value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and we c",
+        "er that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and we cannot guarantee its absolute security. Required permissions IPO Master requests the following permissions on your device: INTERNET ACCESS - this permission is required to serve you with latest content in app. Links to Other Site",
+        "use of this Website after any such changes shall constitute your consent to such changes. If you are dissatisfied with any portion of this Website or with any or all the terms of use, your sole and exclusive remedy is to discontinue using this Website. Contact Us If you have any questions or suggestions about our Privacy Policy, do not hesitate to co",
+        "cription Allotment status Reports Top 10 by listing gain Top 10 by issue size Registrars Lead managers Company About Contact Careers FAQs Mobile app Legal Privacy policy Terms of use Disclaimer © 2026 IPO Master. All rights reserved. Market data is indicative and for information only, not investment advice. Home IPOs GMP Subs. More More from IPO Mast"
+       ]
+      },
+      {
+       "url": "https://ipomaster.net/legal/terms-of-use",
+       "status": 200,
+       "final_url": "https://ipomaster.net/legal/terms-of-use",
+       "content_type": "text/html; charset=utf-8",
+       "bytes": 55693,
+       "secs": 0.86,
+       "server": "Apache",
+       "blocked_marker": false,
+       "text_chars": 11308,
+       "keyword_contexts": [
+        "Terms of Service | Website Usage Guidelines Skip to content I PO M aster GMP · Subscription IPOs Browse IPOs Open now Bidding today Upcoming IPOs Dates and price bands Closed & listed Li",
+        "Top 10 by listing gain Top 10 by issue size Lead managers Registrars Get the IPO Master app Quick Open IPOs Upcoming SME IPOs IPOs 2026 Top gainers Lead managers Home / Terms Of Use Terms Of Use Terms Of Use Subject to these Terms. The company provides you with a limited license that is non-transferable, non-exclusive, and revocable. This license pe",
+        "y provides you with a limited license that is non-transferable, non-exclusive, and revocable. This license permits you to access the App solely for your personal and non-commercial use. Certain Restrictions. These Terms impose certain restrictions on the rights granted to you, which include: (a) refraining from engaging in any commercial exploitati",
+        "of the App; (c) refraining from accessing the App for the purpose of developing a similar or competing App; and (d) unless otherwise indicated, refraining from copying, reproducing,distributing, republishing, downloading, displaying, posting, or transmitting any part of the App. Additionally, any future updates, releases, or other changes to the",
+        "ing any part of the App. Additionally, any future updates, releases, or other changes to the App's functionality will also be subject to these Terms. You must retain all copyright and proprietary notices on any copies of the App. The Company reserves the right to modify, suspend, or terminate the App with or without prior notice to you. By agreein",
+        "f the App or any part thereof. No Support or Maintenance. Company is not obligated to offer any support for the App. All intellectual property rights, including patents, copyrights, and trademarks, belong to Company or its suppliers, and you do not have any rights or interests in them except for limited access rights under Section 2.1 of the Terms",
+        "purposes only. We do not work or trade with any GMP operators. By using IPO Master App, you agree to the above-stated terms and conditions. Intellectual Property Rights Copyright for the design, layout, and content of this website/mobile app is held by IPO Master. Users are not permitted to distribute, modify, transmit, or use any content from th",
+        "of this website/mobile app is held by IPO Master. Users are not permitted to distribute, modify, transmit, or use any content from this website/mobile app for public or commercial purposes without prior written consent from IPO Master. The products, technologies, or processes mentioned on this site/app may be protected by intellectual property rig",
+        "aster. The products, technologies, or processes mentioned on this site/app may be protected by intellectual property rights held by IPO Master or other third parties. No license is granted for these intellectual property rights. Limitation on Liability In accordance with the applicable law, Company and its suppliers shall not be liable to you or",
+        "ity to you on our part. Notwithstanding any termination, the provisions outlined in Sections 2 through 2.5, Section 3, and Sections 4 through 10 shall continue to apply. Copyright Policy IPO Master respects the intellectual property rights of others and expects its users to do the same. We take copyright infringement very seriously and will respon",
+        "t very seriously and will respond to any claims of infringement that are properly reported to us. If you believe that your work has been copied in a way that constitutes copyright infringement, please provide us with the following information: A description of the copyrighted work that you claim has been infringed; The exact location on IPO Master",
+        "rmation including name, address, telephone number, and email address; A statement by you that you have a good faith belief that the disputed use is not authorized by the copyright owner, its agent, or the law; A statement by you, made under penalty of perjury, that the above information in your notice is accurate and that you are the copyright own"
+       ]
+      },
+      {
+       "url": "https://ipomaster.net/legal/disclaimer",
+       "status": 200,
+       "final_url": "https://ipomaster.net/legal/disclaimer",
+       "content_type": "text/html; charset=utf-8",
+       "bytes": 46457,
+       "secs": 0.85,
+       "server": "Apache",
+       "blocked_marker": false,
+       "text_chars": 2445,
+       "keyword_contexts": [
+        "cription Allotment status Reports Top 10 by listing gain Top 10 by issue size Registrars Lead managers Company About Contact Careers FAQs Mobile app Legal Privacy policy Terms of use Disclaimer © 2026 IPO Master. All rights reserved. Market data is indicative and for information only, not investment advice. Home IPOs GMP Subs. More More from IPO Mast"
+       ]
+      }
+     ]
+    }
+   },
    "https://www.chittorgarh.com": {
     "robots": {
      "url": "https://www.chittorgarh.com/robots.txt",
@@ -814,7 +1459,7 @@
      "final_url": "https://www.chittorgarh.com/robots.txt",
      "content_type": "text/plain; charset=UTF-8",
      "bytes": 750,
-     "secs": 0.1,
+     "secs": 0.69,
      "server": "cloudflare",
      "blocked_marker": false,
      "text": "User-agent: AmazonAdBot\nDisallow: /\n\nUser-agent: Adsbot-Google\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: OAI-SearchBot\nDisallow: /\n\nUser-agent: omgili\nDisallow: /\n\nUser-agent: omgilibot\nDisallow: /\n\nUser-agent: MAZBot\nDisallow: /\n\nUser-agent: ChatGPT-User\nDisallow: /\n\nUser-agent: Baiduspider\nDisallow: /\n\nUser-agent: DataForSeoBot\nDisallow: /\n\nUser-agent: AhrefsBot\nDisallow: /\n\nUser-agent: PetalBot\nDisallow: /\n\n# Everyone else: crawl everything except the discussion list page\nUser-agent: *\nAllow: /\nDisallow: /ipo/ipo_discussions.asp\n\nSitemap: https://www.chittorgarh.com/sitemap.xml\nSitemap: https://www.chittorgarh.com/news-sitemap.xml\nSitemap: https://www.chittorgarh.com/sitemap-news-archive.xml\n",
@@ -830,7 +1475,7 @@
       "status": 200,
       "final_url": "https://www.chittorgarh.com/",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 131704,
+      "bytes": 131667,
       "secs": 0.04,
       "server": "cloudflare",
       "blocked_marker": false
@@ -845,7 +1490,7 @@
        "final_url": "https://www.chittorgarh.com/article/disclaimer-and-privacy-statement/238/",
        "content_type": "text/html; charset=utf-8",
        "bytes": 105850,
-       "secs": 0.05,
+       "secs": 0.91,
        "server": "cloudflare",
        "blocked_marker": false,
        "text_chars": 11947,
@@ -868,7 +1513,7 @@
      "final_url": "https://ipocentral.in/robots.txt",
      "content_type": "text/plain",
      "bytes": 182,
-     "secs": 0.06,
+     "secs": 0.46,
      "server": "cloudflare",
      "blocked_marker": false,
      "text": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /*/feed/\n\nSitemap: https://ipocentral.in/sitemap_index.xml\nSitemap: https://ipocentral.in/google-news.xml",
@@ -884,8 +1529,8 @@
       "status": 403,
       "final_url": "https://ipocentral.in/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5474,
-      "secs": 0.08,
+      "bytes": 5473,
+      "secs": 0.03,
       "server": "cloudflare",
       "blocked_marker": true
      },
@@ -900,7 +1545,7 @@
      "final_url": "https://ipowatch.in/robots.txt",
      "content_type": "text/plain; charset=UTF-8",
      "bytes": 503,
-     "secs": 1.08,
+     "secs": 1.36,
      "server": "cloudflare",
      "blocked_marker": false,
      "text": "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /dashboard/\nDisallow: /api/\nDisallow: /wp-content/*\nDisallow: /2026/\nDisallow: /2025/\nDisallow: /2024/\nDisallow: /2023/\nDisallow: /2022/\nDisallow: /2021/\nDisallow: /2020/\nDisallow: /*/comment\nDisallow: /author/admin/\nDisallow: /author/ipoteam/\nDisallow: /apk/\nDisallow: /login\nDisallow: /latest-posts/\nDisallow: /2019/\nDisallow: /2018/\nDisallow: /2017/\nDisallow: /2016/\nDisallow: /wp-admin/\nDisallow: /wp-json/\n\nSitemap: https://ipowatch.in/sitemap.xml",
@@ -932,7 +1577,7 @@
        "final_url": "https://ipowatch.in/privacy-policy/",
        "content_type": "text/html; charset=utf-8",
        "bytes": 138420,
-       "secs": 1.08,
+       "secs": 2.68,
        "server": "cloudflare",
        "blocked_marker": false,
        "text_chars": 21851,
@@ -952,7 +1597,7 @@
        "final_url": "https://ipowatch.in/term-of-use/",
        "content_type": "text/html; charset=utf-8",
        "bytes": 117144,
-       "secs": 1.15,
+       "secs": 2.72,
        "server": "cloudflare",
        "blocked_marker": false,
        "text_chars": 26437,
@@ -981,7 +1626,7 @@
      "final_url": "https://www.ipopremium.in/robots.txt",
      "content_type": "text/plain",
      "bytes": 138,
-     "secs": 0.99,
+     "secs": 0.65,
      "server": "cloudflare",
      "blocked_marker": false,
      "text": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /v1/\nDisallow: /otpless/\nDisallow: /file/\nSitemap: https://www.ipopremium.in/sitemap.xml\n",
@@ -997,8 +1642,8 @@
       "status": 200,
       "final_url": "https://www.ipopremium.in/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 105148,
-      "secs": 1.01,
+      "bytes": 103172,
+      "secs": 1.53,
       "server": "cloudflare",
       "blocked_marker": false
      },
@@ -1014,7 +1659,7 @@
        "final_url": "https://www.ipopremium.in/terms",
        "content_type": "text/html; charset=UTF-8",
        "bytes": 52913,
-       "secs": 0.74,
+       "secs": 0.33,
        "server": "cloudflare",
        "blocked_marker": false,
        "text_chars": 19120,
@@ -1033,7 +1678,7 @@
        "final_url": "https://www.ipopremium.in/privacy",
        "content_type": "text/html; charset=UTF-8",
        "bytes": 41266,
-       "secs": 0.33,
+       "secs": 0.35,
        "server": "cloudflare",
        "blocked_marker": false,
        "text_chars": 8955,
@@ -1045,7 +1690,7 @@
        "final_url": "https://www.ipopremium.in/disclaimer",
        "content_type": "text/html; charset=UTF-8",
        "bytes": 37981,
-       "secs": 0.3,
+       "secs": 0.34,
        "server": "cloudflare",
        "blocked_marker": false,
        "text_chars": 7069,
@@ -1065,7 +1710,7 @@
      "final_url": "https://www.ipomatrix.com/robots.txt",
      "content_type": "text/plain",
      "bytes": 114,
-     "secs": 0.52,
+     "secs": 0.49,
      "server": "cloudflare",
      "blocked_marker": false,
      "text": "# https://www.robotstxt.org/robotstxt.html\n\nUser-agent: *\nAllow: /\n\nSitemap: https://www.ipomatrix.com/sitemap.xml",
@@ -1082,7 +1727,7 @@
       "final_url": "https://www.ipomatrix.com/",
       "content_type": "text/html",
       "bytes": 1632,
-      "secs": 0.5,
+      "secs": 0.47,
       "server": "cloudflare",
       "blocked_marker": false
      },
@@ -1090,7 +1735,7 @@
      "pages": []
     }
    },
-   "_secs": 8.2
+   "_secs": 19.7
   },
   "bhavcopy_history": {
    "nse_2020-12-14": {
@@ -1099,7 +1744,7 @@
     "final_url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_14122020.csv",
     "content_type": "text/csv",
     "bytes": 226037,
-    "secs": 0.42,
+    "secs": 0.37,
     "server": null,
     "blocked_marker": false,
     "rows": 2016,
@@ -1153,7 +1798,7 @@
     "final_url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_12122023.csv",
     "content_type": "text/csv",
     "bytes": 293897,
-    "secs": 0.41,
+    "secs": 0.32,
     "server": null,
     "blocked_marker": false,
     "rows": 2569,
@@ -1207,7 +1852,7 @@
     "final_url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_11062025.csv",
     "content_type": "text/csv",
     "bytes": 329396,
-    "secs": 0.34,
+    "secs": 0.38,
     "server": null,
     "blocked_marker": false,
     "rows": 2875,
@@ -1261,7 +1906,7 @@
     "final_url": "https://www.bseindia.com/download/BhavCopy/Equity/EQ141220_CSV.ZIP",
     "content_type": "application/x-zip-compressed",
     "bytes": 106608,
-    "secs": 0.41,
+    "secs": 0.43,
     "server": null,
     "blocked_marker": false
    },
@@ -1271,12 +1916,12 @@
     "final_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20251212_F_0000.CSV",
     "content_type": "application/octet-stream",
     "bytes": 806819,
-    "secs": 0.46,
+    "secs": 0.29,
     "server": null,
     "blocked_marker": false
    },
-   "_secs": 2.1
+   "_secs": 1.9
   }
  },
- "finished_at_utc": "2026-12-20T15:40:27.494513Z"
+ "finished_at_utc": "2026-12-20T15:45:43.144360Z"
 }
