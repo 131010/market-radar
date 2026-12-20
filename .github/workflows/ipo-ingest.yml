@@ -26,6 +26,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
+      - name: Syntax-check dashboard JavaScript
+        run: node --check ipo/ipo.js
       - name: Validate IPO calculations
         run: python -m unittest tests.test_ipo_ingest -v
       - name: Fetch NSE IPO data
