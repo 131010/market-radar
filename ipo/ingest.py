@@ -435,21 +435,28 @@ def fetch_gmp(s):
         latest = row.get("latest") if isinstance(row.get("latest"), dict) else row
         if not isinstance(latest, dict):
             continue
+        # EJI's bulk endpoint normally returns flat gmp/asOf fields, while
+        # issue-level responses use a nested latest object. Accept both shapes.
         gmp = number(latest.get("gmp"))
+        if gmp is None:
+            gmp = number(row.get("gmp"))
         if gmp is None:
             continue
         item = {
             "gmp": round(gmp, 2),
-            "gmp_pct": number(latest.get("gmpPct")),
-            "implied_price": number(latest.get("impliedPrice")),
-            "as_of": latest.get("asOf"),
+            "gmp_pct": number(latest.get("gmpPct") if latest.get("gmpPct") is not None else row.get("gmpPct")),
+            "implied_price": number(latest.get("impliedPrice") if latest.get("impliedPrice") is not None else row.get("impliedPrice")),
+            "as_of": latest.get("asOf") or row.get("asOf"),
             "source": latest.get("source") or row.get("source") or "EJI API (unofficial)"
         }
-        if symbol:
-            result[symbol] = item
+        # The bulk response can contain more than one row for an issuer.
+        # Never let a later, older row replace a newer source-timestamped quote.
+        keys = ([symbol] if symbol else [])
         name_key = company_key(row.get("name") or row.get("company"))
         if name_key:
-            result["NAME:" + name_key] = item
+            keys.append("NAME:" + name_key)
+        for key in keys:
+            result = merge_gmp_feeds(result, {key: item})
     return result
 
 def fetch_gmp_for_open(s, rows):
