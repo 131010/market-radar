@@ -83,17 +83,46 @@ jobs:
         continue-on-error: true
       - name: Save updated data
         run: |
+          set -e
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          # Rebase the generated data onto the latest main branch. This matters
-          # when a workflow is rerun from an older commit.
-          git fetch origin main
-          git reset origin/main
+
+          # Preserve this run's validated output outside the worktree. If main
+          # advances between fetch and push, retry from the newest main without
+          # losing the generated data files.
+          mkdir -p /tmp/radar-generated
           for f in data.json fundamentals_cache.json history.csv nifty500.csv universe.csv; do
-            if [ -f "$f" ]; then git add "$f"; fi
+            if [ -f "$f" ]; then cp "$f" "/tmp/radar-generated/$f"; fi
           done
-          git diff --staged --quiet || git commit -m "Update radar data"
-          git push origin HEAD:main
+
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+
+            for f in data.json fundamentals_cache.json history.csv nifty500.csv universe.csv; do
+              if [ -f "/tmp/radar-generated/$f" ]; then
+                cp "/tmp/radar-generated/$f" "$f"
+                git add "$f"
+              fi
+            done
+
+            if git diff --cached --quiet; then
+              echo "Generated radar data is already current on main."
+              exit 0
+            fi
+
+            git commit -m "Update radar data"
+            if git push origin HEAD:main; then
+              echo "Generated radar data committed successfully."
+              exit 0
+            fi
+
+            echo "Push race on attempt ${attempt}; refreshing main and retrying."
+            sleep 2
+          done
+
+          echo "::error::Could not push validated radar data after 5 attempts."
+          exit 1
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
