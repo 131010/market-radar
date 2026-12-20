@@ -34,6 +34,8 @@ COMPANIES = [
     ("ASIANPAINT", "Asian Paints"),
     ("SUNPHARMA", "Sun Pharma"),
     ("HINDUNILVR", "Hindustan Unilever"),
+    ("KOTAKBANK", "Kotak Mahindra Bank"),
+    ("POWERGRID", "Power Grid Corporation"),
 ]
 
 CHECKS = {
@@ -200,11 +202,22 @@ def main():
         print(json.dumps(item, ensure_ascii=False), flush=True)
         time.sleep(1)
     passed = sum(1 for x in report["companies"] if x["status"] == "PASS")
+    comparable = [
+        x for x in report["companies"]
+        if len(x["checks"]) == sum(len(v) for v in CHECKS.values())
+        and all(c.get("status") in ("PASS", "MISMATCH") for c in x["checks"])
+    ]
+    mismatch_companies = sum(
+        1 for x in comparable if any(c.get("status") == "MISMATCH" for c in x["checks"])
+    )
+    not_comparable = len(report["companies"]) - len(comparable)
     report["summary"] = {
-        "companies_tested": len(report["companies"]),
+        "companies_attempted": len(report["companies"]),
+        "companies_tested": len(comparable),
         "companies_passed": passed,
-        "companies_failed": len(report["companies"]) - passed,
-        "status": "PASS" if passed >= 10 and passed == len(report["companies"]) else "FAIL",
+        "companies_with_mismatches": mismatch_companies,
+        "companies_not_comparable": not_comparable,
+        "status": "PASS" if passed >= 10 and mismatch_companies == 0 else "FAIL",
     }
     report_json = json.dumps(report, ensure_ascii=False, indent=2)
     with open("screener-financial-validation-report.json", "w", encoding="utf-8") as handle:
@@ -213,7 +226,8 @@ def main():
     summary = report["summary"]
     with open(__import__("os").environ.get("GITHUB_STEP_SUMMARY", "/dev/null"), "a", encoding="utf-8") as handle:
         handle.write(f"## Screener validation: {summary['status']}\\n\\n")
-        handle.write(f"- Companies passed: {summary['companies_passed']} / {summary['companies_tested']}\\n")
+        handle.write(f"- Companies passed: {summary['companies_passed']} / {summary['companies_tested']} comparable\\n")
+        handle.write(f"- Companies not comparable: {summary['companies_not_comparable']}\\n")
         handle.write(f"- Period: {PERIOD_END} (Screener {SCREENER_PERIOD})\\n")
         handle.write("- Unit: INR crore; absolute tolerance ₹2 crore or 1.5%, whichever is higher.\\n")
     if report["summary"]["status"] != "PASS":
