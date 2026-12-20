@@ -133,24 +133,24 @@ async function growwToken(env) {
   const dateWindow = ist.toISOString().slice(0,10) + "-" + (ist.getUTCHours() >= 6 ? "post6" : "pre6");
   const cache = caches.default;
 
-  let token, selectedMode, lastError;
+  let token, lastError;
   for (const mode of modes) {
     const cacheKey = new Request("https://portfolio-token-cache.internal/" + dateWindow + "-" + mode);
     const hit = await cache.match(cacheKey);
-    if (hit) return (await hit.json()).access_token;
+    if (hit) return await hit.json();
     try {
       token = await requestGrowwToken(env, mode);
-      selectedMode = mode;
+      
       // Groww invalidates API tokens at 06:00 IST. Do not cache across that boundary.
       const istNow = new Date(Date.now() + 330 * 60 * 1000);
       const nextSix = new Date(Date.UTC(istNow.getUTCFullYear(), istNow.getUTCMonth(), istNow.getUTCDate(), 6, 0, 0));
       if (istNow.getUTCHours() >= 6) nextSix.setUTCDate(nextSix.getUTCDate() + 1);
       const secondsToBoundary = Math.max(1, Math.floor((nextSix.getTime() - istNow.getTime()) / 1000) - 60);
       const ttl = Math.min(TOKEN_CACHE_SECONDS, secondsToBoundary);
-      await cache.put(cacheKey, new Response(JSON.stringify({access_token:token}), {
+      await cache.put(cacheKey, new Response(JSON.stringify({access_token:token,auth_method:mode}), {
         headers:{"content-type":"application/json","cache-control":"public, max-age="+ttl}
       }));
-      return token;
+      return {access_token:token,auth_method:mode};
     } catch (e) {
       lastError = e;
       // If TOTP is rejected, try the existing approval flow once as a safe fallback.
@@ -181,7 +181,8 @@ function parseCsvLine(line) {
   return fields;
 }
 async function buildPortfolio(env) {
-  const token = await growwToken(env);
+  const growwAuth = await growwToken(env);
+  const token = growwAuth.access_token;
   const [holdingsPayload, data, csvText] = await Promise.all([
     getJson(BASE + "/v1/holdings/user", {"Authorization":"Bearer "+token,"X-API-VERSION":"1.0","Accept":"application/json"}),
     getJson(DATA_URL, {"Accept":"application/json"}),
@@ -239,6 +240,7 @@ async function buildPortfolio(env) {
   return {
     status: unpriced ? "partial" : "ok",
     source:"Groww holdings + NSE official bhavcopy",
+    auth_method:growwAuth.auth_method,
     market_as_of:latestDates.sort().at(-1) || breadth.as_of || null,
     holdings_count:rows.length, valued_count:valued.length,
     invested:Number(invested.toFixed(2)), current_value:complete?Number(current.toFixed(2)):null,
