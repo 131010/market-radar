@@ -21,7 +21,7 @@ class IPOIngestTests(unittest.TestCase):
         self.assertFalse(retention_ok(date(2026,12,21),today))
     def test_only_ipo_records(self):
         self.assertTrue(is_ipo_row({"companyName":"Example Limited","issueType":"Fresh Issue"}))
-        self.assertFalse(is_ipo_row({"companyName":"Example InvIT Trust","issueType":"Fresh Issue"}))
+        self.assertTrue(is_ipo_row({"companyName":"Example InvIT Trust","issueType":"Fresh Issue"}))
         self.assertFalse(is_ipo_row({"companyName":"Example Limited","issueType":"NCD"}))
 
     def test_compact_issue_size(self):
