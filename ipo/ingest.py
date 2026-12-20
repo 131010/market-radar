@@ -159,6 +159,28 @@ def fetch_listing_open(s, symbol, listing, series):
         print(f"Historical listing-price lookup skipped for {symbol}: {exc}", file=sys.stderr)
     return None
 
+def fetch_eji_listing_open(symbol, listing):
+    """Fallback to EJI's NSE-sourced listing performance when bhavcopy lookup misses."""
+    api_key = os.environ.get("EJI_API_KEY", "").strip()
+    if not api_key or not symbol or not listing:
+        return None
+    try:
+        response = requests.get(
+            f"https://fin.ejiapi.com/api/ipo/{symbol}/performance",
+            params={"openDate": listing.isoformat()},
+            headers={"x-api-key": api_key, "Accept": "application/json"},
+            timeout=20,
+        )
+        response.raise_for_status()
+        body = response.json()
+        data = body.get("data") if isinstance(body, dict) else None
+        listing_data = data.get("listing") if isinstance(data, dict) else None
+        opening = number(listing_data.get("open")) if isinstance(listing_data, dict) else None
+        return round(opening, 2) if opening is not None else None
+    except Exception as exc:
+        print(f"EJI listing-price fallback skipped for {symbol}: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return None
+
 def is_ipo_row(row):
     name = str(row.get("companyName") or row.get("company") or "").strip()
     issue_type = str(row.get("issueType") or "").strip()
@@ -310,12 +332,16 @@ def normalise_closed(s,past):
         low,high=parse_band(row.get("priceRange") or row.get("issuePrice"));issue=number(row.get("issuePrice"))
         if issue is None: issue=high
         listing_price=fetch_listing_open(s,sym,listing,"SM" if segment=="SME" else "EQ") if listing else None
+        listing_price_source="NSE bhavcopy" if listing_price is not None else None
+        if listing_price is None and listing:
+            listing_price=fetch_eji_listing_open(sym,listing)
+            if listing_price is not None: listing_price_source="EJI API (NSE listing performance)"
         gain,gain_pct=listing_gain(issue,listing_price)
         start=parse_date(row.get("ipoStartDate"))
         result.append({"company_name":row.get("companyName") or row.get("company") or sym or "Unknown IPO","symbol":sym,
           "segment":segment,"exchange":"NSE","start_date":start.isoformat() if start else None,"end_date":end.isoformat(),
           "issue_price":issue,"price_low":low,"price_high":high,"listing_date":listing.isoformat() if listing else None,
-          "listing_price":listing_price,"listing_price_basis":"NSE listing-day opening price" if listing_price is not None else None,
+          "listing_price":listing_price,"listing_price_basis":listing_price_source,
           "listing_gain":gain,"listing_gain_pct":gain_pct,"source_url":BASE+"/market-data/all-upcoming-issues-ipo"})
     return sorted(result,key=lambda x:x["end_date"],reverse=True)
 
