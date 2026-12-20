@@ -83,12 +83,20 @@ async function growwToken(env) {
   const checksum = Array.from(new Uint8Array(checksumBytes), b => b.toString(16).padStart(2,"0")).join("");
   const res = await fetch(BASE + "/v1/token/api/access", {
     method:"POST",
-    headers:{"Authorization":"Bearer " + env.GROWW_API_KEY,"Content-Type":"application/json","Accept":"application/json"},
+    headers:{"Authorization":"Bearer " + env.GROWW_API_KEY,"Content-Type":"application/json","Accept":"application/json","X-API-VERSION":"1.0"},
     body:JSON.stringify({key_type:"approval",checksum,timestamp})
   });
   const body = await res.json().catch(()=>({}));
-  const token = body.access_token || body.token || body.data?.access_token;
-  if (!res.ok || !token) throw new Error("Groww token request failed (" + res.status + "): " + (body.message || body.error || "No access token returned. Check daily API-key approval in Groww."));
+  const token = body.access_token || body.token || body.data?.access_token || body.payload?.token;
+  if (!res.ok || !token) {
+    const upstreamError = body.error;
+    const detail = (typeof upstreamError === "string" && upstreamError) ||
+      upstreamError?.message || body.message || body.msg ||
+      (upstreamError && JSON.stringify(upstreamError)) ||
+      (body.status === "FAILURE" ? "Groww rejected the API-key authentication request." : "No access token returned. Check API key, API secret and daily approval on Groww Cloud API Keys Page.");
+    const code = upstreamError?.code || body.code;
+    throw new Error("Groww token request failed (" + res.status + ")" + (code ? " [" + code + "]" : "") + ": " + detail);
+  }
   // Groww invalidates API tokens at 06:00 IST. Do not cache across that boundary.
   const istNow = new Date(Date.now() + 330 * 60 * 1000);
   const nextSix = new Date(Date.UTC(istNow.getUTCFullYear(), istNow.getUTCMonth(), istNow.getUTCDate(), 6, 0, 0));
