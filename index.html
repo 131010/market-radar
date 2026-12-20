@@ -956,6 +956,40 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 .cf-notes a{color:#82baff}
 @media(max-width:650px){.cf-search{flex-direction:column;align-items:stretch}.cf-fin th:first-child,.cf-fin td:first-child{min-width:160px}}
 .cf-wrap [hidden]{display:none!important}
+
+/* IPO Intelligence */
+.ipo-page{max-width:1500px;margin:0 auto;padding:28px 28px 60px;color:var(--ink)}
+.ipo-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}
+.ipo-head h1{font-size:clamp(28px,3vw,40px);margin:7px 0 8px;letter-spacing:-.04em}
+.ipo-head p{color:var(--mut);font-size:13px;margin:0;max-width:720px;line-height:1.6}
+.ipo-updated{font:11px var(--m);color:var(--mut);text-align:right;padding-top:9px}
+.ipo-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.ipo-kpi{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:12px;padding:15px 17px}
+.ipo-kpi small{display:block;color:var(--mut);font-size:11px;margin-bottom:9px}
+.ipo-kpi b{font:700 24px var(--m);letter-spacing:-.04em}
+.ipo-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.ipo-tabs{display:flex;gap:7px}
+.ipo-tab{border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--mut);padding:10px 14px;font:600 12px var(--b);cursor:pointer}
+.ipo-tab.active{background:rgba(56,139,253,.13);border-color:rgba(56,139,253,.5);color:#9cc7ff}
+.ipo-tab span{display:inline-block;margin-left:7px;padding:2px 6px;border-radius:20px;background:rgba(255,255,255,.08);font:10px var(--m)}
+.ipo-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ipo-filters input,.ipo-filters select{height:37px;border:1px solid var(--line);border-radius:8px;background:#0c1726;color:var(--ink);padding:0 10px;font:12px var(--b)}
+.ipo-filters input{min-width:210px}.ipo-refresh{height:37px;border:1px solid var(--line);border-radius:8px;background:#142237;color:var(--ink);padding:0 12px;cursor:pointer;font:600 12px var(--b)}
+.ipo-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin:4px 0 14px}
+.ipo-panel-head h2{font-size:18px;margin:0 0 5px}.ipo-panel-head p{font-size:11px;color:var(--mut);margin:0;line-height:1.6}
+.ipo-source{font:10px var(--m);color:#8abaff;border:1px solid rgba(80,150,255,.25);background:rgba(56,139,253,.08);border-radius:20px;padding:5px 9px;white-space:nowrap}
+.ipo-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:rgba(7,15,27,.75)}
+.ipo-table{width:100%;border-collapse:collapse;min-width:980px;text-align:left}
+.ipo-table th{background:#0b1422;color:#8e9bb0;font:600 10px var(--m);text-transform:uppercase;letter-spacing:.05em;padding:12px 13px;white-space:nowrap}
+.ipo-table td{padding:13px;border-top:1px solid rgba(255,255,255,.055);font-size:12px;vertical-align:middle;white-space:nowrap}
+.ipo-company{font-weight:700;color:#e8eff9;white-space:normal;min-width:180px}.ipo-symbol{display:block;font:10px var(--m);color:var(--mut);margin-top:4px}
+.ipo-chip{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:3px 6px;font:9px var(--m);color:#aab8cb}
+.ipo-num{font:11px var(--m);font-variant-numeric:tabular-nums}.ipo-muted{color:var(--mut)}
+.ipo-up{color:#36c98b}.ipo-down{color:#ff777f}.ipo-pending{color:#d4a95d}
+.ipo-loading,.ipo-empty,.ipo-error{padding:32px 18px;text-align:center;color:var(--mut);font-size:12px}
+.ipo-error{color:#ff9b9b}.ipo-footnote{margin-top:17px;border:1px solid var(--line);border-radius:10px;padding:13px 15px;color:var(--mut);font-size:10px;line-height:1.7}
+@media(max-width:760px){.ipo-page{padding:20px 13px 42px}.ipo-head{display:block}.ipo-updated{text-align:left;margin-top:10px}.ipo-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ipo-kpi{padding:12px}.ipo-kpi b{font-size:20px}.ipo-toolbar{align-items:stretch}.ipo-tabs{width:100%}.ipo-tab{flex:1}.ipo-filters{width:100%}.ipo-filters input{flex:1;min-width:130px}.ipo-filters select{flex:1}}
+
 </style>
 </head>
 <body data-regime="calm">
@@ -977,6 +1011,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
   <button class="nav-btn" data-page="news" onclick="go('news')"><i>◷</i>News Intelligence</button>
   <button class="nav-btn" data-page="methodology" onclick="go('methodology')"><i>⌁</i>Insights &amp; Methodology</button>
   <button class="nav-btn" data-page="fno" onclick="go('fno')"><i>⌁</i>F&amp;O Intelligence</button>
+  <button class="nav-btn" data-page="ipo" onclick="go('ipo')"><i>▣</i>IPO Intelligence</button>
  </div>
  <div class="side-label side-label-personal">Personal</div>
  <div class="nav-center"><button class="nav-btn" data-page="watchlist" onclick="go('watchlist')"><i>♡</i>Watchlist</button><button class="nav-btn" data-page="dossier" onclick="go('dossier')"><i>◉</i>Stock Research</button></div>
@@ -1640,6 +1675,43 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
       <p style="margin:0;color:#e4cad0;font-size:14px">Market Radar is an automated news and price-action research dashboard built strictly for educational and informational purposes. It is <b>not</b> a SEBI-registered Investment Adviser (IA) or Research Analyst (RA) service, nor a recommendation to buy, sell, or hold any security. In this demo, all stocks, prices, headlines and scores are sample data. In a live version, feeds and prices would come from public endpoints and may be delayed or inaccurate. Always verify filings on NSE/BSE and consult a SEBI-registered advisor before investing.</p>
     </div>
   </div>
+
+</main>
+
+<!-- IPO INTELLIGENCE -->
+<main id="page-ipo" class="page">
+  <section class="ipo-page">
+    <div class="ipo-head">
+      <div><div class="eyebrow">PRIMARY MARKET · NSE DATA</div><h1>IPO Intelligence</h1><p>Track open issues and recently closed IPOs with verified issue details and actual listing performance.</p></div>
+      <div class="ipo-updated" id="ipoUpdated">Loading IPO data…</div>
+    </div>
+    <div class="ipo-kpis" id="ipoKpis">
+      <div class="ipo-kpi"><small>Open IPOs</small><b id="ipoOpenCount">—</b></div>
+      <div class="ipo-kpi"><small>Closed · last 30 days</small><b id="ipoClosedCount">—</b></div>
+      <div class="ipo-kpi"><small>Listed IPOs</small><b id="ipoListedCount">—</b></div>
+      <div class="ipo-kpi"><small>Average listing gain</small><b id="ipoAvgGain">—</b></div>
+    </div>
+    <div class="ipo-toolbar">
+      <div class="ipo-tabs" role="tablist" aria-label="IPO status">
+        <button class="ipo-tab active" id="ipoTabOpen" role="tab" aria-selected="true" onclick="ipoSetTab('open')">Open IPOs <span id="ipoOpenTabCount">0</span></button>
+        <button class="ipo-tab" id="ipoTabClosed" role="tab" aria-selected="false" onclick="ipoSetTab('closed')">Closed IPOs <span id="ipoClosedTabCount">0</span></button>
+      </div>
+      <div class="ipo-filters">
+        <input id="ipoSearch" type="search" placeholder="Search company or symbol…" oninput="ipoRender()" aria-label="Search IPOs">
+        <select id="ipoSegment" onchange="ipoRender()" aria-label="Filter by issue segment"><option value="all">All issues</option><option value="Mainboard">Mainboard</option><option value="SME">SME</option></select>
+        <button class="ipo-refresh" onclick="ipoLoad(true)">↻ Refresh</button>
+      </div>
+    </div>
+    <div id="ipoOpenPanel" class="ipo-panel" role="tabpanel" aria-labelledby="ipoTabOpen">
+      <div class="ipo-panel-head"><div><h2>Currently open</h2><p>Issues accepting applications. Subscription data is sourced from NSE where published.</p></div><span class="ipo-source">Source: NSE</span></div>
+      <div id="ipoOpenTable" class="ipo-table-wrap"><div class="ipo-loading">Loading current IPOs…</div></div>
+    </div>
+    <div id="ipoClosedPanel" class="ipo-panel" role="tabpanel" aria-labelledby="ipoTabClosed" hidden>
+      <div class="ipo-panel-head"><div><h2>Recently closed</h2><p>Only IPOs whose issue closing date falls within the last 30 days are shown. Listing gains use actual exchange listing-day opening prices when available.</p></div><span class="ipo-source">30-day visibility</span></div>
+      <div id="ipoClosedTable" class="ipo-table-wrap"><div class="ipo-loading">Loading recently closed IPOs…</div></div>
+    </div>
+    <div class="ipo-footnote"><b>Data notes:</b> Issue information and subscription are sourced from NSE public disclosures. Listing gain is calculated as listing-day opening price minus the issue price (upper price band where a final issue price is not published). Missing values are shown as pending, never estimated. GMP is not displayed until a source with suitable reuse permission is available. Data may be delayed; verify details in the exchange offer documents before applying.</div>
+  </section>
 </main>
 
 <!-- SLIDE-OVER PREVIEW DRAWER -->
@@ -4375,5 +4447,6 @@ window.CF={open:open,back:back,close:close,state:S};
 })();
 </script>
 
+<script src="ipo/ipo.js"></script>
 </body>
 </html>
