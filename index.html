@@ -757,6 +757,17 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 @media(max-width:1050px){#page-news .nw-list.is-grid{grid-template-columns:1fr}}
 @media(max-width:720px){#page-news .nw{padding:20px 13px 40px}#page-news .nw-search-wrap{max-width:100%}#page-news .nw-card{padding:14px 15px}#page-news .nw-title{font-size:15.5px}#page-news .nw-body{font-size:13.5px}#page-news .nw-select{max-width:100%}}
 
+/* Contextual in-section sub-view tabs for relocated research tools */
+.subview-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px;margin:0 0 18px;border-radius:10px;background:#0c1726;border:1px solid var(--line)}
+.subview-tab{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;background:transparent;color:#9eb3cc;border-radius:7px;padding:7px 13px;font:600 12px/1.2 var(--b);cursor:pointer;white-space:nowrap;transition:background .14s,color .14s,border-color .14s}
+.subview-tab:hover{background:#14243a;color:#fff}
+.subview-tab.on{background:#173e70;border-color:#3e95ff;color:#fff}
+#page-simple .subview-bar{margin:0 0 16px}
+#page-home .subview-bar{margin:0 0 12px}
+#page-home .hero{padding-top:16px}
+.subview-host > .wrap{padding-top:8px!important}
+@media(max-width:720px){.subview-bar{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.subview-bar::-webkit-scrollbar{display:none}}
+
 /* Market terminal dashboard */
 #page-homehub{padding-top:30px}
 .dash-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:20px}
@@ -957,41 +968,237 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 @media(max-width:650px){.cf-search{flex-direction:column;align-items:stretch}.cf-fin th:first-child,.cf-fin td:first-child{min-width:160px}}
 .cf-wrap [hidden]{display:none!important}
 
-/* IPO Intelligence */
-.ipo-page{max-width:1500px;margin:0 auto;padding:28px 28px 60px;color:var(--ink)}
-.ipo-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}
-.ipo-head h1{font-size:clamp(28px,3vw,40px);margin:7px 0 8px;letter-spacing:-.04em}
-.ipo-head p{color:var(--mut);font-size:13px;margin:0;max-width:720px;line-height:1.6}
-.ipo-updated{font:11px var(--m);color:var(--mut);text-align:right;padding-top:9px}
-.ipo-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
-.ipo-kpi{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:12px;padding:15px 17px}
-.ipo-kpi small{display:block;color:var(--mut);font-size:11px;margin-bottom:9px}
-.ipo-kpi b{font:700 24px var(--m);letter-spacing:-.04em}
-.ipo-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
-.ipo-tabs{display:flex;gap:7px}
-.ipo-tab{border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--mut);padding:10px 14px;font:600 12px var(--b);cursor:pointer}
-.ipo-tab.active{background:rgba(56,139,253,.13);border-color:rgba(56,139,253,.5);color:#9cc7ff}
-.ipo-tab span{display:inline-block;margin-left:7px;padding:2px 6px;border-radius:20px;background:rgba(255,255,255,.08);font:10px var(--m)}
+/* IPO Intelligence — Market Radar Theme (GMP-First & High Readability) */
+.ipo-page{max-width:1440px;margin:0 auto;padding:28px 28px 64px;color:var(--ink)}
+.ipo-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.ipo-head h1{font:700 clamp(28px,3vw,38px)/1.12 var(--b);margin:6px 0 8px;letter-spacing:-.03em;color:#f4f8fd;text-wrap:balance}
+.ipo-head p{color:#a9bad0;font:400 14.5px/1.55 var(--b);margin:0;max-width:680px}
+.ipo-head-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.ipo-updated{font:500 12px var(--m);color:#8fa6c2;font-variant-numeric:tabular-nums}
+.ipo-refresh{height:38px;border:1px solid #2e435e;border-radius:8px;background:#142237;color:#dce8f5;padding:0 14px;cursor:pointer;font:600 12.5px var(--b);transition:background .16s ease,border-color .16s ease,color .16s ease;white-space:nowrap}
+.ipo-refresh:hover{background:#1d314d;border-color:#4b7bb4;color:#fff}
+
+/* Summary strip (4 crisp metrics, single elevation) */
+.ipo-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 12px}
+.ipo-kpi{border:1px solid #1f3148;background:linear-gradient(180deg,rgba(15,29,48,.82) 0%,#0c1726 100%);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ipo-kpi small{color:#8fa6c2;font:600 12px/1.3 var(--b)}
+.ipo-kpi b{font:700 clamp(22px,2.2vw,28px)/1.1 var(--m);letter-spacing:-.03em;color:#f4f8fd;font-variant-numeric:tabular-nums}
+.ipo-kpi b.is-pos{color:#5be2ab}
+.ipo-kpi b.is-neg{color:#f79296}
+.ipo-kpi-sub{font:500 12px/1.35 var(--b);color:#9bb0c9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ipo-acc-note{font:400 12.5px/1.5 var(--b);color:#8fa6c2;margin:0 0 22px}
+
+/* Toolbar */
+.ipo-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;margin-bottom:20px;border-radius:12px;background:#0c1726;border:1px solid #1f3148}
+.ipo-tabs{display:inline-flex;gap:6px;padding:3px;border-radius:9px;background:#08121f}
+.ipo-tab{border:0;border-radius:7px;background:transparent;color:#9bb0c9;padding:8px 14px;font:600 13px var(--b);cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:background .16s ease,color .16s ease}
+.ipo-tab:hover{color:#f2f6fc}
+.ipo-tab.active{background:#2879e8;color:#fff}
+.ipo-tab span{font:600 11.5px var(--m);opacity:.86;font-variant-numeric:tabular-nums}
 .ipo-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.ipo-filters input,.ipo-filters select{height:37px;border:1px solid var(--line);border-radius:8px;background:#0c1726;color:var(--ink);padding:0 10px;font:12px var(--b)}
-.ipo-filters input{min-width:210px}.ipo-refresh{height:37px;border:1px solid var(--line);border-radius:8px;background:#142237;color:var(--ink);padding:0 12px;cursor:pointer;font:600 12px var(--b)}
-.ipo-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin:4px 0 14px}
-.ipo-panel-head h2{font-size:18px;margin:0 0 5px}.ipo-panel-head p{font-size:11px;color:var(--mut);margin:0;line-height:1.6}
-.ipo-source{font:10px var(--m);color:#8abaff;border:1px solid rgba(80,150,255,.25);background:rgba(56,139,253,.08);border-radius:20px;padding:5px 9px;white-space:nowrap}
-.ipo-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:rgba(7,15,27,.75)}
-.ipo-table{width:100%;border-collapse:collapse;min-width:980px;text-align:left}
-.ipo-table th{background:#0b1422;color:#8e9bb0;font:600 10px var(--m);text-transform:uppercase;letter-spacing:.05em;padding:12px 13px;white-space:nowrap}
-.ipo-table td{padding:13px;border-top:1px solid rgba(255,255,255,.055);font-size:12px;vertical-align:middle;white-space:nowrap}
-.ipo-company{font-weight:700;color:#e8eff9;white-space:normal;min-width:180px}.ipo-symbol{display:block;font:10px var(--m);color:var(--mut);margin-top:4px}
-.ipo-chip{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:3px 6px;font:9px var(--m);color:#aab8cb}
-.ipo-num{font:11px var(--m);font-variant-numeric:tabular-nums}.ipo-size{max-width:160px;white-space:normal;overflow-wrap:anywhere;line-height:1.45}.ipo-muted{color:var(--mut)}
-.ipo-up{color:#36c98b}.ipo-down{color:#ff777f}.ipo-pending{color:#d4a95d}
-.ipo-fresh{display:inline-block;margin-top:5px;font:9px var(--m);padding:2px 5px;border-radius:4px;border:1px solid var(--line)}
-.ipo-fresh.fresh{color:#36c98b;border-color:rgba(54,201,139,.3)}.ipo-fresh.delayed{color:#d4a95d;border-color:rgba(212,169,93,.3)}.ipo-fresh.stale,.ipo-fresh.unknown{color:#ff777f;border-color:rgba(255,119,127,.3)}.ipo-fresh.unavailable{color:var(--mut)}
-.ipo-spark{display:flex;align-items:center;gap:5px;min-width:130px}.ipo-spark svg{width:108px;height:30px;color:#6fb2ff}.ipo-spark small{font:10px var(--m)}.ipo-provider{display:inline-block;margin-top:4px;color:#8abaff;font:9px var(--m);text-decoration:underline}
-.ipo-loading,.ipo-empty,.ipo-error{padding:32px 18px;text-align:center;color:var(--mut);font-size:12px}
-.ipo-error{color:#ff9b9b}.ipo-footnote{margin-top:17px;border:1px solid var(--line);border-radius:10px;padding:13px 15px;color:var(--mut);font-size:10px;line-height:1.7}
-@media(max-width:760px){.ipo-page{padding:20px 13px 42px}.ipo-head{display:block}.ipo-updated{text-align:left;margin-top:10px}.ipo-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ipo-kpi{padding:12px}.ipo-kpi b{font-size:20px}.ipo-toolbar{align-items:stretch}.ipo-tabs{width:100%}.ipo-tab{flex:1}.ipo-filters{width:100%}.ipo-filters input{flex:1;min-width:130px}.ipo-filters select{flex:1}}
+.ipo-filters input,.ipo-filters select{height:38px;border:1px solid #293a50;border-radius:8px;background:#08121f;color:#e8f0fa;padding:0 12px;font:500 12.5px var(--b);transition:border-color .16s ease,box-shadow .16s ease}
+.ipo-filters input:focus,.ipo-filters select:focus{outline:none;border-color:#3e95ff;box-shadow:0 0 0 3px rgba(40,121,232,.18)}
+.ipo-filters input{min-width:210px}
+.ipo-filters select:disabled{opacity:.45;cursor:not-allowed}
+.ipo-toggle-btn{height:38px;border:1px solid #293a50;border-radius:8px;background:#101c2d;color:#c2d0e0;padding:0 12px;font:600 12.5px var(--b);cursor:pointer;white-space:nowrap;transition:background .16s ease,border-color .16s ease,color .16s ease}
+.ipo-toggle-btn:hover{background:#16263c;border-color:#3e5c82;color:#fff}
+.ipo-toggle-btn.on{background:rgba(37,194,129,.16);border-color:rgba(37,194,129,.55);color:#7ef0c0}
+.ipo-toggle-btn[hidden]{display:none}
+.ipo-view-tog{display:inline-flex;border:1px solid #293a50;border-radius:8px;overflow:hidden;background:#08121f}
+.ipo-view-btn{height:36px;border:0;background:transparent;color:#9bb0c9;padding:0 12px;font:600 12.5px var(--b);cursor:pointer;white-space:nowrap;transition:background .15s ease,color .15s ease}
+.ipo-view-btn:hover{color:#fff;background:#142237}
+.ipo-view-btn.on{background:#1d3556;color:#fff}
+
+/* GMP Spotlight & Comparison Ladder */
+.ipo-spotlight{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.95fr);gap:16px;margin:0 0 24px;align-items:stretch}
+.ipo-spotlight[hidden]{display:none}
+.ipo-spot-main{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:22px 24px;border-radius:14px;border:1px solid #1f3148;background:linear-gradient(155deg,#0f2035 0%,#0b1524 72%)}
+.ipo-spot-main.is-pos{border-color:rgba(37,194,129,.38);background:radial-gradient(circle at 88% 12%,rgba(37,194,129,.13),transparent 52%),linear-gradient(155deg,#0e2234 0%,#0b1524 78%)}
+.ipo-spot-main.is-neg{border-color:rgba(240,100,105,.38);background:radial-gradient(circle at 88% 12%,rgba(240,100,105,.12),transparent 52%),linear-gradient(155deg,#1d1724 0%,#0b1524 78%)}
+.ipo-spot-eyebrow{font:600 12px/1.2 var(--b);color:#5be2ab}
+.ipo-spot-main.is-neg .ipo-spot-eyebrow{color:#f79296}
+.ipo-spot-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.ipo-spot-name{font:700 clamp(22px,2.2vw,28px)/1.18 var(--b);letter-spacing:-.025em;margin:0;color:#f5f9ff;text-wrap:balance}
+.ipo-spot-meta{margin-top:6px;font:500 13px/1.4 var(--b);color:#9db2cb}
+.ipo-spot-jump{border:1px solid #2e435e;background:rgba(20,34,55,.85);color:#dce8f5;border-radius:8px;padding:8px 13px;font:600 12px var(--b);cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease}
+.ipo-spot-jump:hover{background:#1e3452;border-color:#4b7bb4;color:#fff}
+.ipo-spot-numbers{display:flex;flex-direction:column;gap:14px}
+.ipo-spot-gmp-big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ipo-spot-gmp-rs{font:700 clamp(30px,3.2vw,42px)/1.05 var(--m);letter-spacing:-.035em;color:#f4f8fd;font-variant-numeric:tabular-nums}
+.ipo-spot-main.is-pos .ipo-spot-gmp-rs{color:#5be2ab}
+.ipo-spot-main.is-neg .ipo-spot-gmp-rs{color:#f79296}
+.ipo-spot-gmp-pct{font:600 15px/1.2 var(--m);color:#d7e6f5;font-variant-numeric:tabular-nums}
+.ipo-spot-foot{font:400 12px/1.5 var(--b);color:#8fa6c2;border-top:1px solid rgba(255,255,255,.07);padding-top:12px}
+
+/* Issue -> Est. Listing Price Bridge */
+.ipo-spot-bridge,.ipo-card-bridge{display:flex;flex-direction:column;gap:7px}
+.ipo-bridge-labels{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:500 12px/1.3 var(--b);color:#9db2cb}
+.ipo-bridge-labels b{font:600 12.5px var(--m);color:#eef4fc;font-variant-numeric:tabular-nums;margin-left:3px}
+.ipo-bridge-track{display:flex;height:7px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08)}
+.ipo-bridge-base{height:100%;background:#334e70;flex-shrink:0}
+.ipo-bridge-gain{height:100%;flex:1;min-width:6px;background:#8fa6c2}
+.ipo-bridge-gain.is-pos{background:linear-gradient(90deg,#25c281,#5be2ab)}
+.ipo-bridge-gain.is-neg{background:linear-gradient(90deg,#f06469,#f79296)}
+
+/* GMP Ladder Comparison Chart */
+.ipo-spot-ladder{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:20px 22px;border-radius:14px;border:1px solid #1f3148;background:#0c1726}
+.ipo-ladder-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ipo-ladder-head span{font:700 14px/1.2 var(--b);color:#f2f6fc}
+.ipo-ladder-head small{font:500 12px/1.2 var(--b);color:#8fa6c2}
+.ipo-ladder-list{display:flex;flex-direction:column;gap:10px}
+.ipo-ladder-row{display:grid;grid-template-columns:minmax(100px,1.2fr) minmax(70px,1.2fr) auto;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:6px 8px;margin:0 -8px;border-radius:8px;cursor:pointer;text-align:left;transition:background .15s ease}
+.ipo-ladder-row:hover{background:rgba(255,255,255,.05)}
+.ipo-ladder-name{font:600 13px/1.25 var(--b);color:#dce8f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ipo-ladder-track{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.ipo-ladder-fill{display:block;height:100%;border-radius:99px;background:#8fa6c2}
+.ipo-ladder-row.is-pos .ipo-ladder-fill{background:linear-gradient(90deg,#1fa870,#5be2ab)}
+.ipo-ladder-row.is-neg .ipo-ladder-fill{background:linear-gradient(90deg,#d84e54,#f79296)}
+.ipo-ladder-val{font:700 12.5px/1.2 var(--m);color:#f2f6fc;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.ipo-ladder-row.is-pos .ipo-ladder-val{color:#5be2ab}
+.ipo-ladder-row.is-neg .ipo-ladder-val{color:#f79296}
+.ipo-ladder-val small{font:500 11.5px var(--m);color:#9bb0c9;margin-left:3px}
+
+/* Panel header */
+.ipo-panel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:2px 0 16px}
+.ipo-panel-head h2{font:700 19px/1.25 var(--b);letter-spacing:-.02em;margin:0 0 4px;color:#f2f6fc}
+.ipo-panel-head p{font:400 13px/1.5 var(--b);color:#9bb0c9;margin:0;max-width:720px}
+.ipo-showing{font:500 12px var(--m);color:#8fa6c2;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Readable Card Grid (Default) */
+.ipo-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.ipo-card{display:flex;flex-direction:column;gap:16px;padding:20px 22px;border-radius:14px;border:1px solid #1f3148;background:#0c1726;min-width:0;transition:border-color .18s ease,transform .18s ease,background .18s ease}
+.ipo-card:hover{border-color:#355278;background:#0f1d30;transform:translateY(-1px)}
+.ipo-card.is-gmp-pos{border-color:rgba(37,194,129,.28)}
+.ipo-card.is-gmp-pos:hover{border-color:rgba(37,194,129,.52)}
+.ipo-card.is-gmp-neg{border-color:rgba(240,100,105,.28)}
+.ipo-card.is-highlighted{border-color:#3e95ff;box-shadow:0 0 0 2px rgba(62,149,255,.35)}
+
+.ipo-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.ipo-card-id{min-width:0}
+.ipo-card-name{font:700 18px/1.3 var(--b);letter-spacing:-.02em;color:#f4f8fd;margin:0;word-break:break-word}
+.ipo-card-sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px;font:500 12.5px/1.35 var(--b);color:#9bb0c9}
+.ipo-card-status{text-align:right;flex-shrink:0}
+.ipo-card-status strong{display:block;font:600 12.5px/1.3 var(--b);color:#8ec0ff}
+.ipo-card-status.is-open strong{color:#5be2ab}
+.ipo-card-status.is-upcoming strong{color:#f2cb7a}
+.ipo-card-status.is-closed strong{color:#c2d0e0}
+.ipo-card-status span{display:block;margin-top:2px;font:500 12px/1.3 var(--m);color:#8fa6c2;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Highlighted GMP Band inside Card */
+.ipo-gmp-band{display:flex;flex-direction:column;gap:12px;padding:15px 16px;border-radius:10px;background:#08121f}
+.ipo-gmp-band.is-pos{background:linear-gradient(135deg,rgba(37,194,129,.12) 0%,rgba(8,18,31,.92) 78%)}
+.ipo-gmp-band.is-neg{background:linear-gradient(135deg,rgba(240,100,105,.12) 0%,rgba(8,18,31,.92) 78%)}
+.ipo-gmp-band.is-na{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:13px 16px;background:rgba(255,255,255,.025)}
+.ipo-gmp-top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.ipo-gmp-kicker{display:block;font:600 11.5px/1.2 var(--b);color:#8fa6c2;margin-bottom:5px}
+.ipo-gmp-figures{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ipo-gmp-rs{font:700 26px/1.08 var(--m);letter-spacing:-.03em;color:#f4f8fd;font-variant-numeric:tabular-nums}
+.ipo-gmp-band.is-pos .ipo-gmp-rs{color:#5be2ab}
+.ipo-gmp-band.is-neg .ipo-gmp-rs{color:#f79296}
+.ipo-gmp-pct{font:600 14.5px/1.1 var(--m);color:#dce8f5;font-variant-numeric:tabular-nums}
+.ipo-gmp-band.is-pos .ipo-gmp-pct{color:#7ef0c0}
+.ipo-gmp-band.is-neg .ipo-gmp-pct{color:#ffadb1}
+.ipo-gmp-na-val{font:600 14px/1.3 var(--b);color:#9db2cb}
+.ipo-gmp-na-note{font:400 12px/1.4 var(--b);color:#7e93ad}
+.ipo-gmp-meta{font:400 11.5px/1.45 var(--b);color:#8fa6c2}
+.ipo-fresh-txt.is-fresh{color:#5be2ab;font-weight:600}
+.ipo-fresh-txt.is-delayed{color:#f2cb7a;font-weight:600}
+.ipo-fresh-txt.is-stale{color:#f79296;font-weight:600}
+.ipo-link{color:#7eb5ff;text-decoration:none;font-weight:600}
+.ipo-link:hover{color:#a8ceff;text-decoration:underline;text-underline-offset:3px}
+
+/* Sparkline */
+.ipo-spark{display:flex;align-items:center;gap:8px}
+.ipo-spark svg{width:110px;height:32px;display:block}
+.ipo-spark-chg{font:600 11.5px var(--m);color:#c2d0e0;font-variant-numeric:tabular-nums}
+.ipo-spark.is-pos .ipo-spark-chg{color:#5be2ab}
+.ipo-spark.is-neg .ipo-spark-chg{color:#f79296}
+.ipo-trend-empty{font:500 11.5px var(--b);color:#7f94ae}
+
+/* Closed GMP comparison */
+.ipo-vs-gmp{text-align:right}
+.ipo-vs-gmp small{display:block;font:500 11.5px var(--b);color:#8fa6c2;margin-bottom:3px}
+.ipo-vs-gmp strong{font:600 13.5px var(--m);color:#dce8f5;font-variant-numeric:tabular-nums}
+.ipo-vs-gmp strong.is-pos{color:#5be2ab}
+.ipo-vs-gmp strong.is-neg{color:#f79296}
+
+/* 4-column Key Facts (hairline divided, no nested boxes) */
+.ipo-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07)}
+.ipo-facts.is-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ipo-fact{min-width:0}
+.ipo-fact small{display:block;font:500 11.5px/1.3 var(--b);color:#8fa6c2;margin-bottom:4px}
+.ipo-fact b{display:block;font:600 13.5px/1.3 var(--m);color:#eef4fc;font-variant-numeric:tabular-nums;word-break:break-word}
+.ipo-fact span{display:block;margin-top:3px;font:400 11.5px/1.3 var(--b);color:#8fa6c2}
+
+/* Subscription Demand Bars */
+.ipo-sub-block{display:flex;flex-direction:column;gap:8px}
+.ipo-sub-head{display:flex;justify-content:space-between;align-items:baseline;font:500 12px/1.3 var(--b);color:#9bb0c9}
+.ipo-sub-head b{font:600 12.5px var(--m);color:#eef4fc;font-variant-numeric:tabular-nums}
+.ipo-sub-bars{display:flex;flex-direction:column;gap:6px}
+.ipo-sub-row{display:grid;grid-template-columns:56px minmax(0,1fr) 54px;align-items:center;gap:10px}
+.ipo-sub-lbl{font:500 12px/1.2 var(--b);color:#9bb0c9}
+.ipo-sub-track{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.ipo-sub-fill{display:block;height:100%;border-radius:99px;background:#3e95ff}
+.ipo-sub-fill.is-full{background:#25c281}
+.ipo-sub-val{font:600 12px/1.2 var(--m);color:#dce8f5;text-align:right;font-variant-numeric:tabular-nums}
+
+/* Card Footer */
+.ipo-card-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto;font:400 12px/1.4 var(--b);color:#8fa6c2}
+
+/* Compact Table View */
+.ipo-table-wrap{overflow-x:auto;border:1px solid #1f3148;border-radius:12px;background:#0c1726}
+.ipo-table{width:100%;border-collapse:collapse;min-width:860px;text-align:left}
+.ipo-table th{background:#08121f;color:#8fa6c2;font:600 11.5px/1.2 var(--b);padding:13px 14px;white-space:nowrap;border-bottom:1px solid #1f3148}
+.ipo-table th.r,.ipo-table td.r{text-align:right}
+.ipo-table td{padding:14px;border-top:1px solid rgba(255,255,255,.055);font:400 13px/1.4 var(--b);color:#dce8f5;vertical-align:middle}
+.ipo-table tbody tr{transition:background .14s ease}
+.ipo-table tbody tr:hover{background:#112035}
+.ipo-table tbody tr.is-highlighted{background:rgba(62,149,255,.14)}
+.ipo-company{font:700 14px/1.35 var(--b);color:#f4f8fd}
+.ipo-row-meta{font:400 12px/1.35 var(--b);color:#8fa6c2;margin-top:3px}
+.ipo-status-txt{font:600 12.5px/1.3 var(--b)}
+.ipo-status-txt.is-open{color:#5be2ab}
+.ipo-status-txt.is-upcoming{color:#f2cb7a}
+.ipo-num{font-family:var(--m);font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.ipo-col-gmp{background:rgba(255,255,255,.02)}
+.ipo-col-gmp.is-pos strong{color:#5be2ab;font-size:14px}
+.ipo-col-gmp.is-neg strong{color:#f79296;font-size:14px}
+.ipo-row-pct{font:600 12px var(--m);color:#b9cadc;margin-top:2px}
+.ipo-col-gmp.is-pos .ipo-row-pct{color:#7ef0c0}
+.ipo-col-gmp.is-neg .ipo-row-pct{color:#ffadb1}
+.ipo-muted{color:#8fa6c2}
+.is-pos{color:#5be2ab}
+.is-neg{color:#f79296}
+
+/* States & Footnote */
+.ipo-loading,.ipo-empty,.ipo-error{padding:40px 20px;text-align:center;color:#9bb0c9;font:400 14px/1.6 var(--b);border:1px solid #1f3148;border-radius:12px;background:#0c1726}
+.ipo-error{color:#ffadb1}
+.ipo-reset-btn{margin-top:12px;border:1px solid #2e435e;border-radius:8px;background:#142237;color:#eef4fc;padding:8px 16px;font:600 12.5px var(--b);cursor:pointer}
+.ipo-reset-btn:hover{background:#1d314d;border-color:#4b7bb4}
+.ipo-footnote{margin-top:24px;border-top:1px solid #1f3148;padding:16px 2px 0;color:#8fa6c2;font:400 12px/1.65 var(--b)}
+.ipo-footnote b{color:#c2d0e0}
+
+@media(max-width:1100px){
+  .ipo-spotlight{grid-template-columns:1fr}
+  .ipo-card-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .ipo-page{padding:20px 14px 48px}
+  .ipo-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ipo-kpi{padding:14px}
+  .ipo-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .ipo-facts.is-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ipo-toolbar{align-items:stretch}
+  .ipo-tabs{width:100%}
+  .ipo-tab{flex:1;justify-content:center}
+  .ipo-filters{width:100%}
+  .ipo-filters input{flex:1 1 100%;min-width:0}
+  .ipo-filters select{flex:1 1 46%}
+  .ipo-card{padding:16px}
+  .ipo-spot-main,.ipo-spot-ladder{padding:18px}
+  .ipo-ladder-row{grid-template-columns:minmax(84px,1.1fr) minmax(50px,1fr) auto}
+}
+
 
 </style>
 </head>
@@ -1007,33 +1214,20 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
  <div class="nav-center" role="navigation" aria-label="Main pages">
   <button class="nav-btn active" data-page="homehub" onclick="go('homehub')"><i>▦</i>Dashboard</button>
   <button class="nav-btn" data-page="simple" onclick="go('simple')"><i>◫</i>Today's Stocks</button>
+  <button class="nav-btn" data-page="ipo" onclick="go('ipo')"><i>▣</i>IPO Intelligence</button>
   <button class="nav-btn" data-page="home" onclick="go('home')"><i>▥</i>Market Overview</button>
   <button class="nav-btn" data-page="sectors" onclick="go('sectors')"><i>▦</i>Sector Analysis</button>
-  <button class="nav-btn" data-page="screener" onclick="go('screener')"><i>⌕</i>Market Movers</button>
   <button class="nav-btn" data-page="financials" onclick="go('financials')"><i>▤</i>Company Financials</button>
   <button class="nav-btn" data-page="news" onclick="go('news')"><i>◷</i>News Intelligence</button>
-  <button class="nav-btn" data-page="methodology" onclick="go('methodology')"><i>⌁</i>Insights &amp; Methodology</button>
   <button class="nav-btn" data-page="fno" onclick="go('fno')"><i>⌁</i>F&amp;O Intelligence</button>
-  <button class="nav-btn" data-page="ipo" onclick="go('ipo')"><i>▣</i>IPO Intelligence</button>
  </div>
  <div class="side-label side-label-personal">Personal</div>
- <div class="nav-center"><button class="nav-btn" data-page="watchlist" onclick="go('watchlist')"><i>♡</i>Watchlist</button><button class="nav-btn" data-page="dossier" onclick="go('dossier')"><i>◉</i>Stock Research</button></div>
- <div class="side-label side-label-personal">More tools</div>
- <div class="more" id="moreWrap"><button class="nav-btn more-toggle" id="moreBtn" aria-haspopup="true" aria-expanded="false" onclick="toggleMore(event)"><i>⋯</i>More workspace tools <span class="more-chevron">⌄</span></button>
-  <div class="more-menu" role="menu">
-   <button role="menuitem" onclick="go('silent')">Hidden Gems<small>Quietly interesting stocks</small></button>
-   <button role="menuitem" onclick="go('leakage')">Early Movers<small>Price moves before news</small></button>
-   <button role="menuitem" onclick="go('events')">Event Guide<small>News event research</small></button>
-   <button role="menuitem" onclick="go('track')">Track Record &amp; Simulator<small>Historical signal research</small></button>
-   <button role="menuitem" onclick="go('about')">Data &amp; Disclaimer<small>Sources, updates and notes</small></button>
-  </div>
- </div>
+ <div class="nav-center"><button class="nav-btn" data-page="watchlist" onclick="go('watchlist')"><i>♡</i>Watchlist</button></div>
  <div class="sidebottom"><div><span class="statusdot"></span><b>Data pipeline connected</b></div><div class="side-updated">Production data refreshes automatically</div><div class="side-legal">Market information for research and education.</div></div>
 </nav>
 <header class="subnav" role="banner"><div class="wrap subnav-inner">
  <div class="crumb"><button class="mobile-menu" id="mobileMenuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="siteSidebar" onclick="toggleMobileMenu()">☰</button><b>Market Radar</b><span>/</span><span id="currentPageLabel">Dashboard</span></div>
  <div class="top-actions"><button class="cmd-btn" onclick="openCmd()"><span>Search stocks, sectors &amp; pages</span> <kbd>⌘K</kbd></button><span class="live-pill" id="livePill"><span class="dot"></span> <span id="pillTxt">NSE · IST</span></span><span class="demo-pill" data-tip="Live and illustrative modules are labelled within their respective pages.">DATA STATUS</span></div>
- <div class="regime-bar"><span data-tip="Visual mood preview only; does not change market data.">MARKET MOOD:</span><button class="reg-btn on" onclick="setRegime('calm', this)">Calm</button><button class="reg-btn" onclick="setRegime('rally', this)">Rising</button><button class="reg-btn" onclick="setRegime('volatile', this)">Volatile</button></div>
 </div></header>
 <!-- ====================================================================== -->
 <!-- PAGE 01: HOME                                                          -->
@@ -1136,7 +1330,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
   <section class="dash-section">
     <div class="dash-grid-main">
       <div class="dash-panel"><div class="dash-section-head"><h3>Market heatmap</h3><button class="dash-link" onclick="go('screener')">Explore stocks →</button></div><p class="dash-panel-sub" id="dashHeatmapMeta">24 stocks · proportional to full-market advances, declines and unchanged.</p><div class="dash-heatmap" id="dashHeatmap"><div class="dash-empty">Loading the production stock universe…</div></div></div>
-      <div class="dash-panel"><div class="dash-section-head"><h3>Market pulse</h3><button class="dash-link" onclick="go('screener')">Full market movers →</button></div><p class="dash-panel-sub">Advances, declines and unchanged stocks across the scanned NSE EQ universe.</p><div id="dashPulse"></div></div>
+      <div class="dash-panel"><div class="dash-section-head"><h3>Market pulse</h3><button class="dash-link" onclick="go('screener')">Full screener →</button></div><p class="dash-panel-sub">Advances, declines and unchanged stocks across the scanned NSE EQ universe.</p><div id="dashPulse"></div></div>
     </div>
   </section>
   <section class="dash-section">
@@ -1151,11 +1345,11 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
   </section>
   <section class="dash-section">
     <div class="dash-section-head"><h2>Upcoming market events</h2><button class="dash-link" onclick="go('events')">Open event guide →</button></div>
-    <div class="dash-events-grid"><div class="dash-event"><b>Corporate results &amp; filings</b><p>Use the Event Guide to inspect tracked company announcements. A verified forward results calendar is not currently part of the live data feed.</p></div><div class="dash-event"><b>Policy &amp; macro events</b><p>Macro event dates are not currently supplied by the production data pipeline; no unverified dates are displayed here.</p></div><div class="dash-event"><b>Company-specific catalysts</b><p>Review live headlines and exchange disclosures in News Intelligence and the Stock Research pages.</p></div></div>
+    <div class="dash-events-grid"><div class="dash-event"><b>Corporate results &amp; filings</b><p>Use the Event Guide in Market Overview to inspect tracked company announcements. A verified forward results calendar is not currently part of the live data feed.</p></div><div class="dash-event"><b>Policy &amp; macro events</b><p>Macro event dates are not currently supplied by the production data pipeline; no unverified dates are displayed here.</p></div><div class="dash-event"><b>Company-specific catalysts</b><p>Review live headlines and exchange disclosures in News Intelligence and individual company reports.</p></div></div>
   </section>
   <section class="dash-section">
     <div class="dash-section-head"><h2>Explore Market Radar</h2><span class="dash-meta">Research tools</span></div>
-    <div class="dash-explore-grid"><button class="dash-explore" onclick="go('simple')" style="text-align:left;color:inherit;cursor:pointer"><b>Today’s Stocks</b><p>Review the full tracked stock list and price-versus-news signals.</p></button><button class="dash-explore" onclick="go('dossier')" style="text-align:left;color:inherit;cursor:pointer"><b>Stock Research</b><p>Open company-level charts, headlines, scores and peer context.</p></button><button class="dash-explore" onclick="go('fno')" style="text-align:left;color:inherit;cursor:pointer"><b>F&amp;O Intelligence</b><p>Explore option strategies and expiry payoff profiles.</p></button><button class="dash-explore" onclick="go('watchlist')" style="text-align:left;color:inherit;cursor:pointer"><b>Watchlist</b><p>Keep track of selected companies in this browser.</p></button><button class="dash-explore" onclick="go('silent')" style="text-align:left;color:inherit;cursor:pointer"><b>Hidden Gems</b><p>Find quieter companies with limited news coverage.</p></button><button class="dash-explore" onclick="go('methodology')" style="text-align:left;color:inherit;cursor:pointer"><b>Insights &amp; Methodology</b><p>Understand the scoring approach, assumptions and limitations.</p></button></div>
+    <div class="dash-explore-grid"><button class="dash-explore" onclick="go('simple')" style="text-align:left;color:inherit;cursor:pointer"><b>Today’s Stocks</b><p>Review tracked stocks, screener chart, hidden gems and early movers.</p></button><button class="dash-explore" onclick="go('home')" style="text-align:left;color:inherit;cursor:pointer"><b>Market Overview</b><p>Explore the 3D radar, event guide, simulator and scoring sandbox.</p></button><button class="dash-explore" onclick="go('financials')" style="text-align:left;color:inherit;cursor:pointer"><b>Company Financials</b><p>Inspect reported company statements and valuation context.</p></button><button class="dash-explore" onclick="go('news')" style="text-align:left;color:inherit;cursor:pointer"><b>News Intelligence</b><p>Follow live market headlines and NSE/BSE announcements.</p></button><button class="dash-explore" onclick="go('fno')" style="text-align:left;color:inherit;cursor:pointer"><b>F&amp;O Intelligence</b><p>Explore option strategies and expiry payoff profiles.</p></button><button class="dash-explore" onclick="go('ipo')" style="text-align:left;color:inherit;cursor:pointer"><b>IPO Intelligence</b><p>Track upcoming, open and recently listed public issues.</p></button></div>
   </section>
 </main>
 <main id="page-financials" class="page"><section class="nse-universe cf-wrap">
@@ -1685,41 +1879,94 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 <main id="page-ipo" class="page">
   <section class="ipo-page">
     <div class="ipo-head">
-      <div><div class="eyebrow">PRIMARY MARKET · NSE + EJI DATA</div><h1>IPO Intelligence</h1><p>Track open issues, unofficial grey-market premium and recently closed IPOs with actual listing performance.</p></div>
-      <div class="ipo-updated" id="ipoUpdated">Loading IPO data…</div>
+      <div>
+        <div class="eyebrow">Primary Market · NSE &amp; BSE</div>
+        <h1>IPO Intelligence</h1>
+        <p>Compare open and upcoming issues at a glance, with grey-market premium (GMP), implied listing value, and subscription demand front and center.</p>
+      </div>
+      <div class="ipo-head-meta">
+        <div class="ipo-updated" id="ipoUpdated">Loading IPO data…</div>
+        <button type="button" class="ipo-refresh" onclick="ipoLoad(true)">↻ Refresh</button>
+      </div>
     </div>
+
     <div class="ipo-kpis" id="ipoKpis">
-      <div class="ipo-kpi"><small>Open IPOs</small><b id="ipoOpenCount">—</b></div>
-      <div class="ipo-kpi"><small>Closed · last 30 days</small><b id="ipoClosedCount">—</b></div>
-      <div class="ipo-kpi"><small>Listed IPOs</small><b id="ipoListedCount">—</b></div>
-      <div class="ipo-kpi"><small>Average listing gain</small><b id="ipoAvgGain">—</b></div>
-      <div class="ipo-kpi"><small>Open IPOs with GMP</small><b id="ipoGmpCoverage">—</b></div>
-      <div class="ipo-kpi"><small>Fresh GMP readings</small><b id="ipoGmpFresh">—</b></div>
-      <div class="ipo-kpi"><small>Historical GMP direction accuracy</small><b id="ipoGmpAccuracy">—</b><small id="ipoGmpAccuracyMeta">Building historical sample</small></div>
-      <div class="ipo-kpi"><small>Historical GMP error / share</small><b id="ipoGmpError">—</b></div>
+      <div class="ipo-kpi">
+        <small>Open &amp; upcoming IPOs</small>
+        <b id="ipoOpenCount">—</b>
+        <span class="ipo-kpi-sub" id="ipoOpenSub">Loading counts…</span>
+      </div>
+      <div class="ipo-kpi">
+        <small>Issues with GMP quote</small>
+        <b id="ipoGmpCoverage">—</b>
+        <span class="ipo-kpi-sub" id="ipoGmpFreshSub">Checking quote freshness…</span>
+      </div>
+      <div class="ipo-kpi">
+        <small>Highest open GMP</small>
+        <b id="ipoTopGmp">—</b>
+        <span class="ipo-kpi-sub" id="ipoTopGmpSub">Unofficial off-exchange quote</span>
+      </div>
+      <div class="ipo-kpi">
+        <small>Avg listing gain (30d)</small>
+        <b id="ipoAvgGain">—</b>
+        <span class="ipo-kpi-sub" id="ipoClosedSub">Recently closed issues</span>
+      </div>
     </div>
+    <p class="ipo-acc-note" id="ipoGmpAccuracyLine">Retrospective GMP track record: loading…</p>
+
     <div class="ipo-toolbar">
       <div class="ipo-tabs" role="tablist" aria-label="IPO status">
-        <button class="ipo-tab active" id="ipoTabOpen" role="tab" aria-selected="true" onclick="ipoSetTab('open')">Open IPOs <span id="ipoOpenTabCount">0</span></button>
-        <button class="ipo-tab" id="ipoTabClosed" role="tab" aria-selected="false" onclick="ipoSetTab('closed')">Closed IPOs <span id="ipoClosedTabCount">0</span></button>
+        <button type="button" class="ipo-tab active" id="ipoTabOpen" role="tab" aria-selected="true" onclick="ipoSetTab('open')">Open &amp; upcoming <span id="ipoOpenTabCount">0</span></button>
+        <button type="button" class="ipo-tab" id="ipoTabClosed" role="tab" aria-selected="false" onclick="ipoSetTab('closed')">Recently closed <span id="ipoClosedTabCount">0</span></button>
       </div>
       <div class="ipo-filters">
-        <input id="ipoSearch" type="search" placeholder="Search company or symbol…" oninput="ipoRender()" aria-label="Search IPOs">
-        <select id="ipoSegment" onchange="ipoRender()" aria-label="Filter by issue segment"><option value="all">All issues</option><option value="Mainboard">Mainboard</option><option value="SME">SME</option></select>
-        <select id="ipoStatus" aria-label="Filter by issue status"><option value="all">All statuses</option><option value="open">Open</option><option value="pre_apply">Pre-Apply</option></select>
-        <select id="ipoSort" aria-label="Sort IPOs"><option value="gmp_desc">GMP: highest first</option><option value="gmp_asc">GMP: lowest first</option><option value="close_soon">Closing soon</option><option value="gain_desc">Listing gain: highest first</option><option value="name_asc">Company A–Z</option></select>
-        <button class="ipo-refresh" onclick="ipoLoad(true)">↻ Refresh</button>
+        <input id="ipoSearch" type="search" placeholder="Search company or symbol…" aria-label="Search IPOs">
+        <select id="ipoSegment" aria-label="Filter by issue segment">
+          <option value="all">All segments</option>
+          <option value="Mainboard">Mainboard</option>
+          <option value="SME">SME</option>
+        </select>
+        <select id="ipoStatus" aria-label="Filter by issue status">
+          <option value="all">All statuses</option>
+          <option value="open">Open now</option>
+          <option value="pre_apply">Upcoming</option>
+        </select>
+        <select id="ipoSort" aria-label="Sort IPOs">
+          <option value="gmp_pct_desc">GMP %: highest first</option>
+          <option value="gmp_desc">GMP ₹: highest first</option>
+          <option value="gmp_asc">GMP: lowest first</option>
+          <option value="close_soon">Closing soon</option>
+          <option value="gain_desc">Listing gain: highest first</option>
+          <option value="name_asc">Company A–Z</option>
+        </select>
+        <button type="button" class="ipo-toggle-btn" id="ipoGmpOnlyBtn" aria-pressed="false" onclick="ipoToggleGmpOnly()">With GMP only</button>
+        <div class="ipo-view-tog" role="group" aria-label="View layout">
+          <button type="button" class="ipo-view-btn on" id="ipoViewCards" aria-pressed="true" onclick="ipoSetView('cards')">Cards</button>
+          <button type="button" class="ipo-view-btn" id="ipoViewTable" aria-pressed="false" onclick="ipoSetView('table')">Table</button>
+        </div>
       </div>
     </div>
+
     <div id="ipoOpenPanel" class="ipo-panel" role="tabpanel" aria-labelledby="ipoTabOpen">
-      <div class="ipo-panel-head"><div><h2>Currently open</h2><p>Issues accepting applications. Subscription data is sourced from NSE. GMP is an unofficial off-exchange indication, not a listing forecast.</p></div><span class="ipo-source">NSE · BSE · EJI · optional IPO Guru</span></div>
-      <div id="ipoOpenTable" class="ipo-table-wrap"><div class="ipo-loading">Loading current IPOs…</div></div>
+      <div class="ipo-panel-head">
+        <div>
+          <h2>Current &amp; upcoming IPOs</h2>
+          <p>GMP is an unofficial off-exchange indication, shown with its source and timestamp. Est. listing = upper price band + GMP.</p>
+        </div>
+        <span class="ipo-showing" id="ipoOpenShowing"></span>
+      </div>
+      <div id="ipoOpenTable"><div class="ipo-loading">Loading current IPOs…</div></div>
     </div>
+
     <div id="ipoClosedPanel" class="ipo-panel" role="tabpanel" aria-labelledby="ipoTabClosed" hidden>
-      <div class="ipo-panel-head"><div><h2>Recently closed</h2><p>Only IPOs whose issue closing date falls within the last 30 days are shown. Listing gains use actual exchange listing-day opening prices when available.</p></div><span class="ipo-source">30-day visibility</span></div>
-      <div id="ipoClosedTable" class="ipo-table-wrap"><div class="ipo-loading">Loading recently closed IPOs…</div></div>
+      <div class="ipo-panel-head">
+        <div>
+          <h2>Recently closed (last 30 days)</h2>
+          <p>Compares actual exchange listing-day opening gains against pre-listing GMP quotes where available.</p>
+        </div>
+      </div>
+      <div id="ipoClosedTable"><div class="ipo-loading">Loading recently closed IPOs…</div></div>
     </div>
-    <div class="ipo-footnote"><b>Data notes:</b> Issue information and subscription are sourced from NSE public disclosures. Listing gain is calculated as listing-day opening price minus the issue price (upper price band where a final issue price is not published). GMP is unofficial, off-exchange and unverified. EJI (InvestorGain-derived) is the default feed; an optional IPO Guru API feed can be enabled with a separately configured key and required attribution. Every quote is labelled with its source timestamp and freshness; stale quotes are not presented as fresh. Historical observations are stored for trend analysis. GMP is not an exchange price, listing forecast or investment advice. Implied price is arithmetic (issue price + GMP), not a forecast; historical accuracy is retrospective, not predictive. Data may be delayed; verify details in the exchange offer documents before applying.</div>
   </section>
 </main>
 
@@ -2010,10 +2257,75 @@ document.addEventListener("keydown", event => {
   if(event.key === "Escape") toggleMobileMenu(false);
 });
 
+const HOME_SECTION_MAP = {
+  screener: "simple",
+  silent: "simple",
+  leakage: "simple",
+  events: "home",
+  track: "home",
+  methodology: "home",
+  about: "home"
+};
+const SUBVIEW_LABELS = {
+  screener: "Screener & Chart",
+  silent: "Hidden Gems",
+  leakage: "Early Movers",
+  events: "Event Guide",
+  track: "Track Record & Simulator",
+  methodology: "Formula Sandbox",
+  about: "Data & Disclaimer",
+  dossier: "Stock Report"
+};
+const SUBVIEW_GROUPS = {
+  simple: [
+    ["simple", "Daily Signals"],
+    ["screener", "Screener & Chart"],
+    ["silent", "Hidden Gems"],
+    ["leakage", "Early Movers"]
+  ],
+  home: [
+    ["home", "Overview"],
+    ["events", "Event Guide"],
+    ["track", "Track Record & Simulator"],
+    ["methodology", "Formula Sandbox"],
+    ["about", "Data & Disclaimer"]
+  ]
+};
+function initSubviewBars(){
+  Object.entries(SUBVIEW_GROUPS).forEach(([parent, tabs]) => {
+    tabs.forEach(([pageId]) => {
+      const main = $("page-" + pageId);
+      if(!main || main.querySelector(":scope .subview-bar")) return;
+      const bar = document.createElement("nav");
+      bar.className = "subview-bar";
+      bar.setAttribute("aria-label", parent === "simple" ? "Today's Stocks views" : "Market Overview tools");
+      bar.innerHTML = tabs.map(([id, label]) =>
+        '<button type="button" class="subview-tab'+(id === pageId ? " on" : "")+'" onclick="go(\''+id+'\')">'+label+'</button>'
+      ).join("");
+      if(pageId === "simple"){
+        const sv = main.querySelector(":scope > .sv");
+        if(sv) sv.insertBefore(bar, sv.firstChild);
+        else main.insertBefore(bar, main.firstChild);
+      }else if(pageId === "home"){
+        const hero = main.querySelector(":scope > .hero > .wrap");
+        if(hero) hero.insertBefore(bar, hero.firstChild);
+        else main.insertBefore(bar, main.firstChild);
+      }else{
+        main.classList.add("subview-host");
+        const wrap = main.querySelector(":scope > .wrap");
+        if(wrap) wrap.insertBefore(bar, wrap.firstChild);
+        else main.insertBefore(bar, main.firstChild);
+      }
+    });
+  });
+}
+
 function go(page, param, opts){
   opts=opts||{};
   if(!opts.ctx&&reportCtx){reportCtx=null;setReportChrome(false)}
-  const navPage=opts.navAs||page;
+  const pageEl = $("page-" + page);
+  if(!pageEl){ page = "homehub"; }
+  const navPage = opts.navAs || HOME_SECTION_MAP[page] || (page === "dossier" ? (curPage && !HOME_SECTION_MAP[curPage] && curPage !== "dossier" ? curPage : "simple") : page);
   toggleMobileMenu(false);
   curPage = page;
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
@@ -2021,7 +2333,10 @@ function go(page, param, opts){
   $("page-" + page).classList.add("active");
   const pageLabel = $("currentPageLabel");
   const navLabel = document.querySelector('.nav-btn[data-page="' + navPage + '"]');
-  if(pageLabel) pageLabel.textContent = navLabel ? navLabel.textContent.trim() : page;
+  if(pageLabel){
+    const baseTxt = navLabel ? navLabel.textContent.replace(/^[^\w]+/, "").trim() : navPage;
+    pageLabel.textContent = SUBVIEW_LABELS[page] ? (baseTxt + " / " + SUBVIEW_LABELS[page]) : baseTxt;
+  }
   window.scrollTo({top:opts.scrollY!=null?opts.scrollY:0,behavior:opts.instant?"auto":"smooth"});
   if(param && page === "dossier") curDossier = param;
 
@@ -2045,12 +2360,28 @@ function go(page, param, opts){
 }
 
 
-function setReportChrome(on){document.body.classList.toggle("report-ctx",!!on);const b=$("rptBack");if(b)b.hidden=!on}
-function openReport(sym){const from=reportCtx?reportCtx.from:curPage,y=window.scrollY;let hist=true;try{if(!reportCtx){history.replaceState({imr:"page",page:from,y},"");history.pushState({imr:"report",sym,from},"")}else history.replaceState({imr:"report",sym,from},"")}catch(e){hist=false}reportCtx={sym,from,y,hist};setReportChrome(true);go("dossier",sym,{ctx:true,navAs:from,instant:true})}
-function openStockReport(sym){if(curPage==="simple")openReport(sym);else go("dossier",sym)}
+function setReportChrome(on, backLabel){
+  document.body.classList.toggle("report-ctx",!!on);
+  const b=$("rptBack");
+  if(b){
+    b.hidden=!on;
+    const btn=b.querySelector("button");
+    if(btn && backLabel) btn.textContent = "← Back to " + backLabel;
+  }
+}
+function openReport(sym){
+  const from = reportCtx ? reportCtx.from : curPage;
+  const navFrom = HOME_SECTION_MAP[from] || (from === "dossier" ? "simple" : from);
+  const navEl = document.querySelector('.nav-btn[data-page="' + navFrom + '"]');
+  const label = navEl ? navEl.textContent.replace(/^[^\w]+/, "").trim() : "Today’s Stocks";
+  const y=window.scrollY;let hist=true;
+  try{if(!reportCtx){history.replaceState({imr:"page",page:from,y},"");history.pushState({imr:"report",sym,from},"")}else history.replaceState({imr:"report",sym,from},"")}catch(e){hist=false}
+  reportCtx={sym,from,y,hist};setReportChrome(true,label);go("dossier",sym,{ctx:true,navAs:navFrom,instant:true})
+}
+function openStockReport(sym){openReport(sym)}
 function leaveReport(st){const x=reportCtx,from=st&&st.page||x&&x.from||"simple",y=st&&st.y!=null?st.y:x?x.y:0;reportCtx=null;setReportChrome(false);go(from,undefined,{instant:true,scrollY:y})}
 function reportBack(){if(reportCtx&&reportCtx.hist&&history.state&&history.state.imr==="report")history.back();else leaveReport()}
-addEventListener("popstate",e=>{const s=e.state;if(s&&s.imr==="report"){reportCtx={sym:s.sym,from:s.from,y:0,hist:true};setReportChrome(true);go("dossier",s.sym,{ctx:true,navAs:s.from,instant:true})}else if(reportCtx||document.body.classList.contains("report-ctx")||s&&s.imr==="page")leaveReport(s)});
+addEventListener("popstate",e=>{const s=e.state;if(s&&s.imr==="report"){reportCtx={sym:s.sym,from:s.from,y:0,hist:true};setReportChrome(true);go("dossier",s.sym,{ctx:true,navAs:HOME_SECTION_MAP[s.from]||s.from,instant:true})}else if(reportCtx||document.body.classList.contains("report-ctx")||s&&s.imr==="page")leaveReport(s)});
 
 function setRegime(reg, btn){
   document.body.setAttribute("data-regime", reg);
@@ -3121,12 +3452,22 @@ function openCmd(){ $("cmdModal").classList.add("on"); $("cmdInput").value = "";
 function closeCmd(){ $("cmdModal").classList.remove("on"); }
 
 const CMD_PAGES = [
-  ["Home (radar)", "home"], ["Screener: sort and filter stocks", "screener"],
-  ["Stock Report: one company in detail", "dossier"], ["Sectors: is the whole industry moving?", "sectors"],
-  ["Hidden Gems: quiet news", "silent"], ["Early Movers: moved before the news", "leakage"],
-  ["Event Guide: what happens after each kind of news", "events"], ["Track Record & Simulator", "track"],
-  ["My Watchlist", "watchlist"], ["Formula Sandbox: how scores are made", "methodology"],
-  ["About & Disclaimer", "about"]
+  ["Dashboard", "homehub"],
+  ["Today’s Stocks", "simple"],
+  ["Market Overview (3D Radar)", "home"],
+  ["Sector Analysis", "sectors"],
+  ["Company Financials", "financials"],
+  ["News Intelligence", "news"],
+  ["F&O Intelligence", "fno"],
+  ["IPO Intelligence", "ipo"],
+  ["Watchlist", "watchlist"],
+  ["Screener & Chart (Today’s Stocks)", "screener"],
+  ["Hidden Gems (Today’s Stocks)", "silent"],
+  ["Early Movers (Today’s Stocks)", "leakage"],
+  ["Event Guide (Market Overview)", "events"],
+  ["Track Record & Simulator (Market Overview)", "track"],
+  ["Formula Sandbox (Market Overview)", "methodology"],
+  ["Data & Disclaimer (Market Overview)", "about"]
 ];
 
 function renderCmdList(){
@@ -3198,7 +3539,7 @@ watchlist:{ico:"⭐",title:"My Watchlist: keep an eye on your own stocks",what:"
 methodology:{ico:"🧪",title:"Formula Sandbox: see how a score is made",what:"Move the sliders to imagine a stock’s price move, the market’s move and its trading activity. The right side shows how the tool turns those numbers into scores, so nothing is hidden.",steps:["Move ‘Stock Move Since News’ up and down.","Watch ‘Priced in’ and the scores change.","Add a big move before the news to see the early-mover warning appear."],terms:["RSI","Volume","Alpha"],stats:()=>[[6,"inputs you can change"],[5,"scores they create"]]},
 about:{ico:"ℹ️",title:"About this tool and how it updates",what:"How the data would be gathered and refreshed in a live version, and the important notes you should read before using anything here.",steps:["See the planned data sources on the left.","Read the disclaimer at the bottom of the page.","Remember: this is for learning, not advice."],terms:["NSE / BSE","Nifty 50","Backtest"],stats:()=>[["Demo","sample data, nothing refreshes"]]}
 };
-const MORE_PAGES=["events","track","watchlist","methodology","about"];
+
 let lastFocus=null;
 function showModal(h){const m=$("modal");if(!m.classList.contains("on"))lastFocus=document.activeElement;$("modBody").innerHTML=h;m.classList.add("on");document.body.style.overflow="hidden";const b=$("modBox");b.scrollTop=0;b.focus()}
 function closeModal(){$("modal").classList.remove("on");document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()}
@@ -3223,8 +3564,12 @@ document.querySelectorAll("[data-next]").forEach(e=>e.textContent=nextTxt)}
 function buildGuides(){const off=lsJSON("imr_guides_off","{}");
 Object.entries(PAGE_GUIDE).forEach(([id,g])=>{const pg=$("page-"+id);if(!pg)return;const ws=pg.querySelectorAll(":scope > .wrap"),w=id==="home"?ws[ws.length-1]:ws[0],el=document.createElement("section");
 el.className="guide"+(off[id]?" collapsed":"");el.id="guide-"+id;el.setAttribute("aria-label","About this page");
-el.innerHTML=`<div class="g-head"><span class="g-ico" aria-hidden="true">${g.ico}</span><div><div class="g-kick">What is this page?</div><${id==="home"?"h2":"h1"} class="g-title">${g.title}</${id==="home"?"h2":"h1"}></div><button class="g-tog" aria-expanded="${!off[id]}" onclick="toggleGuide('${id}')">${off[id]?"Show tips":"Hide tips"}</button></div>
+if(id==="sectors"){
+  el.innerHTML=`<div class="g-head"><span class="g-ico" aria-hidden="true">${g.ico}</span><div><h1 class="g-title">${g.title}</h1></div></div><div class="g-strip" id="strip-${id}"></div>`;
+}else{
+  el.innerHTML=`<div class="g-head"><span class="g-ico" aria-hidden="true">${g.ico}</span><div><div class="g-kick">What is this page?</div><${id==="home"?"h2":"h1"} class="g-title">${g.title}</${id==="home"?"h2":"h1"}></div><button class="g-tog" aria-expanded="${!off[id]}" onclick="toggleGuide('${id}')">${off[id]?"Show tips":"Hide tips"}</button></div>
 <div class="g-body"><p class="g-what">${g.what}</p><ol class="g-steps">${g.steps.map(s=>`<li>${s}</li>`).join("")}</ol><div class="g-terms"><span>Words you may see:</span>${g.terms.map(t=>`<button class="term" onclick="openHelp('${t}')">${t}</button>`).join("")}</div></div><div class="g-strip" id="strip-${id}"></div>`;
+}
 w.insertBefore(el,w.firstChild)})}
 function toggleGuide(id){const el=$("guide-"+id),c=el.classList.toggle("collapsed"),off=lsJSON("imr_guides_off","{}");off[id]=c;LS.set("imr_guides_off",JSON.stringify(off));const b=el.querySelector(".g-tog");b.textContent=c?"Show tips":"Hide tips";b.setAttribute("aria-expanded",!c)}
 function updateStrip(id){const g=PAGE_GUIDE[id],el=$("strip-"+id);if(!g||!el)return;
@@ -3236,7 +3581,7 @@ tickClock();el.querySelectorAll("[data-count]").forEach(countUp)}
 function reveal(page){const pg=$("page-"+page);if(!pg)return;const io=window._rv||(window._rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");const t=e.target;setTimeout(()=>t.style.transitionDelay="",800);window._rv.unobserve(t)}}),{threshold:.06}));
 pg.querySelectorAll(".guide,.spot-card,.sec-tile,.kpi-row > *,.setup-card,.leak-row,.controls-bar,.table-wrap,.chap,.ev-pills").forEach((el,i)=>{if(el.classList.contains("rv"))return;el.classList.add("rv");el.style.transitionDelay=(i%6)*70+"ms";io.observe(el)})}
 
-const _go=go;go=function(page,param,opts){_go(page,param,opts);$("moreBtn").classList.toggle("active",MORE_PAGES.includes(page));closeMore();setTimeout(()=>{updateStrip(page);reveal(page)},60)};
+const _go=go;go=function(page,param,opts){_go(page,param,opts);setTimeout(()=>{updateStrip(page);reveal(page)},60)};
 if(typeof renderTerminal==="function"){const _rt=renderTerminal;renderTerminal=function(){_rt();if(curPage==="screener")updateStrip("screener")}}
 if(typeof renderWatchlist==="function"){const _rw=renderWatchlist;renderWatchlist=function(){_rw();if(curPage==="watchlist")updateStrip("watchlist")}}
 const _od=openDossier;openDossier=function(sym){_od(sym);plainDossier();if(curPage==="dossier")updateStrip("dossier")};
@@ -3270,9 +3615,7 @@ const TOUR=[{v:"📰",t:"Welcome",b:"Share prices often move when news breaks. T
 function openTour(i){i=Math.max(0,Math.min(TOUR.length-1,i));const s=TOUR[i];LS.set("imr_toured","1");$("tourChip").classList.remove("on");
 showModal(`<div class="tour"><div class="t-vis" aria-hidden="true">${s.v}</div><div class="t-dots">${TOUR.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div><h2 id="modT">${s.t}</h2><p>${s.b}</p><div class="t-nav"><button class="btn ghost sm" ${i?"":"disabled"} onclick="openTour(${i-1})">Back</button>${i<TOUR.length-1?`<button class="btn sm" onclick="openTour(${i+1})">Next</button>`:`<button class="btn sm" onclick="closeModal();go('screener')">Explore the stocks</button>`}</div></div>`)}
 
-function toggleMore(e){e.stopPropagation();const w=$("moreWrap"),o=w.classList.toggle("open");$("moreBtn").setAttribute("aria-expanded",o)}
-function closeMore(){const w=$("moreWrap");if(w){w.classList.remove("open");$("moreBtn").setAttribute("aria-expanded","false")}}
-document.addEventListener("click",e=>{if(!e.target.closest("#moreWrap"))closeMore()});
+
 
 /* Viewport-Aware Tooltip (flips above elements near bottom edge like ?) */
 const tipEl=document.createElement("div");tipEl.id="tip";document.body.appendChild(tipEl);
@@ -3728,6 +4071,7 @@ renderHome();
 renderDashboard();
 renderSimple();
 buildGuides();
+initSubviewBars();
 updateStrip("home");
 reveal("home");
 tickClock();

@@ -20,6 +20,8 @@ const ALLOWED_STATIC_FILES = new Set([
   "universe.csv",
 ]);
 
+const ALLOWED_IPO_FILES = new Set(["ipo.js", "data.json"]);
+
 app.disable("x-powered-by");
 
 app.get("/health", (_req, res) => {
@@ -28,6 +30,21 @@ app.get("/health", (_req, res) => {
 
 app.get("/", (_req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
+});
+
+app.get("/ipo/:file", (req, res, next) => {
+  const name = req.params.file;
+  if (!ALLOWED_IPO_FILES.has(name)) {
+    return next();
+  }
+  const fullPath = path.join(__dirname, "ipo", name);
+  if (!fs.existsSync(fullPath)) {
+    return res.status(404).end();
+  }
+  if (name === "data.json") {
+    res.setHeader("Cache-Control", "no-store");
+  }
+  return res.sendFile(fullPath);
 });
 
 app.get("/:file", (req, res, next) => {
