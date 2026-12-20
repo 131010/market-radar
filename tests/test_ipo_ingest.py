@@ -1,6 +1,6 @@
 import unittest
 from datetime import date
-from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size
+from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp
 
 class IPOIngestTests(unittest.TestCase):
     def test_nse_dates(self):
@@ -26,6 +26,14 @@ class IPOIngestTests(unittest.TestCase):
     def test_compact_issue_size(self):
         self.assertEqual(compact_issue_size("Rs. 6,999.84 Lakhs"), "₹70.00 Cr")
         self.assertEqual(compact_issue_size("Initial public offer of 86,418,887 Equity Shares (including anchor allocation)"), "864.19 lakh shares")
+
+    def test_gmp_attaches_only_current_values(self):
+        rows = [{"symbol":"ABC","company_name":"ABC Limited"},{"symbol":"XYZ","company_name":"XYZ Limited"}]
+        attach_gmp(rows, {"ABC":{"gmp":12.5,"gmp_pct":5.0,"implied_price":262.5,"as_of":"2026-12-20T10:00:00","source":"investorgain.com"}, "NAME:XYZLIMITED":{"gmp":None}})
+        self.assertEqual(rows[0]["gmp"], 12.5)
+        self.assertEqual(rows[0]["gmp_implied_price"], 262.5)
+        self.assertIsNone(rows[1]["gmp"])
+        self.assertIsNone(rows[1]["gmp_as_of"])
 
     def test_listing_gain(self):
         self.assertEqual(listing_gain(100,125),(25,25.0))
