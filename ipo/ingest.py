@@ -10,6 +10,7 @@ import requests
 BASE="https://www.nseindia.in"
 OUT=Path("ipo/data.json")
 HISTORY_OUT=Path("ipo/gmp-history.json")
+LISTING_HISTORY_OUT=Path("ipo/listing-history.json")
 UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
 TODAY=datetime.now(ZoneInfo("Asia/Kolkata")).date()
 
@@ -584,6 +585,68 @@ def normalise_closed(s,past):
           "listing_gain":gain,"listing_gain_pct":gain_pct,"source_url":BASE+"/market-data/all-upcoming-issues-ipo"})
     return sorted(result,key=lambda x:x["end_date"],reverse=True)
 
+
+def record_listing_history(rows, path=LISTING_HISTORY_OUT):
+    """Keep a durable archive of verified listing-day opening prices."""
+    try: saved=json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    except (OSError,ValueError): saved={}
+    records=saved.get("listings",[]) if isinstance(saved,dict) else []
+    if not isinstance(records,list): records=[]
+    index={(str(x.get("symbol") or "").upper(),x.get("listing_date")):i
+        for i,x in enumerate(records) if isinstance(x,dict)}
+    for row in rows:
+        if row.get("listing_price") is None or not row.get("listing_date"): continue
+        key=(str(row.get("symbol") or "").upper(),row.get("listing_date"))
+        record={k:row.get(k) for k in ("company_name","symbol","segment","exchange","issue_price",
+            "listing_date","listing_price","listing_price_basis","listing_gain","listing_gain_pct")}
+        if key in index: records[index[key]]=record
+        else: index[key]=len(records);records.append(record)
+    records.sort(key=lambda x:x.get("listing_date") or "")
+    cutoff=(TODAY-timedelta(days=5*365)).isoformat()
+    records=[x for x in records if x.get("listing_date") and x["listing_date"]>=cutoff]
+    path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"version":1,"retention_years":5,"listings":records},ensure_ascii=False,indent=2),encoding="utf-8")
+    tmp.replace(path)
+    return records
+
+def calculate_gmp_accuracy(listings, observations):
+    """Compare the last timestamped pre-listing GMP with actual listing-day opening gain."""
+    samples=[]
+    for listing in listings:
+        if listing.get("listing_price") is None or listing.get("listing_gain") is None: continue
+        symbol=str(listing.get("symbol") or "").strip().upper()
+        if not symbol: continue
+        listing_day=parse_date(listing.get("listing_date"))
+        if not listing_day: continue
+        cutoff=datetime.combine(listing_day,datetime.min.time(),tzinfo=ZoneInfo("Asia/Kolkata")).astimezone(timezone.utc)
+        candidates=[]
+        for point in observations:
+            if str(point.get("symbol") or "").strip().upper()!=symbol or point.get("gmp") is None: continue
+            stamp=parse_gmp_timestamp(point.get("as_of") or point.get("captured_at"))
+            if stamp and stamp<cutoff: candidates.append((stamp,point))
+        if not candidates: continue
+        _,point=max(candidates,key=lambda x:x[0])
+        predicted=float(point["gmp"]);actual=float(listing["listing_gain"])
+        direction=(predicted>0 and actual>0) or (predicted<0 and actual<0) or (predicted==0 and actual==0)
+        samples.append({"symbol":symbol,"segment":listing.get("segment"),
+            "gmp":round(predicted,2),"actual_listing_gain":round(actual,2),
+            "absolute_error":round(abs(predicted-actual),2),"direction_correct":direction})
+    if not samples:
+        return {"sample_size":0,"directional_accuracy_pct":None,
+            "avg_absolute_error_per_share":None,"by_segment":{}}
+    by_segment={}
+    for segment in ("Mainboard","SME"):
+        group=[x for x in samples if x.get("segment")==segment]
+        if group:
+            by_segment[segment]={"sample_size":len(group),
+                "directional_accuracy_pct":round(sum(x["direction_correct"] for x in group)/len(group)*100,2),
+                "avg_absolute_error_per_share":round(sum(x["absolute_error"] for x in group)/len(group),2)}
+    return {"sample_size":len(samples),
+        "directional_accuracy_pct":round(sum(x["direction_correct"] for x in samples)/len(samples)*100,2),
+        "avg_absolute_error_per_share":round(sum(x["absolute_error"] for x in samples)/len(samples),2),
+        "by_segment":by_segment,"method":"Latest timestamped GMP strictly before listing date vs actual listing-day opening premium."}
+
 def main():
     s=make_session();errors=[];results={}
     specs=[("current","/api/ipo-current-issue",None),("upcoming","/api/all-upcoming-issues",{"category":"ipo"}),
@@ -639,9 +702,13 @@ def main():
         gmp_status="No GMP provider returned usable data; values are left unavailable."
     history_by_key=record_gmp_history(open_rows+closed_rows)
     attach_history(open_rows,history_by_key);attach_history(closed_rows,history_by_key)
+    listing_archive=record_listing_history(closed_rows)
+    all_gmp_observations=[point for points in history_by_key.values() for point in points]
+    gmp_accuracy=calculate_gmp_accuracy(listing_archive,all_gmp_observations)
     payload={"generated_at_utc":datetime.now(timezone.utc).isoformat(),"as_of_date":TODAY.isoformat(),
       "source":"NSE/BSE public issue endpoints; EJI and optional IPO Guru GMP feeds (unofficial)",
       "open":open_rows,"closed":closed_rows,
+      "gmp_accuracy":gmp_accuracy,
       "gmp_summary":{"matched":sum(1 for x in open_rows if x.get("gmp") is not None),
         "fresh":sum(1 for x in open_rows if x.get("gmp_freshness")=="fresh"),
         "delayed":sum(1 for x in open_rows if x.get("gmp_freshness")=="delayed"),
