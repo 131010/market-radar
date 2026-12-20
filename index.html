@@ -1215,7 +1215,6 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
   <button class="nav-btn active" data-page="homehub" onclick="go('homehub')"><i>▦</i>Dashboard</button>
   <button class="nav-btn" data-page="simple" onclick="go('simple')"><i>◫</i>Today's Stocks</button>
   <button class="nav-btn" data-page="ipo" onclick="go('ipo')"><i>▣</i>IPO Intelligence</button>
-  <button class="nav-btn" data-page="home" onclick="go('home')"><i>▥</i>Market Overview</button>
   <button class="nav-btn" data-page="sectors" onclick="go('sectors')"><i>▦</i>Sector Analysis</button>
   <button class="nav-btn" data-page="financials" onclick="go('financials')"><i>▤</i>Company Financials</button>
   <button class="nav-btn" data-page="news" onclick="go('news')"><i>◷</i>News Intelligence</button>
@@ -1345,11 +1344,11 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
   </section>
   <section class="dash-section">
     <div class="dash-section-head"><h2>Upcoming market events</h2><button class="dash-link" onclick="go('events')">Open event guide →</button></div>
-    <div class="dash-events-grid"><div class="dash-event"><b>Corporate results &amp; filings</b><p>Use the Event Guide in Market Overview to inspect tracked company announcements. A verified forward results calendar is not currently part of the live data feed.</p></div><div class="dash-event"><b>Policy &amp; macro events</b><p>Macro event dates are not currently supplied by the production data pipeline; no unverified dates are displayed here.</p></div><div class="dash-event"><b>Company-specific catalysts</b><p>Review live headlines and exchange disclosures in News Intelligence and individual company reports.</p></div></div>
+    <div class="dash-events-grid"><div class="dash-event"><b>Corporate results &amp; filings</b><p>Review tracked company announcements and exchange disclosures. A verified forward results calendar is not currently part of the live data feed.</p></div><div class="dash-event"><b>Policy &amp; macro events</b><p>Macro event dates are not currently supplied by the production data pipeline; no unverified dates are displayed here.</p></div><div class="dash-event"><b>Company-specific catalysts</b><p>Review live headlines and exchange disclosures in News Intelligence and individual company reports.</p></div></div>
   </section>
   <section class="dash-section">
     <div class="dash-section-head"><h2>Explore Market Radar</h2><span class="dash-meta">Research tools</span></div>
-    <div class="dash-explore-grid"><button class="dash-explore" onclick="go('simple')" style="text-align:left;color:inherit;cursor:pointer"><b>Today’s Stocks</b><p>Review tracked stocks, screener chart, hidden gems and early movers.</p></button><button class="dash-explore" onclick="go('home')" style="text-align:left;color:inherit;cursor:pointer"><b>Market Overview</b><p>Explore the 3D radar, event guide, simulator and scoring sandbox.</p></button><button class="dash-explore" onclick="go('financials')" style="text-align:left;color:inherit;cursor:pointer"><b>Company Financials</b><p>Inspect reported company statements and valuation context.</p></button><button class="dash-explore" onclick="go('news')" style="text-align:left;color:inherit;cursor:pointer"><b>News Intelligence</b><p>Follow live market headlines and NSE/BSE announcements.</p></button><button class="dash-explore" onclick="go('fno')" style="text-align:left;color:inherit;cursor:pointer"><b>F&amp;O Intelligence</b><p>Explore option strategies and expiry payoff profiles.</p></button><button class="dash-explore" onclick="go('ipo')" style="text-align:left;color:inherit;cursor:pointer"><b>IPO Intelligence</b><p>Track upcoming, open and recently listed public issues.</p></button></div>
+    <div class="dash-explore-grid"><button class="dash-explore" onclick="go('simple')" style="text-align:left;color:inherit;cursor:pointer"><b>Today’s Stocks</b><p>Review tracked stocks, screener chart, hidden gems and early movers.</p></button><button class="dash-explore" onclick="go('financials')" style="text-align:left;color:inherit;cursor:pointer"><b>Company Financials</b><p>Inspect reported company statements and valuation context.</p></button><button class="dash-explore" onclick="go('news')" style="text-align:left;color:inherit;cursor:pointer"><b>News Intelligence</b><p>Follow live market headlines and NSE/BSE announcements.</p></button><button class="dash-explore" onclick="go('fno')" style="text-align:left;color:inherit;cursor:pointer"><b>F&amp;O Intelligence</b><p>Explore option strategies and expiry payoff profiles.</p></button><button class="dash-explore" onclick="go('ipo')" style="text-align:left;color:inherit;cursor:pointer"><b>IPO Intelligence</b><p>Track upcoming, open and recently listed public issues.</p></button></div>
   </section>
 </main>
 <main id="page-financials" class="page"><section class="nse-universe cf-wrap">
@@ -2258,13 +2257,14 @@ document.addEventListener("keydown", event => {
 });
 
 const HOME_SECTION_MAP = {
+  home: "homehub",
   screener: "simple",
   silent: "simple",
   leakage: "simple",
-  events: "home",
-  track: "home",
-  methodology: "home",
-  about: "home"
+  events: "homehub",
+  track: "homehub",
+  methodology: "homehub",
+  about: "homehub"
 };
 const SUBVIEW_LABELS = {
   screener: "Screener & Chart",
@@ -2322,6 +2322,7 @@ function initSubviewBars(){
 
 function go(page, param, opts){
   opts=opts||{};
+  if(page === "home") page = "homehub";
   if(!opts.ctx&&reportCtx){reportCtx=null;setReportChrome(false)}
   const pageEl = $("page-" + page);
   if(!pageEl){ page = "homehub"; }
@@ -3454,7 +3455,6 @@ function closeCmd(){ $("cmdModal").classList.remove("on"); }
 const CMD_PAGES = [
   ["Dashboard", "homehub"],
   ["Today’s Stocks", "simple"],
-  ["Market Overview (3D Radar)", "home"],
   ["Sector Analysis", "sectors"],
   ["Company Financials", "financials"],
   ["News Intelligence", "news"],
