@@ -212,18 +212,25 @@ def fetch_gmp(s):
         gmp = number(latest.get("gmp"))
         if gmp is None:
             continue
-        result[symbol] = {
+        item = {
             "gmp": round(gmp, 2),
             "gmp_pct": number(latest.get("gmpPct")),
             "implied_price": number(latest.get("impliedPrice")),
             "as_of": latest.get("asOf"),
             "source": latest.get("source") or row.get("source") or "EJI API (unofficial)"
         }
+        result[symbol] = item
+        name_key = re.sub(r"[^A-Z0-9]", "", str(row.get("name") or row.get("company") or "").upper())
+        if name_key:
+            result["NAME:" + name_key] = item
     return result
 
 def attach_gmp(rows, gmp_by_symbol):
     for row in rows:
         item = gmp_by_symbol.get(str(row.get("symbol") or "").strip().upper())
+        if not item:
+            name_key = re.sub(r"[^A-Z0-9]", "", str(row.get("company_name") or "").upper())
+            item = gmp_by_symbol.get("NAME:" + name_key) if name_key else None
         row["gmp"] = item.get("gmp") if item else None
         row["gmp_pct"] = item.get("gmp_pct") if item else None
         row["gmp_implied_price"] = item.get("implied_price") if item else None
