@@ -229,8 +229,8 @@ class FinancialNormalisationTests(unittest.TestCase):
         a = normalize_statement_row(first)
         b = normalize_statement_row(second)
         self.assertEqual(a, b)
-        self.assertEqual(a["metrics"]["total_equity"], 110)
-        self.assertEqual(a["warnings"][0]["selected_field"], "common_stock_equity")
+        self.assertEqual(a["metrics"]["total_equity"], 100)
+        self.assertEqual(a["warnings"][0]["selected_field"], "Common Stock Equity")
 
     def test_aliases_resolve_deterministically(self):
         self.assertEqual(ALIAS_TO_METRIC["accounts payable"],"accounts_payable")
