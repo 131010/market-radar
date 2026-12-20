@@ -18,7 +18,8 @@ def parse_date(value):
     for fmt in ("%d-%b-%Y","%d-%B-%Y","%d-%m-%Y","%Y-%m-%d","%Y-%m-%d %H:%M:%S","%Y-%m-%dT%H:%M:%S","%d-%b-%y"):
         try: return datetime.strptime(value,fmt).date()
         except ValueError: pass
-    return None
+    try: return datetime.fromisoformat(value.replace("Z", "+00:00")).date()
+    except ValueError: return None
 
 def number(value):
     if value is None or str(value).strip() in {"","-","—","NA","N/A"}: return None
@@ -186,14 +187,14 @@ def is_ipo_row(row):
     issue_type = str(row.get("issueType") or row.get("Issue_Type") or "").strip()
     text = name + " " + issue_type
     # InvITs and REITs are valid listed-market public issues; classify rather than drop them.
-    if re.search(r"\\b(FPO|NCD|debenture|rights issue|municipal bond)\\b", text, re.I):
+    if re.search(r"\b(FPO|NCD|debenture|rights issue|municipal bond)\\b", text, re.I):
         return False
     return True
 
 def classify_issue(row):
     text = " ".join(str(row.get(k) or "") for k in ("companyName", "company", "issueType", "securityType", "Issue_Type", "Scrip_Name"))
-    if re.search(r"\\bInvIT\\b|Infrastructure Investment Trust", text, re.I): return "InvIT"
-    if re.search(r"\\bREIT\\b|Real Estate Investment Trust", text, re.I): return "REIT"
+    if re.search(r"\bInvIT\\b|Infrastructure Investment Trust", text, re.I): return "InvIT"
+    if re.search(r"\bREIT\\b|Real Estate Investment Trust", text, re.I): return "REIT"
     return "IPO"
 
 def normalise_bse_row(row):
@@ -391,7 +392,7 @@ def normalise_open(s, current, upcoming, bse_issues=None, invits=None, reits=Non
                 title = str(item.get("title") or item.get("label") or "").strip(); value = item.get("value")
                 if title and value not in (None, ""): info_values.setdefault(title.lower(), str(value).strip())
         bid_lot = info_values.get("bid lot") or info_values.get("lot size")
-        match = re.search(r"\\d[\\d,]*", bid_lot) if bid_lot else None
+        match = re.search(r"\d[\d,]*", bid_lot) if bid_lot else None
         lot = number(match.group(0)) if match else number(row.get("lotSize") or row.get("lot_size"))
         issue_size = info_values.get("issue size")
         result.append({"company_name":row.get("companyName") or row.get("company") or sym,"symbol":sym,
