@@ -54,6 +54,10 @@ jobs:
         run: python ipo/ingest.py
       - name: Commit refreshed data
         run: |
+          if [ "${GITHUB_REF_NAME}" != "main" ]; then
+            echo "Feature-branch validation only; generated data will not be pushed to production."
+            exit 0
+          fi
           git config user.name "ipo-data-bot"
           git config user.email "ipo-data-bot@users.noreply.github.com"
           git add ipo/data.json ipo/gmp-history.json
