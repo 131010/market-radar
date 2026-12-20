@@ -186,6 +186,14 @@ def compact_issue_size(value):
             return f"{total/100000:,.2f} lakh shares"
     return text[:64] + ("…" if len(text) > 64 else "")
 
+def company_key(value):
+    """Normalise issuer names across exchange/API legal-name suffix differences."""
+    key = re.sub(r"[^A-Z0-9]", "", str(value or "").upper())
+    for suffix in ("LIMITED", "LTD", "PRIVATE", "PVT", "INDIA", "INCORPORATED", "INC"):
+        if key.endswith(suffix):
+            key = key[:-len(suffix)]
+    return key
+
 def fetch_gmp(s):
     """Fetch the latest unofficial GMP snapshots from EJI; missing rows stay null."""
     api_key = os.environ.get("EJI_API_KEY", "").strip()
@@ -207,7 +215,7 @@ def fetch_gmp(s):
             continue
         symbol = str(row.get("symbol") or "").strip().upper()
         latest = row.get("latest") if isinstance(row.get("latest"), dict) else row
-        if not symbol or not isinstance(latest, dict):
+        if not isinstance(latest, dict):
             continue
         gmp = number(latest.get("gmp"))
         if gmp is None:
@@ -219,8 +227,9 @@ def fetch_gmp(s):
             "as_of": latest.get("asOf"),
             "source": latest.get("source") or row.get("source") or "EJI API (unofficial)"
         }
-        result[symbol] = item
-        name_key = re.sub(r"[^A-Z0-9]", "", str(row.get("name") or row.get("company") or "").upper())
+        if symbol:
+            result[symbol] = item
+        name_key = company_key(row.get("name") or row.get("company"))
         if name_key:
             result["NAME:" + name_key] = item
     return result
@@ -229,7 +238,7 @@ def attach_gmp(rows, gmp_by_symbol):
     for row in rows:
         item = gmp_by_symbol.get(str(row.get("symbol") or "").strip().upper())
         if not item:
-            name_key = re.sub(r"[^A-Z0-9]", "", str(row.get("company_name") or "").upper())
+            name_key = company_key(row.get("company_name"))
             item = gmp_by_symbol.get("NAME:" + name_key) if name_key else None
         row["gmp"] = item.get("gmp") if item else None
         row["gmp_pct"] = item.get("gmp_pct") if item else None
