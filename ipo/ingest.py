@@ -464,7 +464,7 @@ def main():
     bse_issues=[]
     try:
         bse_session=requests.Session()
-        bse_session.headers.update({"User-Agent":UA,"Accept":"application/json, text/plain, */*","Referer":"https://www.bseindia.com/","Origin":"https://www.bseindia.com"})
+        bse_session.headers.update({"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36","Accept":"application/json, text/plain, */*","Accept-Language":"en-US,en;q=0.9","Referer":"https://www.bseindia.com/","Origin":"https://www.bseindia.com","Sec-CH-UA":'"Google Chrome";v="155", "Chromium";v="155", "Not?A_Brand";v="99"',"Sec-CH-UA-Mobile":"?0","Sec-CH-UA-Platform":'"Windows"'})
         response=bse_session.get("https://api.bseindia.com/BseIndiaAPI/api/GetPublicIssue_par_updated/w",
             params={"flag":"1","status":"","exchange":"","ir_flag":"IPO"},timeout=30)
         response.raise_for_status()
