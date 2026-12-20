@@ -626,7 +626,7 @@ def record_listing_history(rows, path=LISTING_HISTORY_OUT):
     return records
 
 def calculate_gmp_accuracy(listings, observations):
-    """Compare the last timestamped pre-listing GMP with actual listing-day opening gain."""
+    """Compare the last timestamped GMP before 10:00 IST on listing day with actual opening gain."""
     samples=[]
     for listing in listings:
         if listing.get("listing_price") is None or listing.get("listing_gain") is None: continue
@@ -634,7 +634,11 @@ def calculate_gmp_accuracy(listings, observations):
         if not symbol: continue
         listing_day=parse_date(listing.get("listing_date"))
         if not listing_day: continue
-        cutoff=datetime.combine(listing_day,datetime.min.time(),tzinfo=ZoneInfo("Asia/Kolkata")).astimezone(timezone.utc)
+        # IPO listing price discovery runs through the pre-open session and
+        # the official opening price is set at 10:00 IST. A GMP snapshot
+        # before 10:00 on listing day is therefore still pre-listing.
+        cutoff=datetime.combine(listing_day,datetime.min.time().replace(hour=10),
+            tzinfo=ZoneInfo("Asia/Kolkata")).astimezone(timezone.utc)
         candidates=[]
         for point in observations:
             if str(point.get("symbol") or "").strip().upper()!=symbol or point.get("gmp") is None: continue
@@ -660,7 +664,7 @@ def calculate_gmp_accuracy(listings, observations):
     return {"sample_size":len(samples),
         "directional_accuracy_pct":round(sum(x["direction_correct"] for x in samples)/len(samples)*100,2),
         "avg_absolute_error_per_share":round(sum(x["absolute_error"] for x in samples)/len(samples),2),
-        "by_segment":by_segment,"method":"Latest timestamped GMP strictly before listing date vs actual listing-day opening premium."}
+        "by_segment":by_segment,"method":"Latest timestamped GMP strictly before 10:00 IST on listing day vs actual listing-day opening premium; retrospective only."}
 
 def main():
     s=make_session();errors=[];results={}

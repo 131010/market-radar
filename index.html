@@ -1695,8 +1695,8 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
       <div class="ipo-kpi"><small>Average listing gain</small><b id="ipoAvgGain">—</b></div>
       <div class="ipo-kpi"><small>Open IPOs with GMP</small><b id="ipoGmpCoverage">—</b></div>
       <div class="ipo-kpi"><small>Fresh GMP readings</small><b id="ipoGmpFresh">—</b></div>
-      <div class="ipo-kpi"><small>GMP direction accuracy</small><b id="ipoGmpAccuracy">—</b><small id="ipoGmpAccuracyMeta">Building historical sample</small></div>
-      <div class="ipo-kpi"><small>Average GMP error / share</small><b id="ipoGmpError">—</b></div>
+      <div class="ipo-kpi"><small>Historical GMP direction accuracy</small><b id="ipoGmpAccuracy">—</b><small id="ipoGmpAccuracyMeta">Building historical sample</small></div>
+      <div class="ipo-kpi"><small>Historical GMP error / share</small><b id="ipoGmpError">—</b></div>
     </div>
     <div class="ipo-toolbar">
       <div class="ipo-tabs" role="tablist" aria-label="IPO status">
@@ -1719,7 +1719,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
       <div class="ipo-panel-head"><div><h2>Recently closed</h2><p>Only IPOs whose issue closing date falls within the last 30 days are shown. Listing gains use actual exchange listing-day opening prices when available.</p></div><span class="ipo-source">30-day visibility</span></div>
       <div id="ipoClosedTable" class="ipo-table-wrap"><div class="ipo-loading">Loading recently closed IPOs…</div></div>
     </div>
-    <div class="ipo-footnote"><b>Data notes:</b> Issue information and subscription are sourced from NSE public disclosures. Listing gain is calculated as listing-day opening price minus the issue price (upper price band where a final issue price is not published). GMP is unofficial, off-exchange and unverified. EJI (InvestorGain-derived) is the default feed; an optional IPO Guru API feed can be enabled with a separately configured key and required attribution. Every quote is labelled with its source timestamp and freshness; stale quotes are not presented as fresh. Historical observations are stored for trend analysis. GMP is not an exchange price, listing forecast or investment advice. Data may be delayed; verify details in the exchange offer documents before applying.</div>
+    <div class="ipo-footnote"><b>Data notes:</b> Issue information and subscription are sourced from NSE public disclosures. Listing gain is calculated as listing-day opening price minus the issue price (upper price band where a final issue price is not published). GMP is unofficial, off-exchange and unverified. EJI (InvestorGain-derived) is the default feed; an optional IPO Guru API feed can be enabled with a separately configured key and required attribution. Every quote is labelled with its source timestamp and freshness; stale quotes are not presented as fresh. Historical observations are stored for trend analysis. GMP is not an exchange price, listing forecast or investment advice. Implied price is arithmetic (issue price + GMP), not a forecast; historical accuracy is retrospective, not predictive. Data may be delayed; verify details in the exchange offer documents before applying.</div>
   </section>
 </main>
 

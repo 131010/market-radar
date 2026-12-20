@@ -205,6 +205,7 @@ class IPOIngestTests(unittest.TestCase):
             "listing_price_basis":"NSE bhavcopy","listing_gain":20,"listing_gain_pct":20}]
         observations=[
             {"symbol":"ABC","as_of":"2026-12-17T10:00:00+05:30","gmp":12},
+            {"symbol":"ABC","as_of":"2026-12-18T09:37:00+05:30","gmp":15},
             {"symbol":"ABC","as_of":"2026-12-18T10:00:00+05:30","gmp":40}
         ]
         with TemporaryDirectory() as d:
@@ -212,7 +213,7 @@ class IPOIngestTests(unittest.TestCase):
             summary=calculate_gmp_accuracy(archive,observations)
         self.assertEqual(summary["sample_size"],1)
         self.assertEqual(summary["directional_accuracy_pct"],100.0)
-        self.assertEqual(summary["avg_absolute_error_per_share"],8.0)
+        self.assertEqual(summary["avg_absolute_error_per_share"],5.0)
 
     def test_listing_history_archive_updates_existing_listing(self):
         from pathlib import Path
