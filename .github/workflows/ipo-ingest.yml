@@ -30,7 +30,9 @@ jobs:
         run: node --check ipo/ipo.js
       - name: Validate IPO calculations
         run: python -m unittest tests.test_ipo_ingest -v
-      - name: Fetch NSE IPO data
+      - name: Fetch NSE IPO and EJI GMP data
+        env:
+          EJI_API_KEY: ${{ secrets.EJI_API_KEY }}
         run: python ipo/ingest.py
       - name: Commit refreshed data
         run: |
