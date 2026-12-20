@@ -14,9 +14,13 @@ on:
       - "tests/test_ipo_ingest.py"
 permissions:
   contents: write
+  pages: write
+  id-token: write
 concurrency:
-  group: ipo-dashboard-refresh
-  cancel-in-progress: true
+  # Share the production queue with the main refresh so Pages deployments and
+  # commits from the two workflows never race each other.
+  group: market-radar-update
+  cancel-in-progress: false
 jobs:
   refresh:
     environment:
@@ -69,3 +73,13 @@ jobs:
           done
           echo "Could not push refreshed IPO data after 5 attempts."
           exit 1
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: '.'
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
