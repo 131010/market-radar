@@ -187,14 +187,14 @@ def is_ipo_row(row):
     issue_type = str(row.get("issueType") or row.get("Issue_Type") or "").strip()
     text = name + " " + issue_type
     # InvITs and REITs are valid listed-market public issues; classify rather than drop them.
-    if re.search(r"\b(FPO|NCD|debenture|rights issue|municipal bond)\\b", text, re.I):
+    if re.search(r"\b(FPO|NCD|debenture|rights issue|municipal bond)\b", text, re.I):
         return False
     return True
 
 def classify_issue(row):
     text = " ".join(str(row.get(k) or "") for k in ("companyName", "company", "issueType", "securityType", "Issue_Type", "Scrip_Name"))
-    if re.search(r"\bInvIT\\b|Infrastructure Investment Trust", text, re.I): return "InvIT"
-    if re.search(r"\bREIT\\b|Real Estate Investment Trust", text, re.I): return "REIT"
+    if re.search(r"\bInvITs?\b|Infrastructure Investment Trust", text, re.I): return "InvIT"
+    if re.search(r"\bREITs?\b|Real Estate Investment Trust", text, re.I): return "REIT"
     return "IPO"
 
 def normalise_bse_row(row):
@@ -359,6 +359,7 @@ def normalise_open(s, current, upcoming, bse_issues=None, invits=None, reits=Non
         start = parse_date(row.get("issueStartDate") or row.get("orderStartDate") or row.get("ipoStartDate"))
         end = parse_date(row.get("issueEndDate") or row.get("orderEndDate") or row.get("ipoEndDate"))
         if end and end < TODAY: continue
+        if row in (upcoming or []) and (not start or not end): continue
         sym = row.get("symbol") or row.get("oldSymbol") or row.get("companyName") or row.get("company")
         if not sym: continue
         row = dict(row); row["_start"] = start; row["_end"] = end
