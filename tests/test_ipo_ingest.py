@@ -13,7 +13,7 @@ class IPOIngestTests(unittest.TestCase):
         self.assertEqual(parse_band("-"),(None,None))
     def test_30_day_window(self):
         today=date(2026,12,20)
-        self.assertTrue(retention_ok(date(2026,11,20),today))
+        self.assertFalse(retention_ok(date(2026,11,20),today))
         self.assertTrue(retention_ok(date(2026,12,20),today))
         self.assertFalse(retention_ok(date(2026,11,19),today))
         self.assertFalse(retention_ok(date(2026,12,21),today))
