@@ -312,7 +312,7 @@ ALIASES = {
 "financing_cash_flow":["financing cash flow","cash flow from financing activities","cash flows from used in financing activities","total cash from financing activities","cash flow from continuing financing activities"],
 "capital_expenditure":["capital expenditure","capital expenditures","capex","purchase of ppe","purchase of property plant equipment"],
 "free_cash_flow":["free cash flow"],"cash_at_beginning":["cash at beginning of period"],
-"cash_at_end":["cash at end of period"],"net_change_in_cash":["net change in cash","change in cash and cash equivalents"],
+"cash_at_end":["cash at end of period"],"net_change_in_cash":["net change in cash","change in cash and cash equivalents","net cash flow"],
 "interest_income":["interest income"],"net_interest_income":["net interest income"],
 "deposits":["deposits"],"advances":["advances","loans and advances"],
 "provisions":["provisions and contingencies","provisions"],
