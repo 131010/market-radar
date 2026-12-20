@@ -18,7 +18,7 @@ permissions:
 concurrency:
   # Must exactly match update.yml: both workflows commit to main and can
   # otherwise race while writing the shared Pages/data snapshot.
-  group: market-radar-update
+  group: ${{ github.ref == 'refs/heads/main' && 'market-radar-update' || 'ipo-feature-validation' }}
   cancel-in-progress: false
 jobs:
   refresh:
