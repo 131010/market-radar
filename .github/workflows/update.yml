@@ -39,6 +39,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
@@ -78,6 +79,7 @@ jobs:
       - name: Sync historical data to Supabase
         id: sync
         run: python scripts/supabase_sync.py
+        timeout-minutes: 12
         continue-on-error: true
       - name: Save updated data
         run: |
