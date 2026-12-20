@@ -256,7 +256,60 @@ def fetch_gmp(s):
             result["NAME:" + name_key] = item
     return result
 
+def fetch_gmp_for_open(s, rows):
+    """Fetch GMP by the exact NSE symbol and issue open date.
+
+    The bulk feed frequently has no symbol for SME rows. The per-issue
+    endpoint is the authoritative match and avoids guessing across names.
+    """
+    api_key = os.environ.get("EJI_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("EJI_API_KEY secret is not configured")
+    result = {}
+    for row in rows:
+        symbol = str(row.get("symbol") or "").strip().upper()
+        if not symbol:
+            continue
+        params = {}
+        if row.get("start_date"):
+            params["openDate"] = row["start_date"]
+        try:
+            response = requests.get(
+                "https://fin.ejiapi.com/api/ipo/" + requests.utils.quote(symbol, safe="") + "/gmp",
+                params=params,
+                headers={"x-api-key": api_key, "Accept": "application/json"},
+                timeout=20,
+            )
+            if response.status_code == 404:
+                print(f"EJI GMP not found for {symbol}; checking bulk feed.")
+                continue
+            response.raise_for_status()
+            body = response.json()
+            if not isinstance(body, dict) or body.get("status") != "success":
+                continue
+            data = body.get("data")
+            if not isinstance(data, dict):
+                continue
+            latest = data.get("latest")
+            if not isinstance(latest, dict):
+                latest = data
+            gmp = number(latest.get("gmp"))
+            if gmp is None:
+                continue
+            result[symbol] = {
+                "gmp": round(gmp, 2),
+                "gmp_pct": number(latest.get("gmpPct")),
+                "implied_price": number(latest.get("impliedPrice")),
+                "as_of": latest.get("asOf"),
+                "source": latest.get("source") or body.get("source") or "EJI API (unofficial)",
+            }
+        except Exception as exc:
+            print(f"EJI GMP lookup skipped for {symbol}: {type(exc).__name__}: {str(exc)[:180]}")
+    return result
+
+
 def attach_gmp(rows, gmp_by_symbol):
+    matched = 0
     for row in rows:
         item = gmp_by_symbol.get(str(row.get("symbol") or "").strip().upper())
         if not item:
@@ -267,6 +320,9 @@ def attach_gmp(rows, gmp_by_symbol):
         row["gmp_implied_price"] = item.get("implied_price") if item else None
         row["gmp_as_of"] = item.get("as_of") if item else None
         row["gmp_source"] = item.get("source") if item else None
+        if item and item.get("gmp") is not None:
+            matched += 1
+    return matched
 
 def normalise_open(s,current,upcoming):
     merged={}
@@ -358,9 +414,14 @@ def main():
     gmp_status="unavailable"
     try:
         gmp_by_symbol=fetch_gmp(s)
-        attach_gmp(open_rows,gmp_by_symbol)
+        # Prefer exact symbol + issue-date lookups; the bulk feed often has
+        # symbol=null for SME IPOs and names do not always match NSE labels.
+        exact_gmp=fetch_gmp_for_open(s,open_rows)
+        gmp_by_symbol.update(exact_gmp)
+        matched_open=attach_gmp(open_rows,gmp_by_symbol)
         attach_gmp(closed_rows,gmp_by_symbol)
-        gmp_status=f"Loaded {len(gmp_by_symbol)} latest GMP records from EJI; figures are unofficial."
+        print(f"Open IPO GMP matched: {matched_open}/{len(open_rows)} (exact symbol lookups: {len(exact_gmp)}).")
+        gmp_status=f"Loaded {len(gmp_by_symbol)} latest GMP records from EJI; matched {matched_open}/{len(open_rows)} open IPOs; figures are unofficial."
     except Exception as exc:
         attach_gmp(open_rows,{})
         attach_gmp(closed_rows,{})
