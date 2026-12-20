@@ -23,7 +23,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: financial-normalization-backfill-v1-5
+  group: financial-normalization-backfill-v1-6
   cancel-in-progress: true
 
 jobs:
