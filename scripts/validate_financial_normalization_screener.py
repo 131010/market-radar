@@ -75,8 +75,9 @@ def number(value):
     return -abs(result) if negative else result
 
 
-def screener_tables(symbol):
-    url = f"https://www.screener.in/company/{symbol}/consolidated/"
+def screener_tables(symbol, basis):
+    suffix = "consolidated/" if basis == "nse_consolidated" else ""
+    url = f"https://www.screener.in/company/{symbol}/{suffix}"
     response = requests.get(url, headers={
         "User-Agent": "Mozilla/5.0 (compatible; MarketRadarFinancialValidation/1.0)",
         "Accept": "text/html,application/xhtml+xml",
@@ -138,11 +139,14 @@ def db_rows(client, symbol):
         start += 100
     # Prefer explicitly consolidated NSE filings; never silently compare a
     # standalone filing with Screener's consolidated figures.
-    selected = {}
-    for row in rows:
-        if row.get("basis") == "nse_consolidated":
-            selected[row["statement"]] = row
-    return selected
+    for basis in ("nse_consolidated", "nse_standalone"):
+        selected = {}
+        for row in rows:
+            if row.get("basis") == basis:
+                selected[row["statement"]] = row
+        if selected:
+            return selected, basis
+    return {}, None
 
 
 def main():
@@ -157,9 +161,12 @@ def main():
     for symbol, name in COMPANIES:
         item = {"symbol": symbol, "company": name, "checks": [], "status": "FAIL"}
         try:
-            url, screener = screener_tables(symbol)
+            stored, basis = db_rows(client, symbol)
+            if not basis:
+                raise ValueError("No annual NSE consolidated or standalone rows for the validation period")
+            item["basis"] = basis
+            url, screener = screener_tables(symbol, basis)
             item["screener_url"] = url
-            stored = db_rows(client, symbol)
             for statement, metrics in CHECKS.items():
                 if statement not in screener:
                     item["checks"].append({"statement": statement, "status": "MISSING_SCREENER_TABLE"})
