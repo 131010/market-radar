@@ -457,10 +457,11 @@ def fetch_gmp_for_open(s, rows):
 def attach_gmp(rows, gmp_by_symbol):
     matched = 0
     for row in rows:
-        item = gmp_by_symbol.get(str(row.get("symbol") or "").strip().upper())
-        if not item:
-            name_key = company_key(row.get("company_name"))
-            item = gmp_by_symbol.get("NAME:" + name_key) if name_key else None
+        name_key=company_key(row.get("company_name"))
+        candidates=[gmp_by_symbol.get(str(row.get("symbol") or "").strip().upper()),
+            gmp_by_symbol.get("NAME:"+name_key) if name_key else None]
+        candidates=[x for x in candidates if isinstance(x,dict)]
+        item=max(candidates,key=lambda x:parse_gmp_timestamp(x.get("as_of")) or datetime.min.replace(tzinfo=timezone.utc)) if candidates else None
         row["gmp"] = item.get("gmp") if item else None
         row["gmp_pct"] = item.get("gmp_pct") if item else None
         row["gmp_implied_price"] = item.get("implied_price") if item else None
@@ -606,27 +607,33 @@ def main():
     if not any(results.values()) and not bse_issues: raise RuntimeError("All NSE and BSE IPO endpoints failed; preserving last good data file")
     open_rows=normalise_open(s,results["current"],results["upcoming"],bse_issues,results["invits"],results["reits"])
     closed_rows=normalise_closed(s,results["past"])
-    gmp_status="unavailable"
+    gmp_status="unavailable";gmp_by_symbol={};exact_gmp={}
     try:
-        gmp_by_symbol=fetch_gmp(s)
-        gmp_by_symbol=merge_gmp_feeds(gmp_by_symbol,fetch_ipoguru_gmp())
-        # Prefer exact symbol + issue-date lookups; the bulk feed often has
-        # symbol=null for SME IPOs and names do not always match NSE labels.
+        eji_feed=fetch_gmp(s)
         exact_gmp=fetch_gmp_for_open(s,open_rows)
-        gmp_by_symbol.update(exact_gmp)
-        matched_open=attach_gmp(open_rows,gmp_by_symbol)
-        attach_gmp(closed_rows,gmp_by_symbol)
-        print(f"Open IPO GMP matched: {matched_open}/{len(open_rows)} (exact symbol lookups: {len(exact_gmp)}).")
-        fresh_count=sum(1 for x in open_rows if x.get("gmp") is not None and x.get("gmp_freshness")=="fresh")
-        delayed_count=sum(1 for x in open_rows if x.get("gmp") is not None and x.get("gmp_freshness")=="delayed")
-        stale_count=sum(1 for x in open_rows if x.get("gmp") is not None and x.get("gmp_freshness")=="stale")
-        gmp_status=f"Matched {matched_open}/{len(open_rows)} open issues; {fresh_count} fresh, {delayed_count} delayed, {stale_count} stale. EJI and optional IPO Guru feeds; unofficial."
+        eji_feed.update(exact_gmp)
+        gmp_by_symbol=merge_gmp_feeds(gmp_by_symbol,eji_feed)
+        print(f"EJI GMP feed loaded {len(eji_feed)} keyed records.")
     except Exception as exc:
-        attach_gmp(open_rows,{})
-        attach_gmp(closed_rows,{})
-        errors.append(f"EJI GMP: {type(exc).__name__}: {str(exc)[:250]}")
-        gmp_status="GMP feed unavailable; no values are shown rather than carrying stale figures."
-        print(errors[-1],file=sys.stderr)
+        message=f"EJI GMP: {type(exc).__name__}: {str(exc)[:220]}"
+        errors.append(message);print(message,file=sys.stderr)
+    try:
+        ipoguru_feed=fetch_ipoguru_gmp()
+        gmp_by_symbol=merge_gmp_feeds(gmp_by_symbol,ipoguru_feed)
+        if ipoguru_feed: print(f"IPO Guru GMP feed loaded {len(ipoguru_feed)} issues.")
+    except Exception as exc:
+        message=f"IPO Guru GMP: {type(exc).__name__}: {str(exc)[:220]}"
+        errors.append(message);print(message,file=sys.stderr)
+    matched_open=attach_gmp(open_rows,gmp_by_symbol)
+    attach_gmp(closed_rows,gmp_by_symbol)
+    print(f"Open IPO GMP matched: {matched_open}/{len(open_rows)} (EJI exact symbol lookups: {len(exact_gmp)}).")
+    fresh_count=sum(1 for x in open_rows if x.get("gmp") is not None and x.get("gmp_freshness")=="fresh")
+    delayed_count=sum(1 for x in open_rows if x.get("gmp") is not None and x.get("gmp_freshness")=="delayed")
+    stale_count=sum(1 for x in open_rows if x.get("gmp") is not None and x.get("gmp_freshness")=="stale")
+    if gmp_by_symbol:
+        gmp_status=f"Matched {matched_open}/{len(open_rows)} open issues; {fresh_count} fresh, {delayed_count} delayed, {stale_count} stale. EJI and optional IPO Guru feeds; unofficial."
+    else:
+        gmp_status="No GMP provider returned usable data; values are left unavailable."
     history_by_key=record_gmp_history(open_rows+closed_rows)
     attach_history(open_rows,history_by_key);attach_history(closed_rows,history_by_key)
     payload={"generated_at_utc":datetime.now(timezone.utc).isoformat(),"as_of_date":TODAY.isoformat(),
