@@ -385,8 +385,42 @@ def probe_sebi():
     return sec
 
 
+def probe_ipomaster():
+    base = "https://ipomaster.net"
+    page = base + "/ipo-gmp"
+    sec = {"robots": robots(base, ["/ipo-gmp", "/gmp", "/ipo/"])}
+    r, err, secs = fetch(page, ua=BROWSER_UA, headers={"Accept": "text/html,application/xhtml+xml,*/*;q=0.8"})
+    sec["page"] = meta(r, err, secs)
+    sec["rows"] = []
+    sec["tables"] = []
+    sec["detail_links"] = []
+    if r is not None and r.status_code == 200:
+        soup = BeautifulSoup(r.text, "lxml")
+        for table in soup.find_all("table"):
+            trs = table.find_all("tr")
+            if not trs:
+                continue
+            headers = [snip(c.get_text(" ", strip=True), 80) for c in trs[0].find_all(["th", "td"])]
+            rows = []
+            for tr in trs[1:]:
+                cells = [snip(c.get_text(" ", strip=True), 120) for c in tr.find_all(["td", "th"])]
+                if cells:
+                    rows.append(cells)
+                    a = tr.find("a", href=True)
+                    if a:
+                        sec["detail_links"].append({"name": snip(a.get_text(" ", strip=True), 100),
+                                                    "url": urljoin(base, a["href"])})
+            if headers and any("gmp" in h.lower() for h in headers):
+                sec["tables"].append({"headers": headers, "row_count": len(rows), "sample_rows": rows[:25]})
+                sec["rows"].extend(rows[:25])
+        sec["page_text_sample"] = snip(soup.get_text(" ", strip=True), 1200)
+        sec["detail_links"] = sec["detail_links"][:25]
+    sec["legal"] = legal_probe(base + "/", max_pages=4)
+    return sec
+
+
 def probe_alt_gmp():
-    sec = {}
+    sec = {"https://ipomaster.net": probe_ipomaster()}
     for site in ["https://www.chittorgarh.com", "https://ipocentral.in", "https://ipowatch.in",
                  "https://ipopremium.in", "https://www.ipomatrix.com"]:
         d = {"robots": robots(site, ["/", "/gmp", "/ipo"])}
