@@ -16,9 +16,11 @@ on:
 permissions:
   contents: write
 concurrency:
-  # Must exactly match update.yml: both workflows commit to main and can
-  # otherwise race while writing the shared Pages/data snapshot.
-  group: market-radar-update
+  # IPO ingestion writes only ipo/* outputs and rebases its generated-data
+  # commit onto the latest main. Keep IPO runs serial with each other, but
+  # separate from the Pages refresh lock so the two workflows cannot starve
+  # one another; update.yml is triggered after IPO data is committed.
+  group: ipo-ingestion-refresh
   cancel-in-progress: false
 jobs:
   refresh:
