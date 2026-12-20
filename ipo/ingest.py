@@ -179,19 +179,23 @@ def normalise_open(s,current,upcoming):
             if isinstance(cat,dict) and "total" in str(cat.get("category","")).lower():
                 total=number(cat.get("noOfTotalMeant"));break
         if total is None: total=number(row.get("noOfTotalMeantcons")) or number(row.get("noOfTime"))
-        lot=None;info=detail.get("issueInfo",{}) if isinstance(detail,dict) else {}
+        lot=None;issue_size=None;info=detail.get("issueInfo",{}) if isinstance(detail,dict) else {}
+        info_values={}
         for item in info.get("dataList",[]) if isinstance(info,dict) else []:
             if not isinstance(item,dict): continue
-            label=" ".join(str(item.get(k,"")) for k in ("label","name","key","title","heading")).lower()
-            if "lot" in label and "size" in label:
-                for k in ("value","val","content","data"):
-                    lot=number(item.get(k))
-                    if lot: break
+            title=str(item.get("title") or item.get("label") or "").strip()
+            value=item.get("value")
+            if title and value not in (None,""): info_values.setdefault(title.lower(),str(value).strip())
+        bid_lot=info_values.get("bid lot") or info_values.get("lot size")
+        if bid_lot:
+            match=re.search(r"\d[\d,]*",bid_lot)
+            lot=number(match.group(0)) if match else None
+        issue_size=info_values.get("issue size")
         result.append({"company_name":row.get("companyName") or sym,"symbol":sym,"segment":segment,"exchange":"NSE",
           "start_date":start.isoformat() if start else None,"end_date":end.isoformat() if end else None,
           "price_low":low,"price_high":high,"price_band":row.get("issuePrice") or None,
           "lot_size":int(lot) if lot else None,"min_investment":round(high*lot,2) if high and lot else None,
-          "issue_type":row.get("issueType"),"issue_size":None,"subscription_total":round(total,2) if total is not None else None,
+          "issue_type":row.get("issueType"),"issue_size":issue_size,"subscription_total":round(total,2) if total is not None else None,
           "subscription_categories":cats,"source_url":BASE+"/market-data/all-upcoming-issues-ipo"})
     return sorted(result,key=lambda x:(x["end_date"] or "9999",x["company_name"].lower()))
 
