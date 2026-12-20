@@ -241,7 +241,7 @@ def calculate_signal_outcomes(client):
     symbols = sorted({row["symbol"] for row in pending_snapshots if row.get("symbol")})
     benchmark = load_price_map(client, "NIFTY50")
     stock_maps = {symbol: load_price_map(client, symbol) for symbol in symbols}
-    written = 0
+    outcomes_to_upsert = []
 
     for snapshot in pending_snapshots:
         symbol = snapshot.get("symbol")
@@ -316,12 +316,15 @@ def calculate_signal_outcomes(client):
                 "status": "completed",
                 "calculated_at": utc_now(),
             }
-            client.table("signal_outcomes").upsert(
-                outcome, on_conflict="signal_id,horizon_days"
-            ).execute()
-            written += 1
+            outcomes_to_upsert.append(outcome)
 
-    return written
+    for start in range(0, len(outcomes_to_upsert), BATCH_SIZE):
+        client.table("signal_outcomes").upsert(
+            outcomes_to_upsert[start:start + BATCH_SIZE],
+            on_conflict="signal_id,horizon_days",
+        ).execute()
+
+    return len(outcomes_to_upsert)
 
 
 def main():
