@@ -277,18 +277,17 @@ def gmp_freshness(value, now=None):
     return ("fresh" if age<=6 else "delayed" if age<=24 else "stale"),round(age,2)
 
 def should_fetch_ipoguru_gmp(now=None, event=None):
-    """Allow at most eight IPO Guru calls/day on the Free plan.
+    """Allow only the eight scheduled IPO Guru calls per UTC day.
 
-    Only the scheduled :17 run every three hours may call the provider.
-    Manual dispatches and push-triggered refreshes always skip IPO Guru so
-    retries, commits and testing cannot silently consume the daily quota.
-    The three-hour spacing also stays well above the one-request/minute limit.
+    The workflow cron has exactly one run every three hours at :17 UTC.
+    Pushes, manual dispatches and retries never call the provider. The
+    three-hour spacing is safely above the one-request-per-minute limit.
     """
     event = event if event is not None else os.environ.get("GITHUB_EVENT_NAME", "")
     if event != "schedule":
         return False
     now = now or datetime.now(timezone.utc)
-    return now.hour % 3 == 0 and 15 <= now.minute < 30
+    return now.hour % 3 == 0
 
 
 def fetch_ipoguru_gmp():
