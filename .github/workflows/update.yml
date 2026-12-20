@@ -8,6 +8,10 @@ on:
     paths:
       - '.github/workflows/update.yml'
       - 'index.html'
+      - 'radar_data.py'
+      - 'scripts/**'
+      - 'requirements.txt'
+      - 'tests/**'
       - 'docs/EXTERNAL_SCHEDULER.md'
   schedule:
     # Re-registered 30 Nov 2026: every 90 minutes on less-congested UTC minutes.
