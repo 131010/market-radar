@@ -1,0 +1,1282 @@
+{
+ "started_at_utc": "2026-12-20T15:39:23.339255Z",
+ "runner": {
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "github_run_id": "50645069610",
+  "github_sha": "76be05564227f2d66affcc52bf7e8619daef96dd"
+ },
+ "note": "Read-only GET probe. No database access. No secrets used.",
+ "sections": {
+  "investorgain": {
+   "robots": {
+    "url": "https://www.investorgain.com/robots.txt",
+    "status": 200,
+    "final_url": "https://www.investorgain.com/robots.txt",
+    "content_type": "text/plain; charset=UTF-8",
+    "bytes": 250,
+    "secs": 0.27,
+    "server": "cloudflare",
+    "blocked_marker": false,
+    "text": "# Content Signals\nUser-agent: *\nContent-Signal: search=yes,ai-input=yes,ai-train=no\nAllow: /\n\n# Block training-focused crawlers only\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: Bytespider\nDisallow: /\n\nSitemap: https://www.investorgain.com/sitemap.xml\n",
+    "allowed_for_*": {
+     "/report/ipo-gmp-live/331/": true,
+     "/gmp/": true,
+     "/cdn-cgi/": true,
+     "/report/": true
+    },
+    "crawl_delay": null
+   },
+   "live_page": {
+    "status": 200,
+    "final_url": "https://www.investorgain.com/report/ipo-gmp-live/331/",
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 251750,
+    "secs": 0.06,
+    "server": "cloudflare",
+    "blocked_marker": false
+   },
+   "parse_stats": {
+    "tr": 44,
+    "ipo_rows": 40,
+    "rows_with_cfemail": 18,
+    "cfemail_nodes": 18,
+    "decoded_ok": 18,
+    "parsed_gmp_and_price": 0,
+    "pct_consistent": 0,
+    "pct_inconsistent": 0
+   },
+   "decoded_rows": [
+    {
+     "name": "Transline Technologies",
+     "gmp": null,
+     "updated_on_text": "20-Dec 5:55"
+    },
+    {
+     "name": "Maharaja Polyfab",
+     "gmp": null,
+     "updated_on_text": "20-Dec 19:37"
+    },
+    {
+     "name": "Krishna Buildspace",
+     "gmp": null,
+     "updated_on_text": "20-Dec 19:37"
+    },
+    {
+     "name": "Sagar Defence Engineering",
+     "gmp": null,
+     "updated_on_text": "20-Dec 19:37"
+    },
+    {
+     "name": "Supreet Chemicals",
+     "gmp": null,
+     "updated_on_text": "20-Dec 19:37"
+    },
+    {
+     "name": "Ecofuel Systems India",
+     "gmp": null,
+     "updated_on_text": "20-Dec 19:37"
+    },
+    {
+     "name": "Neptune Holidays",
+     "gmp": null,
+     "updated_on_text": "20-Dec 19:33"
+    },
+    {
+     "name": "Apar Advertisers",
+     "gmp": null,
+     "updated_on_text": "20-Dec 19:37"
+    },
+    {
+     "name": "NDR InvIT Trust InvIT",
+     "gmp": null,
+     "updated_on_text": "20-Dec 19:32"
+    },
+    {
+     "name": "Anjali Labtech",
+     "gmp": null,
+     "updated_on_text": "20-Dec 19:37"
+    },
+    {
+     "name": "Carlsberg India",
+     "gmp": null,
+     "updated_on_text": "20-Dec 19:37"
+    },
+    {
+     "name": "Hotel Polo Towers",
+     "gmp": null,
+     "updated_on_text": "20-Dec 19:31"
+    },
+    {
+     "name": "Harit Industries",
+     "gmp": null,
+     "updated_on_text": "20-Dec 19:37"
+    },
+    {
+     "name": "Ujin Pharma",
+     "gmp": null,
+     "updated_on_text": "20-Dec 19:37"
+    },
+    {
+     "name": "Appl Containers",
+     "gmp": null,
+     "updated_on_text": "20-Dec 19:37"
+    },
+    {
+     "name": "Sillverton Industries",
+     "gmp": null,
+     "updated_on_text": "20-Dec 19:37"
+    },
+    {
+     "name": "Svatantra Microfin",
+     "gmp": null,
+     "updated_on_text": "20-Dec 19:37"
+    },
+    {
+     "name": "Meta Tech Ventures",
+     "gmp": null,
+     "updated_on_text": "20-Dec 19:37"
+    },
+    {
+     "name": "Dasra Healthcare",
+     "gmp": null,
+     "updated_on_text": "20-Dec 19:37"
+    },
+    {
+     "name": "Paptech Corp",
+     "gmp": null,
+     "updated_on_text": "20-Dec 19:36"
+    },
+    {
+     "name": "Alps Digital Devices",
+     "gmp": null,
+     "updated_on_text": "20-Dec 19:37"
+    },
+    {
+     "name": "Sobo Films Holdings",
+     "gmp": null,
+     "updated_on_text": "20-Dec 5:55"
+    },
+    {
+     "name": "Govindah Nutrition",
+     "gmp": null,
+     "updated_on_text": "18-Dec 9:37",
+     "decoded": "L@142.40",
+     "shown_pct_text": "(-20%)"
+    },
+    {
+     "name": "Atomberg Technologies",
+     "gmp": null,
+     "updated_on_text": "18-Dec 9:37",
+     "decoded": "L@166.00",
+     "shown_pct_text": "(30.71%)"
+    },
+    {
+     "name": "OYO",
+     "gmp": null,
+     "updated_on_text": "18-Dec 9:32",
+     "decoded": "L@13.50",
+     "shown_pct_text": "(3.85%)"
+    },
+    {
+     "name": "Lalbaba Engineering",
+     "gmp": null,
+     "updated_on_text": "17-Dec 9:37",
+     "decoded": "L@530.05",
+     "shown_pct_text": "(25.6%)"
+    },
+    {
+     "name": "Social Worth Technologies",
+     "gmp": null,
+     "updated_on_text": "17-Dec 9:37",
+     "decoded": "L@177.95",
+     "shown_pct_text": "(-0.59%)"
+    },
+    {
+     "name": "Aditya Creative Ornaments",
+     "gmp": null,
+     "updated_on_text": "16-Dec 9:37",
+     "decoded": "L@105.90",
+     "shown_pct_text": "(-0.09%)"
+    },
+    {
+     "name": "Veritas Finance",
+     "gmp": null,
+     "updated_on_text": "16-Dec 9:37",
+     "decoded": "L@325.00",
+     "shown_pct_text": "(-7.41%)"
+    },
+    {
+     "name": "InCred Holdings",
+     "gmp": null,
+     "updated_on_text": "16-Dec 9:37",
+     "decoded": "L@129.80",
+     "shown_pct_text": "(-0.15%)"
+    },
+    {
+     "name": "Milestone Gears",
+     "gmp": null,
+     "updated_on_text": "15-Dec 9:37",
+     "decoded": "L@227.00",
+     "shown_pct_text": "(2.25%)"
+    },
+    {
+     "name": "Mother Agri Food",
+     "gmp": null,
+     "updated_on_text": "15-Dec 9:29",
+     "decoded": "L@45.00",
+     "shown_pct_text": "(7.14%)"
+    },
+    {
+     "name": "Mehta Hitech",
+     "gmp": null,
+     "updated_on_text": "15-Dec 9:37",
+     "decoded": "L@270.00",
+     "shown_pct_text": "(12.5%)"
+    },
+    {
+     "name": "Gujarat Victory Forging",
+     "gmp": null,
+     "updated_on_text": "14-Dec 9:37",
+     "decoded": "L@152.00",
+     "shown_pct_text": "(0%)"
+    },
+    {
+     "name": "Yogiraj Powertech",
+     "gmp": null,
+     "updated_on_text": "14-Dec 9:37",
+     "decoded": "L@81.00",
+     "shown_pct_text": "(0%)"
+    },
+    {
+     "name": "Shreyas Fabtech",
+     "gmp": null,
+     "updated_on_text": "14-Dec 9:37",
+     "decoded": "L@79.95",
+     "shown_pct_text": "(14.21%)"
+    },
+    {
+     "name": "Cloud Interiors",
+     "gmp": null,
+     "updated_on_text": "14-Dec 9:37",
+     "decoded": "L@63.00",
+     "shown_pct_text": "(-4.55%)"
+    },
+    {
+     "name": "Travelstack Tech",
+     "gmp": null,
+     "updated_on_text": "11-Dec 9:37",
+     "decoded": "L@173.90",
+     "shown_pct_text": "(-0.63%)"
+    },
+    {
+     "name": "Integris Medtech",
+     "gmp": null,
+     "updated_on_text": "11-Dec 9:37",
+     "decoded": "L@481.00",
+     "shown_pct_text": "(1.69%)"
+    },
+    {
+     "name": "Tmc Transformers (India)",
+     "gmp": null,
+     "updated_on_text": "11-Dec 9:37",
+     "decoded": "L@700.00",
+     "shown_pct_text": "(9.03%)"
+    }
+   ],
+   "name_cell_html_samples": [
+    "<td class=\"bg-2-\" data-label=\"Name\" style=\"text-align:left\"><div class=\"report-td\"><div class=\"mono-num\"><a href=\"/gmp/govindah-nutrition-ipo/2002/\" target=\"_parent\" title=\"Govindah Nutrition\">Govindah Nutrition</a> <span class=\"badge rounded-pill bg-secondary d-inline ms-2\">BSE SME</span><span class=\"text-danger d-inline ms-2\"><small style=\"font-size: 12px;\"><b><a class=\"__cf_email__\" data-cfemail=\"b8f4f8898c8a968c88\" href=\"/cdn-cgi/l/email-protection\">[email protected]</a> (-20%)</b></small></span></div></div></td>",
+    "<td class=\"bg-2-\" data-label=\"Name\" style=\"text-align:left\"><div class=\"report-td\"><div class=\"mono-num\"><a href=\"/gmp/atomberg-technologies-ipo/2381/\" target=\"_parent\" title=\"Atomberg Technologies\">Atomberg Technologies</a> <span class=\"badge rounded-pill bg-secondary d-inline ms-2\">IPO</span><span class=\"text-success d-inline ms-2\"><small style=\"font-size: 12px;\"><b><a class=\"__cf_email__\" data-cfemail=\"0e424e3f3838203e3e\" href=\"/cdn-cgi/l/email-protection\">[email protected]</a> (30.71%)</b></small></span></div></div></td>",
+    "<td class=\"bg-2-\" data-label=\"Name\" style=\"text-align:left\"><div class=\"report-td\"><div class=\"mono-num\"><a href=\"/gmp/oyo-ipo/2095/\" target=\"_parent\" title=\"OYO\">OYO</a> <span class=\"badge rounded-pill bg-secondary d-inline ms-2\">IPO</span><span class=\"text-success d-inline ms-2\"><small style=\"font-size: 12px;\"><b><a class=\"__cf_email__\" data-cfemail=\"612d2150524f5451\" href=\"/cdn-cgi/l/email-protection\">[email protected]</a> (3.85%)</b></small></span></div></div></td>"
+   ],
+   "xhr_candidates_in_source": [],
+   "xhr_tests": [],
+   "ipo_detail_page": {
+    "url": "https://www.investorgain.com/gmp/transline-technologies-ipo/1863/",
+    "status": 200,
+    "final_url": "https://www.investorgain.com/gmp/transline-technologies-ipo/1863/",
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 62028,
+    "secs": 0.23,
+    "server": "cloudflare",
+    "blocked_marker": false,
+    "tables": []
+   },
+   "legal": {
+    "home": {
+     "status": 200,
+     "final_url": "https://www.investorgain.com/",
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 168008,
+     "secs": 0.05,
+     "server": "cloudflare",
+     "blocked_marker": false
+    },
+    "legal_urls_found": [
+     "https://www.investorgain.com/article/disclaimer-and-privacy-statement/250/",
+     "https://www.investorgain.com/article/about-investorgaincom/1/",
+     "https://www.investorgain.com/article/disclaimer/4/"
+    ],
+    "pages": [
+     {
+      "url": "https://www.investorgain.com/article/disclaimer-and-privacy-statement/250/",
+      "status": 200,
+      "final_url": "https://www.investorgain.com/article/disclaimer-and-privacy-statement/250/",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 102020,
+      "secs": 0.24,
+      "server": "cloudflare",
+      "blocked_marker": false,
+      "text_chars": 8941,
+      "keyword_contexts": [
+       "ird-party websites at your discretion. Before accessing third-party links, we recommend all of our users to review their privacy practices, data collection practices and terms of use. 4. Intellectual Property Rights All content on our website, be it text, graphics, logo, and images, is subject to the intellectual property (IP) rights of Primish Infot",
+       "graphics, logo, and images, is subject to the intellectual property (IP) rights of Primish Infotech Pvt Ltd. Any unauthorized access to our content without prior written permission is strictly prohibited and may result in penalties and legal action for IPR infringement. 5. Privacy Policy We may collect personal information from users such as name,",
+       "is website. 8. Restrictions Any of our website viewers or users cannot do any of the following act(s); You cannot sell, transfer, distribute, or host our website for any commercialized purpose You cannot change or modify any work of our website You cannot use our website content to build a similar competitive website, or no part of our website can",
+       "e You cannot change or modify any work of our website You cannot use our website content to build a similar competitive website, or no part of our website can be copied, reproduced, or republished. Share Zerodha Trade@20 Want to start your investment journey? Join India's Pioneer Discount Broker – ZERODHA – Free Delivery Trade, Maximum"
+      ]
+     },
+     {
+      "url": "https://www.investorgain.com/article/about-investorgaincom/1/",
+      "status": 200,
+      "final_url": "https://www.investorgain.com/article/about-investorgaincom/1/",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 89875,
+      "secs": 0.24,
+      "server": "cloudflare",
+      "blocked_marker": false,
+      "text_chars": 6068,
+      "keyword_contexts": []
+     },
+     {
+      "url": "https://www.investorgain.com/article/disclaimer/4/",
+      "status": 200,
+      "final_url": "https://www.investorgain.com/article/disclaimer/4/",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 124009,
+      "secs": 0.22,
+      "server": "cloudflare",
+      "blocked_marker": false,
+      "text_chars": 8182,
+      "keyword_contexts": []
+     }
+    ]
+   },
+   "_secs": 1.4
+  },
+  "nse": {
+   "robots": {
+    "url": "https://www.nseindia.com/robots.txt",
+    "status": 200,
+    "final_url": "https://www.nseindia.in/robots.txt",
+    "content_type": "text/plain; charset=utf-8",
+    "bytes": 96,
+    "secs": 0.16,
+    "server": "Apache",
+    "blocked_marker": false,
+    "text": "User-agent: *\nAllow: /\nDisallow: /market-data-test\nSitemap: https://www.nseindia.com/sitemap.xml",
+    "allowed_for_*": {
+     "/api/ipo-current-issue": true,
+     "/market-data/all-upcoming-issues-ipo": true,
+     "/": true
+    },
+    "crawl_delay": null
+   },
+   "home": {
+    "status": 403,
+    "final_url": "https://www.nseindia.com/",
+    "content_type": "text/html",
+    "bytes": 370,
+    "secs": 0.06,
+    "server": "AkamaiGHost",
+    "blocked_marker": true,
+    "cookies_set": []
+   },
+   "ipo_page": {
+    "status": 200,
+    "final_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 318123,
+    "secs": 0.45,
+    "server": "Apache",
+    "blocked_marker": false
+   },
+   "endpoints": {
+    "current_issues": {
+     "status": 200,
+     "final_url": "https://www.nseindia.in/api/ipo-current-issue",
+     "content_type": "application/json; charset=utf-8",
+     "bytes": 4123,
+     "secs": 0.32,
+     "server": "Apache",
+     "blocked_marker": false,
+     "head": "[{\"companyName\":\"APPL Containers Limited\",\"issueEndDate\":\"21-Dec-2026\",\"issuePrice\":\"Rs.774 to Rs.819\",\"issueSize\":\"2621500\",\"issueStartDate\":\"17-Dec-2026\",\"iss",
+     "shape": {
+      "type": "list",
+      "len": 7,
+      "first_item": {
+       "type": "dict",
+       "keys": [
+        "companyName",
+        "issueEndDate",
+        "issuePrice",
+        "issueSize",
+        "issueStartDate",
+        "issueType",
+        "oldSymbol",
+        "orderEndDate",
+        "orderStartDate",
+        "segment",
+        "series",
+        "status",
+        "symbol",
+        "category",
+        "noOfSharesOffered",
+        "noOfTime",
+        "noOfsharesBid",
+        "srNo",
+        "noOfShareOfferedcons",
+        "noOfSharesBidcons",
+        "noOfTotalMeantcons",
+        "categorycons"
+       ]
+      }
+     },
+     "row_count": 7,
+     "first_row_sample": "{\"companyName\": \"APPL Containers Limited\", \"issueEndDate\": \"21-Dec-2026\", \"issuePrice\": \"Rs.774 to Rs.819\", \"issueSize\": \"2621500\", \"issueStartDate\": \"17-Dec-2026\", \"issueType\": \"Offer for Sale + Fresh Issue\", \"oldSymbol\": null, \"orderEndDate\": \"2026-12-21 00:00:00\", \"orderStartDate\": \"2026-12-17 00:00:00\", \"segment\": \"Equity\", \"series\": \"EQ\", \"status\": \"Active\", \"symbol\": \"APPLCONTNR\", \"category\": \"Total\", \"noOfSharesOffered\": \"2621500.0\", \"noOfTime\": \"1.4451840549303834\", \"noOfsharesBid\": \"3788550.0\", \"srNo\": null, \"noOfShareOfferedcons\": \"2621500.0\", \"noOfSharesBidcons\": \"9773550.0\", \"noOfTotalMeantcons\": \"3.7282281136753768\", \"categorycons\": \"Total\"}"
+    },
+    "upcoming_issues": {
+     "status": 200,
+     "final_url": "https://www.nseindia.in/api/all-upcoming-issues?category=ipo",
+     "content_type": "application/json; charset=utf-8",
+     "bytes": 1452,
+     "secs": 0.35,
+     "server": "Apache",
+     "blocked_marker": false,
+     "head": "[{\"companyName\":\"Eco Fuel Systems (India) Limited\",\"issueEndDate\":\"23-Dec-2026\",\"issuePrice\":\"Rs.102 to Rs.108\",\"issueSize\":\"6002400\",\"issueStartDate\":\"21-Dec-2",
+     "shape": {
+      "type": "list",
+      "len": 4,
+      "first_item": {
+       "type": "dict",
+       "keys": [
+        "companyName",
+        "issueEndDate",
+        "issuePrice",
+        "issueSize",
+        "issueStartDate",
+        "issueType",
+        "oldSymbol",
+        "orderEndDate",
+        "orderStartDate",
+        "segment",
+        "series",
+        "status",
+        "symbol"
+       ]
+      }
+     },
+     "row_count": 4,
+     "first_row_sample": "{\"companyName\": \"Eco Fuel Systems (India) Limited\", \"issueEndDate\": \"23-Dec-2026\", \"issuePrice\": \"Rs.102 to Rs.108\", \"issueSize\": \"6002400\", \"issueStartDate\": \"21-Dec-2026\", \"issueType\": \"Fresh Issue\", \"oldSymbol\": null, \"orderEndDate\": \"2026-12-23 00:00:00\", \"orderStartDate\": \"2026-12-21 00:00:00\", \"segment\": null, \"series\": \"SME\", \"status\": \"Forthcoming\", \"symbol\": \"ECOFUEL\"}"
+    },
+    "past_issues_2026": {
+     "status": 200,
+     "final_url": "https://www.nseindia.in/api/public-past-issues?from_date=01-01-2026&to_date=20-12-2026&security_type=all",
+     "content_type": "application/json; charset=utf-8",
+     "bytes": 72912,
+     "secs": 0.5,
+     "server": "Apache",
+     "blocked_marker": false,
+     "head": "[{\"companyName\":\"Alps Digital Devices Limited\",\"ipoEndDate\":\"17-DEC-2026\",\"ipoStartDate\":\"15-DEC-2026\",\"issuePrice\":\"-\",\"issueType\":\"Fresh Issue\",\"listingDate\":",
+     "shape": {
+      "type": "list",
+      "len": 230,
+      "first_item": {
+       "type": "dict",
+       "keys": [
+        "companyName",
+        "ipoEndDate",
+        "ipoStartDate",
+        "issuePrice",
+        "issueType",
+        "listingDate",
+        "oldSymbol",
+        "priceRange",
+        "securityType",
+        "symbol",
+        "company"
+       ]
+      }
+     },
+     "row_count": 230,
+     "first_row_sample": "{\"companyName\": \"Alps Digital Devices Limited\", \"ipoEndDate\": \"17-DEC-2026\", \"ipoStartDate\": \"15-DEC-2026\", \"issuePrice\": \"-\", \"issueType\": \"Fresh Issue\", \"listingDate\": \"-\", \"oldSymbol\": null, \"priceRange\": \"Rs.112 to Rs.118\", \"securityType\": \"SME\", \"symbol\": \"ADD\", \"company\": \"Alps Digital Devices Limited\"}"
+    },
+    "past_issues_alt": {
+     "status": 404,
+     "final_url": "https://www.nseindia.in/not-found",
+     "content_type": "text/html; charset=utf-8",
+     "bytes": 302632,
+     "secs": 0.97,
+     "server": "Apache",
+     "blocked_marker": false,
+     "head": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edg"
+    },
+    "ipo_detail[APPLCONTNR]": {
+     "status": 200,
+     "final_url": "https://www.nseindia.in/api/ipo-detail?symbol=APPLCONTNR&series=EQ",
+     "content_type": "application/json; charset=utf-8",
+     "bytes": 20863,
+     "secs": 5.0,
+     "server": "Apache",
+     "blocked_marker": false,
+     "head": "{\"companyName\":\"APPLCONTNR\",\"metaInfo\":{},\"bidDetails\":[{\"category\":\"Qualified Institutional Buyers(QIBs)\",\"noOfSharesOffered\":\"749000\",\"noOfTime\":\"3.7058611481",
+     "shape": {
+      "type": "dict",
+      "keys": [
+       "companyName",
+       "metaInfo",
+       "bidDetails",
+       "issueInfo",
+       "activeCat",
+       "demandGraph",
+       "demandDataNSE",
+       "demandDataBSE",
+       "demandGraphALL"
+      ],
+      "children": {
+       "metaInfo": {
+        "type": "dict",
+        "keys": []
+       },
+       "bidDetails": {
+        "type": "list",
+        "len": 18,
+        "first_item": {
+         "type": "dict",
+         "keys": [
+          "category",
+          "noOfSharesOffered",
+          "noOfTime",
+          "noOfsharesBid",
+          "srNo"
+         ]
+        }
+       },
+       "issueInfo": {
+        "type": "dict",
+        "keys": [
+         "dataList",
+         "symbol"
+        ],
+        "children": {
+         "dataList": {
+          "type": "list",
+          "len": 38
+         }
+        }
+       },
+       "activeCat": {
+        "type": "dict",
+        "keys": [
+         "dataList",
+         "heading",
+         "symbol",
+         "updateTime"
+        ],
+        "children": {
+         "dataList": {
+          "type": "list",
+          "len": 19
+         }
+        }
+       },
+       "demandGraph": {
+        "type": "dict",
+        "keys": [
+         "noOfShare",
+         "note",
+         "totalBidAtCutOff",
+         "heading1",
+         "TOTAL_BIDS",
+         "totalIssueSize",
+         "heading2",
+         "plotData",
+         "noOfTimesIssueSubscribed",
+         "graphData",
+         "graphLogic",
+         "totalBidRecieved",
+         "timestamp"
+        ],
+        "children": {
+         "plotData": {
+          "type": "dict",
+          "keys": [
+           "774",
+           "775",
+           "777",
+           "778",
+           "780",
+           "790",
+           "795",
+           "798",
+           "799",
+           "800",
+           "801",
+           "810",
+           "811",
+           "812",
+           "813",
+           "814",
+           "815",
+           "817",
+           "818",
+           "819",
+           "Cut-Off"
+          ]
+         },
+         "graphData": {
+          "type": "list",
+          "len": 21
+         }
+        }
+       },
+       "demandDataNSE": {
+        "type": "list",
+        "len": 21,
+        "first_item": {
+         "type": "dict",
+         "keys": [
+          "company",
+          "cumQty",
+          "price",
+          "symbol",
+          "timestamp"
+         ]
+        }
+       }
+      }
+     },
+     "sample": "{\"companyName\": \"APPLCONTNR\", \"metaInfo\": {}, \"bidDetails\": [{\"category\": \"Qualified Institutional Buyers(QIBs)\", \"noOfSharesOffered\": \"749000\", \"noOfTime\": \"3.705861148197597\", \"noOfsharesBid\": \"2775690\", \"srNo\": \"1\"}, {\"category\": \"Foreign Institutional Investors(FIIs)\", \"noOfSharesOffered\": \"\", \"noOfTime\": \"\", \"noOfsharesBid\": \"0\", \"srNo\": \"1(a)\"}, {\"category\": \"Domestic Financial Institutions(Banks/ Financial Institutions(FIs)/ Insurance Companies)\", \"noOfSharesOffered\": \"\", \"noOfTime\": \"\", \"noOfsharesBid\": \"0\", \"srNo\": \"1(b)\"}, {\"category\": \"Mutual funds\", \"noOfSharesOffered\": \"\", \"noOfTime\": \"\", \"noOfsharesBid\": \"0\", \"srNo\": \"1(c)\"}, {\"category\": \"Others\", \"noOfSharesOffered\": \"\", \"noOfTime\": \"\", \"noOfsharesBid\": \"2775690\", \"srNo\": \"1(d)\"}, {\"category\": \"Non Institutional Investors\", \"noOfSharesOffered\": \"561750\", \"noOfTime\": \"0.5012443257676903\", \"noOfsharesBid\": \"281574\", \"srNo\":"
+    },
+    "subscription[APPLCONTNR]": {
+     "status": 200,
+     "final_url": "https://www.nseindia.in/api/ipo-active-category?symbol=APPLCONTNR",
+     "content_type": "application/json; charset=utf-8",
+     "bytes": 2670,
+     "secs": 0.33,
+     "server": "Apache",
+     "blocked_marker": false,
+     "head": "{\"dataList\":[{\"category\":\"Category\",\"noOfShareOffered\":\"No.of shares offered/reserved\",\"noOfSharesBid\":\"No. of shares bid for\",\"noOfTotalMeant\":\"No. of times of",
+     "shape": {
+      "type": "dict",
+      "keys": [
+       "dataList",
+       "heading",
+       "symbol",
+       "updateTime"
+      ],
+      "children": {
+       "dataList": {
+        "type": "list",
+        "len": 19,
+        "first_item": {
+         "type": "dict",
+         "keys": [
+          "category",
+          "noOfShareOffered",
+          "noOfSharesBid",
+          "noOfTotalMeant",
+          "srNo"
+         ]
+        }
+       }
+      }
+     },
+     "sample": "{\"dataList\": [{\"category\": \"Category\", \"noOfShareOffered\": \"No.of shares offered/reserved\", \"noOfSharesBid\": \"No. of shares bid for\", \"noOfTotalMeant\": \"No. of times of total meant for the category\", \"srNo\": \"Sr.No.\"}, {\"category\": \"Qualified Institutional Buyers(QIBs)\", \"noOfShareOffered\": \"749000\", \"noOfSharesBid\": \"8019162\", \"noOfTotalMeant\": \"10.70649132176235\", \"srNo\": \"1\"}, {\"category\": \"Foreign Institutional Investors(FIIs)\", \"noOfShareOffered\": \"\", \"noOfSharesBid\": \"0\", \"noOfTotalMeant\": \"\", \"srNo\": \"1(a)\"}, {\"category\": \"Domestic Financial Institutions(Banks/ Financial Institutions(FIs)/ Insurance Companies)\", \"noOfShareOffered\": \"\", \"noOfSharesBid\": \"252\", \"noOfTotalMeant\": \"\", \"srNo\": \"1(b)\"}, {\"category\": \"Mutual funds\", \"noOfShareOffered\": \"\", \"noOfSharesBid\": \"0\", \"noOfTotalMeant\": \"\", \"srNo\": \"1(c)\"}, {\"category\": \"Others\", \"noOfShareOffered\": \"\", \"noOfSharesBid\": \"8018910"
+    }
+   },
+   "legal": {
+    "home": {
+     "status": 403,
+     "final_url": "https://www.nseindia.com/",
+     "content_type": "text/html",
+     "bytes": 370,
+     "secs": 0.07,
+     "server": "AkamaiGHost",
+     "blocked_marker": true
+    },
+    "legal_urls_found": [],
+    "pages": []
+   },
+   "_secs": 8.2
+  },
+  "bse": {
+   "robots_www": {
+    "url": "https://www.bseindia.com/robots.txt",
+    "status": 200,
+    "final_url": "https://www.bseindia.com/robots.txt",
+    "content_type": "text/html",
+    "bytes": 16612,
+    "secs": 0.15,
+    "server": null,
+    "blocked_marker": false,
+    "note": "no usable robots.txt (non-200 or HTML response)"
+   },
+   "robots_api": {
+    "url": "https://api.bseindia.com/robots.txt",
+    "status": 403,
+    "final_url": "https://api.bseindia.com/robots.txt",
+    "content_type": "text/html",
+    "bytes": 384,
+    "secs": 0.08,
+    "server": null,
+    "blocked_marker": true,
+    "note": "no usable robots.txt (non-200 or HTML response)"
+   },
+   "pages": {
+    "https://www.bseindia.com/markets/publicIssues/CurrentIssues.aspx": {
+     "status": 200,
+     "final_url": "https://www.bseindia.com/markets/publicIssues/CurrentIssues",
+     "content_type": "text/html",
+     "bytes": 16612,
+     "secs": 0.66,
+     "server": null,
+     "blocked_marker": false,
+     "script_count": 5
+    },
+    "https://www.bseindia.com/markets/publicIssues/BSEIPO.aspx": {
+     "status": 200,
+     "final_url": "https://www.bseindia.com/markets/publicIssues/BSEIPO",
+     "content_type": "text/html",
+     "bytes": 16612,
+     "secs": 0.61,
+     "server": null,
+     "blocked_marker": false,
+     "script_count": 5
+    }
+   },
+   "api_names_discovered": [],
+   "api_tests": {},
+   "legal": {
+    "home": {
+     "status": 200,
+     "final_url": "https://www.bseindia.com/",
+     "content_type": "text/html",
+     "bytes": 16800,
+     "secs": 0.34,
+     "server": null,
+     "blocked_marker": false
+    },
+    "legal_urls_found": [],
+    "pages": []
+   },
+   "_secs": 2.5
+  },
+  "sebi": {
+   "robots": {
+    "url": "https://www.sebi.gov.in/robots.txt",
+    "status": 200,
+    "final_url": "https://www.sebi.gov.in/robots.txt",
+    "content_type": "text/plain; charset=UTF-8",
+    "bytes": 101,
+    "secs": 1.33,
+    "server": "Apache",
+    "blocked_marker": false,
+    "text": "User-agent: *\r\nDisallow: \r\nDisallow: /js\r\nDisallow: /hindi/js\r\nDisallow: /css\r\nDisallow: /hindi/css\r\n",
+    "allowed_for_*": {
+     "/sebiweb/home/HomeAction.do": true,
+     "/": true
+    },
+    "crawl_delay": null
+   },
+   "offer_documents_listing": {
+    "status": 200,
+    "final_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
+    "content_type": "text/html;charset=UTF-8",
+    "bytes": 46020,
+    "secs": 2.42,
+    "server": "Apache",
+    "blocked_marker": false,
+    "public_issue_links_sample": [
+     "Sagar Defence Engineering Limite - RHP",
+     "Krishna Buildspace Limited - RHP",
+     "Supreet Chemicals Limited - RHP",
+     "Oravel Stays Limited - Prospectus",
+     "Anjali LabTech Limited - RHP",
+     "Carlsberg India Limited - RHP"
+    ]
+   },
+   "_secs": 3.8
+  },
+  "alt_gmp_sites": {
+   "https://www.chittorgarh.com": {
+    "robots": {
+     "url": "https://www.chittorgarh.com/robots.txt",
+     "status": 200,
+     "final_url": "https://www.chittorgarh.com/robots.txt",
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 750,
+     "secs": 0.08,
+     "server": "cloudflare",
+     "blocked_marker": false,
+     "text": "User-agent: AmazonAdBot\nDisallow: /\n\nUser-agent: Adsbot-Google\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: OAI-SearchBot\nDisallow: /\n\nUser-agent: omgili\nDisallow: /\n\nUser-agent: omgilibot\nDisallow: /\n\nUser-agent: MAZBot\nDisallow: /\n\nUser-agent: ChatGPT-User\nDisallow: /\n\nUser-agent: Baiduspider\nDisallow: /\n\nUser-agent: DataForSeoBot\nDisallow: /\n\nUser-agent: AhrefsBot\nDisallow: /\n\nUser-agent: PetalBot\nDisallow: /\n\n# Everyone else: crawl everything except the discussion list page\nUser-agent: *\nAllow: /\nDisallow: /ipo/ipo_discussions.asp\n\nSitemap: https://www.chittorgarh.com/sitemap.xml\nSitemap: https://www.chittorgarh.com/news-sitemap.xml\nSitemap: https://www.chittorgarh.com/sitemap-news-archive.xml\n",
+     "allowed_for_*": {
+      "/": true,
+      "/gmp": true,
+      "/ipo": true
+     },
+     "crawl_delay": null
+    },
+    "legal": {
+     "home": {
+      "status": 200,
+      "final_url": "https://www.chittorgarh.com/",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 131667,
+      "secs": 0.04,
+      "server": "cloudflare",
+      "blocked_marker": false
+     },
+     "legal_urls_found": [
+      "https://www.chittorgarh.com/article/disclaimer-and-privacy-statement/238/"
+     ],
+     "pages": [
+      {
+       "url": "https://www.chittorgarh.com/article/disclaimer-and-privacy-statement/238/",
+       "status": 200,
+       "final_url": "https://www.chittorgarh.com/article/disclaimer-and-privacy-statement/238/",
+       "content_type": "text/html; charset=utf-8",
+       "bytes": 105850,
+       "secs": 1.03,
+       "server": "cloudflare",
+       "blocked_marker": false,
+       "text_chars": 11947,
+       "keyword_contexts": [
+        "No.of IPOs Managed Broker Reports Top Stock Brokers in India Top 10 Discount Brokers Top 10 Full-Service Brokers Lifetime Free Demat Acct Best Broker for Beginners Best API Broker Prospectus Center Mainboard RHP & DRHP SME RHP & DRHP NEW Advertise With Us Reach over 10M+ active visitors monthly on Chittorgarh.com . Boost your brand visibili",
+        "t Other Report List Broker Best of Top Stock Brokers in India Top 10 Discount Brokers Top 10 Full-Service Brokers Lifetime Free Demat Acct Best Broker for Beginners Best API Broker More Reports... Discount Broker Review Zerodha (₹20/trade) ProStocks ( ₹899 Unlimited ) Upstox (₹20/trade) Groww (₹20/trade) 5paisa (₹20/trade) Fyers (₹20/trade)",
+        "tion of the website will be uninterrupted or error free or that the website will be free from any viruses, worms or any other anomalies. Intellectual Property Rights The copyright in the design and layout of this website and any information contained on this website belongs to Chittorgarh Infotech Pvt Ltd. No user of this website may distribute, m",
+        "ebsite belongs to Chittorgarh Infotech Pvt Ltd. No user of this website may distribute, modify, transmit, or use the contents of this website in any manner for public or commercial purposes without prior written permission from Chittorgarh Infotech Pvt Ltd. The products, technology or processes described on this website may be the subject of other",
+        "gy or processes described on this website may be the subject of other intellectual property rights reserved by Chittorgarh Infotech Pvt Ltd or by other third parties. No licence is granted in respect of those intellectual property rights. Privacy Policy Statement Personal data is any information relating to any living individual from which it is",
+        "use of this Website after any such changes shall constitute your consent to such changes. If you are dissatisfied with any portion of this Website or with any or all the terms of use, your sole and exclusive remedy is to discontinue using this Website. More articles in this category... List of all Articles 1 . How to Plan Your Investments in Your 30s"
+       ]
+      }
+     ]
+    }
+   },
+   "https://ipocentral.in": {
+    "robots": {
+     "url": "https://ipocentral.in/robots.txt",
+     "status": 200,
+     "final_url": "https://ipocentral.in/robots.txt",
+     "content_type": "text/plain",
+     "bytes": 182,
+     "secs": 0.34,
+     "server": "cloudflare",
+     "blocked_marker": false,
+     "text": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /*/feed/\n\nSitemap: https://ipocentral.in/sitemap_index.xml\nSitemap: https://ipocentral.in/google-news.xml",
+     "allowed_for_*": {
+      "/": true,
+      "/gmp": true,
+      "/ipo": true
+     },
+     "crawl_delay": null
+    },
+    "legal": {
+     "home": {
+      "status": 403,
+      "final_url": "https://ipocentral.in/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 5466,
+      "secs": 0.04,
+      "server": "cloudflare",
+      "blocked_marker": true
+     },
+     "legal_urls_found": [],
+     "pages": []
+    }
+   },
+   "https://ipowatch.in": {
+    "robots": {
+     "url": "https://ipowatch.in/robots.txt",
+     "status": 200,
+     "final_url": "https://ipowatch.in/robots.txt",
+     "content_type": "text/plain; charset=UTF-8",
+     "bytes": 503,
+     "secs": 1.16,
+     "server": "cloudflare",
+     "blocked_marker": false,
+     "text": "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /dashboard/\nDisallow: /api/\nDisallow: /wp-content/*\nDisallow: /2026/\nDisallow: /2025/\nDisallow: /2024/\nDisallow: /2023/\nDisallow: /2022/\nDisallow: /2021/\nDisallow: /2020/\nDisallow: /*/comment\nDisallow: /author/admin/\nDisallow: /author/ipoteam/\nDisallow: /apk/\nDisallow: /login\nDisallow: /latest-posts/\nDisallow: /2019/\nDisallow: /2018/\nDisallow: /2017/\nDisallow: /2016/\nDisallow: /wp-admin/\nDisallow: /wp-json/\n\nSitemap: https://ipowatch.in/sitemap.xml",
+     "allowed_for_*": {
+      "/": true,
+      "/gmp": true,
+      "/ipo": true
+     },
+     "crawl_delay": null
+    },
+    "legal": {
+     "home": {
+      "status": 200,
+      "final_url": "https://ipowatch.in/",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 99446,
+      "secs": 0.94,
+      "server": "cloudflare",
+      "blocked_marker": false
+     },
+     "legal_urls_found": [
+      "https://ipowatch.in/privacy-policy",
+      "https://ipowatch.in/term-of-use"
+     ],
+     "pages": [
+      {
+       "url": "https://ipowatch.in/privacy-policy",
+       "status": 200,
+       "final_url": "https://ipowatch.in/privacy-policy/",
+       "content_type": "text/html; charset=utf-8",
+       "bytes": 138420,
+       "secs": 2.29,
+       "server": "cloudflare",
+       "blocked_marker": false,
+       "text_chars": 21851,
+       "keyword_contexts": [
+        "e cookies, JavaScript, or Web Beacons that are used in their respective advertisements and links that appear on IPOWatch, which are sent directly to users' browser. They automatically receive your IP address when this occurs. These technologies are used to measure the effectiveness of their advertising campaigns and/or to personalize the adverti",
+        "d-party Social Media Service Any website or any social network website through which a User can log in or create an account to use the Service. Usage Data Data collected automatically, either generated by the use of the Service or from the Service infrastructure itself (for example, the duration of a page visit). Website Refers to IPOWatch, acce",
+        "ay include, but is not limited to: Email address First name and last name Phone number Address, State, Province, ZIP/Postal code, City Usage Data Usage Data is collected automatically when using the Service. Usage Data may include information such as Your Device's Internet Protocol address (e.g. IP address), browser type, browser version, the pa",
+        "spent on those pages, unique device identifiers and other diagnostic data. When You access the Service by or through a mobile device, We may collect certain information automatically, including, but not limited to, the type of mobile device You use, Your mobile device unique ID, the IP address of Your mobile device, Your mobile operating system",
+        "our Third-Party Social Media Service's account. If You choose to provide such information and Personal Data, during registration or otherwise, You are giving the Company permission to use, share, and store it in a manner consistent with this Privacy Policy. Tracking Technologies and Cookies We use Cookies and similar tracking technologies to track",
+        "of the Service or the public, or protect against legal liability. Security of Your Personal Data The security of Your Personal Data is important to Us. We strive to use commercially acceptable means to protect Your Personal Data. The security of Your Personal Data is important to Us, but remember that no method of transmission over the Internet, o",
+        "r Personal Data is important to Us, but remember that no method of transmission over the Internet, or method of electronic storage is 100% secure. While We strive to use commercially acceptable means to protect Your Personal Data, We cannot guarantee its absolute security. Children's Privacy Our Service does not address anyone under the age of 13."
+       ]
+      },
+      {
+       "url": "https://ipowatch.in/term-of-use",
+       "status": 200,
+       "final_url": "https://ipowatch.in/term-of-use/",
+       "content_type": "text/html; charset=utf-8",
+       "bytes": 117144,
+       "secs": 2.28,
+       "server": "cloudflare",
+       "blocked_marker": false,
+       "text_chars": 26437,
+       "keyword_contexts": [
+        "IPOWatch Terms of Use | Website Terms & Conditions Search IPO… ⌘K Alerts Search IPO IPO Alerts Upcoming IPOs Neptune Holidays 21 Dec – 23 Dec ₹68.00 - ₹72.00 BSE SME Ecofuel Systems 21 Dec –",
+        "ltius Telecom Infrastructure Trust InvIT TBA TBA Mainboard Term of Use On this page Introduction Access to the Site Third-Party Links Disclaimers Limitation on Liability Copyright Policy General The IPOWatch website located at https://www.ipowatch.in/ is a copyrighted work belonging to IPOWatch. Certain features of the Site may be subject to addit",
+        "which will be posted on the Site in connection with such features. All such additional terms, guidelines, and rules are incorporated by reference into these Terms. These Terms of Use described the legally binding terms and conditions that oversee your use of the Site. BY LOGGING INTO THE SITE, YOU ARE BEING COMPLIANT THAT THESE TERMS and you represen",
+        "erms require the use of arbitration Section 10.2 on an individual basis to resolve disputes and also limit the remedies available to you in the event of a dispute. These Terms of Use were created with the help of the Terms Of Use Generator and the Privacy Policy Generator. 🔓 Access to the Site License Subject to these Terms. Company grants you a non-",
+        "Generator and the Privacy Policy Generator. 🔓 Access to the Site License Subject to these Terms. Company grants you a non-transferable, non-exclusive, revocable, limited license to access the Site solely for your own personal, noncommercial use. Certain Restrictions. The rights approved to you in these Terms are subject to the following restrict",
+        "he rights approved to you in these Terms are subject to the following restrictions: (a) you shall not sell, rent, lease, transfer, assign, distribute, host, or otherwise commercially exploit the Site; (b) you shall not change, make derivative works of, disassemble, reverse compile or reverse engineer any part of the Site; (c) you shall not access t",
+        "Site; (c) you shall not access the Site in order to build a similar or competitive website; and (d) except as expressly stated herein, no part of the Site may be copied, reproduced, distributed, republished, downloaded, displayed, posted or transmitted in any form or by any means unless otherwise indicated, any future release, update, or other ad",
+        "d in any form or by any means unless otherwise indicated, any future release, update, or other addition to functionality of the Site shall be subject to these Terms. All copyright and other proprietary notices on the Site must be retained on all copies thereof. Company reserves the right to change, suspend, or cease the Site with or without notice",
+        "ide you with any support in connection with the Site. Excluding any User Content that you may provide, you are aware that all the intellectual property rights, including copyrights, patents, trademarks, and trade secrets, in the Site and its content are owned by Company or Company's suppliers. Note that these Terms and access to the Site do not gi",
+        "ur rights under these Terms are terminated, the following provisions of these Terms will remain in effect: Sections 2 through 2.5, Section 3 and Sections 4 through 10. © Copyright Policy DMCA Company respects the intellectual property of others and asks that users of our Site do the same. In connection with our Site, we have adopted and implemente",
+        "espects the intellectual property of others and asks that users of our Site do the same. In connection with our Site, we have adopted and implemented a policy respecting copyright law that provides for the removal of any infringing materials and for the termination of users of our online Site who are repeated infringers of intellectual property ri",
+        "es for the removal of any infringing materials and for the termination of users of our online Site who are repeated infringers of intellectual property rights, including copyrights. If you believe that one of our users is, through the use of our Site, unlawfully infringing the copyright(s) in a work, and wish to have the allegedly infringing mater"
+       ]
+      }
+     ]
+    }
+   },
+   "https://ipopremium.in": {
+    "robots": {
+     "url": "https://ipopremium.in/robots.txt",
+     "status": 200,
+     "final_url": "https://www.ipopremium.in/robots.txt",
+     "content_type": "text/plain",
+     "bytes": 138,
+     "secs": 0.39,
+     "server": "cloudflare",
+     "blocked_marker": false,
+     "text": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /v1/\nDisallow: /otpless/\nDisallow: /file/\nSitemap: https://www.ipopremium.in/sitemap.xml\n",
+     "allowed_for_*": {
+      "/": true,
+      "/gmp": true,
+      "/ipo": true
+     },
+     "crawl_delay": null
+    },
+    "legal": {
+     "home": {
+      "status": 200,
+      "final_url": "https://www.ipopremium.in/",
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 103276,
+      "secs": 2.09,
+      "server": "cloudflare",
+      "blocked_marker": false
+     },
+     "legal_urls_found": [
+      "https://www.ipopremium.in/terms",
+      "https://www.ipopremium.in/privacy",
+      "https://www.ipopremium.in/disclaimer"
+     ],
+     "pages": [
+      {
+       "url": "https://www.ipopremium.in/terms",
+       "status": 200,
+       "final_url": "https://www.ipopremium.in/terms",
+       "content_type": "text/html; charset=UTF-8",
+       "bytes": 52913,
+       "secs": 0.36,
+       "server": "cloudflare",
+       "blocked_marker": false,
+       "text_chars": 19120,
+       "keyword_contexts": [
+        "r consent and authorisation from the concerned investor(s) to act on their behalf. I understand that applications made using third-party bank or UPI accounts are prohibited by applicable exchange and SEBI requirements and are liable to be rejected. Where I nonetheless submit such an application, I agree that I alone am res",
+        "without that person’s consent; any attempt to gain unauthorised access to, disrupt, overburden, or reverse engineer the Platform or its systems; copying, scraping, republishing, or commercially exploiting content from the Platform; conduct that is abusive towards our staff or other users, or that harms the reputation or lawful",
+        "ation is strictly at your own risk, and you should consult a SEBI-registered investment adviser before making any investment decision. 4) Proprietary Rights, Copyrights & No Retransmission of Information All rights, title, and interest in the Platform and any content, as well as the design and information contained in it, a",
+        "lusive property of the Company, except as otherwise stated. The Company is the sole owner of all intellectual property, including trademarks, logos, symbols, copyrighted works, reports, diagrams, designs created or held on the Platform, domain names, source code, and databases. The Platform is for your personal,",
+        "rks, reports, diagrams, designs created or held on the Platform, domain names, source code, and databases. The Platform is for your personal, non-commercial use only. Nothing in this agreement shall be construed as transferring or assigning any such ownership rights to you or any other person or entity. The conte",
+        "onstrued as transferring or assigning any such ownership rights to you or any other person or entity. The content of the Platform may not be amended, copied, reproduced, replicated, republished, uploaded, posted, transmitted, displayed, scraped, or distributed for any commercial use without prior written permis"
+       ]
+      },
+      {
+       "url": "https://www.ipopremium.in/privacy",
+       "status": 200,
+       "final_url": "https://www.ipopremium.in/privacy",
+       "content_type": "text/html; charset=UTF-8",
+       "bytes": 41266,
+       "secs": 0.31,
+       "server": "cloudflare",
+       "blocked_marker": false,
+       "text_chars": 8955,
+       "keyword_contexts": []
+      },
+      {
+       "url": "https://www.ipopremium.in/disclaimer",
+       "status": 200,
+       "final_url": "https://www.ipopremium.in/disclaimer",
+       "content_type": "text/html; charset=UTF-8",
+       "bytes": 37981,
+       "secs": 0.31,
+       "server": "cloudflare",
+       "blocked_marker": false,
+       "text_chars": 7069,
+       "keyword_contexts": [
+        "rrupted, or unavailable. The Company expressly disclaims any implied warranties imputed by the laws of any jurisdiction. Content from the Platform may not be copied, reproduced, republished, uploaded, or distributed for any purpose without prior written permission from the Company. The Company reserves the exclusive right to alter the con",
+        "t, 2019. Conflicts of Interest The Company earns revenue from advertising displayed on the Platform and from the services it offers to users. It may therefore have a commercial interest in user traffic and engagement. The Company does not receive any consideration from issuers, merchant bankers, or registrars for publishing information abou",
+        "ghts All rights, titles, and interests in the Platform and any content contained in it are the exclusive property of the Company, except as otherwise stated. You are prohibited from using any content for any purpose without the written permission of the Company or of the outside party that may own the marks. Governing Law and Jurisdiction"
+       ]
+      }
+     ]
+    }
+   },
+   "https://www.ipomatrix.com": {
+    "robots": {
+     "url": "https://www.ipomatrix.com/robots.txt",
+     "status": 200,
+     "final_url": "https://www.ipomatrix.com/robots.txt",
+     "content_type": "text/plain",
+     "bytes": 114,
+     "secs": 0.11,
+     "server": "cloudflare",
+     "blocked_marker": false,
+     "text": "# https://www.robotstxt.org/robotstxt.html\n\nUser-agent: *\nAllow: /\n\nSitemap: https://www.ipomatrix.com/sitemap.xml",
+     "allowed_for_*": {
+      "/": true,
+      "/gmp": true,
+      "/ipo": true
+     },
+     "crawl_delay": null
+    },
+    "legal": {
+     "home": {
+      "status": 200,
+      "final_url": "https://www.ipomatrix.com/",
+      "content_type": "text/html",
+      "bytes": 1632,
+      "secs": 0.54,
+      "server": "cloudflare",
+      "blocked_marker": false
+     },
+     "legal_urls_found": [],
+     "pages": []
+    }
+   },
+   "_secs": 12.4
+  },
+  "bhavcopy_history": {
+   "nse_2020-12-14": {
+    "url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_14122020.csv",
+    "status": 200,
+    "final_url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_14122020.csv",
+    "content_type": "text/csv",
+    "bytes": 226037,
+    "secs": 0.38,
+    "server": null,
+    "blocked_marker": false,
+    "rows": 2016,
+    "columns": [
+     "SYMBOL",
+     "SERIES",
+     "DATE1",
+     "PREV_CLOSE",
+     "OPEN_PRICE",
+     "HIGH_PRICE",
+     "LOW_PRICE",
+     "LAST_PRICE",
+     "CLOSE_PRICE",
+     "AVG_PRICE",
+     "TTL_TRD_QNTY",
+     "TURNOVER_LACS",
+     "NO_OF_TRADES",
+     "DELIV_QTY",
+     "DELIV_PER"
+    ],
+    "series_counts": {
+     "EQ": 1582,
+     "SM": 68,
+     "ST": 0,
+     "BE": 105,
+     "BZ": 56
+    },
+    "sample": [
+     {
+      "SYMBOL": "BURGERKING",
+      "SERIES": "EQ",
+      "DATE1": "14-Dec-2020",
+      "PREV_CLOSE": "60.00",
+      "OPEN_PRICE": "112.50",
+      "HIGH_PRICE": "135.00",
+      "LOW_PRICE": "108.40",
+      "LAST_PRICE": "135.00",
+      "CLOSE_PRICE": "135.00",
+      "AVG_PRICE": "122.37",
+      "TTL_TRD_QNTY": "186792834",
+      "TURNOVER_LACS": "228582.40",
+      "NO_OF_TRADES": "849542",
+      "DELIV_QTY": "58556398",
+      "DELIV_PER": "31.35"
+     }
+    ]
+   },
+   "nse_2023-12-12": {
+    "url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_12122023.csv",
+    "status": 200,
+    "final_url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_12122023.csv",
+    "content_type": "text/csv",
+    "bytes": 293897,
+    "secs": 0.4,
+    "server": null,
+    "blocked_marker": false,
+    "rows": 2569,
+    "columns": [
+     "SYMBOL",
+     "SERIES",
+     "DATE1",
+     "PREV_CLOSE",
+     "OPEN_PRICE",
+     "HIGH_PRICE",
+     "LOW_PRICE",
+     "LAST_PRICE",
+     "CLOSE_PRICE",
+     "AVG_PRICE",
+     "TTL_TRD_QNTY",
+     "TURNOVER_LACS",
+     "NO_OF_TRADES",
+     "DELIV_QTY",
+     "DELIV_PER"
+    ],
+    "series_counts": {
+     "EQ": 1821,
+     "SM": 196,
+     "ST": 11,
+     "BE": 265,
+     "BZ": 21
+    },
+    "sme_sample": [
+     {
+      "SYMBOL": "AATMAJ",
+      "SERIES": "SM",
+      "DATE1": "12-Dec-2023",
+      "PREV_CLOSE": "42.75",
+      "OPEN_PRICE": "41.80",
+      "HIGH_PRICE": "42.45",
+      "LOW_PRICE": "41.75",
+      "LAST_PRICE": "42.45",
+      "CLOSE_PRICE": "42.45",
+      "AVG_PRICE": "41.90",
+      "TTL_TRD_QNTY": "10000",
+      "TURNOVER_LACS": "4.19",
+      "NO_OF_TRADES": "5",
+      "DELIV_QTY": "8000",
+      "DELIV_PER": "80.00"
+     }
+    ]
+   },
+   "nse_2025-06-11": {
+    "url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_11062025.csv",
+    "status": 200,
+    "final_url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_11062025.csv",
+    "content_type": "text/csv",
+    "bytes": 329396,
+    "secs": 0.28,
+    "server": null,
+    "blocked_marker": false,
+    "rows": 2875,
+    "columns": [
+     "SYMBOL",
+     "SERIES",
+     "DATE1",
+     "PREV_CLOSE",
+     "OPEN_PRICE",
+     "HIGH_PRICE",
+     "LOW_PRICE",
+     "LAST_PRICE",
+     "CLOSE_PRICE",
+     "AVG_PRICE",
+     "TTL_TRD_QNTY",
+     "TURNOVER_LACS",
+     "NO_OF_TRADES",
+     "DELIV_QTY",
+     "DELIV_PER"
+    ],
+    "series_counts": {
+     "EQ": 2075,
+     "SM": 254,
+     "ST": 155,
+     "BE": 251,
+     "BZ": 27
+    },
+    "sme_sample": [
+     {
+      "SYMBOL": "AATMAJ",
+      "SERIES": "SM",
+      "DATE1": "11-Jun-2025",
+      "PREV_CLOSE": "19.25",
+      "OPEN_PRICE": "19.70",
+      "HIGH_PRICE": "20.00",
+      "LOW_PRICE": "18.90",
+      "LAST_PRICE": "18.90",
+      "CLOSE_PRICE": "18.90",
+      "AVG_PRICE": "19.04",
+      "TTL_TRD_QNTY": "64000",
+      "TURNOVER_LACS": "12.19",
+      "NO_OF_TRADES": "6",
+      "DELIV_QTY": "64000",
+      "DELIV_PER": "100.00"
+     }
+    ]
+   },
+   "bse_EQ141220_CSV.ZIP": {
+    "url": "https://www.bseindia.com/download/BhavCopy/Equity/EQ141220_CSV.ZIP",
+    "status": 200,
+    "final_url": "https://www.bseindia.com/download/BhavCopy/Equity/EQ141220_CSV.ZIP",
+    "content_type": "application/x-zip-compressed",
+    "bytes": 106608,
+    "secs": 0.76,
+    "server": null,
+    "blocked_marker": false
+   },
+   "bse_BhavCopy_BSE_CM_0_0_0_20251212_F_0000.CSV": {
+    "url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20251212_F_0000.CSV",
+    "status": 200,
+    "final_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20251212_F_0000.CSV",
+    "content_type": "application/octet-stream",
+    "bytes": 806819,
+    "secs": 0.38,
+    "server": null,
+    "blocked_marker": false
+   },
+   "_secs": 2.2
+  }
+ },
+ "finished_at_utc": "2026-12-20T15:39:53.950806Z"
+}
