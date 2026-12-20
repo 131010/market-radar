@@ -70,7 +70,14 @@ jobs:
           git commit -m "Refresh IPO dashboard data"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
-            git rebase origin/main
+            if ! git rebase origin/main; then
+              echo "Rebase conflict detected in generated IPO snapshots; preserving this run's freshly fetched output."
+              # During rebase, --theirs is the generated-data commit being replayed.
+              # Resolve only the generated files; never discard newer application code.
+              git checkout --theirs -- ipo/data.json ipo/gmp-history.json ipo/listing-history.json
+              git add ipo/data.json ipo/gmp-history.json ipo/listing-history.json
+              GIT_EDITOR=true git rebase --continue
+            fi
             if git push origin HEAD:main; then
               exit 0
             fi
