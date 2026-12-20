@@ -38,10 +38,12 @@ jobs:
           EJI_API_KEY: ${{ secrets.EJI_API_KEY || vars.EJI_API_KEY }}
         run: |
           if [ -z "$EJI_API_KEY" ]; then
-            echo "::error::EJI_API_KEY is unavailable. Configure it as an Actions secret or Actions variable named EJI_API_KEY, at repository or github-pages environment scope."
-            exit 1
+            echo "::warning::EJI_API_KEY is unavailable. NSE IPO data will still refresh; GMP will remain blank until the key is available as an Actions secret or variable named EJI_API_KEY."
+            echo "## GMP feed unavailable" >> "$GITHUB_STEP_SUMMARY"
+            echo "NSE Open/Closed IPO data will continue refreshing. Configure EJI_API_KEY at repository or github-pages environment scope to enable GMP." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "EJI_API_KEY is present (value hidden)."
           fi
-          echo "EJI_API_KEY is present (value hidden)."
       - name: Fetch NSE IPO and EJI GMP data
         env:
           EJI_API_KEY: ${{ secrets.EJI_API_KEY }}
