@@ -454,12 +454,28 @@ def normalise_closed(s,past):
 def main():
     s=make_session();errors=[];results={}
     specs=[("current","/api/ipo-current-issue",None),("upcoming","/api/all-upcoming-issues",{"category":"ipo"}),
-      ("past","/api/public-past-issues",{"from_date":(TODAY-timedelta(days=60)).strftime("%d-%m-%Y"),"to_date":TODAY.strftime("%d-%m-%Y"),"security_type":"all"})]
+      ("past","/api/public-past-issues",{"from_date":(TODAY-timedelta(days=60)).strftime("%d-%m-%Y"),"to_date":TODAY.strftime("%d-%m-%Y"),"security_type":"all"}),
+      ("invits","/api/all-upcoming-issues-ofs-invits",None),("reits","/api/all-upcoming-issues-ofs-reits",None)]
     for label,path,params in specs:
         try: results[label]=as_list(get_json(s,path,params));print(f"{label}: {len(results[label])} rows")
         except Exception as exc: results[label]=[];errors.append(f"{label}: {type(exc).__name__}: {str(exc)[:250]}");print(errors[-1],file=sys.stderr)
-    if not any(results.values()): raise RuntimeError("All NSE IPO endpoints failed; preserving last good data file")
-    open_rows=normalise_open(s,results["current"],results["upcoming"])
+    bse_issues=[]
+    try:
+        bse_session=requests.Session()
+        bse_session.headers.update({"User-Agent":UA,"Accept":"application/json, text/plain, */*","Referer":"https://www.bseindia.com/","Origin":"https://www.bseindia.com"})
+        response=bse_session.get("https://api.bseindia.com/BseIndiaAPI/api/GetPublicIssue_par_updated/w",
+            params={"flag":"1","status":"","exchange":"","ir_flag":"IPO"},timeout=30)
+        response.raise_for_status()
+        body=response.json()
+        bse_issues=body.get("Table",[]) if isinstance(body,dict) else []
+        if not isinstance(bse_issues,list): bse_issues=[]
+        print(f"BSE public issues: {len(bse_issues)} rows")
+        if not bse_issues: errors.append("BSE public issues: endpoint returned no Table rows")
+    except Exception as exc:
+        errors.append(f"BSE public issues: {type(exc).__name__}: {str(exc)[:250]}")
+        print(errors[-1],file=sys.stderr)
+    if not any(results.values()) and not bse_issues: raise RuntimeError("All NSE and BSE IPO endpoints failed; preserving last good data file")
+    open_rows=normalise_open(s,results["current"],results["upcoming"],bse_issues,results["invits"],results["reits"])
     closed_rows=normalise_closed(s,results["past"])
     gmp_status="unavailable"
     try:
@@ -478,9 +494,9 @@ def main():
         errors.append(f"EJI GMP: {type(exc).__name__}: {str(exc)[:250]}")
         gmp_status="GMP feed unavailable; no values are shown rather than carrying stale figures."
         print(errors[-1],file=sys.stderr)
-    payload={"generated_at_utc":datetime.now(timezone.utc).isoformat(),"as_of_date":TODAY.isoformat(),"source":"NSE public IPO endpoints + EJI API GMP (unofficial)",
+    payload={"generated_at_utc":datetime.now(timezone.utc).isoformat(),"as_of_date":TODAY.isoformat(),"source":"NSE and BSE public issue endpoints + EJI API GMP (unofficial)",
       "open":open_rows,"closed":closed_rows,
-      "source_errors":errors,"notes":{"closed_visibility_days":30,"listing_gain_basis":"NSE listing-day opening price less issue price; upper price band is used if final issue price is not published.","gmp":gmp_status,"gmp_warning":"GMP is unofficial, off-exchange and may be wrong, late or missing. Source: investorgain.com via EJI API."}}
+      "source_errors":errors,"notes":{"closed_visibility_days":30,"listing_gain_basis":"NSE listing-day opening price less issue price; upper price band is used if final issue price is not published.","gmp":gmp_status,"gmp_warning":"GMP is unofficial, off-exchange and may be wrong, late or missing. Source: investorgain.com via EJI API.","open_statuses":"Open issues are accepting bids; Pre-Apply issues are upcoming and not yet accepting bids.","exchange_coverage":"NSE Mainboard/SME, BSE Mainboard/SME, and NSE InvIT/REIT issue feeds."}}
     OUT.parent.mkdir(parents=True,exist_ok=True);tmp=OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding="utf-8");tmp.replace(OUT)
     print(f"Wrote {OUT}: open={len(payload['open'])}, closed={len(payload['closed'])}, errors={len(errors)}")
