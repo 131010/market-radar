@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 from unittest.mock import patch
-from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp
+from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_eji_listing_open
 
 class IPOIngestTests(unittest.TestCase):
     def test_nse_dates(self):
@@ -62,6 +62,17 @@ class IPOIngestTests(unittest.TestCase):
         self.assertEqual(rows[0]["gmp"], 45.0)
         self.assertEqual(rows[0]["gmp_pct"], 18.37)
         self.assertEqual(rows[0]["gmp_implied_price"], 290.0)
+
+    def test_eji_listing_price_fallback_reads_nse_listing_open(self):
+        class FakeResponse:
+            def raise_for_status(self):
+                return None
+            def json(self):
+                return {"status":"success","data":{"listing":{"open":125.5}}}
+        with patch.dict("os.environ", {"EJI_API_KEY":"test-key"}):
+            with patch("ipo.ingest.requests.get", return_value=FakeResponse()):
+                result = fetch_eji_listing_open("ABC", date(2026,12,18))
+        self.assertEqual(result, 125.5)
 
     def test_listing_gain(self):
         self.assertEqual(listing_gain(100,125),(25,25.0))
