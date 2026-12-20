@@ -905,6 +905,57 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 
 .dash-heat-tile{background:#10251e;cursor:default;border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.035);transition:transform .18s,border-color .18s,filter .18s}.dash-heat-tile:hover{filter:brightness(1.18);transform:translateY(-2px)}.dash-event{display:block;color:inherit;text-decoration:none}.dash-event:hover{border-color:rgba(255,255,255,.28);transform:translateY(-2px)}.dash-event-date{font:700 13px var(--m);color:var(--cyan);margin:7px 0}.dash-event small{color:var(--mut);font:600 10px var(--m)}
 .nse-universe{max-width:1500px;margin:0 auto;padding:24px 28px 50px}.nse-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:20px}.nse-head h1{margin:4px 0 8px}.nse-meta{font:10px var(--m);color:var(--mut);text-align:right}.nse-toolbar{display:flex;gap:10px;align-items:center;margin:18px 0 12px}.nse-toolbar input{flex:1;min-width:160px;padding:11px 13px}.nse-filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.nse-filters button{border:1px solid #293a50;background:#101b2b;color:#aebdd0;border-radius:7px;padding:8px 12px;font:600 11px var(--b)}.nse-filters button.on{background:#173e70;color:#fff;border-color:#347ed3}.nse-summary{font:10px var(--m);color:var(--mut);margin:14px 0}.nse-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#0d1726}.nse-table{width:100%;border-collapse:collapse;min-width:900px;font-size:11px}.nse-table th{position:sticky;top:0;background:#142237;color:#9fb2c9;text-align:left;font:700 9px var(--m);letter-spacing:.06em;text-transform:uppercase;padding:12px 10px}.nse-table td{padding:11px 10px;border-top:1px solid var(--line);color:#c8d5e5}.nse-table td:first-child{font-weight:650;color:#f2f6fc;min-width:220px}.nse-table .mono{font:10px var(--m)}.nse-table a{color:#82baff;font-weight:650}.nse-pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:13px 0;font:10px var(--m);color:var(--mut)}.nse-pager>div{display:flex;gap:7px}.nse-foot{font-size:10px;color:var(--mut);line-height:1.6;margin-top:16px}@media(max-width:650px){.nse-universe{padding:18px 13px 40px}.nse-toolbar{align-items:stretch;flex-direction:column}.nse-head .nse-meta{text-align:left}.nse-pager{align-items:flex-start;flex-direction:column}}
+/* ===== Company Financials (merged Financial Statements + NSE Universe) ===== */
+.cf-search{display:flex;gap:10px;align-items:center;margin:18px 0 12px}
+.cf-search input{flex:1;min-width:160px;padding:15px 17px;font-size:16px;border-radius:10px;border:1px solid #30445e;background:#0b1626;color:var(--ink)}
+.cf-search input:focus,.cf-sel select:focus{outline:2px solid #347ed3;outline-offset:1px}
+.cf-filterbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.cf-sel{display:flex;align-items:center;gap:8px;font:700 9px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.cf-sel select{background:#101b2b;color:#d8e4f2;border:1px solid #293a50;border-radius:7px;padding:8px 10px;font:600 11px var(--b);max-width:260px}
+.cf-sort{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit}
+.cf-sort:focus-visible{outline:2px solid #347ed3;outline-offset:2px}
+.cf-sort i{font-style:normal;opacity:.4}
+.cf-dirtable th[aria-sort] .cf-sort i{opacity:1;color:#82baff}
+.cf-dirtable tbody tr[data-symbol]{cursor:pointer}
+.cf-dirtable tbody tr[data-symbol]:hover td{background:#12233a}
+.cf-open{all:unset;cursor:pointer;color:#82baff;font-weight:650;white-space:nowrap}
+.cf-open:focus-visible{outline:2px solid #347ed3;outline-offset:2px;border-radius:4px}
+.cf-badge{display:inline-block;padding:2px 7px;border-radius:5px;font:700 9px var(--m);letter-spacing:.04em;border:1px solid #293a50;background:#101b2b;color:#aebdd0;white-space:nowrap}
+.cf-badge.main{color:#8fd0ff;border-color:#2c5a8c;background:#0f2238}
+.cf-badge.sme{color:#ffd78a;border-color:#6b4e0a;background:#2a1f05}
+.cf-badge.etf{color:#c3b3ff;border-color:#4a3d8a;background:#1b1736}
+.cf-badge.warn{color:#ffd78a;border-color:#6b4e0a;background:#2a1f05}
+.cf-badge.ok{color:#7fe0b0;border-color:#1f6a48;background:#0d2a1e}
+.cf-back{margin:4px 0 14px}
+.cf-cohead h1{margin:4px 0 10px}
+.cf-chiprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:11px var(--m);color:#aebdd0}
+.cf-chiprow .k{color:var(--mut);margin-right:4px}
+.cf-controls{display:flex;flex-wrap:wrap;gap:14px 22px;margin:18px 0 10px}
+.cf-group{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.cf-group .lbl{font:700 9px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-right:2px}
+.cf-group button{border:1px solid #293a50;background:#101b2b;color:#aebdd0;border-radius:7px;padding:8px 12px;font:600 11px var(--b);cursor:pointer}
+.cf-group button.on{background:#173e70;color:#fff;border-color:#347ed3}
+.cf-group button small{margin-left:6px;font-weight:500;opacity:.75;font-size:9px}
+.cf-group button small.none{color:#ffd78a;opacity:1}
+.cf-msg{border:1px solid var(--line);background:#0d1726;border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.65;color:#c8d5e5;margin:12px 0}
+.cf-msg.warn{background:#2a1f05;border-color:#6b4e0a;color:#ffd78a}
+.cf-msg.err{background:#2a0f12;border-color:#7a2a30;color:#ffb3b7}
+.cf-msg button{margin-left:10px}
+.cf-fin-wrap{border:1px solid var(--line);border-radius:10px;background:#0d1726}
+.cf-fin{width:100%;border-collapse:collapse;font-size:12px}
+.cf-fin th,.cf-fin td{padding:9px 12px;text-align:right;border-top:1px solid var(--line);white-space:nowrap;color:#c8d5e5}
+.cf-fin th:first-child,.cf-fin td:first-child{text-align:left;position:sticky;left:0;background:#0d1726;z-index:1;min-width:230px;font-weight:600;color:#e6eef9}
+.cf-fin thead th{background:#142237;color:#d8e4f2;font:700 11px var(--m);border-top:0;position:sticky;top:0;z-index:2}
+.cf-fin thead th:first-child{background:#142237;z-index:3}
+.cf-fin tr.cf-metarow td,.cf-fin tr.cf-metarow th{font:500 10px var(--m);color:#9fb2c9;background:#0b1422;padding:6px 12px}
+.cf-fin tr.cf-metarow td:first-child{background:#0b1422;font:700 9px var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.cf-fin td.cf-na{color:#64748b}
+.cf-fin td.cf-neg{color:#f19a9d}
+.cf-fin td.cf-inc{background:#1c1704}
+.cf-notes{font-size:10px;color:var(--mut);line-height:1.7;margin:14px 0 6px}
+.cf-notes a{color:#82baff}
+@media(max-width:650px){.cf-search{flex-direction:column;align-items:stretch}.cf-fin th:first-child,.cf-fin td:first-child{min-width:160px}}
+.cf-wrap [hidden]{display:none!important}
 </style>
 </head>
 <body data-regime="calm">
@@ -922,8 +973,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
   <button class="nav-btn" data-page="home" onclick="go('home')"><i>▥</i>Market Overview</button>
   <button class="nav-btn" data-page="sectors" onclick="go('sectors')"><i>▦</i>Sector Analysis</button>
   <button class="nav-btn" data-page="screener" onclick="go('screener')"><i>⌕</i>Market Movers</button>
-  <button class="nav-btn" data-page="financials" onclick="go('financials')"><i>▤</i>Financial Statements</button>
-  <button class="nav-btn" data-page="nse-universe" onclick="go('nse-universe')"><i>☷</i>NSE Universe</button>
+  <button class="nav-btn" data-page="financials" onclick="go('financials')"><i>▤</i>Company Financials</button>
   <button class="nav-btn" data-page="news" onclick="go('news')"><i>◷</i>News Intelligence</button>
   <button class="nav-btn" data-page="methodology" onclick="go('methodology')"><i>⌁</i>Insights &amp; Methodology</button>
   <button class="nav-btn" data-page="fno" onclick="go('fno')"><i>⌁</i>F&amp;O Intelligence</button>
@@ -1070,33 +1120,69 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
     <div class="dash-explore-grid"><button class="dash-explore" onclick="go('simple')" style="text-align:left;color:inherit;cursor:pointer"><b>Today’s Stocks</b><p>Review the full tracked stock list and price-versus-news signals.</p></button><button class="dash-explore" onclick="go('dossier')" style="text-align:left;color:inherit;cursor:pointer"><b>Stock Research</b><p>Open company-level charts, headlines, scores and peer context.</p></button><button class="dash-explore" onclick="go('fno')" style="text-align:left;color:inherit;cursor:pointer"><b>F&amp;O Intelligence</b><p>Explore option strategies and expiry payoff profiles.</p></button><button class="dash-explore" onclick="go('watchlist')" style="text-align:left;color:inherit;cursor:pointer"><b>Watchlist</b><p>Keep track of selected companies in this browser.</p></button><button class="dash-explore" onclick="go('silent')" style="text-align:left;color:inherit;cursor:pointer"><b>Hidden Gems</b><p>Find quieter companies with limited news coverage.</p></button><button class="dash-explore" onclick="go('methodology')" style="text-align:left;color:inherit;cursor:pointer"><b>Insights &amp; Methodology</b><p>Understand the scoring approach, assumptions and limitations.</p></button></div>
   </section>
 </main>
-<main id="page-financials" class="page">
-  <h1>Company Financials</h1>
-  <p class="hub-lead">Search the NSE main-board and SME universe. Statements appear when a data provider has them; unavailable data is never replaced with sample figures.</p>
-  <div class="fin-card">
-    <div class="fin-row">
-      <div style="flex:2"><label for="fin-company">Company name or NSE symbol</label><input id="fin-company" list="fin-companies" placeholder="Search any NSE company…" autocomplete="off" oninput="finSearchCompanies()" onchange="finLoad()"><datalist id="fin-companies"></datalist></div>
-      <div style="align-self:end"><button class="btn" type="button" onclick="finLoad()">Load company</button></div>
-    </div>
-    <div class="fin-chips" id="fin-controls">
-      <button class="on" data-group="view" data-value="annual" onclick="finSet('view','annual')">Annual</button>
-      <button data-group="view" data-value="quarterly" onclick="finSet('view','quarterly')">Quarterly</button>
-      <span style="width:8px"></span>
-      <button class="on" data-group="statement" data-value="income" onclick="finSet('statement','income')">Profit &amp; Loss</button>
-      <button data-group="statement" data-value="balance_sheet" onclick="finSet('statement','balance_sheet')">Balance Sheet</button>
-      <button data-group="statement" data-value="cash_flow" onclick="finSet('statement','cash_flow')">Cash Flow</button>
-    </div>
-    <div id="fin-message" class="hub-lead">Search a company to load its available financial statements.</div>
-    <div class="fin-table-wrap" id="fin-table"></div>
+<main id="page-financials" class="page"><section class="nse-universe cf-wrap">
+
+<!-- ============ VIEW 1: COMPANY DIRECTORY ============ -->
+<div id="cf-dir">
+<div class="nse-head"><div><div class="eyebrow">NSE SECURITY UNIVERSE · FINANCIAL STATEMENTS</div><h1>Company Financials</h1><p class="hub-lead">Search every active NSE security by company name, symbol or ISIN, then open a company to read its income statement, balance sheet and cash flow statement without leaving this page. Missing data is always shown as unavailable, never as zero.</p></div><div class="nse-meta" id="cf-meta">Connecting to the NSE company directory…</div></div>
+
+<div class="cf-search"><input id="cf-q" type="search" placeholder="Search company name, NSE symbol or ISIN…" autocomplete="off" spellcheck="false" aria-label="Search companies by name, NSE symbol or ISIN"><button class="btn ghost" id="cf-reload" type="button">Refresh directory</button></div>
+
+<div class="cf-filterbar">
+  <div class="nse-filters" id="cf-seg" role="group" aria-label="Filter by board" style="margin:0">
+    <button class="on" data-seg="all" type="button">All securities</button>
+    <button data-seg="main" type="button">Main Board</button>
+    <button data-seg="sme" type="button">SME</button>
+    <button data-seg="etf" type="button">ETFs</button>
   </div>
-</main>
-<main id="page-nse-universe" class="page"><section class="nse-universe">
-<div class="nse-head"><div><div class="eyebrow">REFERENCE DATA · NSE</div><h1>Complete NSE universe</h1><p class="hub-lead">Browse the active NSE security master loaded from official main-board, SME and ETF lists. This is the full reference universe, not only stocks currently appearing in the news radar.</p></div><div class="nse-meta" id="nse-meta">Connecting to the NSE company directory…</div></div>
-<div class="nse-toolbar"><input id="nse-q" type="search" placeholder="Search company name, symbol or ISIN…" oninput="nseSearchChanged()" aria-label="Search NSE universe"><button class="btn ghost" onclick="nseReload()">Refresh directory</button></div>
-<div class="nse-filters"><button class="on" data-nse-filter="all" onclick="nseSetFilter('all')">All securities</button><button data-nse-filter="main" onclick="nseSetFilter('main')">Main board</button><button data-nse-filter="sme" onclick="nseSetFilter('sme')">SME</button><button data-nse-filter="etf" onclick="nseSetFilter('etf')">ETFs</button></div>
-<div class="nse-summary" id="nse-summary"></div><div class="nse-table-wrap"><table class="nse-table"><thead><tr><th>Company / security</th><th>Symbol</th><th>Segment</th><th>Series</th><th>ISIN</th><th>Industry</th><th>Research</th></tr></thead><tbody id="nse-rows"><tr><td colspan="7">Loading the complete NSE universe…</td></tr></tbody></table></div>
-<div class="nse-pager"><span id="nse-page-info">—</span><div><button class="btn ghost sm" id="nse-prev" onclick="nsePage(-1)" disabled>Previous</button><button class="btn ghost sm" id="nse-next" onclick="nsePage(1)" disabled>Next</button></div></div>
-<p class="nse-foot">Directory fields: company name, NSE symbol, listing series, ISIN and industry where available. Prices and financial statements are shown only in their respective live-data modules; inclusion here does not imply those datasets are available.</p></section></main>
+  <label class="cf-sel"><span>Industry</span><select id="cf-ind" aria-label="Filter by industry"><option value="">All industries</option></select></label>
+  <button class="btn ghost sm" id="cf-reset" type="button">Reset filters</button>
+</div>
+
+<div class="nse-summary" id="cf-summary" aria-live="polite"></div>
+<div class="nse-table-wrap"><table class="nse-table cf-dirtable"><thead><tr>
+  <th scope="col" data-sort="company"><button class="cf-sort" type="button">Company <i>↕</i></button></th>
+  <th scope="col" data-sort="symbol"><button class="cf-sort" type="button">Symbol <i>↕</i></button></th>
+  <th scope="col" data-sort="isin"><button class="cf-sort" type="button">ISIN <i>↕</i></button></th>
+  <th scope="col" data-sort="board"><button class="cf-sort" type="button">Board <i>↕</i></button></th>
+  <th scope="col" data-sort="series"><button class="cf-sort" type="button">Series <i>↕</i></button></th>
+  <th scope="col" data-sort="industry"><button class="cf-sort" type="button">Industry <i>↕</i></button></th>
+  <th scope="col">Financials</th>
+</tr></thead><tbody id="cf-rows"><tr><td colspan="7">Loading the complete NSE universe…</td></tr></tbody></table></div>
+<div class="nse-pager"><span id="cf-page-info">—</span><div><button class="btn ghost sm" id="cf-prev" type="button" disabled>Previous</button><button class="btn ghost sm" id="cf-next" type="button" disabled>Next</button></div></div>
+<p class="nse-foot">Directory fields come from the active NSE security master (main board, SME and ETF lists). Being listed here does not mean financial statements have been ingested for a company; availability is shown when you open it.</p>
+</div>
+
+<!-- ============ VIEW 2: COMPANY DETAIL (FINANCIAL STATEMENTS) ============ -->
+<div id="cf-detail" hidden>
+  <button class="btn ghost cf-back" id="cf-back" type="button">← Company directory</button>
+  <div class="cf-cohead">
+    <div class="eyebrow" id="cf-co-eyebrow">COMPANY FINANCIALS</div>
+    <h1 id="cf-co-name">—</h1>
+    <div class="cf-chiprow" id="cf-co-meta"></div>
+  </div>
+
+  <div class="cf-controls" id="cf-controls">
+    <div class="cf-group" role="group" aria-label="Reporting period"><span class="lbl">Period</span>
+      <button class="on" data-g="view" data-v="annual" type="button">Annual</button>
+      <button data-g="view" data-v="quarterly" type="button">Quarterly</button></div>
+    <div class="cf-group" role="group" aria-label="Financial statement"><span class="lbl">Statement</span>
+      <button class="on" data-g="stmt" data-v="income" type="button">Income Statement<small></small></button>
+      <button data-g="stmt" data-v="balance_sheet" type="button">Balance Sheet<small></small></button>
+      <button data-g="stmt" data-v="cash_flow" type="button">Cash Flow Statement<small></small></button></div>
+    <div class="cf-group" role="group" aria-label="Display units"><span class="lbl">Units</span>
+      <button class="on" data-g="unit" data-v="cr" type="button">₹ crore</button>
+      <button data-g="unit" data-v="raw" type="button">Raw ₹</button></div>
+    <div class="cf-group" id="cf-basis-group" role="group" aria-label="Reporting basis" hidden><span class="lbl">Basis</span><span id="cf-basis-btns"></span></div>
+  </div>
+
+  <div id="cf-msg" class="cf-msg" role="status" aria-live="polite">Select a company from the directory to load its statements.</div>
+  <div id="cf-basis-note"></div>
+  <div class="fin-table-wrap cf-fin-wrap" id="cf-table"></div>
+  <div class="cf-notes" id="cf-notes"></div>
+</div>
+
+</section></main>
 <main id="page-simple" class="page">
 <section class="sv">
 <div class="sv-head">
@@ -1860,7 +1946,7 @@ function go(page, param, opts){
 
   requestAnimationFrame(() => {
     if(page === "simple"){ renderSimple(); }
-    if(page === "nse-universe" && !NSE_LOADED && !NSE_LOADING){ nseReload(); }
+    if(page === "financials" && window.cfOnShow){ cfOnShow(); }
     if(page === "fno" && window.fnoLoad){ fnoLoad(true); }
     if(page === "home"){ resizeRadar(); }
     if(page === "screener"){ renderTerminal(); }
@@ -3625,104 +3711,374 @@ load(false);
 </script>
 
 <script>
-/* ===== Live NSE company financial statements ===== */
-const FIN_API="https://india-market-radar.hanshulrao789.workers.dev";
-let FIN_STATE={view:"annual",statement:"income",symbol:""};
-let finSearchTimer=null,finCompanyCache=[];
-function finEsc(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
-function finFmt(value){if(value===null||value===undefined||value==="")return "—";const n=Number(value);return Number.isFinite(n)?n.toLocaleString("en-IN",{maximumFractionDigits:2}):finEsc(value);}
-function finSet(group,value){FIN_STATE[group]=value;document.querySelectorAll("#fin-controls [data-group]").forEach(b=>b.classList.toggle("on",b.dataset.value===FIN_STATE[b.dataset.group]));if(FIN_STATE.symbol)finLoad();}
-function finFetch(url,options={}){
- const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),15000);
- return fetch(url,{...options,signal:controller.signal}).finally(()=>clearTimeout(timeout));
-}
-function finSearchCompanies(){
- const input=$("fin-company"),q=input.value.trim();
- clearTimeout(finSearchTimer);
- if(q.length<2)return;
- finSearchTimer=setTimeout(async()=>{
-  try{
-   const response=await finFetch(FIN_API+"/companies?q="+encodeURIComponent(q)+"&limit=30");
-   if(!response.ok)throw new Error("Company search returned HTTP "+response.status);
-   const payload=await response.json();finCompanyCache=payload.companies||[];
-   $("fin-companies").innerHTML=finCompanyCache.map(c=>'<option value="'+finEsc(c.symbol)+'">'+finEsc(c.company_name)+' · '+finEsc(c.series||"")+'</option>').join("");
-  }catch(error){$("fin-message").textContent="Company search is temporarily unavailable: "+error.message;}
- },220);
-}
-async function finLoad(){
- const input=$("fin-company"),raw=input.value.trim(),upper=raw.toUpperCase();
- let symbol=upper.replace(/[^A-Z0-9&.-]/g,"");
- if(!raw){$("fin-message").textContent="Enter an NSE company name or symbol.";return;}
- $("fin-message").textContent="Finding "+raw+" in the NSE universe…";
- $("fin-table").innerHTML="";
+/* ===== Company Financials: one page for the NSE directory and financial statements =====
+   Data sources (unchanged, shared with the old pages):
+     GET /companies?limit&offset&all=true   -> Supabase `stocks` (active NSE master)
+     GET /company-financials?symbol&statement&period_type -> Supabase `company_financial_statements`
+   Nothing is hardcoded or sampled. Missing values render as "—", never as 0. */
+(function(){
+"use strict";
+var API="https://india-market-radar.hanshulrao789.workers.dev";
+var PAGE_SIZE=100,MIN_UNIVERSE=3000,TIMEOUT_MS=15000,CACHE_MS=300000;
+var STMT_LABEL={income:"Income Statement",balance_sheet:"Balance Sheet",cash_flow:"Cash Flow Statement"};
+var VIEW_LABEL={annual:"Annual",quarterly:"Quarterly"};
+/* Preferred row order; names verified against the stored line items. Anything else follows alphabetically. */
+var ORDER={
+ income:["Total Revenue","Operating Revenue","Cost Of Revenue","Gross Profit","Operating Expense","Selling General And Administration","Operating Income","EBITDA","Normalized EBITDA","EBIT","Interest Expense","Pretax Income","Tax Provision","Net Income Including Noncontrolling Interests","Net Income Common Stockholders","Net Income","Basic EPS","Diluted EPS","Basic Average Shares","Diluted Average Shares","Tax Rate For Calcs"],
+ balance_sheet:["Total Assets","Current Assets","Cash And Cash Equivalents","Cash Cash Equivalents And Short Term Investments","Accounts Receivable","Inventory","Net PPE","Goodwill And Other Intangible Assets","Total Non Current Assets","Total Liabilities Net Minority Interest","Current Liabilities","Payables","Total Debt","Net Debt","Long Term Debt","Total Non Current Liabilities Net Minority Interest","Total Equity Gross Minority Interest","Stockholders Equity","Common Stock Equity","Working Capital","Invested Capital","Ordinary Shares Number","Share Issued"],
+ cash_flow:["Operating Cash Flow","Investing Cash Flow","Financing Cash Flow","Capital Expenditure","Free Cash Flow","Net Income From Continuing Operations","Depreciation And Amortization","Change In Working Capital","Net Issuance Payments Of Debt","Cash Dividends Paid","Beginning Cash Position","Changes In Cash","End Cash Position"]
+};
+var NOT_AMOUNT=/\bTax Rate\b|\bEPS\b|\bShares\b|\bShare Issued\b|\bRatio\b|\bNumber\b/;
+var S={dir:[],counts:{main:0,sme:0,etf:0},loaded:false,loading:false,q:"",seg:"all",ind:"",sortKey:"",sortDir:1,page:0,
+ sym:"",co:null,view:"annual",stmt:"income",unit:"cr",basis:"all",dirScroll:0,req:0,cache:{},avail:{},prefetched:{},cur:null};
+
+function g(id){return document.getElementById(id);}
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function fmtN(n){return Number(n).toLocaleString("en-IN");}
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i;});}
+function isNum(v){return (typeof v==="number"&&isFinite(v))||(typeof v==="string"&&v.trim()!==""&&isFinite(Number(v)));}
+function fmtDate(d){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(d==null?"":d));if(!m)return null;return new Date(Date.UTC(+m[1],+m[2]-1,+m[3])).toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});}
+function fmtTs(t){var d=new Date(t);return isNaN(d.getTime())?null:d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Kolkata"});}
+
+function seg(r){var s=String(r.master_source||"").toLowerCase();if(s.indexOf("sme")>-1)return "SME";if(s.indexOf("etf")>-1)return "ETF";if(s.indexOf("equity_l")>-1)return "Main Board";return "Other";}
+function segCls(s){return s==="Main Board"?"main":s==="SME"?"sme":s==="ETF"?"etf":"";}
+
+async function getJSON(url,opts){
+ var ctl=new AbortController(),t=setTimeout(function(){ctl.abort();},TIMEOUT_MS);
  try{
-  let match=finCompanyCache.find(c=>c.symbol===upper)||finCompanyCache.find(c=>(c.company_name||"").toUpperCase()===upper);
-  if(!match){
-   const searchResponse=await finFetch(FIN_API+"/companies?q="+encodeURIComponent(raw)+"&limit=100");
-   if(!searchResponse.ok)throw new Error("Company search returned HTTP "+searchResponse.status);
-   const searchPayload=await searchResponse.json();
-   finCompanyCache=searchPayload.companies||[];
-   match=finCompanyCache.find(c=>c.symbol===upper)||finCompanyCache.find(c=>(c.company_name||"").toUpperCase()===upper);
-   if(!match && finCompanyCache.length===1)match=finCompanyCache[0];
+  var r=await fetch(url,Object.assign({signal:ctl.signal},opts||{}));
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  return await r.json();
+ }catch(e){
+  if(e&&e.name==="AbortError")throw new Error("the request timed out after "+(TIMEOUT_MS/1000)+" seconds");
+  throw e;
+ }finally{clearTimeout(t);}
+}
+
+/* ---------------- Directory ---------------- */
+async function loadDirectory(){
+ if(S.loading)return;S.loading=true;
+ g("cf-meta").textContent="Loading all active NSE securities…";
+ if(!S.loaded)g("cf-rows").innerHTML='<tr><td colspan="7">Loading directory pages…</td></tr>';
+ try{
+  var all=[],limit=1000,offset=0,total=null;
+  while(total===null||offset<total){
+   var p=await getJSON(API+"/companies?limit="+limit+"&offset="+offset+"&all=true",{cache:"no-store"});
+   var batch=p.companies||[];
+   for(var i=0;i<batch.length;i++)all.push(batch[i]);
+   total=(p.total!==null&&p.total!==undefined&&isFinite(Number(p.total)))?Number(p.total):null;
+   offset+=batch.length;
+   if(!batch.length||batch.length<limit||total===null)break;
   }
-  symbol=match?match.symbol:symbol;
-  if(!symbol){$("fin-message").textContent="No matching NSE company found. Try its exact symbol.";return;}
-  FIN_STATE.symbol=symbol;
-  $("fin-message").textContent="Loading "+symbol+"…";
-  const params=new URLSearchParams({symbol,statement:FIN_STATE.statement,period_type:FIN_STATE.view});
-  const response=await finFetch(FIN_API+"/company-financials?"+params.toString());
-  if(!response.ok)throw new Error("Financial data service returned HTTP "+response.status);
-  const payload=await response.json();
-  const company=payload.company;
-  if(!company){$("fin-message").textContent=symbol+" was not found in the active NSE company master. Check the symbol or search by company name.";return;}
-  const name=company.company_name||company.symbol;
-  const statements=payload.statements||[];
-  if(!statements.length){
-   $("fin-message").textContent=name+" ("+symbol+") is in the NSE universe, but no "+FIN_STATE.view+" "+FIN_STATE.statement.replace("_"," ")+" statement is currently available from the connected provider. This is a data-coverage gap, not a zero result.";
-   return;
+  var seen={},dir=[];
+  all.forEach(function(c){if(c&&c.symbol&&!seen[c.symbol]){seen[c.symbol]=1;dir.push(c);}});
+  if(total!==null&&all.length!==total)throw new Error("Loaded "+all.length+" of "+total+" active records");
+  if(all.length<MIN_UNIVERSE)throw new Error("Only "+all.length+" active records returned; expected the complete NSE universe");
+  S.dir=dir;S.loaded=true;S.page=0;
+  S.counts={main:0,sme:0,etf:0};
+  dir.forEach(function(c){var s=seg(c);if(s==="Main Board")S.counts.main++;else if(s==="SME")S.counts.sme++;else if(s==="ETF")S.counts.etf++;});
+  buildIndustries();render();
+  g("cf-meta").textContent="Supabase active NSE master · "+fmtN(dir.length)+" records · refreshed "+new Date().toLocaleTimeString("en-IN");
+ }catch(e){
+  var msg=e&&e.message?e.message:"unknown error";
+  if(S.loaded){g("cf-meta").textContent="Refresh failed ("+msg+") — showing the previously loaded directory";}
+  else{
+   g("cf-meta").textContent="Directory unavailable";
+   g("cf-rows").innerHTML='<tr><td colspan="7">Could not load the complete directory: '+esc(msg)+'. <button class="cf-open" type="button" id="cf-retry-dir">Retry</button></td></tr>';
+   g("cf-summary").textContent="No partial directory is being presented as complete.";
   }
-  $("fin-message").textContent=name+" · "+symbol+" · "+(company.series||"NSE")+" · "+FIN_STATE.view+" · Source: "+statements[0].provider+" · provider-native values; basis is provider default.";
-  const metricSet=new Set();statements.forEach(r=>Object.keys(r.data||{}).forEach(k=>metricSet.add(k)));
-  const metrics=[...metricSet].sort((a,b)=>a.localeCompare(b));
-  const cols=statements.map(r=>r.period_end);
-  let table="<table class='fin-table'><thead><tr><th>Particulars</th>"+cols.map(d=>"<th>"+finEsc(d)+"</th>").join("")+"</tr></thead><tbody>";
-  for(const metric of metrics){
-   table+="<tr><td>"+finEsc(metric)+"</td>";
-   for(const record of statements){const value=(record.data||{})[metric];table+="<td>"+finFmt(value)+"</td>";}
-   table+="</tr>";
+ }finally{S.loading=false;}
+}
+function buildIndustries(){
+ var sel=g("cf-ind"),cur=S.ind;
+ var inds=uniq(S.dir.map(function(c){return c.industry||"";}).filter(Boolean)).sort(function(a,b){return a.localeCompare(b,"en",{sensitivity:"base"});});
+ sel.innerHTML='<option value="">All industries</option>'+inds.map(function(i){return '<option value="'+esc(i)+'">'+esc(i)+'</option>';}).join("");
+ sel.value=inds.indexOf(cur)>-1?cur:"";S.ind=sel.value;
+}
+function hay(c){return c._h||(c._h=[c.symbol,c.company_name,c.isin,c.industry].map(function(x){return String(x||"").toLowerCase();}).join(" \u0001 "));}
+function score(c,q){
+ var sym=String(c.symbol||"").toLowerCase(),nm=String(c.company_name||"").toLowerCase(),isin=String(c.isin||"").toLowerCase();
+ if(sym===q||isin===q)return 0;if(sym.indexOf(q)===0)return 1;if(nm.indexOf(q)===0)return 2;
+ if(sym.indexOf(q)>-1)return 3;if(nm.indexOf(q)>-1)return 4;if(isin.indexOf(q)>-1)return 5;return 6;
+}
+function nmOf(c){return String(c.company_name||c.symbol||"");}
+function cmpS(a,b){return String(a).localeCompare(String(b),"en",{numeric:true,sensitivity:"base"});}
+function filtered(){
+ var q=S.q.trim().toLowerCase().replace(/\s+/g," "),toks=q?q.split(" "):[];
+ var rows=S.dir.filter(function(c){
+  var s=seg(c);
+  if(S.seg==="main"&&s!=="Main Board")return false;
+  if(S.seg==="sme"&&s!=="SME")return false;
+  if(S.seg==="etf"&&s!=="ETF")return false;
+  if(S.ind&&(c.industry||"")!==S.ind)return false;
+  if(!toks.length)return true;
+  var h=hay(c);return toks.every(function(t){return h.indexOf(t)>-1;});
+ });
+ if(S.sortKey){
+  var get={company:nmOf,symbol:function(c){return c.symbol;},isin:function(c){return c.isin;},board:seg,series:function(c){return c.series;},industry:function(c){return c.industry;}}[S.sortKey];
+  rows.sort(function(a,b){
+   var va=get(a),vb=get(b),ea=!va,eb=!vb;
+   if(ea!==eb)return ea?1:-1;
+   var r=cmpS(va||"",vb||"")*S.sortDir;
+   return r||cmpS(nmOf(a),nmOf(b));
+  });
+ }else if(q){
+  rows.sort(function(a,b){return (score(a,q)-score(b,q))||cmpS(nmOf(a),nmOf(b));});
+ }else{
+  rows.sort(function(a,b){return cmpS(nmOf(a),nmOf(b));});
+ }
+ return rows;
+}
+function render(){
+ var a=filtered(),pages=Math.max(1,Math.ceil(a.length/PAGE_SIZE));
+ S.page=Math.min(S.page,pages-1);
+ var start=S.page*PAGE_SIZE,shown=a.slice(start,start+PAGE_SIZE);
+ g("cf-summary").textContent=fmtN(a.length)+" matching · "+fmtN(S.dir.length)+" active NSE securities loaded ("+fmtN(S.counts.main)+" Main Board · "+fmtN(S.counts.sme)+" SME · "+fmtN(S.counts.etf)+" ETFs)";
+ g("cf-rows").innerHTML=shown.length?shown.map(function(c){
+  var s=seg(c),nm=c.company_name||c.symbol;
+  return '<tr data-symbol="'+esc(encodeURIComponent(c.symbol))+'"><td>'+esc(nm)+'</td><td class="mono">'+esc(c.symbol)+'</td><td class="mono">'+esc(c.isin||"—")+'</td><td><span class="cf-badge '+segCls(s)+'">'+esc(s)+'</span></td><td class="mono">'+esc(c.series||"—")+'</td><td>'+esc(c.industry||"—")+'</td><td><button class="cf-open" type="button" aria-label="View financial statements for '+esc(nm)+'">View financials →</button></td></tr>';
+ }).join(""):'<tr><td colspan="7">No securities match. Try a different name, symbol or ISIN, or reset the filters.</td></tr>';
+ g("cf-page-info").textContent="Showing "+(a.length?fmtN(start+1):0)+"–"+fmtN(Math.min(start+PAGE_SIZE,a.length))+" of "+fmtN(a.length)+" · Page "+(S.page+1)+" / "+pages;
+ g("cf-prev").disabled=S.page===0;g("cf-next").disabled=S.page>=pages-1;
+ document.querySelectorAll("#cf-dir th[data-sort]").forEach(function(th){
+  var on=th.dataset.sort===S.sortKey,i=th.querySelector("i");
+  if(on){th.setAttribute("aria-sort",S.sortDir===1?"ascending":"descending");i.textContent=S.sortDir===1?"▲":"▼";}
+  else{th.removeAttribute("aria-sort");i.textContent="↕";}
+ });
+}
+
+/* ---------------- Company detail ---------------- */
+function open(sym,fromPop){
+ if(!sym)return;
+ if(!S.sym)S.dirScroll=window.scrollY;
+ S.sym=sym;S.lastSym=sym;S.basis="all";S.cur=null;
+ var rec=null;for(var i=0;i<S.dir.length;i++){if(S.dir[i].symbol===sym){rec=S.dir[i];break;}}
+ S.co=rec?Object.assign({},rec):{symbol:sym};
+ g("cf-dir").hidden=true;g("cf-detail").hidden=false;
+ renderHeader();syncControls();updateBadges();
+ if(!fromPop){try{history.replaceState({imr:"cfdir"},"");history.pushState({imr:"cf",sym:sym},"");}catch(e){}}
+ window.scrollTo({top:0,behavior:"auto"});
+ var h=g("cf-co-name");h.tabIndex=-1;try{h.focus({preventScroll:true});}catch(e){}
+ loadStatement();
+}
+function close(){
+ if(!S.sym)return;
+ S.sym="";S.req++;S.cur=null;
+ g("cf-detail").hidden=true;g("cf-dir").hidden=false;
+ requestAnimationFrame(function(){
+  window.scrollTo({top:S.dirScroll,behavior:"auto"});
+  var tr=S.lastSym?document.querySelector('#cf-rows tr[data-symbol="'+encodeURIComponent(S.lastSym)+'"] .cf-open'):null;
+  if(tr){try{tr.focus({preventScroll:true});}catch(e){}}
+ });
+}
+function back(){
+ if(history.state&&history.state.imr==="cf"){history.back();}else{close();}
+}
+function renderHeader(){
+ var c=S.co||{symbol:S.sym},s=seg(c),hasSeg=!!c.master_source;
+ g("cf-co-name").textContent=c.company_name||c.symbol;
+ g("cf-co-meta").innerHTML=
+  '<span><span class="k">NSE</span>'+esc(c.symbol)+'</span>'+
+  '<span><span class="k">ISIN</span>'+esc(c.isin||"not available")+'</span>'+
+  (hasSeg?'<span class="cf-badge '+segCls(s)+'">'+esc(s)+'</span>':'')+
+  (c.series?'<span><span class="k">Series</span>'+esc(c.series)+'</span>':'')+
+  (c.industry?'<span><span class="k">Industry</span>'+esc(c.industry)+'</span>':'');
+}
+function syncControls(){
+ document.querySelectorAll("#cf-controls button[data-g]").forEach(function(b){b.classList.toggle("on",S[b.dataset.g]===b.dataset.v);});
+}
+function updateBadges(){
+ document.querySelectorAll('#cf-controls button[data-g="stmt"]').forEach(function(b){
+  var small=b.querySelector("small"),n=S.avail[S.sym+"|"+b.dataset.v+"|"+S.view];
+  if(!small)return;
+  if(n===undefined){small.textContent="";small.className="";}
+  else if(n===0){small.textContent="no data";small.className="none";}
+  else{small.textContent=n+(n===1?" period":" periods");small.className="";}
+ });
+}
+function showMsg(html,cls){var m=g("cf-msg");m.className="cf-msg "+(cls||"");m.innerHTML=html;}
+function clearBody(){g("cf-table").innerHTML="";g("cf-notes").innerHTML="";g("cf-basis-note").innerHTML="";g("cf-basis-group").hidden=true;}
+async function fetchStatement(sym,stmt,view){
+ var key=sym+"|"+stmt+"|"+view,hit=S.cache[key];
+ if(hit&&Date.now()-hit.t<CACHE_MS)return hit.p;
+ var p=await getJSON(API+"/company-financials?"+new URLSearchParams({symbol:sym,statement:stmt,period_type:view}).toString());
+ if(!p||!Array.isArray(p.statements))throw new Error("unexpected response from the financial data service");
+ S.cache[key]={t:Date.now(),p:p};S.avail[key]=p.statements.length;
+ return p;
+}
+async function loadStatement(){
+ var sym=S.sym,stmt=S.stmt,view=S.view,id=++S.req;
+ S.cur=null;clearBody();
+ showMsg("Loading "+esc(STMT_LABEL[stmt])+" ("+esc(view)+") for "+esc(sym)+"…","");
+ try{
+  var p=await fetchStatement(sym,stmt,view);
+  if(id!==S.req||sym!==S.sym)return;
+  if(p.company)S.co=Object.assign({},S.co,p.company);
+  renderHeader();updateBadges();
+  S.cur=p;renderTable(p);
+  if(!S.prefetched[sym]){
+   S.prefetched[sym]=true;
+   Object.keys(STMT_LABEL).forEach(function(st){Object.keys(VIEW_LABEL).forEach(function(vw){
+    if(st===stmt&&vw===view)return;
+    fetchStatement(sym,st,vw).then(function(){if(sym===S.sym)updateBadges();}).catch(function(){});
+   });});
   }
-  table+="</tbody></table>";
-  $("fin-table").innerHTML=table;
- }catch(error){
-  const reason=error&&error.name==="AbortError"?"The request timed out after 15 seconds. Please try again.":(error&&error.message?error.message:"Unknown error");
-  $("fin-message").textContent="Could not load "+(symbol||raw)+": "+reason;
+ }catch(e){
+  if(id!==S.req||sym!==S.sym)return;
+  showMsg("Could not load "+esc(STMT_LABEL[stmt])+" for "+esc(sym)+": "+esc(e&&e.message?e.message:"unknown error")+". This is a connection problem, not an empty result. <button class=\"btn ghost sm\" type=\"button\" id=\"cf-retry\">Retry</button>","err");
  }
 }
+function basisOf(b){var s=String(b||"").toLowerCase();return s==="consolidated"?"Consolidated":s==="standalone"?"Standalone":"Unspecified";}
+var BASIS_LABEL={Consolidated:"Consolidated",Standalone:"Standalone",Unspecified:"Basis not specified"};
+function fmtVal(v,metric,rec){
+ var n=typeof v==="number"?v:Number(v);
+ if(NOT_AMOUNT.test(metric)){return n.toLocaleString("en-IN",{maximumFractionDigits:/Tax Rate/.test(metric)?4:/EPS/.test(metric)?2:0});}
+ if(S.unit==="cr"&&String(rec.currency||"").toUpperCase()==="INR"){
+  var c=n/1e7;
+  if(n!==0&&Math.abs(c)<0.005)return (n<0?"-":"")+"<0.01";
+  return c.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+ }
+ return n.toLocaleString("en-IN",{maximumFractionDigits:0});
+}
+function renderTable(p){
+ var rows=(p.statements||[]).slice(),co=S.co||{},nm=co.company_name||S.sym;
+ if(!rows.length){renderEmpty(co,nm);return;}
+ rows.forEach(function(r){r._b=basisOf(r.basis);});
+ var bases=uniq(rows.map(function(r){return r._b;})).sort();
+ if(S.basis!=="all"&&bases.indexOf(S.basis)<0)S.basis="all";
+ /* basis filter appears only when more than one basis exists */
+ var bg=g("cf-basis-group");
+ if(bases.length>1){
+  bg.hidden=false;
+  g("cf-basis-btns").innerHTML='<button data-g="basis" data-v="all" type="button" class="'+(S.basis==="all"?"on":"")+'">All</button> '+bases.map(function(b){return '<button data-g="basis" data-v="'+b+'" type="button" class="'+(S.basis===b?"on":"")+'">'+esc(BASIS_LABEL[b])+'</button>';}).join(" ");
+ }else bg.hidden=true;
+ var vis=rows.filter(function(r){return S.basis==="all"||r._b===S.basis;});
+ vis.sort(function(a,b){return a.period_end<b.period_end?1:a.period_end>b.period_end?-1:(a._b<b._b?-1:1);});
+
+ /* completeness: count real numeric items per period */
+ var present=vis.map(function(r){var d=r.data||{},n=0;Object.keys(d).forEach(function(k){if(isNum(d[k]))n++;});return n;});
+ var max=Math.max.apply(null,present),thr=Math.max(3,Math.ceil(max*0.4));
+ vis.forEach(function(r,i){r._n=present[i];r._inc=present[i]<thr;});
+ var nInc=vis.filter(function(r){return r._inc;}).length;
+
+ /* row order */
+ var keys={};vis.forEach(function(r){Object.keys(r.data||{}).forEach(function(k){keys[k]=1;});});
+ var pref=ORDER[S.stmt]||[],metrics=pref.filter(function(k){return keys[k];})
+  .concat(Object.keys(keys).filter(function(k){return pref.indexOf(k)<0;}).sort(function(a,b){return a.localeCompare(b,"en",{sensitivity:"base"});}));
+
+ var cols=vis.map(function(r){return fmtDate(r.period_end)||esc(r.period_end);});
+ var head='<thead><tr><th scope="col">Particulars</th>'+vis.map(function(r,i){return '<th scope="col">'+cols[i]+(r.currency&&String(r.currency).toUpperCase()!=="INR"?' · '+esc(r.currency):'')+'</th>';}).join("")+'</tr></thead>';
+ function meta(label,fn){return '<tr class="cf-metarow"><td>'+label+'</td>'+vis.map(function(r){return '<td>'+fn(r)+'</td>';}).join("")+'</tr>';}
+ var body='<tbody>'+
+  meta("Reporting basis",function(r){return '<span class="cf-badge '+(r._b==="Unspecified"?"warn":"ok")+'">'+esc(BASIS_LABEL[r._b])+'</span>';})+
+  meta("Filing date",function(r){var f=fmtDate(r.filing_date||r.filed_on||r.filed_at||r.announcement_date);return f?esc(f):'<span class="cf-badge warn">Not provided</span>';})+
+  meta("Data retrieved",function(r){var t=fmtTs(r.fetched_at);return t?esc(t):"—";})+
+  meta("Completeness",function(r){return r._inc?'<span class="cf-badge warn">Incomplete · '+r._n+' of '+max+' items</span>':'<span class="cf-badge ok">Complete · '+r._n+' items</span>';})+
+  metrics.map(function(m){
+   return '<tr><td>'+esc(m)+'</td>'+vis.map(function(r){
+    var v=(r.data||{})[m],inc=r._inc?" cf-inc":"";
+    if(!isNum(v)){
+     if(v===null||v===undefined||v==="")return '<td class="cf-na'+inc+'" title="Not reported by the data source">—</td>';
+     return '<td class="cf-na'+inc+'" title="Non-numeric value from the data source">'+esc(v)+'</td>';
+    }
+    return '<td class="'+(Number(v)<0?"cf-neg":"")+inc+'">'+esc(fmtVal(v,m,r))+'</td>';
+   }).join("")+'</tr>';
+  }).join("")+'</tbody>';
+ g("cf-table").innerHTML='<table class="cf-fin">'+head+body+'</table>';
+
+ /* status line */
+ var latest=fmtDate(vis[0].period_end)||vis[0].period_end;
+ var line='<b>'+esc(nm)+'</b> · '+esc(S.sym)+' · '+esc(STMT_LABEL[S.stmt])+' · '+esc(VIEW_LABEL[S.view])+' · '+vis.length+' reporting '+(vis.length===1?'period':'periods')+' (latest '+esc(latest)+')';
+ if(nInc)line+='<br><b>'+nInc+' of '+vis.length+' '+(vis.length===1?'period':'periods')+(nInc===1?' is':' are')+' incomplete</b> — the source returned only a few line items for '+(nInc===1?'it':'them')+' (shaded). “—” means the item was not reported; it does not mean zero.';
+ showMsg(line,nInc?"warn":"");
+
+ /* basis note */
+ var allB=uniq(rows.map(function(r){return r._b;}));
+ var bn;
+ if(allB.length===1&&allB[0]==="Unspecified")bn='<div class="cf-msg warn"><b>Standalone vs consolidated is not identified.</b> The connected data source (Yahoo Finance, provider default) does not label the reporting basis for these figures, so none is assumed. If the distinction matters, check the company’s own filing.</div>';
+ else if(allB.length===1)bn='<div class="cf-msg">All figures shown are <b>'+esc(BASIS_LABEL[allB[0]])+'</b>.</div>';
+ else bn='<div class="cf-msg">This company has figures on more than one basis ('+allB.map(function(b){return esc(BASIS_LABEL[b]);}).join(", ")+'). Each column is labelled; use the Basis filter to narrow them.</div>';
+ g("cf-basis-note").innerHTML=bn;
+
+ /* notes */
+ var first=vis[0],src=/^https?:\/\//i.test(String(first.source_url||""))?' · <a href="'+esc(first.source_url)+'" target="_blank" rel="noopener noreferrer">source page</a>':'';
+ var nonInr=uniq(vis.map(function(r){return String(r.currency||"").toUpperCase();}).filter(function(c){return c&&c!=="INR";}));
+ var unitNote=S.unit==="cr"?'Amounts are in ₹ crore (1 crore = 10,000,000), converted from the provider’s INR values; EPS, share counts and rates are shown unconverted.':'Amounts are the provider’s raw INR values; EPS, share counts and rates are unconverted.';
+ if(nonInr.length)unitNote+=' Periods reported in '+esc(nonInr.join(", "))+' are not converted.';
+ g("cf-notes").innerHTML=
+  '<p>Source: '+esc(first.provider||"data provider")+src+'. '+unitNote+'</p>'+
+  '<p>“—” = not reported by the source (never zero). A 0 appears only where the source itself returned 0.</p>'+
+  '<p>Filing dates are shown only when the source supplies them; the current source reports period-end dates only. “Data retrieved” is when Market Radar last pulled the figures, not when the company filed.</p>'+
+  (seg(co)==="ETF"?'<p>This security is an ETF; company-style financial statements generally do not apply to funds.</p>':'');
+}
+function renderEmpty(co,nm){
+ clearBody();
+ var etf=seg(co)==="ETF";
+ showMsg('<b>'+esc(STMT_LABEL[S.stmt])+' ('+esc(VIEW_LABEL[S.view].toLowerCase())+') is not available for '+esc(nm)+'.</b> No such statement is stored for this company. This is a data-coverage gap, not a zero or a loss: the company may not have been ingested yet, or the data source may not publish this statement for it.'+(etf?' This security is an ETF; company-style financial statements generally do not apply to funds.':'')+' Other statements and periods may still be available — check the tabs above.','warn');
+}
+
+/* ---------------- Wiring ---------------- */
+var qTimer=null;
+g("cf-q").addEventListener("input",function(){clearTimeout(qTimer);qTimer=setTimeout(function(){S.q=g("cf-q").value;S.page=0;render();},120);});
+g("cf-q").addEventListener("keydown",function(e){
+ if(e.key!=="Enter")return;
+ clearTimeout(qTimer);S.q=g("cf-q").value;S.page=0;render();
+ var a=filtered(),q=S.q.trim().toLowerCase().replace(/\s+/g," ");if(!a.length)return;
+ var exact=q?a.filter(function(c){return score(c,q)===0;}):[];
+ var t=a.length===1?a[0]:(exact.length===1?exact[0]:null);
+ if(t)open(t.symbol);
+});
+g("cf-seg").addEventListener("click",function(e){
+ var b=e.target.closest("button[data-seg]");if(!b)return;
+ S.seg=b.dataset.seg;S.page=0;
+ document.querySelectorAll("#cf-seg button").forEach(function(x){x.classList.toggle("on",x===b);});
+ render();
+});
+g("cf-ind").addEventListener("change",function(){S.ind=g("cf-ind").value;S.page=0;render();});
+g("cf-reset").addEventListener("click",function(){
+ S.q="";S.seg="all";S.ind="";S.sortKey="";S.sortDir=1;S.page=0;
+ g("cf-q").value="";g("cf-ind").value="";
+ document.querySelectorAll("#cf-seg button").forEach(function(x){x.classList.toggle("on",x.dataset.seg==="all");});
+ render();
+});
+g("cf-reload").addEventListener("click",function(){loadDirectory();});
+document.querySelector("#cf-dir thead").addEventListener("click",function(e){
+ var th=e.target.closest("th[data-sort]");if(!th)return;
+ var k=th.dataset.sort;
+ if(S.sortKey===k)S.sortDir=-S.sortDir;else{S.sortKey=k;S.sortDir=1;}
+ S.page=0;render();
+});
+g("cf-prev").addEventListener("click",function(){S.page=Math.max(0,S.page-1);render();g("cf-dir").scrollIntoView({behavior:"smooth",block:"start"});});
+g("cf-next").addEventListener("click",function(){S.page+=1;render();g("cf-dir").scrollIntoView({behavior:"smooth",block:"start"});});
+g("cf-rows").addEventListener("click",function(e){
+ if(e.target.closest("#cf-retry-dir")){loadDirectory();return;}
+ var tr=e.target.closest("tr[data-symbol]");if(tr)open(decodeURIComponent(tr.dataset.symbol));
+});
+g("cf-back").addEventListener("click",back);
+g("cf-controls").addEventListener("click",function(e){
+ var b=e.target.closest("button[data-g]");if(!b)return;
+ var grp=b.dataset.g,v=b.dataset.v;if(S[grp]===v)return;
+ S[grp]=v;
+ if(grp==="view"||grp==="stmt"){S.basis="all";syncControls();updateBadges();loadStatement();}
+ else{syncControls();if(S.cur)renderTable(S.cur);}
+});
+g("cf-msg").addEventListener("click",function(e){if(e.target.closest("#cf-retry"))loadStatement();});
+window.addEventListener("popstate",function(e){
+ if(!g("page-financials").classList.contains("active"))return;
+ var st=e.state;
+ if(st&&st.imr==="cf"&&st.sym){if(S.sym!==st.sym)open(st.sym,true);}
+ else if(S.sym){close();}
+});
+/* Clicking the active "Company Financials" sidebar entry returns to the directory. */
+document.addEventListener("click",function(e){
+ var b=e.target.closest('.nav-btn[data-page="financials"]');
+ if(b&&g("page-financials").classList.contains("active")&&S.sym)close();
+},true);
+window.cfOnShow=function(){if(!S.loaded&&!S.loading)loadDirectory();};
+window.CF={open:open,back:back,close:close,state:S};
+})();
 </script>
 
-<script>
-const NSE_DIRECTORY_API="https://india-market-radar.hanshulrao789.workers.dev";const NSE_PAGE_SIZE=100;let NSE_DIRECTORY=[],NSE_FILTER="all",NSE_QUERY="",NSE_PAGE=0,NSE_LOADED=false,NSE_LOADING=false;
-function nseEsc(v){return String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
-function nseSegment(r){const s=String(r.master_source||"").toLowerCase();if(s.includes("sme"))return "SME";if(s.includes("etf"))return "ETF";if(s.includes("equity_l"))return "Main board";return "Other";}
-async function nseReload(){if(NSE_LOADING)return;NSE_LOADING=true;$("nse-meta").textContent="Loading all active NSE securities…";$("nse-rows").innerHTML='<tr><td colspan="7">Loading directory pages…</td></tr>';try{const all=[],limit=1000;let offset=0,total=null;while(total===null||offset<total){const r=await fetch(NSE_DIRECTORY_API+"/companies?limit="+limit+"&offset="+offset+"&all=true",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const p=await r.json(),batch=p.companies||[];all.push(...batch);total=p.total!==null&&p.total!==undefined&&Number.isFinite(Number(p.total))?Number(p.total):null;offset+=batch.length;if(!batch.length||batch.length<limit||total===null)break;}const seen=new Set();NSE_DIRECTORY=all.filter(c=>c.symbol&&!seen.has(c.symbol)&&(seen.add(c.symbol),true));if(total!==null&&all.length!==total)throw new Error('Loaded '+all.length+' of '+total+' active records');if(all.length<3000)throw new Error('Only '+all.length+' active records returned; expected the complete NSE universe');NSE_LOADED=true;NSE_PAGE=0;nseRender();$("nse-meta").textContent="Supabase active NSE master · "+NSE_DIRECTORY.length+" records · refreshed "+new Date().toLocaleTimeString("en-IN");}catch(e){$("nse-meta").textContent="Directory unavailable";$("nse-rows").innerHTML='<tr><td colspan="7">Could not load complete directory: '+nseEsc(e.message)+'. Please retry.</td></tr>';$("nse-summary").textContent="No partial directory is being presented as complete.";}finally{NSE_LOADING=false;}}
-function nseFiltered(){const q=NSE_QUERY.toLowerCase();return NSE_DIRECTORY.filter(c=>{const s=nseSegment(c),ok=NSE_FILTER==="all"||(NSE_FILTER==="main"&&s==="Main board")||(NSE_FILTER==="sme"&&s==="SME")||(NSE_FILTER==="etf"&&s==="ETF");return ok&&(!q||[c.symbol,c.company_name,c.isin,c.industry].some(v=>String(v||"").toLowerCase().includes(q)));}).sort((a,b)=>(a.company_name||a.symbol).localeCompare(b.company_name||b.symbol));}
-function nseRender(){const a=nseFiltered(),pages=Math.max(1,Math.ceil(a.length/NSE_PAGE_SIZE));NSE_PAGE=Math.min(NSE_PAGE,pages-1);const start=NSE_PAGE*NSE_PAGE_SIZE,shown=a.slice(start,start+NSE_PAGE_SIZE);$("nse-summary").textContent=a.length.toLocaleString("en-IN")+" matching securities · "+NSE_DIRECTORY.length.toLocaleString("en-IN")+" active NSE records loaded";$("nse-rows").innerHTML=shown.length?shown.map(c=>'<tr><td>'+nseEsc(c.company_name||c.symbol)+'</td><td class="mono">'+nseEsc(c.symbol)+'</td><td>'+nseEsc(nseSegment(c))+'</td><td class="mono">'+nseEsc(c.series||"—")+'</td><td class="mono">'+nseEsc(c.isin||"—")+'</td><td>'+nseEsc(c.industry||"—")+'</td><td><a href="#" data-symbol="'+encodeURIComponent(c.symbol)+'" onclick="event.preventDefault();nseOpenFinancials(this.dataset.symbol)">Financials</a></td></tr>').join(""):'<tr><td colspan="7">No securities match.</td></tr>';$("nse-page-info").textContent="Showing "+(a.length?start+1:0)+"–"+Math.min(start+NSE_PAGE_SIZE,a.length)+" of "+a.length+" · Page "+(NSE_PAGE+1)+" / "+pages;$("nse-prev").disabled=NSE_PAGE===0;$("nse-next").disabled=NSE_PAGE>=pages-1;}
-function nseOpenFinancials(s){go("financials");setTimeout(()=>{$("fin-company").value=decodeURIComponent(s);finLoad();},100);}function nseSetFilter(f){NSE_FILTER=f;NSE_PAGE=0;document.querySelectorAll("[data-nse-filter]").forEach(b=>b.classList.toggle("on",b.dataset.nseFilter===f));nseRender();}function nseSearchChanged(){NSE_QUERY=$("nse-q").value;NSE_PAGE=0;nseRender();}function nsePage(d){NSE_PAGE+=d;nseRender();$("page-nse-universe").scrollIntoView({behavior:"smooth",block:"start"});}
-// Capture the NSE navigation click before inline handlers; this also avoids stale/blocked inline-handler behaviour.
-document.addEventListener("click",function(event){
- const button=event.target.closest('.nav-btn[data-page="nse-universe"]');
- if(!button)return;
- event.preventDefault();
- event.stopImmediatePropagation();
- try{go("nse-universe");}
- catch(error){
-  console.error("NSE Universe navigation failed:",error);
-  const meta=document.getElementById("nse-meta");
-  if(meta)meta.textContent="Could not open NSE Universe: "+(error&&error.message?error.message:"navigation error");
- }
-},true);
-</script>
 <script>go('homehub');</script>
 <script src="feed-health.js" defer></script>
 
