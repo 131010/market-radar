@@ -1,6 +1,7 @@
 import unittest
 from datetime import date
-from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp
+from unittest.mock import patch
+from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp
 
 class IPOIngestTests(unittest.TestCase):
     def test_nse_dates(self):
@@ -29,11 +30,38 @@ class IPOIngestTests(unittest.TestCase):
 
     def test_gmp_attaches_only_current_values(self):
         rows = [{"symbol":"ABC","company_name":"ABC Limited"},{"symbol":"XYZ","company_name":"XYZ Limited"}]
-        attach_gmp(rows, {"ABC":{"gmp":12.5,"gmp_pct":5.0,"implied_price":262.5,"as_of":"2026-12-20T10:00:00","source":"investorgain.com"}, "NAME:XYZLIMITED":{"gmp":None}})
+        attach_gmp(rows, {"ABC":{"gmp":12.5,"gmp_pct":5.0,"implied_price":262.5,"as_of":"2026-12-20T10:00:00","source":"investorgain.com"}, "NAME:XYZ":{"gmp":None}})
         self.assertEqual(rows[0]["gmp"], 12.5)
         self.assertEqual(rows[0]["gmp_implied_price"], 262.5)
         self.assertIsNone(rows[1]["gmp"])
         self.assertIsNone(rows[1]["gmp_as_of"])
+
+    def test_company_key_ignores_legal_suffixes(self):
+        self.assertEqual(company_key("Watrana Rentals Limited"), "WATRANARENTALS")
+        self.assertEqual(company_key("Watrana Rentals"), "WATRANARENTALS")
+
+    def test_gmp_fetch_accepts_sme_rows_without_symbols(self):
+        class FakeResponse:
+            def raise_for_status(self):
+                return None
+            def json(self):
+                return {"status":"success","data":[{
+                    "name":"Watrana Rentals",
+                    "symbol":None,
+                    "gmp":45.0,
+                    "gmpPct":18.37,
+                    "impliedPrice":290.0,
+                    "asOf":"2026-12-20T10:00:00",
+                    "source":"investorgain.com"
+                }]}
+        with patch.dict("os.environ", {"EJI_API_KEY":"test-key"}):
+            with patch("ipo.ingest.requests.get", return_value=FakeResponse()):
+                result = fetch_gmp(None)
+        rows = [{"symbol":"WATRANA","company_name":"Watrana Rentals Limited"}]
+        attach_gmp(rows, result)
+        self.assertEqual(rows[0]["gmp"], 45.0)
+        self.assertEqual(rows[0]["gmp_pct"], 18.37)
+        self.assertEqual(rows[0]["gmp_implied_price"], 290.0)
 
     def test_listing_gain(self):
         self.assertEqual(listing_gain(100,125),(25,25.0))
