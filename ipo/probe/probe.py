@@ -228,8 +228,11 @@ def probe_investorgain():
         sec["decoded_rows"] = [{k: v for k, v in x.items() if k != "href"} for x in rows][:45]
         sec["name_cell_html_samples"] = samples
         # data-endpoint discovery (only URLs literally present in the page source)
-        cand = set(re.findall(r"https?://[a-z0-9.\\-]*(?:investorgain|chittorgarh)[a-z0-9.\\-]*/"
-                              r"[^\\"'\\s<>\\\\]*(?:data-read|/api/|/cloud/)[^\\"'\\s<>\\\\]*", html))
+        # Discover only literal endpoint URLs present in the fetched HTML.
+        cand = set(re.findall(r"""https?://[^"'\\s<>]+""", html))
+        cand = {u for u in cand
+                if ("investorgain" in urlparse(u).netloc or "chittorgarh" in urlparse(u).netloc)
+                and any(token in u for token in ("data-read", "/api/", "/cloud/"))}
         sec["xhr_candidates_in_source"] = sorted(cand)[:10]
         sec["xhr_tests"] = []
         for u in sorted(cand)[:3]:
