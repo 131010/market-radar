@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T17:46:30.674462+00:00",
+  "generated_at": "2026-12-20T17:52:31.204065+00:00",
   "universe_count": 3248,
   "market": {
     "regime": "calm",
@@ -30584,35 +30584,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 18,
-      "latency_ms": 201,
+      "latency_ms": 391,
       "detail": "18 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 568,
+      "latency_ms": 82,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
-      "count": 98,
-      "latency_ms": 409,
-      "detail": "98 headlines"
+      "count": 97,
+      "latency_ms": 347,
+      "detail": "97 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 34,
-      "latency_ms": 215,
+      "latency_ms": 297,
       "detail": "34 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 227,
+      "latency_ms": 91,
       "detail": "35 headlines"
     }
   ],
@@ -34788,315 +34788,6 @@
   },
   "stocks": [
     {
-      "symbol": "PATANJALI",
-      "name": "Patanjali Foods Limited",
-      "sector": "Fast Moving Consumer Goods",
-      "event": "Capital action",
-      "mode": "heat",
-      "mentions": 3,
-      "sources": 2,
-      "heat": 12,
-      "news_age_days": 1,
-      "usual_move": 4.5,
-      "priced_in": 0,
-      "price": 311.4,
-      "rsi": 26.5,
-      "d50": -18.0,
-      "d200": -23.5,
-      "high_gap": 46.0,
-      "volume_x": 1.5,
-      "vol_persist": true,
-      "close_str": 0.43,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
-      "pre_news_move": -6.6,
-      "pre_news_vol_x": 5.93,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 5.5,
-      "quality_score": 1.2,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 11.19,
-          "own": 13.02,
-          "own_years": 3,
-          "peer": 19.39,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 0.21,
-          "own": 0.11,
-          "own_years": 3,
-          "peer": 0.73,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": -0.18,
-          "own": 0.68,
-          "own_years": 3,
-          "peer": 1.58,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 3.8,
-          "own": 4.09,
-          "own_years": 3,
-          "peer": 10.43,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 0,
-        "to": 4,
-        "bp": 1,
-        "tp": 4
-      },
-      "metrics": {
-        "roce": [
-          11.2,
-          19.4
-        ],
-        "margin": [
-          3.8,
-          10.4
-        ],
-        "debt": [
-          93,
-          74
-        ],
-        "cf": [
-          10,
-          100
-        ],
-        "val": [
-          84,
-          68
-        ]
-      },
-      "peers": [
-        "ABDL",
-        "AVANTIFEED",
-        "AWL",
-        "BALRAMCHIN"
-      ],
-      "pe": 23.1,
-      "pe_peer": 26.1,
-      "series": [
-        100.0,
-        98.29,
-        99.89,
-        99.41,
-        99.44,
-        98.16,
-        100.11,
-        99.7,
-        99.19,
-        98.55,
-        83.3,
-        88.41,
-        82.3,
-        82.43,
-        78.18,
-        77.78
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-11-20",
-          "o": 402.0,
-          "h": 406.3,
-          "l": 401.0,
-          "c": 404.2,
-          "v": 1493746
-        },
-        {
-          "d": "2026-11-23",
-          "o": 405.65,
-          "h": 410.0,
-          "l": 402.85,
-          "c": 407.0,
-          "v": 1475026
-        },
-        {
-          "d": "2026-11-25",
-          "o": 408.0,
-          "h": 410.5,
-          "l": 400.45,
-          "c": 407.05,
-          "v": 4955638
-        },
-        {
-          "d": "2026-11-26",
-          "o": 405.8,
-          "h": 407.35,
-          "l": 400.7,
-          "c": 405.4,
-          "v": 1503494
-        },
-        {
-          "d": "2026-11-27",
-          "o": 406.0,
-          "h": 407.35,
-          "l": 396.3,
-          "c": 400.35,
-          "v": 1866938
-        },
-        {
-          "d": "2026-11-30",
-          "o": 402.5,
-          "h": 407.9,
-          "l": 393.5,
-          "c": 393.5,
-          "v": 1328447
-        },
-        {
-          "d": "2026-12-01",
-          "o": 393.5,
-          "h": 403.0,
-          "l": 390.0,
-          "c": 399.9,
-          "v": 5829530
-        },
-        {
-          "d": "2026-12-02",
-          "o": 402.0,
-          "h": 404.8,
-          "l": 395.7,
-          "c": 398.0,
-          "v": 3409277
-        },
-        {
-          "d": "2026-12-03",
-          "o": 401.0,
-          "h": 401.0,
-          "l": 394.05,
-          "c": 398.1,
-          "v": 956228
-        },
-        {
-          "d": "2026-12-04",
-          "o": 399.0,
-          "h": 411.85,
-          "l": 392.5,
-          "c": 393.0,
-          "v": 3169266
-        },
-        {
-          "d": "2026-12-07",
-          "o": 394.0,
-          "h": 401.0,
-          "l": 388.25,
-          "c": 400.8,
-          "v": 1408284
-        },
-        {
-          "d": "2026-12-08",
-          "o": 399.8,
-          "h": 402.65,
-          "l": 398.5,
-          "c": 399.15,
-          "v": 1734239
-        },
-        {
-          "d": "2026-12-09",
-          "o": 399.15,
-          "h": 401.4,
-          "l": 396.75,
-          "c": 397.1,
-          "v": 3570266
-        },
-        {
-          "d": "2026-12-10",
-          "o": 399.45,
-          "h": 400.25,
-          "l": 393.55,
-          "c": 394.55,
-          "v": 2026180
-        },
-        {
-          "d": "2026-12-11",
-          "o": 394.4,
-          "h": 397.4,
-          "l": 322.75,
-          "c": 333.5,
-          "v": 17620224
-        },
-        {
-          "d": "2026-12-14",
-          "o": 349.0,
-          "h": 362.4,
-          "l": 339.0,
-          "c": 353.95,
-          "v": 23634124
-        },
-        {
-          "d": "2026-12-15",
-          "o": 355.0,
-          "h": 356.7,
-          "l": 318.6,
-          "c": 329.5,
-          "v": 31282704
-        },
-        {
-          "d": "2026-12-16",
-          "o": 330.1,
-          "h": 341.8,
-          "l": 326.75,
-          "c": 330.0,
-          "v": 20628852
-        },
-        {
-          "d": "2026-12-17",
-          "o": 339.9,
-          "h": 339.9,
-          "l": 299.2,
-          "c": 313.0,
-          "v": 55224963
-        },
-        {
-          "d": "2026-12-18",
-          "o": 313.0,
-          "h": 314.5,
-          "l": 309.1,
-          "c": 311.4,
-          "v": 13551902
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Patanjali Foods shares in focus after buyback setback - Why  ₹965-crore share repurchase hit roadblock? What's next?",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/patanjali-foods-shares-in-focus-after-buyback-setback-why-rs-965-crore-share-repurchase-hit-roadblock-whats-next-11797767557758.html",
-          "published": "2026-12-20T11:55:43+00:00",
-          "roundup": false
-        },
-        {
-          "title": "Patanjali Foods buyback shock:  ₹965-crore share repurchase put on hold - What went wrong? Stock down 42% in 2026 YTD",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/patanjali-foods-buyback-shock-rs-965-crore-share-repurchase-put-on-hold-what-went-wrong-stock-down-42-in-2026-ytd-11797676832844.html",
-          "published": "2026-12-19T11:14:35+00:00",
-          "roundup": false
-        },
-        {
-          "title": "Patanjali Foods to revisit ₹965 cr share buyback terms after stock decline",
-          "source": "Business Standard",
-          "link": "https://www.business-standard.com/markets/news/patanjali-foods-to-revisit-965-cr-share-buyback-terms-after-stock-decline-126121801504_1.html",
-          "published": "2026-12-19T07:39:08+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
       "symbol": "SUNPHARMA",
       "name": "Sun Pharmaceutical Industries Limited",
       "sector": "Healthcare",
@@ -35696,6 +35387,308 @@
           "source": "Mint",
           "link": "https://www.livemint.com/market/stock-market-news/vedanta-aluminium-shares-in-focus-on-mon-dec-21-ahead-of-board-meet-for-share-buyback-ftse-inclusion-buy-or-sell-11797760775218.html",
           "published": "2026-12-20T10:40:00+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "PATANJALI",
+      "name": "Patanjali Foods Limited",
+      "sector": "Fast Moving Consumer Goods",
+      "event": "Capital action",
+      "mode": "heat",
+      "mentions": 2,
+      "sources": 2,
+      "heat": 10,
+      "news_age_days": 1,
+      "usual_move": 4.5,
+      "priced_in": 0,
+      "price": 311.4,
+      "rsi": 26.5,
+      "d50": -18.0,
+      "d200": -23.5,
+      "high_gap": 46.0,
+      "volume_x": 1.5,
+      "vol_persist": true,
+      "close_str": 0.43,
+      "move_since_news": 0.0,
+      "nifty_move": 0.0,
+      "alpha_since_news": 0.0,
+      "pre_news_move": -6.6,
+      "pre_news_vol_x": 5.93,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 5.5,
+      "quality_score": 1.2,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 11.19,
+          "own": 13.02,
+          "own_years": 3,
+          "peer": 19.39,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 0.21,
+          "own": 0.11,
+          "own_years": 3,
+          "peer": 0.73,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": -0.18,
+          "own": 0.68,
+          "own_years": 3,
+          "peer": 1.58,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 3.8,
+          "own": 4.09,
+          "own_years": 3,
+          "peer": 10.43,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 0,
+        "to": 4,
+        "bp": 1,
+        "tp": 4
+      },
+      "metrics": {
+        "roce": [
+          11.2,
+          19.4
+        ],
+        "margin": [
+          3.8,
+          10.4
+        ],
+        "debt": [
+          93,
+          74
+        ],
+        "cf": [
+          10,
+          100
+        ],
+        "val": [
+          84,
+          68
+        ]
+      },
+      "peers": [
+        "ABDL",
+        "AVANTIFEED",
+        "AWL",
+        "BALRAMCHIN"
+      ],
+      "pe": 23.1,
+      "pe_peer": 26.1,
+      "series": [
+        100.0,
+        98.29,
+        99.89,
+        99.41,
+        99.44,
+        98.16,
+        100.11,
+        99.7,
+        99.19,
+        98.55,
+        83.3,
+        88.41,
+        82.3,
+        82.43,
+        78.18,
+        77.78
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-11-20",
+          "o": 402.0,
+          "h": 406.3,
+          "l": 401.0,
+          "c": 404.2,
+          "v": 1493746
+        },
+        {
+          "d": "2026-11-23",
+          "o": 405.65,
+          "h": 410.0,
+          "l": 402.85,
+          "c": 407.0,
+          "v": 1475026
+        },
+        {
+          "d": "2026-11-25",
+          "o": 408.0,
+          "h": 410.5,
+          "l": 400.45,
+          "c": 407.05,
+          "v": 4955638
+        },
+        {
+          "d": "2026-11-26",
+          "o": 405.8,
+          "h": 407.35,
+          "l": 400.7,
+          "c": 405.4,
+          "v": 1503494
+        },
+        {
+          "d": "2026-11-27",
+          "o": 406.0,
+          "h": 407.35,
+          "l": 396.3,
+          "c": 400.35,
+          "v": 1866938
+        },
+        {
+          "d": "2026-11-30",
+          "o": 402.5,
+          "h": 407.9,
+          "l": 393.5,
+          "c": 393.5,
+          "v": 1328447
+        },
+        {
+          "d": "2026-12-01",
+          "o": 393.5,
+          "h": 403.0,
+          "l": 390.0,
+          "c": 399.9,
+          "v": 5829530
+        },
+        {
+          "d": "2026-12-02",
+          "o": 402.0,
+          "h": 404.8,
+          "l": 395.7,
+          "c": 398.0,
+          "v": 3409277
+        },
+        {
+          "d": "2026-12-03",
+          "o": 401.0,
+          "h": 401.0,
+          "l": 394.05,
+          "c": 398.1,
+          "v": 956228
+        },
+        {
+          "d": "2026-12-04",
+          "o": 399.0,
+          "h": 411.85,
+          "l": 392.5,
+          "c": 393.0,
+          "v": 3169266
+        },
+        {
+          "d": "2026-12-07",
+          "o": 394.0,
+          "h": 401.0,
+          "l": 388.25,
+          "c": 400.8,
+          "v": 1408284
+        },
+        {
+          "d": "2026-12-08",
+          "o": 399.8,
+          "h": 402.65,
+          "l": 398.5,
+          "c": 399.15,
+          "v": 1734239
+        },
+        {
+          "d": "2026-12-09",
+          "o": 399.15,
+          "h": 401.4,
+          "l": 396.75,
+          "c": 397.1,
+          "v": 3570266
+        },
+        {
+          "d": "2026-12-10",
+          "o": 399.45,
+          "h": 400.25,
+          "l": 393.55,
+          "c": 394.55,
+          "v": 2026180
+        },
+        {
+          "d": "2026-12-11",
+          "o": 394.4,
+          "h": 397.4,
+          "l": 322.75,
+          "c": 333.5,
+          "v": 17620224
+        },
+        {
+          "d": "2026-12-14",
+          "o": 349.0,
+          "h": 362.4,
+          "l": 339.0,
+          "c": 353.95,
+          "v": 23634124
+        },
+        {
+          "d": "2026-12-15",
+          "o": 355.0,
+          "h": 356.7,
+          "l": 318.6,
+          "c": 329.5,
+          "v": 31282704
+        },
+        {
+          "d": "2026-12-16",
+          "o": 330.1,
+          "h": 341.8,
+          "l": 326.75,
+          "c": 330.0,
+          "v": 20628852
+        },
+        {
+          "d": "2026-12-17",
+          "o": 339.9,
+          "h": 339.9,
+          "l": 299.2,
+          "c": 313.0,
+          "v": 55224963
+        },
+        {
+          "d": "2026-12-18",
+          "o": 313.0,
+          "h": 314.5,
+          "l": 309.1,
+          "c": 311.4,
+          "v": 13551902
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Patanjali Foods shares in focus after buyback setback - Why  ₹965-crore share repurchase hit roadblock? What's next?",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/patanjali-foods-shares-in-focus-after-buyback-setback-why-rs-965-crore-share-repurchase-hit-roadblock-whats-next-11797767557758.html",
+          "published": "2026-12-20T11:55:43+00:00",
+          "roundup": false
+        },
+        {
+          "title": "Patanjali Foods to revisit ₹965 cr share buyback terms after stock decline",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/patanjali-foods-to-revisit-965-cr-share-buyback-terms-after-stock-decline-126121801504_1.html",
+          "published": "2026-12-19T07:39:08+00:00",
           "roundup": false
         }
       ]
