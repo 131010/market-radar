@@ -570,7 +570,6 @@ ALIASES = {
 }
 
 ALIASES.update({
-"long_term_investments": ["long term equity investment"],
 "current_deferred_tax_liabilities": ["current deferred taxes liabilities","current deferred tax liabilities"],
 "investment_properties": ["investment properties"],
 "financial_assets_fvpl": ["financial assets designated as fair value through profit or loss total","financial assets designatedas fair value through profitor loss total"],
@@ -644,6 +643,7 @@ ALIASES.update({
 "cash_flow_income_tax_paid_supplemental": ["income tax paid supplemental data"],
 "cash_flow_amortization_of_securities": ["amortization of securities"],
 })
+ALIASES.setdefault("long_term_investments", []).append("long term equity investment")
 
 def _key(value):
     return re.sub(r"[^a-z0-9]+", " ", str(value).strip().lower()).strip()
