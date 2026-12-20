@@ -197,6 +197,11 @@ def main():
                 for metric, aliases in metrics.items():
                     expected = screener[statement].get(metric)
                     actual_raw = source_metrics.get(metric)
+                    # Screener aggregates modern Ind AS "Other Equity" under
+                    # its historical "Reserves" line. Use it only when a
+                    # separate reserves metric is absent; never sum both.
+                    if metric == "reserves" and actual_raw is None:
+                        actual_raw = source_metrics.get("other_equity")
                     if expected is None or actual_raw is None:
                         item["checks"].append({"statement": statement, "metric": metric,
                                                "status": "MISSING_VALUE", "screener": expected,
