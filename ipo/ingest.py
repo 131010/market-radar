@@ -121,8 +121,13 @@ def fetch_listing_open(s, symbol, listing, series):
                 else:
                     content = response.content.decode("utf-8-sig", errors="replace")
                 reader = csv.DictReader(io.StringIO(content))
-                found = {str(row.get("SYMBOL") or row.get("TckrSymb") or "").strip().upper(): row
-                         for row in reader if (row.get("SYMBOL") or row.get("TckrSymb"))}
+                found = {}
+                for raw_row in reader:
+                    row = {str(k).strip(): (v.strip() if isinstance(v, str) else v)
+                           for k, v in raw_row.items() if k is not None}
+                    sym = str(row.get("SYMBOL") or row.get("TckrSymb") or "").strip().upper()
+                    if sym:
+                        found[sym] = row
                 if found:
                     break
             except Exception as exc:
