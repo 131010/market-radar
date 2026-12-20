@@ -155,7 +155,9 @@ class IPOIngestTests(unittest.TestCase):
         self.assertTrue(should_fetch_ipoguru_gmp(datetime(2026,12,21,21,17,tzinfo=timezone.utc),"schedule"))
         self.assertFalse(should_fetch_ipoguru_gmp(datetime(2026,12,21,1,17,tzinfo=timezone.utc),"schedule"))
         self.assertFalse(should_fetch_ipoguru_gmp(datetime(2026,12,21,0,47,tzinfo=timezone.utc),"schedule"))
-        self.assertTrue(should_fetch_ipoguru_gmp(datetime(2026,12,21,1,47,tzinfo=timezone.utc),"workflow_dispatch"))
+        self.assertFalse(should_fetch_ipoguru_gmp(datetime(2026,12,21,0,14,tzinfo=timezone.utc),"schedule"))
+        self.assertFalse(should_fetch_ipoguru_gmp(datetime(2026,12,21,1,47,tzinfo=timezone.utc),"workflow_dispatch"))
+        self.assertFalse(should_fetch_ipoguru_gmp(datetime(2026,12,21,0,17,tzinfo=timezone.utc),"push"))
 
     def test_ipoguru_bulk_feed_normalisation(self):
         class FakeResponse:
@@ -166,8 +168,9 @@ class IPOIngestTests(unittest.TestCase):
                     "gmp":{"price":"12.5","percentage":"5.0%","estimated_listing_price":262.5,
                            "updated_at_label":"20 Dec, 11:05 AM IST"}}]}
         with patch.dict("os.environ",{"IPOGURU_API_KEY":"test-key"}):
-            with patch("ipo.ingest.requests.get",return_value=FakeResponse()) as get:
-                result=fetch_ipoguru_gmp()
+            with patch("ipo.ingest.should_fetch_ipoguru_gmp",return_value=True):
+                with patch("ipo.ingest.requests.get",return_value=FakeResponse()) as get:
+                    result=fetch_ipoguru_gmp()
         self.assertEqual(result["NAME:EXAMPLEIPO"]["gmp"],12.5)
         self.assertEqual(result["NAME:EXAMPLEIPO"]["source"],"IPO Guru")
         self.assertEqual(result["NAME:EXAMPLEIPO"]["gmp_pct"],5.0)
