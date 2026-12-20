@@ -80,7 +80,7 @@ def fetch_listing_open(s,symbol,listing,series):
     if not symbol or not listing: return None
     try:
         txt=listing.strftime("%d-%m-%Y")
-        d=get_json(s,"/api/historical/cm/equity",{"symbol":symbol,"series":json.dumps([series]),"from":txt,"to":txt})
+        d=get_json(s,"/api/historicalOR/cm/equity",{"symbol":symbol,"series":json.dumps([series]),"from":txt,"to":txt})
         rows=as_list(d.get("data") if isinstance(d,dict) else d)
         if not rows: rows=as_list(d)
         for row in rows:
