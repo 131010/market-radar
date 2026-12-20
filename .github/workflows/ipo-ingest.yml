@@ -60,7 +60,7 @@ jobs:
           fi
           git config user.name "ipo-data-bot"
           git config user.email "ipo-data-bot@users.noreply.github.com"
-          git add ipo/data.json ipo/gmp-history.json
+          git add ipo/data.json ipo/gmp-history.json ipo/listing-history.json
           if git diff --cached --quiet; then
             echo "IPO data unchanged."
             exit 0
