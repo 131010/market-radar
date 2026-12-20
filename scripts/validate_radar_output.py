@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 
 MAX_AGE_MIN = 30
 UNIVERSE_FLOOR = 100
+FULL_NSE_UNIVERSE_FLOOR = 3000
 SHRINK_LIMIT = 0.90
 CACHE_SHRINK = 0.80
 BAD_PRICE_SHARE = 0.20
@@ -73,6 +74,9 @@ def validate(new_dir, prev_dir, now=None):
                    and breadth_valid == len(breadth_rows))
     check("official NSE breadth coverage >= 80%", coverage_ok,
           f"{breadth_valid}/{breadth_total}; rows={len(breadth_rows)}")
+    check("breadth universe includes main-board + SME securities",
+          isinstance(breadth_total, int) and breadth_total >= FULL_NSE_UNIVERSE_FLOOR,
+          f"{breadth_total} securities (minimum {FULL_NSE_UNIVERSE_FLOOR})")
     check("advance/decline counts reconcile",
           breadth_counts == breadth_valid and breadth_valid > 0,
           f"{breadth_counts} classified / {breadth_valid} valid")
@@ -102,6 +106,9 @@ def validate(new_dir, prev_dir, now=None):
     if prev_data and isinstance(prev_data.get("universe_count"), (int, float)):
         floor = max(floor, math.floor(prev_data["universe_count"] * SHRINK_LIMIT))
     check("universe_count not collapsed", isinstance(uni, (int, float)) and uni >= floor, f"{uni} (floor {floor})")
+    check("published universe includes main-board + SME securities",
+          isinstance(uni, (int, float)) and uni >= FULL_NSE_UNIVERSE_FLOOR,
+          f"{uni} securities (minimum {FULL_NSE_UNIVERSE_FLOOR})")
     stocks = data.get("stocks")
     check("stocks is a non-empty list", isinstance(stocks, list) and bool(stocks), f"{len(stocks) if isinstance(stocks, list) else 'invalid'} entries")
     if not isinstance(stocks, list):
