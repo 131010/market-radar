@@ -158,14 +158,43 @@ def fetch_listing_open(s, symbol, listing, series):
         print(f"Historical listing-price lookup skipped for {symbol}: {exc}", file=sys.stderr)
     return None
 
+def is_ipo_row(row):
+    name = str(row.get("companyName") or row.get("company") or "").strip()
+    issue_type = str(row.get("issueType") or "").strip()
+    text = name + " " + issue_type
+    if re.search(r"\b(InvIT|REIT|FPO|NCD|debenture|rights issue|municipal bond)\b", text, re.I):
+        return False
+    return True
+
+def compact_issue_size(value):
+    if not value:
+        return None
+    text = str(value).replace('"', "").strip()
+    amount = re.search(r"Rs\.?\s*([\d,.]+)\s*(million|mn|lakhs?|lakh|crore|cr)\b", text, re.I)
+    if amount:
+        n = number(amount.group(1))
+        unit = amount.group(2).lower()
+        if n is not None:
+            crore = n / 10 if unit in {"million", "mn"} else n / 100 if unit in {"lakh", "lakhs"} else n
+            return f"₹{crore:,.2f} Cr"
+    share_text = re.split(r"\(\s*including anchor", text, flags=re.I)[0]
+    shares = re.findall(r"([\d,]+)\s+Equity Shares", share_text, re.I)
+    if shares:
+        total = sum(number(x) or 0 for x in shares)
+        if total:
+            return f"{total/100000:,.2f} lakh shares"
+    return text[:64] + ("…" if len(text) > 64 else "")
+
 def normalise_open(s,current,upcoming):
     merged={}
     for row in current:
+        if not is_ipo_row(row): continue
         sym=row.get("symbol") or row.get("oldSymbol") or row.get("companyName")
         if sym:
             key=str(sym).upper()
             if key not in merged or str(row.get("category","")).lower()=="total": merged[key]=dict(row)
     for row in upcoming:
+        if not is_ipo_row(row): continue
         start=parse_date(row.get("issueStartDate") or row.get("orderStartDate"));end=parse_date(row.get("issueEndDate") or row.get("orderEndDate"))
         if not start or not end or not start<=TODAY<=end: continue
         sym=row.get("symbol") or row.get("companyName")
@@ -200,16 +229,22 @@ def normalise_open(s,current,upcoming):
           "start_date":start.isoformat() if start else None,"end_date":end.isoformat() if end else None,
           "price_low":low,"price_high":high,"price_band":row.get("issuePrice") or None,
           "lot_size":int(lot) if lot else None,"min_investment":round(high*lot,2) if high and lot else None,
-          "issue_type":row.get("issueType"),"issue_size":issue_size,"subscription_total":round(total,2) if total is not None else None,
+          "issue_type":row.get("issueType"),"issue_size":compact_issue_size(issue_size),"issue_size_raw":issue_size,"subscription_total":round(total,2) if total is not None else None,
           "subscription_categories":cats,"source_url":BASE+"/market-data/all-upcoming-issues-ipo"})
     return sorted(result,key=lambda x:(x["end_date"] or "9999",x["company_name"].lower()))
 
 def normalise_closed(s,past):
-    result=[]
+    result=[];seen=set()
     for row in past:
+        if not is_ipo_row(row): continue
+        security_type=str(row.get("securityType","")).upper()
+        if security_type not in {"EQ","BE","SME"}: continue
         end=parse_date(row.get("ipoEndDate") or row.get("issueEndDate"))
         if not retention_ok(end): continue
         sym=row.get("symbol") or row.get("oldSymbol");listing=parse_date(row.get("listingDate"))
+        dedupe=(str(sym or "").upper(),end.isoformat(),str(row.get("companyName") or row.get("company") or "").strip().lower())
+        if dedupe in seen: continue
+        seen.add(dedupe)
         segment="SME" if str(row.get("securityType","")).upper()=="SME" else "Mainboard"
         low,high=parse_band(row.get("priceRange") or row.get("issuePrice"));issue=number(row.get("issuePrice"))
         if issue is None: issue=high
