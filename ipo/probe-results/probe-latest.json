@@ -1,9 +1,9 @@
 {
- "started_at_utc": "2026-12-20T15:39:23.339255Z",
+ "started_at_utc": "2026-12-20T15:40:08.461231Z",
  "runner": {
-  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
-  "github_run_id": "50645069610",
-  "github_sha": "76be05564227f2d66affcc52bf7e8619daef96dd"
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "github_run_id": "50645102362",
+  "github_sha": "b1bca0a3ecec78e02103833658c6a75bfaf2081b"
  },
  "note": "Read-only GET probe. No database access. No secrets used.",
  "sections": {
@@ -14,7 +14,7 @@
     "final_url": "https://www.investorgain.com/robots.txt",
     "content_type": "text/plain; charset=UTF-8",
     "bytes": 250,
-    "secs": 0.27,
+    "secs": 0.1,
     "server": "cloudflare",
     "blocked_marker": false,
     "text": "# Content Signals\nUser-agent: *\nContent-Signal: search=yes,ai-input=yes,ai-train=no\nAllow: /\n\n# Block training-focused crawlers only\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: Bytespider\nDisallow: /\n\nSitemap: https://www.investorgain.com/sitemap.xml\n",
@@ -31,7 +31,7 @@
     "final_url": "https://www.investorgain.com/report/ipo-gmp-live/331/",
     "content_type": "text/html; charset=utf-8",
     "bytes": 251750,
-    "secs": 0.06,
+    "secs": 0.05,
     "server": "cloudflare",
     "blocked_marker": false
    },
@@ -284,9 +284,9 @@
     }
    ],
    "name_cell_html_samples": [
-    "<td class=\"bg-2-\" data-label=\"Name\" style=\"text-align:left\"><div class=\"report-td\"><div class=\"mono-num\"><a href=\"/gmp/govindah-nutrition-ipo/2002/\" target=\"_parent\" title=\"Govindah Nutrition\">Govindah Nutrition</a> <span class=\"badge rounded-pill bg-secondary d-inline ms-2\">BSE SME</span><span class=\"text-danger d-inline ms-2\"><small style=\"font-size: 12px;\"><b><a class=\"__cf_email__\" data-cfemail=\"b8f4f8898c8a968c88\" href=\"/cdn-cgi/l/email-protection\">[email protected]</a> (-20%)</b></small></span></div></div></td>",
-    "<td class=\"bg-2-\" data-label=\"Name\" style=\"text-align:left\"><div class=\"report-td\"><div class=\"mono-num\"><a href=\"/gmp/atomberg-technologies-ipo/2381/\" target=\"_parent\" title=\"Atomberg Technologies\">Atomberg Technologies</a> <span class=\"badge rounded-pill bg-secondary d-inline ms-2\">IPO</span><span class=\"text-success d-inline ms-2\"><small style=\"font-size: 12px;\"><b><a class=\"__cf_email__\" data-cfemail=\"0e424e3f3838203e3e\" href=\"/cdn-cgi/l/email-protection\">[email protected]</a> (30.71%)</b></small></span></div></div></td>",
-    "<td class=\"bg-2-\" data-label=\"Name\" style=\"text-align:left\"><div class=\"report-td\"><div class=\"mono-num\"><a href=\"/gmp/oyo-ipo/2095/\" target=\"_parent\" title=\"OYO\">OYO</a> <span class=\"badge rounded-pill bg-secondary d-inline ms-2\">IPO</span><span class=\"text-success d-inline ms-2\"><small style=\"font-size: 12px;\"><b><a class=\"__cf_email__\" data-cfemail=\"612d2150524f5451\" href=\"/cdn-cgi/l/email-protection\">[email protected]</a> (3.85%)</b></small></span></div></div></td>"
+    "<td class=\"bg-2-\" data-label=\"Name\" style=\"text-align:left\"><div class=\"report-td\"><div class=\"mono-num\"><a href=\"/gmp/govindah-nutrition-ipo/2002/\" target=\"_parent\" title=\"Govindah Nutrition\">Govindah Nutrition</a> <span class=\"badge rounded-pill bg-secondary d-inline ms-2\">BSE SME</span><span class=\"text-danger d-inline ms-2\"><small style=\"font-size: 12px;\"><b><a class=\"__cf_email__\" data-cfemail=\"82cec2b3b6b0acb6b2\" href=\"/cdn-cgi/l/email-protection\">[email protected]</a> (-20%)</b></small></span></div></div></td>",
+    "<td class=\"bg-2-\" data-label=\"Name\" style=\"text-align:left\"><div class=\"report-td\"><div class=\"mono-num\"><a href=\"/gmp/atomberg-technologies-ipo/2381/\" target=\"_parent\" title=\"Atomberg Technologies\">Atomberg Technologies</a> <span class=\"badge rounded-pill bg-secondary d-inline ms-2\">IPO</span><span class=\"text-success d-inline ms-2\"><small style=\"font-size: 12px;\"><b><a class=\"__cf_email__\" data-cfemail=\"612d215057574f5151\" href=\"/cdn-cgi/l/email-protection\">[email protected]</a> (30.71%)</b></small></span></div></div></td>",
+    "<td class=\"bg-2-\" data-label=\"Name\" style=\"text-align:left\"><div class=\"report-td\"><div class=\"mono-num\"><a href=\"/gmp/oyo-ipo/2095/\" target=\"_parent\" title=\"OYO\">OYO</a> <span class=\"badge rounded-pill bg-secondary d-inline ms-2\">IPO</span><span class=\"text-success d-inline ms-2\"><small style=\"font-size: 12px;\"><b><a class=\"__cf_email__\" data-cfemail=\"307c7001031e0500\" href=\"/cdn-cgi/l/email-protection\">[email protected]</a> (3.85%)</b></small></span></div></div></td>"
    ],
    "xhr_candidates_in_source": [],
    "xhr_tests": [],
@@ -296,7 +296,7 @@
     "final_url": "https://www.investorgain.com/gmp/transline-technologies-ipo/1863/",
     "content_type": "text/html; charset=utf-8",
     "bytes": 62028,
-    "secs": 0.23,
+    "secs": 0.05,
     "server": "cloudflare",
     "blocked_marker": false,
     "tables": []
@@ -307,7 +307,7 @@
      "final_url": "https://www.investorgain.com/",
      "content_type": "text/html; charset=utf-8",
      "bytes": 168008,
-     "secs": 0.05,
+     "secs": 0.06,
      "server": "cloudflare",
      "blocked_marker": false
     },
@@ -323,7 +323,7 @@
       "final_url": "https://www.investorgain.com/article/disclaimer-and-privacy-statement/250/",
       "content_type": "text/html; charset=utf-8",
       "bytes": 102020,
-      "secs": 0.24,
+      "secs": 0.04,
       "server": "cloudflare",
       "blocked_marker": false,
       "text_chars": 8941,
@@ -340,7 +340,7 @@
       "final_url": "https://www.investorgain.com/article/about-investorgaincom/1/",
       "content_type": "text/html; charset=utf-8",
       "bytes": 89875,
-      "secs": 0.24,
+      "secs": 0.05,
       "server": "cloudflare",
       "blocked_marker": false,
       "text_chars": 6068,
@@ -352,7 +352,7 @@
       "final_url": "https://www.investorgain.com/article/disclaimer/4/",
       "content_type": "text/html; charset=utf-8",
       "bytes": 124009,
-      "secs": 0.22,
+      "secs": 0.05,
       "server": "cloudflare",
       "blocked_marker": false,
       "text_chars": 8182,
@@ -360,7 +360,7 @@
      }
     ]
    },
-   "_secs": 1.4
+   "_secs": 0.5
   },
   "nse": {
    "robots": {
@@ -369,7 +369,7 @@
     "final_url": "https://www.nseindia.in/robots.txt",
     "content_type": "text/plain; charset=utf-8",
     "bytes": 96,
-    "secs": 0.16,
+    "secs": 0.11,
     "server": "Apache",
     "blocked_marker": false,
     "text": "User-agent: *\nAllow: /\nDisallow: /market-data-test\nSitemap: https://www.nseindia.com/sitemap.xml",
@@ -394,8 +394,8 @@
     "status": 200,
     "final_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
     "content_type": "text/html; charset=utf-8",
-    "bytes": 318123,
-    "secs": 0.45,
+    "bytes": 318122,
+    "secs": 0.47,
     "server": "Apache",
     "blocked_marker": false
    },
@@ -405,7 +405,7 @@
      "final_url": "https://www.nseindia.in/api/ipo-current-issue",
      "content_type": "application/json; charset=utf-8",
      "bytes": 4123,
-     "secs": 0.32,
+     "secs": 0.4,
      "server": "Apache",
      "blocked_marker": false,
      "head": "[{\"companyName\":\"APPL Containers Limited\",\"issueEndDate\":\"21-Dec-2026\",\"issuePrice\":\"Rs.774 to Rs.819\",\"issueSize\":\"2621500\",\"issueStartDate\":\"17-Dec-2026\",\"iss",
@@ -448,7 +448,7 @@
      "final_url": "https://www.nseindia.in/api/all-upcoming-issues?category=ipo",
      "content_type": "application/json; charset=utf-8",
      "bytes": 1452,
-     "secs": 0.35,
+     "secs": 0.33,
      "server": "Apache",
      "blocked_marker": false,
      "head": "[{\"companyName\":\"Eco Fuel Systems (India) Limited\",\"issueEndDate\":\"23-Dec-2026\",\"issuePrice\":\"Rs.102 to Rs.108\",\"issueSize\":\"6002400\",\"issueStartDate\":\"21-Dec-2",
@@ -482,7 +482,7 @@
      "final_url": "https://www.nseindia.in/api/public-past-issues?from_date=01-01-2026&to_date=20-12-2026&security_type=all",
      "content_type": "application/json; charset=utf-8",
      "bytes": 72912,
-     "secs": 0.5,
+     "secs": 0.47,
      "server": "Apache",
      "blocked_marker": false,
      "head": "[{\"companyName\":\"Alps Digital Devices Limited\",\"ipoEndDate\":\"17-DEC-2026\",\"ipoStartDate\":\"15-DEC-2026\",\"issuePrice\":\"-\",\"issueType\":\"Fresh Issue\",\"listingDate\":",
@@ -513,8 +513,8 @@
      "status": 404,
      "final_url": "https://www.nseindia.in/not-found",
      "content_type": "text/html; charset=utf-8",
-     "bytes": 302632,
-     "secs": 0.97,
+     "bytes": 302631,
+     "secs": 0.63,
      "server": "Apache",
      "blocked_marker": false,
      "head": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edg"
@@ -524,7 +524,7 @@
      "final_url": "https://www.nseindia.in/api/ipo-detail?symbol=APPLCONTNR&series=EQ",
      "content_type": "application/json; charset=utf-8",
      "bytes": 20863,
-     "secs": 5.0,
+     "secs": 0.32,
      "server": "Apache",
      "blocked_marker": false,
      "head": "{\"companyName\":\"APPLCONTNR\",\"metaInfo\":{},\"bidDetails\":[{\"category\":\"Qualified Institutional Buyers(QIBs)\",\"noOfSharesOffered\":\"749000\",\"noOfTime\":\"3.7058611481",
@@ -699,14 +699,14 @@
      "final_url": "https://www.nseindia.com/",
      "content_type": "text/html",
      "bytes": 370,
-     "secs": 0.07,
+     "secs": 0.05,
      "server": "AkamaiGHost",
      "blocked_marker": true
     },
     "legal_urls_found": [],
     "pages": []
    },
-   "_secs": 8.2
+   "_secs": 3.2
   },
   "bse": {
    "robots_www": {
@@ -715,7 +715,7 @@
     "final_url": "https://www.bseindia.com/robots.txt",
     "content_type": "text/html",
     "bytes": 16612,
-    "secs": 0.15,
+    "secs": 0.06,
     "server": null,
     "blocked_marker": false,
     "note": "no usable robots.txt (non-200 or HTML response)"
@@ -726,7 +726,7 @@
     "final_url": "https://api.bseindia.com/robots.txt",
     "content_type": "text/html",
     "bytes": 384,
-    "secs": 0.08,
+    "secs": 0.04,
     "server": null,
     "blocked_marker": true,
     "note": "no usable robots.txt (non-200 or HTML response)"
@@ -737,7 +737,7 @@
      "final_url": "https://www.bseindia.com/markets/publicIssues/CurrentIssues",
      "content_type": "text/html",
      "bytes": 16612,
-     "secs": 0.66,
+     "secs": 0.81,
      "server": null,
      "blocked_marker": false,
      "script_count": 5
@@ -747,7 +747,7 @@
      "final_url": "https://www.bseindia.com/markets/publicIssues/BSEIPO",
      "content_type": "text/html",
      "bytes": 16612,
-     "secs": 0.61,
+     "secs": 0.66,
      "server": null,
      "blocked_marker": false,
      "script_count": 5
@@ -777,7 +777,7 @@
     "final_url": "https://www.sebi.gov.in/robots.txt",
     "content_type": "text/plain; charset=UTF-8",
     "bytes": 101,
-    "secs": 1.33,
+    "secs": 1.37,
     "server": "Apache",
     "blocked_marker": false,
     "text": "User-agent: *\r\nDisallow: \r\nDisallow: /js\r\nDisallow: /hindi/js\r\nDisallow: /css\r\nDisallow: /hindi/css\r\n",
@@ -792,7 +792,7 @@
     "final_url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15&smid=11",
     "content_type": "text/html;charset=UTF-8",
     "bytes": 46020,
-    "secs": 2.42,
+    "secs": 1.2,
     "server": "Apache",
     "blocked_marker": false,
     "public_issue_links_sample": [
@@ -804,7 +804,7 @@
      "Carlsberg India Limited - RHP"
     ]
    },
-   "_secs": 3.8
+   "_secs": 2.6
   },
   "alt_gmp_sites": {
    "https://www.chittorgarh.com": {
@@ -814,7 +814,7 @@
      "final_url": "https://www.chittorgarh.com/robots.txt",
      "content_type": "text/plain; charset=UTF-8",
      "bytes": 750,
-     "secs": 0.08,
+     "secs": 0.1,
      "server": "cloudflare",
      "blocked_marker": false,
      "text": "User-agent: AmazonAdBot\nDisallow: /\n\nUser-agent: Adsbot-Google\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: OAI-SearchBot\nDisallow: /\n\nUser-agent: omgili\nDisallow: /\n\nUser-agent: omgilibot\nDisallow: /\n\nUser-agent: MAZBot\nDisallow: /\n\nUser-agent: ChatGPT-User\nDisallow: /\n\nUser-agent: Baiduspider\nDisallow: /\n\nUser-agent: DataForSeoBot\nDisallow: /\n\nUser-agent: AhrefsBot\nDisallow: /\n\nUser-agent: PetalBot\nDisallow: /\n\n# Everyone else: crawl everything except the discussion list page\nUser-agent: *\nAllow: /\nDisallow: /ipo/ipo_discussions.asp\n\nSitemap: https://www.chittorgarh.com/sitemap.xml\nSitemap: https://www.chittorgarh.com/news-sitemap.xml\nSitemap: https://www.chittorgarh.com/sitemap-news-archive.xml\n",
@@ -830,7 +830,7 @@
       "status": 200,
       "final_url": "https://www.chittorgarh.com/",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 131667,
+      "bytes": 131704,
       "secs": 0.04,
       "server": "cloudflare",
       "blocked_marker": false
@@ -845,7 +845,7 @@
        "final_url": "https://www.chittorgarh.com/article/disclaimer-and-privacy-statement/238/",
        "content_type": "text/html; charset=utf-8",
        "bytes": 105850,
-       "secs": 1.03,
+       "secs": 0.05,
        "server": "cloudflare",
        "blocked_marker": false,
        "text_chars": 11947,
@@ -868,7 +868,7 @@
      "final_url": "https://ipocentral.in/robots.txt",
      "content_type": "text/plain",
      "bytes": 182,
-     "secs": 0.34,
+     "secs": 0.06,
      "server": "cloudflare",
      "blocked_marker": false,
      "text": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /*/feed/\n\nSitemap: https://ipocentral.in/sitemap_index.xml\nSitemap: https://ipocentral.in/google-news.xml",
@@ -884,8 +884,8 @@
       "status": 403,
       "final_url": "https://ipocentral.in/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 5466,
-      "secs": 0.04,
+      "bytes": 5474,
+      "secs": 0.08,
       "server": "cloudflare",
       "blocked_marker": true
      },
@@ -900,7 +900,7 @@
      "final_url": "https://ipowatch.in/robots.txt",
      "content_type": "text/plain; charset=UTF-8",
      "bytes": 503,
-     "secs": 1.16,
+     "secs": 1.08,
      "server": "cloudflare",
      "blocked_marker": false,
      "text": "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /dashboard/\nDisallow: /api/\nDisallow: /wp-content/*\nDisallow: /2026/\nDisallow: /2025/\nDisallow: /2024/\nDisallow: /2023/\nDisallow: /2022/\nDisallow: /2021/\nDisallow: /2020/\nDisallow: /*/comment\nDisallow: /author/admin/\nDisallow: /author/ipoteam/\nDisallow: /apk/\nDisallow: /login\nDisallow: /latest-posts/\nDisallow: /2019/\nDisallow: /2018/\nDisallow: /2017/\nDisallow: /2016/\nDisallow: /wp-admin/\nDisallow: /wp-json/\n\nSitemap: https://ipowatch.in/sitemap.xml",
@@ -917,7 +917,7 @@
       "final_url": "https://ipowatch.in/",
       "content_type": "text/html; charset=utf-8",
       "bytes": 99446,
-      "secs": 0.94,
+      "secs": 0.05,
       "server": "cloudflare",
       "blocked_marker": false
      },
@@ -932,7 +932,7 @@
        "final_url": "https://ipowatch.in/privacy-policy/",
        "content_type": "text/html; charset=utf-8",
        "bytes": 138420,
-       "secs": 2.29,
+       "secs": 1.08,
        "server": "cloudflare",
        "blocked_marker": false,
        "text_chars": 21851,
@@ -952,7 +952,7 @@
        "final_url": "https://ipowatch.in/term-of-use/",
        "content_type": "text/html; charset=utf-8",
        "bytes": 117144,
-       "secs": 2.28,
+       "secs": 1.15,
        "server": "cloudflare",
        "blocked_marker": false,
        "text_chars": 26437,
@@ -981,7 +981,7 @@
      "final_url": "https://www.ipopremium.in/robots.txt",
      "content_type": "text/plain",
      "bytes": 138,
-     "secs": 0.39,
+     "secs": 0.99,
      "server": "cloudflare",
      "blocked_marker": false,
      "text": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /v1/\nDisallow: /otpless/\nDisallow: /file/\nSitemap: https://www.ipopremium.in/sitemap.xml\n",
@@ -997,8 +997,8 @@
       "status": 200,
       "final_url": "https://www.ipopremium.in/",
       "content_type": "text/html; charset=UTF-8",
-      "bytes": 103276,
-      "secs": 2.09,
+      "bytes": 105148,
+      "secs": 1.01,
       "server": "cloudflare",
       "blocked_marker": false
      },
@@ -1014,7 +1014,7 @@
        "final_url": "https://www.ipopremium.in/terms",
        "content_type": "text/html; charset=UTF-8",
        "bytes": 52913,
-       "secs": 0.36,
+       "secs": 0.74,
        "server": "cloudflare",
        "blocked_marker": false,
        "text_chars": 19120,
@@ -1033,7 +1033,7 @@
        "final_url": "https://www.ipopremium.in/privacy",
        "content_type": "text/html; charset=UTF-8",
        "bytes": 41266,
-       "secs": 0.31,
+       "secs": 0.33,
        "server": "cloudflare",
        "blocked_marker": false,
        "text_chars": 8955,
@@ -1045,7 +1045,7 @@
        "final_url": "https://www.ipopremium.in/disclaimer",
        "content_type": "text/html; charset=UTF-8",
        "bytes": 37981,
-       "secs": 0.31,
+       "secs": 0.3,
        "server": "cloudflare",
        "blocked_marker": false,
        "text_chars": 7069,
@@ -1065,7 +1065,7 @@
      "final_url": "https://www.ipomatrix.com/robots.txt",
      "content_type": "text/plain",
      "bytes": 114,
-     "secs": 0.11,
+     "secs": 0.52,
      "server": "cloudflare",
      "blocked_marker": false,
      "text": "# https://www.robotstxt.org/robotstxt.html\n\nUser-agent: *\nAllow: /\n\nSitemap: https://www.ipomatrix.com/sitemap.xml",
@@ -1082,7 +1082,7 @@
       "final_url": "https://www.ipomatrix.com/",
       "content_type": "text/html",
       "bytes": 1632,
-      "secs": 0.54,
+      "secs": 0.5,
       "server": "cloudflare",
       "blocked_marker": false
      },
@@ -1090,7 +1090,7 @@
      "pages": []
     }
    },
-   "_secs": 12.4
+   "_secs": 8.2
   },
   "bhavcopy_history": {
    "nse_2020-12-14": {
@@ -1099,7 +1099,7 @@
     "final_url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_14122020.csv",
     "content_type": "text/csv",
     "bytes": 226037,
-    "secs": 0.38,
+    "secs": 0.42,
     "server": null,
     "blocked_marker": false,
     "rows": 2016,
@@ -1153,7 +1153,7 @@
     "final_url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_12122023.csv",
     "content_type": "text/csv",
     "bytes": 293897,
-    "secs": 0.4,
+    "secs": 0.41,
     "server": null,
     "blocked_marker": false,
     "rows": 2569,
@@ -1207,7 +1207,7 @@
     "final_url": "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_11062025.csv",
     "content_type": "text/csv",
     "bytes": 329396,
-    "secs": 0.28,
+    "secs": 0.34,
     "server": null,
     "blocked_marker": false,
     "rows": 2875,
@@ -1261,7 +1261,7 @@
     "final_url": "https://www.bseindia.com/download/BhavCopy/Equity/EQ141220_CSV.ZIP",
     "content_type": "application/x-zip-compressed",
     "bytes": 106608,
-    "secs": 0.76,
+    "secs": 0.41,
     "server": null,
     "blocked_marker": false
    },
@@ -1271,12 +1271,12 @@
     "final_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20251212_F_0000.CSV",
     "content_type": "application/octet-stream",
     "bytes": 806819,
-    "secs": 0.38,
+    "secs": 0.46,
     "server": null,
     "blocked_marker": false
    },
-   "_secs": 2.2
+   "_secs": 2.1
   }
  },
- "finished_at_utc": "2026-12-20T15:39:53.950806Z"
+ "finished_at_utc": "2026-12-20T15:40:27.494513Z"
 }
