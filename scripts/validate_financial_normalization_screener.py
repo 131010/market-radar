@@ -1,0 +1,205 @@
+"""Cross-check normalised annual financials against Screener consolidated statements.
+
+Screener values are in INR crore. NSE XBRL values are stored in absolute INR,
+so comparisons are converted to crore only when the normalised payload explicitly
+identifies its value unit as INR. No unit is inferred from provider_native data.
+"""
+import io
+import json
+import re
+import sys
+import time
+
+import pandas as pd
+import requests
+
+sys.path.insert(0, "scripts")
+import mdlib
+
+PERIOD_END = "2026-03-31"
+SCREENER_PERIOD = "Mar 2026"
+TOLERANCE_CRORE = 2.0
+RELATIVE_TOLERANCE = 0.015
+COMPANIES = [
+    ("RELIANCE", "Reliance Industries"),
+    ("TCS", "Tata Consultancy Services"),
+    ("INFY", "Infosys"),
+    ("HDFCBANK", "HDFC Bank"),
+    ("ICICIBANK", "ICICI Bank"),
+    ("SBIN", "State Bank of India"),
+    ("ITC", "ITC"),
+    ("LT", "Larsen & Toubro"),
+    ("BHARTIARTL", "Bharti Airtel"),
+    ("MARUTI", "Maruti Suzuki"),
+    ("ASIANPAINT", "Asian Paints"),
+    ("SUNPHARMA", "Sun Pharma"),
+    ("HINDUNILVR", "Hindustan Unilever"),
+]
+
+CHECKS = {
+    "balance_sheet": {
+        "total_assets": ("Total Assets",),
+    },
+    "income": {
+        "profit_before_tax": ("Profit before tax", "Profit Before Tax"),
+        "profit_after_tax": ("Net Profit", "Profit After Tax"),
+    },
+    "cash_flow": {
+        "operating_cash_flow": ("Cash from Operating Activity",),
+        "investing_cash_flow": ("Cash from Investing Activity",),
+        "financing_cash_flow": ("Cash from Financing Activity",),
+    },
+}
+
+
+def norm_label(value):
+    return re.sub(r"[^a-z0-9]+", " ", str(value).lower()).strip()
+
+
+def number(value):
+    if value is None:
+        return None
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return float(value)
+    raw = str(value).strip().replace(",", "").replace("₹", "")
+    if raw in ("", "-", "—", "–", "nan", "None"):
+        return None
+    negative = raw.startswith("(") and raw.endswith(")")
+    raw = raw.strip("() ").replace("%", "")
+    match = re.search(r"-?\d+(?:\.\d+)?", raw)
+    if not match:
+        return None
+    result = float(match.group(0))
+    return -abs(result) if negative else result
+
+
+def screener_tables(symbol):
+    url = f"https://www.screener.in/company/{symbol}/consolidated/"
+    response = requests.get(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; MarketRadarFinancialValidation/1.0)",
+        "Accept": "text/html,application/xhtml+xml",
+    }, timeout=30)
+    response.raise_for_status()
+    tables = pd.read_html(io.StringIO(response.text), displayed_only=False)
+    extracted = {}
+    for statement, metric_map in CHECKS.items():
+        for df in tables:
+            if df.empty or len(df.columns) < 2:
+                continue
+            columns = list(df.columns)
+            date_index = next((i for i, col in enumerate(columns)
+                               if SCREENER_PERIOD.lower() in str(col).lower()), None)
+            if date_index is None:
+                continue
+            labels = [norm_label(x) for x in df.iloc[:, 0].tolist()]
+            wanted = {norm_label(alias) for aliases in metric_map.values() for alias in aliases}
+            if not wanted.intersection(labels):
+                continue
+            values = {}
+            for metric, aliases in metric_map.items():
+                for alias in aliases:
+                    target = norm_label(alias)
+                    for row_index, label in enumerate(labels):
+                        if label == target:
+                            values[metric] = number(df.iloc[row_index, date_index])
+                            break
+                    if metric in values:
+                        break
+            if values:
+                extracted[statement] = values
+                break
+    return url, extracted
+
+
+def db_rows(client, symbol):
+    rows = []
+    start = 0
+    while True:
+        page = (client.table("company_financial_statements")
+                .select("symbol,statement,period_type,basis,period_end,currency,unit,provider,normalized_data")
+                .eq("symbol", symbol).eq("period_type", "annual")
+                .eq("period_end", PERIOD_END)
+                .range(start, start + 99).execute().data or [])
+        rows.extend(page)
+        if len(page) < 100:
+            break
+        start += 100
+    # Prefer explicitly consolidated NSE filings; never silently compare a
+    # standalone filing with Screener's consolidated figures.
+    selected = {}
+    for row in rows:
+        if row.get("basis") == "nse_consolidated":
+            selected[row["statement"]] = row
+    return selected
+
+
+def main():
+    client = mdlib.supabase_client()
+    report = {
+        "period_end": PERIOD_END,
+        "screener_period": SCREENER_PERIOD,
+        "unit": "INR crore",
+        "tolerance": {"absolute_crore": TOLERANCE_CRORE, "relative": RELATIVE_TOLERANCE},
+        "companies": [],
+    }
+    for symbol, name in COMPANIES:
+        item = {"symbol": symbol, "company": name, "checks": [], "status": "FAIL"}
+        try:
+            url, screener = screener_tables(symbol)
+            item["screener_url"] = url
+            stored = db_rows(client, symbol)
+            for statement, metrics in CHECKS.items():
+                if statement not in screener:
+                    item["checks"].append({"statement": statement, "status": "MISSING_SCREENER_TABLE"})
+                    continue
+                row = stored.get(statement)
+                if not row:
+                    item["checks"].append({"statement": statement, "status": "MISSING_CONSOLIDATED_NSE_ROW"})
+                    continue
+                normalized = row.get("normalized_data") or {}
+                if normalized.get("value_unit") != "INR":
+                    item["checks"].append({"statement": statement, "status": "UNSUPPORTED_OR_UNKNOWN_UNIT",
+                                           "source_unit": normalized.get("value_unit")})
+                    continue
+                source_metrics = normalized.get("metrics") or {}
+                for metric, aliases in metrics.items():
+                    expected = screener[statement].get(metric)
+                    actual_raw = source_metrics.get(metric)
+                    if expected is None or actual_raw is None:
+                        item["checks"].append({"statement": statement, "metric": metric,
+                                               "status": "MISSING_VALUE", "screener": expected,
+                                               "normalised_present": actual_raw is not None})
+                        continue
+                    actual = float(actual_raw) / 10_000_000
+                    allowed = max(TOLERANCE_CRORE, abs(expected) * RELATIVE_TOLERANCE)
+                    delta = abs(actual - expected)
+                    item["checks"].append({
+                        "statement": statement, "metric": metric,
+                        "screener_crore": expected, "normalised_crore": round(actual, 4),
+                        "absolute_difference_crore": round(delta, 4),
+                        "tolerance_crore": round(allowed, 4),
+                        "status": "PASS" if delta <= allowed else "MISMATCH",
+                    })
+            valid = [c for c in item["checks"] if c.get("status") in ("PASS", "MISMATCH")]
+            item["status"] = "PASS" if valid and len(valid) == sum(
+                1 for c in item["checks"] if c.get("status") == "PASS"
+            ) and all(c.get("status") == "PASS" for c in item["checks"]) else "FAIL"
+        except Exception as exc:
+            item["error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
+        report["companies"].append(item)
+        print(json.dumps(item, ensure_ascii=False), flush=True)
+        time.sleep(1)
+    passed = sum(1 for x in report["companies"] if x["status"] == "PASS")
+    report["summary"] = {
+        "companies_tested": len(report["companies"]),
+        "companies_passed": passed,
+        "companies_failed": len(report["companies"]) - passed,
+        "status": "PASS" if passed >= 10 and passed == len(report["companies"]) else "FAIL",
+    }
+    print("SCREENER_VALIDATION_REPORT=" + json.dumps(report, ensure_ascii=False), flush=True)
+    if report["summary"]["status"] != "PASS":
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
