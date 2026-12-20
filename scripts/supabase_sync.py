@@ -210,15 +210,40 @@ def calculate_signal_outcomes(client):
         .execute()
     )
     snapshots = snapshots_response.data or []
-    symbols = sorted({row["symbol"] for row in snapshots if row.get("symbol")})
     if not snapshots:
         return 0
 
+    # Avoid recalculating/upserting the same completed horizons on every refresh.
+    # The old implementation revisited every snapshot and issued up to four
+    # writes per signal on every run, making the production sync increasingly slow.
+    horizons = (1, 5, 10, 20)
+    existing_outcomes = set()
+    snapshot_ids = [row["id"] for row in snapshots if row.get("id")]
+    for start in range(0, len(snapshot_ids), 100):
+        batch_ids = snapshot_ids[start:start + 100]
+        response = (
+            client.table("signal_outcomes")
+            .select("signal_id,horizon_days")
+            .in_("signal_id", batch_ids)
+            .execute()
+        )
+        for outcome in response.data or []:
+            existing_outcomes.add((outcome.get("signal_id"), int(outcome.get("horizon_days"))))
+
+    pending_snapshots = [
+        row for row in snapshots
+        if any((row.get("id"), horizon) not in existing_outcomes for horizon in horizons)
+    ]
+    if not pending_snapshots:
+        print("Signal outcomes: all recent snapshots already have their available horizons.")
+        return 0
+
+    symbols = sorted({row["symbol"] for row in pending_snapshots if row.get("symbol")})
     benchmark = load_price_map(client, "NIFTY50")
     stock_maps = {symbol: load_price_map(client, symbol) for symbol in symbols}
     written = 0
 
-    for snapshot in snapshots:
+    for snapshot in pending_snapshots:
         symbol = snapshot.get("symbol")
         signal_at = snapshot.get("signal_at")
         prices = stock_maps.get(symbol, {})
@@ -262,7 +287,9 @@ def calculate_signal_outcomes(client):
             "benchmark_entry": entry_benchmark,
         }).eq("id", snapshot["id"]).execute()
 
-        for horizon in (1, 5, 10, 20):
+        for horizon in horizons:
+            if (snapshot["id"], horizon) in existing_outcomes:
+                continue
             exit_index = sessions.index(entry_date) + horizon
             if exit_index >= len(sessions):
                 continue
