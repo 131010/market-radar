@@ -942,18 +942,57 @@ def build_scorecard(rows, calibrated):
 
 # ---- Main ------------------------------------------------------------------
 def load_universe():
-    try:
-        r = requests.get(EQUITY_URL, headers=UA, timeout=30)
-        r.raise_for_status()
-        df = pd.read_csv(io.StringIO(r.text))
-        df.columns = [c.strip() for c in df.columns]
-        if "SERIES" in df.columns:
-            df = df[df["SERIES"].str.strip() == "EQ"]
-        df.to_csv("universe.csv", index=False)
-        return df
-    except Exception as exc:
-        print("could not download the company list:", exc, "- using universe.csv")
-        return pd.read_csv("universe.csv")
+    """
+    Load the complete active NSE main-board + SME universe from Supabase.
+    The NSE daily equity CSV is intentionally NOT used here: it omits the
+    separate SME master and was producing a smaller legacy universe.
+    """
+    from scripts import mdlib
+
+    client = mdlib.supabase_client()
+    rows, offset, page_size = [], 0, 1000
+    allowed_sources = ["nse_equity_l", "nse_sme_equity_l"]
+    while True:
+        response = (
+            client.table("stocks")
+            .select("symbol,company_name,active,series,master_source")
+            .eq("active", True)
+            .in_("master_source", allowed_sources)
+            .order("symbol")
+            .range(offset, offset + page_size - 1)
+            .execute()
+        )
+        batch = response.data or []
+        rows.extend(batch)
+        if len(batch) < page_size:
+            break
+        offset += page_size
+
+    cleaned = {}
+    for row in rows:
+        symbol = str(row.get("symbol") or "").strip().upper()
+        name = str(row.get("company_name") or "").strip()
+        if symbol and name:
+            cleaned[symbol] = {
+                "SYMBOL": symbol,
+                "NAME OF COMPANY": name,
+                "SERIES": str(row.get("series") or "EQ").strip().upper(),
+            }
+
+    if len(cleaned) < 3000:
+        raise RuntimeError(
+            "Supabase NSE main-board + SME security master returned only "
+            f"{len(cleaned)} active securities; expected at least 3,000. "
+            "Refusing to silently fall back to the legacy NSE-only universe."
+        )
+
+    df = pd.DataFrame(sorted(cleaned.values(), key=lambda item: item["SYMBOL"]))
+    df.to_csv("universe.csv", index=False)
+    print(
+        "Loaded authoritative Supabase NSE universe: "
+        f"{len(df)} active main-board + SME securities."
+    )
+    return df
 
 
 def build_stock_record(sym, r, names, nifty_hist, usual_map, cache, peer_table, high_heat_cutoff, mode):
