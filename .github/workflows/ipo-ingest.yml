@@ -7,6 +7,8 @@ on:
     branches: [feature/ipo-intelligence]
     paths:
       - "ipo/ingest.py"
+      - "ipo/ipo.js"
+      - "index.html"
       - ".github/workflows/ipo-ingest.yml"
       - "tests/test_ipo_ingest.py"
 permissions:
