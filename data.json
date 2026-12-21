@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T19:59:04.124300+00:00",
+  "generated_at": "2026-12-21T21:10:47.295365+00:00",
   "universe_count": 3248,
   "market": {
     "regime": "calm",
@@ -30584,35 +30584,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 21,
-      "latency_ms": 98,
+      "latency_ms": 172,
       "detail": "21 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 294,
+      "latency_ms": 375,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 86,
-      "latency_ms": 282,
+      "latency_ms": 331,
       "detail": "86 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 35,
-      "latency_ms": 51,
+      "latency_ms": 140,
       "detail": "35 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 43,
+      "latency_ms": 131,
       "detail": "35 headlines"
     }
   ],
@@ -35607,313 +35607,6 @@
       ]
     },
     {
-      "symbol": "MAHABANK",
-      "name": "Bank of Maharashtra",
-      "sector": "Financial Services",
-      "event": "Regulatory",
-      "mode": "heat",
-      "mentions": 3,
-      "sources": 3,
-      "heat": 15,
-      "news_age_days": 0,
-      "usual_move": 5.0,
-      "priced_in": 0,
-      "price": 94.0,
-      "rsi": 45.2,
-      "d50": 4.1,
-      "d200": 15.0,
-      "high_gap": 12.3,
-      "volume_x": 0.8,
-      "vol_persist": false,
-      "close_str": 0.74,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
-      "pre_news_move": -12.3,
-      "pre_news_vol_x": 3.22,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 10.0,
-      "quality_score": 8.3,
-      "quality": [
-        {
-          "label": "Return on equity",
-          "now": 21.12,
-          "own": 18.76,
-          "own_years": 3,
-          "peer": 12.67,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Return on assets",
-          "now": 1.64,
-          "own": 1.26,
-          "own_years": 3,
-          "peer": 3.54,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Net profit margin",
-          "now": 44.41,
-          "own": 33.23,
-          "own_years": 3,
-          "peer": 30.59,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 3,
-        "to": 3,
-        "bp": 2,
-        "tp": 3
-      },
-      "metrics": {
-        "roce": [
-          21.1,
-          12.7
-        ],
-        "margin": [
-          44.4,
-          30.6
-        ],
-        "debt": [
-          75,
-          75
-        ],
-        "cf": [
-          70,
-          70
-        ],
-        "val": [
-          98,
-          68
-        ]
-      },
-      "peers": [
-        "360ONE",
-        "AADHARHFC",
-        "AAVAS",
-        "ABCAPITAL"
-      ],
-      "pe": 9.0,
-      "pe_peer": 20.1,
-      "series": [
-        100.0,
-        103.31,
-        104.17,
-        104.04,
-        102.03,
-        104.45,
-        103.31,
-        104.59,
-        110.41,
-        110.14,
-        111.94,
-        108.62,
-        108.91,
-        99.08,
-        97.73,
-        98.19
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-11-20",
-          "o": 97.0,
-          "h": 99.6,
-          "l": 95.68,
-          "c": 99.45,
-          "v": 27843458
-        },
-        {
-          "d": "2026-11-23",
-          "o": 99.9,
-          "h": 100.7,
-          "l": 96.93,
-          "c": 97.56,
-          "v": 31924885
-        },
-        {
-          "d": "2026-11-25",
-          "o": 98.39,
-          "h": 100.2,
-          "l": 97.85,
-          "c": 98.71,
-          "v": 20219897
-        },
-        {
-          "d": "2026-11-26",
-          "o": 99.0,
-          "h": 99.75,
-          "l": 93.9,
-          "c": 94.2,
-          "v": 16495189
-        },
-        {
-          "d": "2026-11-27",
-          "o": 94.3,
-          "h": 97.19,
-          "l": 93.81,
-          "c": 95.73,
-          "v": 17919646
-        },
-        {
-          "d": "2026-11-30",
-          "o": 96.25,
-          "h": 98.9,
-          "l": 96.2,
-          "c": 98.9,
-          "v": 15860978
-        },
-        {
-          "d": "2026-12-01",
-          "o": 98.76,
-          "h": 101.42,
-          "l": 97.8,
-          "c": 99.72,
-          "v": 28159097
-        },
-        {
-          "d": "2026-12-02",
-          "o": 99.99,
-          "h": 101.0,
-          "l": 97.55,
-          "c": 99.6,
-          "v": 16110596
-        },
-        {
-          "d": "2026-12-03",
-          "o": 99.99,
-          "h": 100.7,
-          "l": 97.05,
-          "c": 97.67,
-          "v": 27446878
-        },
-        {
-          "d": "2026-12-04",
-          "o": 98.0,
-          "h": 100.0,
-          "l": 97.03,
-          "c": 99.99,
-          "v": 25256521
-        },
-        {
-          "d": "2026-12-07",
-          "o": 99.97,
-          "h": 99.97,
-          "l": 97.31,
-          "c": 98.9,
-          "v": 17715107
-        },
-        {
-          "d": "2026-12-08",
-          "o": 98.5,
-          "h": 102.65,
-          "l": 98.05,
-          "c": 100.12,
-          "v": 32708801
-        },
-        {
-          "d": "2026-12-09",
-          "o": 100.55,
-          "h": 106.57,
-          "l": 100.29,
-          "c": 105.7,
-          "v": 61919753
-        },
-        {
-          "d": "2026-12-10",
-          "o": 105.75,
-          "h": 107.14,
-          "l": 104.28,
-          "c": 105.44,
-          "v": 22861594
-        },
-        {
-          "d": "2026-12-11",
-          "o": 104.39,
-          "h": 107.16,
-          "l": 102.18,
-          "c": 107.16,
-          "v": 18549148
-        },
-        {
-          "d": "2026-12-14",
-          "o": 107.16,
-          "h": 107.56,
-          "l": 102.31,
-          "c": 103.98,
-          "v": 30231343
-        },
-        {
-          "d": "2026-12-15",
-          "o": 104.25,
-          "h": 105.49,
-          "l": 103.02,
-          "c": 104.26,
-          "v": 19475962
-        },
-        {
-          "d": "2026-12-16",
-          "o": 101.6,
-          "h": 102.84,
-          "l": 91.3,
-          "c": 94.85,
-          "v": 194760121
-        },
-        {
-          "d": "2026-12-17",
-          "o": 94.8,
-          "h": 95.35,
-          "l": 93.25,
-          "c": 93.56,
-          "v": 28926263
-        },
-        {
-          "d": "2026-12-18",
-          "o": 94.4,
-          "h": 94.63,
-          "l": 92.2,
-          "c": 94.0,
-          "v": 28394502
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Buy, Sell Or Hold: Bank Of Maharashtra, Belrise Industries, Ujjivan SFB, Oravel Stays & More — Ask Profit",
-          "source": "Zerodha Pulse",
-          "link": "https://www.ndtvprofit.com/markets/buy-sell-or-hold-bank-of-maharashtra-belrise-industries-ujjivan-sfb-oravel-stays-more-ask-profit-12496268#publisher=newsstand",
-          "published": "2026-12-21T17:45:56+00:00",
-          "roundup": true
-        },
-        {
-          "title": "Bank of Maharashtra shares tumble 6.5% after ₹92.5-crore cyber fraud",
-          "source": "Zerodha Pulse",
-          "link": "https://www.thehindu.com/business/markets/bank-of-maharashtra-shares-tumble-65-after-925-crore-cyber-fraud/article71840855.ece",
-          "published": "2026-12-21T11:16:33+00:00",
-          "roundup": false
-        },
-        {
-          "title": "Bank of Maharashtra tanks 6% on ₹92-cr cyber fraud; sees no material impact",
-          "source": "Business Standard",
-          "link": "https://www.business-standard.com/markets/news/bank-of-maharashtra-share-tanks-6-on-92-cr-cyber-fraud-sees-no-material-impact-126122100386_1.html",
-          "published": "2026-12-21T08:23:58+00:00",
-          "roundup": false
-        },
-        {
-          "title": "Bank of Maharashtra shares fall 6% after cyber attack,  ₹92.54 crore fraud; should you buy, sell or hold?",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/bank-of-maharashtra-shares-fall-6-after-cyber-attack-92-54-crore-fraud-should-you-buy-sell-or-hold-11797835354470.html",
-          "published": "2026-12-21T07:10:02+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
       "symbol": "MAHSEAMLES",
       "name": "Maharashtra Seamless Limited",
       "sector": "Basic Materials",
@@ -36190,6 +35883,313 @@
           "l": 489.75,
           "c": 502.2,
           "v": 274039
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Buy, Sell Or Hold: Bank Of Maharashtra, Belrise Industries, Ujjivan SFB, Oravel Stays & More — Ask Profit",
+          "source": "Zerodha Pulse",
+          "link": "https://www.ndtvprofit.com/markets/buy-sell-or-hold-bank-of-maharashtra-belrise-industries-ujjivan-sfb-oravel-stays-more-ask-profit-12496268#publisher=newsstand",
+          "published": "2026-12-21T17:45:56+00:00",
+          "roundup": true
+        },
+        {
+          "title": "Bank of Maharashtra shares tumble 6.5% after ₹92.5-crore cyber fraud",
+          "source": "Zerodha Pulse",
+          "link": "https://www.thehindu.com/business/markets/bank-of-maharashtra-shares-tumble-65-after-925-crore-cyber-fraud/article71840855.ece",
+          "published": "2026-12-21T11:16:33+00:00",
+          "roundup": false
+        },
+        {
+          "title": "Bank of Maharashtra tanks 6% on ₹92-cr cyber fraud; sees no material impact",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/bank-of-maharashtra-share-tanks-6-on-92-cr-cyber-fraud-sees-no-material-impact-126122100386_1.html",
+          "published": "2026-12-21T08:23:58+00:00",
+          "roundup": false
+        },
+        {
+          "title": "Bank of Maharashtra shares fall 6% after cyber attack,  ₹92.54 crore fraud; should you buy, sell or hold?",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/bank-of-maharashtra-shares-fall-6-after-cyber-attack-92-54-crore-fraud-should-you-buy-sell-or-hold-11797835354470.html",
+          "published": "2026-12-21T07:10:02+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "MAHABANK",
+      "name": "Bank of Maharashtra",
+      "sector": "Financial Services",
+      "event": "Regulatory",
+      "mode": "heat",
+      "mentions": 3,
+      "sources": 3,
+      "heat": 15,
+      "news_age_days": 0,
+      "usual_move": 5.0,
+      "priced_in": 0,
+      "price": 94.0,
+      "rsi": 45.2,
+      "d50": 4.1,
+      "d200": 15.0,
+      "high_gap": 12.3,
+      "volume_x": 0.8,
+      "vol_persist": false,
+      "close_str": 0.74,
+      "move_since_news": 0.0,
+      "nifty_move": 0.0,
+      "alpha_since_news": 0.0,
+      "pre_news_move": -12.3,
+      "pre_news_vol_x": 3.22,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 10.0,
+      "quality_score": 8.3,
+      "quality": [
+        {
+          "label": "Return on equity",
+          "now": 21.12,
+          "own": 18.76,
+          "own_years": 3,
+          "peer": 12.67,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Return on assets",
+          "now": 1.64,
+          "own": 1.26,
+          "own_years": 3,
+          "peer": 3.54,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Net profit margin",
+          "now": 44.41,
+          "own": 33.23,
+          "own_years": 3,
+          "peer": 30.59,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 3,
+        "to": 3,
+        "bp": 2,
+        "tp": 3
+      },
+      "metrics": {
+        "roce": [
+          21.1,
+          12.7
+        ],
+        "margin": [
+          44.4,
+          30.6
+        ],
+        "debt": [
+          75,
+          75
+        ],
+        "cf": [
+          70,
+          70
+        ],
+        "val": [
+          98,
+          68
+        ]
+      },
+      "peers": [
+        "360ONE",
+        "AADHARHFC",
+        "AAVAS",
+        "ABCAPITAL"
+      ],
+      "pe": 9.0,
+      "pe_peer": 20.1,
+      "series": [
+        100.0,
+        103.31,
+        104.17,
+        104.04,
+        102.03,
+        104.45,
+        103.31,
+        104.59,
+        110.41,
+        110.14,
+        111.94,
+        108.62,
+        108.91,
+        99.08,
+        97.73,
+        98.19
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-11-20",
+          "o": 97.0,
+          "h": 99.6,
+          "l": 95.68,
+          "c": 99.45,
+          "v": 27843458
+        },
+        {
+          "d": "2026-11-23",
+          "o": 99.9,
+          "h": 100.7,
+          "l": 96.93,
+          "c": 97.56,
+          "v": 31924885
+        },
+        {
+          "d": "2026-11-25",
+          "o": 98.39,
+          "h": 100.2,
+          "l": 97.85,
+          "c": 98.71,
+          "v": 20219897
+        },
+        {
+          "d": "2026-11-26",
+          "o": 99.0,
+          "h": 99.75,
+          "l": 93.9,
+          "c": 94.2,
+          "v": 16495189
+        },
+        {
+          "d": "2026-11-27",
+          "o": 94.3,
+          "h": 97.19,
+          "l": 93.81,
+          "c": 95.73,
+          "v": 17919646
+        },
+        {
+          "d": "2026-11-30",
+          "o": 96.25,
+          "h": 98.9,
+          "l": 96.2,
+          "c": 98.9,
+          "v": 15860978
+        },
+        {
+          "d": "2026-12-01",
+          "o": 98.76,
+          "h": 101.42,
+          "l": 97.8,
+          "c": 99.72,
+          "v": 28159097
+        },
+        {
+          "d": "2026-12-02",
+          "o": 99.99,
+          "h": 101.0,
+          "l": 97.55,
+          "c": 99.6,
+          "v": 16110596
+        },
+        {
+          "d": "2026-12-03",
+          "o": 99.99,
+          "h": 100.7,
+          "l": 97.05,
+          "c": 97.67,
+          "v": 27446878
+        },
+        {
+          "d": "2026-12-04",
+          "o": 98.0,
+          "h": 100.0,
+          "l": 97.03,
+          "c": 99.99,
+          "v": 25256521
+        },
+        {
+          "d": "2026-12-07",
+          "o": 99.97,
+          "h": 99.97,
+          "l": 97.31,
+          "c": 98.9,
+          "v": 17715107
+        },
+        {
+          "d": "2026-12-08",
+          "o": 98.5,
+          "h": 102.65,
+          "l": 98.05,
+          "c": 100.12,
+          "v": 32708801
+        },
+        {
+          "d": "2026-12-09",
+          "o": 100.55,
+          "h": 106.57,
+          "l": 100.29,
+          "c": 105.7,
+          "v": 61919753
+        },
+        {
+          "d": "2026-12-10",
+          "o": 105.75,
+          "h": 107.14,
+          "l": 104.28,
+          "c": 105.44,
+          "v": 22861594
+        },
+        {
+          "d": "2026-12-11",
+          "o": 104.39,
+          "h": 107.16,
+          "l": 102.18,
+          "c": 107.16,
+          "v": 18549148
+        },
+        {
+          "d": "2026-12-14",
+          "o": 107.16,
+          "h": 107.56,
+          "l": 102.31,
+          "c": 103.98,
+          "v": 30231343
+        },
+        {
+          "d": "2026-12-15",
+          "o": 104.25,
+          "h": 105.49,
+          "l": 103.02,
+          "c": 104.26,
+          "v": 19475962
+        },
+        {
+          "d": "2026-12-16",
+          "o": 101.6,
+          "h": 102.84,
+          "l": 91.3,
+          "c": 94.85,
+          "v": 194760121
+        },
+        {
+          "d": "2026-12-17",
+          "o": 94.8,
+          "h": 95.35,
+          "l": 93.25,
+          "c": 93.56,
+          "v": 28926263
+        },
+        {
+          "d": "2026-12-18",
+          "o": 94.4,
+          "h": 94.63,
+          "l": 92.2,
+          "c": 94.0,
+          "v": 28394502
         }
       ],
       "candle_news_index": 19,
