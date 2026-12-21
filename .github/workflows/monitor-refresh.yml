@@ -93,12 +93,23 @@ jobs:
                       f"not creating a duplicate: {latest_active.get('html_url', '')}"
                   )
               else:
-                  try:
-                      request(api + "/actions/workflows/update.yml/dispatches", "POST",
-                              {"ref": "main"}, github=True)
-                      dispatch_note = "Recovery refresh dispatched to main."
-                  except Exception as exc:
-                      dispatch_note = f"Recovery dispatch failed: {type(exc).__name__}: {exc}"
+                  recent_dispatch = next((
+                      r for r in runs
+                      if r.get("event") == "workflow_dispatch"
+                      and (now - datetime.fromisoformat(r["created_at"].replace("Z", "+00:00"))).total_seconds() < 25 * 60
+                  ), None)
+                  if recent_dispatch:
+                      dispatch_note = (
+                          "A recovery dispatch was already created within the last 25 minutes; "
+                          f"waiting for it: {recent_dispatch.get('html_url', '')}"
+                      )
+                  else:
+                      try:
+                          request(api + "/actions/workflows/update.yml/dispatches", "POST",
+                                  {"ref": "main"}, github=True)
+                          dispatch_note = "Recovery refresh dispatched to main."
+                      except Exception as exc:
+                          dispatch_note = f"Recovery dispatch failed: {type(exc).__name__}: {exc}"
 
           issues = request(api + "/issues?state=open&per_page=100", github=True)
           alert = next((i for i in issues if i.get("title") == title and "pull_request" not in i), None)
