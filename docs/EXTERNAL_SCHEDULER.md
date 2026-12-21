@@ -14,15 +14,11 @@ GitHub -> Settings -> Developer settings -> Fine-grained tokens.
 Treat this token like a password. Store it only in the scheduler's secret/header
 configuration, never in this repository or a public document. Revoke it if exposed.
 
-## 2. Create two jobs on cron-job.org (free)
-Mirror the 90-minute cadence in `update.yml`:
+## 2. Create one independent job on cron-job.org (free)
 
-| Job | Schedule (UTC) |
-|---|---|
-| A | minute 23, hours 0,3,6,9,12,15,18,21 |
-| B | minute 53, hours 1,4,7,10,13,16,19,22 |
-
-Both jobs use the same request:
+Create one HTTP job that runs **every 15 minutes**, every day. The update
+workflow checks its own data sources and its concurrency group prevents
+overlapping production refreshes.
 
 - URL: `https://api.github.com/repos/131010/market-radar/actions/workflows/update.yml/dispatches`
 - Method: `POST`
@@ -33,6 +29,10 @@ Both jobs use the same request:
   - `Content-Type: application/json`
 - Body: `{"ref":"main"}`
 - Expected response: `204 No Content`
+
+Store the token in cron-job.org's private request-header/secret configuration,
+never in the URL, request body, repository, or a public document.
+
 
 ## 3. Verify
 Actions -> Update Market Radar: new runs should appear with event
