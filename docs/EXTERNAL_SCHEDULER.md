@@ -7,7 +7,7 @@ trigger it independently. Keeping the built-in cron as well is safe: the workflo
 
 ## 1. Create a token
 GitHub -> Settings -> Developer settings -> Fine-grained tokens.
-- Repository access: **Only select repositories** -> `India-market-radar`
+- Repository access: **Only select repositories** -> `market-radar`
 - Permissions: **Actions: Read and write** (nothing else)
 - Set an expiry and note the renewal date.
 
@@ -24,7 +24,7 @@ Mirror the 90-minute cadence in `update.yml`:
 
 Both jobs use the same request:
 
-- URL: `https://api.github.com/repos/131010/India-market-radar/actions/workflows/update.yml/dispatches`
+- URL: `https://api.github.com/repos/131010/market-radar/actions/workflows/update.yml/dispatches`
 - Method: `POST`
 - Headers:
   - `Authorization: Bearer <your token>`
@@ -49,7 +49,7 @@ repository currently skips Healthchecks pings unless its
 
 GitHub's own cron for `yahoo-intraday.yml` is unreliable: only one run has ever been recorded. Add a third
 cron-job.org job that POSTs to
-`https://api.github.com/repos/131010/India-market-radar/actions/workflows/yahoo-intraday.yml/dispatches`
+`https://api.github.com/repos/131010/market-radar/actions/workflows/yahoo-intraday.yml/dispatches`
 with the same token, headers and body (`{"ref":"main"}`) as above.
 
 - Schedule (UTC): every 15 minutes, 03:45 to 10:30, Monday to Friday (09:15 to 16:00 IST).
@@ -60,9 +60,33 @@ with the same token, headers and body (`{"ref":"main"}`) as above.
 ## 6. End-of-day price job (Collect NSE end-of-day prices)
 
 Add a fourth cron-job.org job that POSTs to
-`https://api.github.com/repos/131010/India-market-radar/actions/workflows/market-data-eod.yml/dispatches`
+`https://api.github.com/repos/131010/market-radar/actions/workflows/market-data-eod.yml/dispatches`
 with the same token and headers, and body `{"ref":"main"}`.
 
 - Schedule (UTC): 12:45 Monday to Friday (18:15 IST), plus a catch-up at 04:00 Tuesday to Saturday.
 - Every run looks back 7 days and skips days already loaded, so repeated or late triggers are harmless.
 - To backfill history once: Actions, Collect NSE end-of-day prices, Run workflow, `days` = 120. Start with a dry run.
+
+
+## 7. Published-data dead-man check
+
+The repository monitor now reads the production URL
+`https://131010.github.io/market-radar/data.json` with a cache-busting query
+and evaluates its `generated_at` timestamp. It no longer treats a successful
+Actions run as proof that the live site is fresh. Data older than 105 minutes,
+a missing timestamp, or an unreachable published file triggers a recovery
+dispatch and an open GitHub issue. It also checks immediately after every
+completed `Update Market Radar` run.
+
+**Important:** the monitor's own GitHub cron is still best-effort. To close the
+remaining single point of failure, configure at least one independent
+cron-job.org trigger using the request in section 2. Use the repository
+`131010/market-radar` (not the former `India-market-radar` name). Run it
+every 15 minutes; duplicate triggers are safe because the update workflow has
+a concurrency group. Keep the GitHub cron as a secondary trigger.
+
+Do not put the fine-grained token in this repository, a workflow file, or a
+public issue. The external scheduler must store it as a private secret/header.
+After setup, verify that a `workflow_dispatch` run appears every 15 minutes
+and that the production `data.json` timestamp advances after each successful
+deployment.
