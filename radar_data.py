@@ -349,8 +349,13 @@ def get_history(symbol, period="1y"):
     return res
 
 
-def get_index_snapshots(nifty_hist):
-    """Return verified latest index values, daily changes and recent closes."""
+def get_index_snapshots(nifty_hist, expected_as_of):
+    """Return index values only when they match the official NSE breadth session.
+
+    Yahoo can lag the NSE bhavcopy by one or more sessions. Never present an
+    older close as today's value: mark that index unavailable until its date
+    matches the official market session.
+    """
     index_tickers = {
         "nifty_50": ("NIFTY 50", "^NSEI"),
         "sensex": ("SENSEX", "^BSESN"),
@@ -362,24 +367,30 @@ def get_index_snapshots(nifty_hist):
         try:
             hist = nifty_hist if ticker == "^NSEI" else get_history(ticker, period="1y")
             if hist is None or len(hist) < 2:
-                snapshots[key] = {"name": label, "value": None, "change_pct": None, "as_of": None, "series": []}
-                continue
+                raise ValueError("provider returned fewer than two daily closes")
             close = pd.to_numeric(hist["Close"], errors="coerce").dropna()
             if len(close) < 2:
-                snapshots[key] = {"name": label, "value": None, "change_pct": None, "as_of": None, "series": []}
-                continue
+                raise ValueError("provider returned fewer than two valid closes")
+            session = pd.Timestamp(close.index[-1]).strftime("%Y-%m-%d")
+            if session != expected_as_of:
+                raise ValueError(f"provider session {session} does not match official NSE session {expected_as_of}")
             latest, previous = float(close.iloc[-1]), float(close.iloc[-2])
-            change = ((latest / previous) - 1) * 100 if previous else None
+            if latest <= 0 or previous <= 0:
+                raise ValueError("provider returned a non-positive index close")
+            change = ((latest / previous) - 1) * 100
             snapshots[key] = {
-                "name": label,
-                "value": _clean_num(latest, 2),
-                "change_pct": _clean_num(change, 2),
-                "as_of": pd.Timestamp(close.index[-1]).strftime("%Y-%m-%d"),
+                "name": label, "value": _clean_num(latest, 2),
+                "change_pct": _clean_num(change, 2), "as_of": session,
+                "data_status": "current",
                 "series": [_clean_num(v, 2) for v in close.tail(30).tolist()],
             }
         except Exception as exc:
-            print(f"  warning: index data unavailable for {label} ({ticker}) - {exc}")
-            snapshots[key] = {"name": label, "value": None, "change_pct": None, "as_of": None, "series": []}
+            print(f"  warning: refusing stale index data for {label} ({ticker}) - {exc}")
+            snapshots[key] = {
+                "name": label, "value": None, "change_pct": None,
+                "as_of": None, "data_status": "unavailable",
+                "detail": str(exc)[:200], "series": [],
+            }
     return snapshots
 
 
@@ -1137,7 +1148,6 @@ def main():
 
     nifty_hist = get_history("^NSEI", period="1y")
     market = get_market_regime(nifty_hist)
-    market["indices"] = get_index_snapshots(nifty_hist)
 
     # Load, grade & calibrate history before scoring today's stocks
     history_rows = load_history_rows()
@@ -1156,6 +1166,7 @@ def main():
     # Full-universe daily returns are separate from news-ranked stock research.
     breadth = get_market_breadth(universe, peer_table)
     market["breadth"] = breadth
+    market["indices"] = get_index_snapshots(nifty_hist, breadth["as_of"])
     market["events"] = get_upcoming_market_events()
 
     # Determine top-quartile heat cutoff for "Retail Spike" classification
