@@ -389,6 +389,43 @@ def attach_history(rows, history):
             "gmp":p.get("gmp"),"gmp_pct":p.get("gmp_pct"),"source":p.get("source")} for p in points[-180:]]
     return rows
 
+def load_gmp_history_feed(path=HISTORY_OUT):
+    """Return the latest source-timestamped GMP per identity from saved history.
+
+    Provider snapshots can be quota-limited or temporarily omit otherwise
+    known issues. Reuse the last observed quote in that case, preserving its
+    original source timestamp so the UI marks it delayed/stale rather than
+    pretending it is live.
+    """
+    try:
+        saved=json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    except (OSError,ValueError):
+        return {}
+    observations=saved.get("observations",[]) if isinstance(saved,dict) else []
+    latest={}
+    for point in observations:
+        if not isinstance(point,dict) or number(point.get("gmp")) is None:
+            continue
+        key=str(point.get("key") or "").strip().upper()
+        if not key:
+            symbol=str(point.get("symbol") or "").strip().upper()
+            key=symbol or ("NAME:"+company_key(point.get("company_name")))
+        if not key:
+            continue
+        stamp=parse_gmp_timestamp(point.get("as_of")) or parse_gmp_timestamp(point.get("captured_at"))
+        if stamp is None:
+            continue
+        candidate={"gmp":number(point.get("gmp")),"gmp_pct":number(point.get("gmp_pct")),
+            "as_of":point.get("as_of") or point.get("captured_at"),
+            "source":point.get("source") or "Saved GMP history",
+            "source_url":"https://www.ipoguru.in/ipo-gmp" if point.get("source")=="IPO Guru" else "https://www.investorgain.com/",
+            "history_fallback":True}
+        current=latest.get(key)
+        current_stamp=(parse_gmp_timestamp(current.get("as_of")) if current else None)
+        if current is None or (current_stamp is None or stamp>current_stamp):
+            latest[key]=candidate
+    return latest
+
 def fetch_yahoo_listing_open(symbol, listing):
     """Fallback to the exact listing-day daily opening print on Yahoo Finance."""
     if not symbol or not listing or listing>TODAY: return None
@@ -783,6 +820,12 @@ def main():
     except Exception as exc:
         message=f"IPO Guru GMP: {type(exc).__name__}: {str(exc)[:220]}"
         errors.append(message);print(message,file=sys.stderr)
+    # If the live feeds omit an issue (or IPO Guru is skipped by its daily
+    # quota), retain the latest saved observation with its original timestamp.
+    # Newer live provider quotes always win; old observations remain visibly stale.
+    saved_gmp=load_gmp_history_feed()
+    gmp_by_symbol=merge_gmp_feeds(gmp_by_symbol,saved_gmp)
+    print(f"Saved GMP history fallback available for {len(saved_gmp)} issue identities.")
     matched_open=attach_gmp(open_rows,gmp_by_symbol)
     attach_gmp(closed_rows,gmp_by_symbol)
     print(f"Open IPO GMP matched: {matched_open}/{len(open_rows)} (EJI exact symbol lookups: {len(exact_gmp)}).")
