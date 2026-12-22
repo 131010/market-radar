@@ -90,6 +90,37 @@ def validate(new_dir, prev_dir, now=None):
             bad_breadth.append(row.get("symbol"))
     check("all breadth returns match official close / previous close",
           not bad_breadth, ", ".join(map(str, bad_breadth[:8])))
+
+    # Index cards must never show a provider's older session as today's market.
+    indices = market.get("indices") if isinstance(market.get("indices"), dict) else {}
+    expected_session = breadth.get("as_of")
+    required_indices = ("nifty_50", "sensex", "nifty_bank", "nifty_it")
+    missing_indices = [key for key in required_indices if key not in indices]
+    check("all four index snapshots are present", not missing_indices,
+          ", ".join(missing_indices))
+    index_contract_errors = []
+    for key in required_indices:
+        item = indices.get(key)
+        if not isinstance(item, dict):
+            index_contract_errors.append(key + ": missing object")
+            continue
+        value, change, session = item.get("value"), item.get("change_pct"), item.get("as_of")
+        if value is None:
+            if change is not None or session is not None or item.get("data_status") != "unavailable":
+                index_contract_errors.append(key + ": unavailable quote must not expose change/date")
+        else:
+            if (not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0
+                    or not isinstance(change, (int, float)) or not math.isfinite(change)
+                    or session != expected_session or item.get("data_status") != "current"):
+                index_contract_errors.append(
+                    key + ": quote/session/status invalid (" + str(session) + ")"
+                )
+            series = item.get("series")
+            if not isinstance(series, list) or len(series) < 2 or abs(
+                    round((series[-1] / series[-2] - 1) * 100, 2) - change) > 0.011:
+                index_contract_errors.append(key + ": daily change does not reconcile to series")
+    check("index quotes match official NSE breadth session or are explicitly unavailable",
+          not index_contract_errors, "; ".join(index_contract_errors[:8]))
     try:
         gen = datetime.fromisoformat(str(data.get("generated_at")).replace("Z", "+00:00"))
         age = (now - gen).total_seconds() / 60
