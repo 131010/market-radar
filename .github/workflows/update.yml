@@ -37,7 +37,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -132,19 +132,34 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      # GitHub Pages occasionally reports "0 artifacts found" immediately after
+      # a successful upload. Retry that transient artifact lookup once.
+      - name: Wait before retrying Pages deployment
+        if: failure() && steps.deployment.outcome == 'failure'
+        run: sleep 20
+      - id: deployment_retry
+        name: Retry GitHub Pages deployment once
+        if: failure() && steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Confirm successful refresh to external monitor
-        if: steps.sync.outcome != 'failure'
+        if: (steps.deployment.outcome == 'success' || steps.deployment_retry.outcome == 'success') && steps.sync.outcome != 'failure'
         run: |
           if [ -n "$HEALTHCHECKS_PING_URL" ]; then
             curl --fail --silent --show-error "$HEALTHCHECKS_PING_URL"
           else
             echo "Healthchecks.io not configured; skipping success ping."
           fi
-      - name: Fail the run if the Supabase sync failed
-        if: steps.sync.outcome == 'failure'
+      - name: Fail the run if deployment or Supabase sync failed
+        if: (steps.deployment.outcome != 'success' && steps.deployment_retry.outcome != 'success') || steps.sync.outcome == 'failure'
         run: |
-          echo "::error::Supabase sync failed. Data was refreshed and deployed, but the database was not updated. See the 'Sync historical data to Supabase' step."
-          echo "## Supabase sync FAILED" >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ steps.sync.outcome }}" = "failure" ]; then
+            echo "::error::Supabase sync failed. Data may be deployed, but the database was not updated."
+          fi
+          if [ "${{ steps.deployment.outcome }}" != "success" ] && [ "${{ steps.deployment_retry.outcome }}" != "success" ]; then
+            echo "::error::GitHub Pages deployment failed on both attempts."
+          fi
           exit 1
       - name: Report failed refresh to external monitor
         if: failure() || steps.sync.outcome == 'failure'
