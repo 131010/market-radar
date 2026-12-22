@@ -2658,7 +2658,10 @@ function renderDashboard(){
   const d=indices[key]||{},valid=Number.isFinite(Number(d.value))&&d.value!=null;
   const change=Number.isFinite(Number(d.change_pct))&&d.change_pct!=null?Number(d.change_pct):null;
   const color=change==null?"#71849d":change>=0?"#25c281":"#f06469";
-  return {label,value:valid?dashFmt(d.value):"—",change:change==null?"Index data unavailable":((change>=0?"+":"")+dashFmt(change)+"% today"),color,series:Array.isArray(d.series)?d.series:[],note:valid?"Yahoo Finance · daily bar as of "+(d.as_of||"latest available"):"Feed unavailable for this index"};
+  const sessionLabel=d.as_of||"";
+  const sessionMatches=!!sessionLabel&&sessionLabel===breadth.as_of;
+  const safe=valid&&d.data_status==="current"&&sessionMatches;
+  return {label,value:safe?dashFmt(d.value):"—",change:safe?((change>=0?"+":"")+dashFmt(change)+"% on "+sessionLabel):"Index quote unavailable for "+(breadth.as_of||"latest NSE session"),color:safe?color:"#71849d",series:safe&&Array.isArray(d.series)?d.series:[],note:safe?"Yahoo Finance · verified NSE session "+sessionLabel:(d.detail||"Provider data has not reached the latest official NSE session; older values are hidden.")};
  });
  const breadthReady=live&&allStocks.length>0;
  const positive=Number(breadth.advances)||0,negative=Number(breadth.declines)||0,unchanged=Number(breadth.unchanged)||0;
