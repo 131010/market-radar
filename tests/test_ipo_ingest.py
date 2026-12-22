@@ -1,7 +1,7 @@
 import unittest
 from datetime import date, datetime, timedelta, timezone
 from unittest.mock import patch
-from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_eji_listing_open, normalise_bse_row, classify_issue, normalise_open, parse_gmp_timestamp, gmp_freshness, fetch_ipoguru_gmp, should_fetch_ipoguru_gmp, merge_gmp_feeds, record_gmp_history, attach_history, fetch_yahoo_listing_open, record_listing_history, calculate_gmp_accuracy
+from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_eji_listing_open, normalise_bse_row, classify_issue, normalise_open, parse_gmp_timestamp, gmp_freshness, fetch_ipoguru_gmp, should_fetch_ipoguru_gmp, merge_gmp_feeds, record_gmp_history, attach_history, load_gmp_history_feed, fetch_yahoo_listing_open, record_listing_history, calculate_gmp_accuracy
 
 class IPOIngestTests(unittest.TestCase):
     def test_nse_dates(self):
@@ -214,6 +214,28 @@ class IPOIngestTests(unittest.TestCase):
         self.assertTrue(result["NAME:EXAMPLEIPO"]["as_of"].startswith("2026-12-20T"))
         self.assertIn("X-API-KEY",get.call_args.kwargs["headers"])
         self.assertNotIn("params",get.call_args.kwargs)
+
+    def test_saved_gmp_history_fills_missing_live_provider_quotes(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from ipo.ingest import load_gmp_history_feed
+        with TemporaryDirectory() as d:
+            path=Path(d)/"history.json"
+            path.write_text(json.dumps({"observations":[
+                {"key":"ABC","symbol":"ABC","company_name":"ABC Limited","gmp":14,
+                 "gmp_pct":7,"as_of":"2026-12-21T20:00:00+00:00",
+                 "captured_at":"2026-12-21T20:05:00+00:00","source":"IPO Guru"}
+            ]}),encoding="utf-8")
+            fallback=load_gmp_history_feed(path)
+        self.assertEqual(fallback["ABC"]["gmp"],14)
+        self.assertEqual(fallback["ABC"]["source"],"IPO Guru")
+        self.assertEqual(fallback["ABC"]["as_of"],"2026-12-21T20:00:00+00:00")
+        self.assertTrue(fallback["ABC"]["history_fallback"])
+
+    def test_new_live_quote_overrides_older_saved_gmp_history(self):
+        old={"gmp":14,"as_of":"2026-12-21T20:00:00+00:00","source":"IPO Guru"}
+        new={"gmp":17,"as_of":"2026-12-22T02:00:00+00:00","source":"EJI"}
+        self.assertEqual(merge_gmp_feeds({"ABC":new},{"ABC":old})["ABC"]["gmp"],17)
 
     def test_newest_timestamped_gmp_feed_wins(self):
         old={"gmp":10,"as_of":"2026-12-19T10:00:00Z","source":"EJI"}
