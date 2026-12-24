@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T15:13:36.835128+00:00",
+  "generated_at": "2026-12-24T16:32:43.912352+00:00",
   "universe_count": 3263,
   "market": {
     "regime": "calm",
@@ -30697,42 +30697,42 @@
     {
       "name": "Economic Times",
       "status": "ok",
-      "count": 35,
-      "latency_ms": 57,
-      "detail": "35 headlines"
+      "count": 36,
+      "latency_ms": 98,
+      "detail": "36 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 63,
+      "latency_ms": 336,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
-      "count": 115,
-      "latency_ms": 1041,
-      "detail": "115 headlines"
+      "count": 113,
+      "latency_ms": 1037,
+      "detail": "113 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 34,
-      "latency_ms": 42,
+      "latency_ms": 150,
       "detail": "34 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 34,
-      "latency_ms": 73,
+      "latency_ms": 89,
       "detail": "34 headlines"
     }
   ],
   "scorecard": {
     "status": "ready",
-    "total_tracked": 678,
+    "total_tracked": 680,
     "matured_count": 553,
     "early_avg_5d": 0.62,
     "early_avg_15d": 0.55,
@@ -32936,7 +32936,7 @@
         "leaky": false,
         "quiet": false,
         "ret5": -0.51,
-        "ret15": -0.51
+        "ret15": 13.03
       },
       {
         "symbol": "ETERNAL",
@@ -32946,7 +32946,7 @@
         "leaky": false,
         "quiet": false,
         "ret5": 7.89,
-        "ret15": 7.89
+        "ret15": 9.74
       },
       {
         "symbol": "M&M",
@@ -36631,14 +36631,14 @@
       "symbol": "KOTAKBANK",
       "name": "Kotak Mahindra Bank Limited",
       "sector": "Financial Services",
-      "event": "Other",
+      "event": "Results",
       "mode": "heat",
-      "mentions": 1,
+      "mentions": 2,
       "sources": 3,
-      "heat": 14,
+      "heat": 15,
       "news_age_days": 1,
-      "usual_move": null,
-      "priced_in": null,
+      "usual_move": 2.4,
+      "priced_in": 0,
       "price": 510.0,
       "rsi": 51.8,
       "d50": 4.5,
@@ -36654,7 +36654,7 @@
       "pre_news_vol_x": 0.66,
       "leaky": false,
       "conviction_tag": "Neutral",
-      "timing_score": 6.5,
+      "timing_score": 7.5,
       "quality_score": 0.0,
       "quality": [
         {
@@ -36904,6 +36904,13 @@
       ],
       "candle_news_index": 18,
       "headlines": [
+        {
+          "title": "Kotak Mahindra Bank Q3 Results: Date, Time, Dividend News, Earnings Call Schedule And More",
+          "source": "Zerodha Pulse",
+          "link": "https://www.ndtvprofit.com/markets/q3-results-date-time-dividend-news-earnings-call-schedule-and-more-12509491#publisher=newsstand",
+          "published": "2026-12-24T14:49:00+00:00",
+          "roundup": false
+        },
         {
           "title": "'The first bank to bet on me was Kotak': Swatantra's founder Ananya Birla recalls first loan at 18 as company lists on D-Street",
           "source": "Economic Times",
@@ -40478,7 +40485,7 @@
       "mentions": 1,
       "sources": 1,
       "heat": 5,
-      "news_age_days": 0,
+      "news_age_days": 1,
       "usual_move": 1.7,
       "priced_in": 24,
       "price": 189.41,
@@ -40760,6 +40767,296 @@
           "source": "Zerodha Pulse",
           "link": "https://www.thehindu.com/business/Industry/castrol-india-focussed-on-increasing-rural-business-premium-ise-urban-offerings-md/article71835825.ece",
           "published": "2026-12-23T15:45:36+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "SUNCLAY",
+      "name": "Sundaram Clayton Limited",
+      "sector": "Industrials",
+      "event": "Regulatory",
+      "mode": "silent",
+      "mentions": 1,
+      "sources": 1,
+      "heat": 5,
+      "news_age_days": 0,
+      "usual_move": 5.0,
+      "priced_in": 4,
+      "price": 925.4,
+      "rsi": 23.8,
+      "d50": -11.2,
+      "d200": -26.0,
+      "high_gap": 39.4,
+      "volume_x": 1.1,
+      "vol_persist": false,
+      "close_str": 0.4,
+      "move_since_news": -0.8,
+      "nifty_move": -1.0,
+      "alpha_since_news": 0.2,
+      "pre_news_move": -2.0,
+      "pre_news_vol_x": 0.26,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 4.5,
+      "quality_score": 6.7,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 19.77,
+          "own": 0.91,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 1.0,
+          "own": 1.78,
+          "own_years": 3,
+          "peer": null,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": -0.02,
+          "own": null,
+          "own_years": 0,
+          "peer": null,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": -4.93,
+          "own": -3.15,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 2,
+        "to": 3,
+        "bp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "roce": [
+          19.8,
+          15.0
+        ],
+        "margin": [
+          -4.9,
+          14.0
+        ],
+        "debt": [
+          65,
+          75
+        ],
+        "cf": [
+          10,
+          70
+        ],
+        "val": [
+          95,
+          65
+        ]
+      },
+      "peers": [],
+      "pe": 7.7,
+      "pe_peer": null,
+      "series": [
+        100.0,
+        99.05,
+        97.82,
+        97.12,
+        97.39,
+        96.74,
+        96.01,
+        95.5,
+        93.79,
+        93.84,
+        93.19,
+        94.09,
+        93.81,
+        93.05,
+        91.97,
+        91.23
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-11-27",
+          "o": 1020.0,
+          "h": 1037.9,
+          "l": 1016.2,
+          "c": 1026.1,
+          "v": 3025
+        },
+        {
+          "d": "2026-11-30",
+          "o": 1039.4,
+          "h": 1040.9,
+          "l": 1014.0,
+          "c": 1021.0,
+          "v": 7100
+        },
+        {
+          "d": "2026-12-01",
+          "o": 1032.7,
+          "h": 1042.3,
+          "l": 1018.7,
+          "c": 1021.6,
+          "v": 3279
+        },
+        {
+          "d": "2026-12-02",
+          "o": 1030.1,
+          "h": 1053.8,
+          "l": 1015.0,
+          "c": 1033.6,
+          "v": 8997
+        },
+        {
+          "d": "2026-12-03",
+          "o": 1028.8,
+          "h": 1031.0,
+          "l": 1008.1,
+          "c": 1014.4,
+          "v": 3326
+        },
+        {
+          "d": "2026-12-04",
+          "o": 1028.2,
+          "h": 1028.2,
+          "l": 997.7,
+          "c": 1004.8,
+          "v": 3063
+        },
+        {
+          "d": "2026-12-07",
+          "o": 1014.8,
+          "h": 1020.1,
+          "l": 985.0,
+          "c": 992.3,
+          "v": 7397
+        },
+        {
+          "d": "2026-12-08",
+          "o": 993.0,
+          "h": 1005.6,
+          "l": 979.0,
+          "c": 985.2,
+          "v": 4385
+        },
+        {
+          "d": "2026-12-09",
+          "o": 986.0,
+          "h": 998.0,
+          "l": 976.0,
+          "c": 987.9,
+          "v": 10635
+        },
+        {
+          "d": "2026-12-10",
+          "o": 980.1,
+          "h": 1002.0,
+          "l": 978.4,
+          "c": 981.3,
+          "v": 4244
+        },
+        {
+          "d": "2026-12-11",
+          "o": 997.6,
+          "h": 998.0,
+          "l": 970.0,
+          "c": 973.9,
+          "v": 4300
+        },
+        {
+          "d": "2026-12-14",
+          "o": 974.0,
+          "h": 990.0,
+          "l": 965.0,
+          "c": 968.8,
+          "v": 3247
+        },
+        {
+          "d": "2026-12-15",
+          "o": 968.8,
+          "h": 981.9,
+          "l": 945.0,
+          "c": 951.4,
+          "v": 7555
+        },
+        {
+          "d": "2026-12-16",
+          "o": 957.1,
+          "h": 963.5,
+          "l": 940.0,
+          "c": 951.9,
+          "v": 20559
+        },
+        {
+          "d": "2026-12-17",
+          "o": 945.1,
+          "h": 960.0,
+          "l": 940.1,
+          "c": 945.3,
+          "v": 3105
+        },
+        {
+          "d": "2026-12-18",
+          "o": 943.0,
+          "h": 972.8,
+          "l": 943.0,
+          "c": 954.4,
+          "v": 4049
+        },
+        {
+          "d": "2026-12-21",
+          "o": 959.0,
+          "h": 960.0,
+          "l": 935.9,
+          "c": 951.6,
+          "v": 2271
+        },
+        {
+          "d": "2026-12-22",
+          "o": 952.6,
+          "h": 956.7,
+          "l": 935.0,
+          "c": 943.9,
+          "v": 2694
+        },
+        {
+          "d": "2026-12-23",
+          "o": 944.2,
+          "h": 948.0,
+          "l": 929.7,
+          "c": 932.9,
+          "v": 3449
+        },
+        {
+          "d": "2026-12-24",
+          "o": 934.1,
+          "h": 938.0,
+          "l": 916.9,
+          "c": 925.4,
+          "v": 5877
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "SEBI Flags Lapses In Sundaram-Clayton's Company Secretary Appointment, Could Seek His Removal",
+          "source": "Zerodha Pulse",
+          "link": "https://www.ndtvprofit.com/markets/sebi-flags-lapses-in-sundaram-claytons-company-secretary-appointment-could-seek-his-removal-12509508#publisher=newsstand",
+          "published": "2026-12-24T14:47:10+00:00",
           "roundup": false
         }
       ]
