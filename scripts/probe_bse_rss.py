@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 import requests
 
-from bse_financials import RSS_URL, HEADERS, parse_feed, xbrl_instance_url, inspect_xbrl_instance, discover_announcements, inspect_pdf_attachment
+from bse_financials import RSS_URL, HEADERS, parse_feed, xbrl_instance_url, inspect_xbrl_instance, discover_announcements, inspect_pdf_attachment, API_HEADERS
 from bse_xbrl_mapping import parse_xbrl_rows
 
 def main():
@@ -47,6 +47,34 @@ def main():
                 "pages_requested": announcements["pages_requested"],
                 "records": announcements["records"][:5],
             })
+            first_record = announcements["records"][0] if announcements["records"] else None
+            if first_record and first_record.get("news_id") and first_record.get("scrip_code"):
+                generated_url = (
+                    "https://www.bseindia.com/Msource/90D/CorpXbrlGen.aspx"
+                    f"?Bsenewid={first_record['news_id']}&Scripcode={first_record['scrip_code']}"
+                )
+                generated = session.get(generated_url, headers=API_HEADERS, timeout=(8, 30))
+                print("BSE GENERATED XBRL", {
+                    "url": generated_url, "http_status": generated.status_code,
+                    "content_type": generated.headers.get("Content-Type", ""),
+                    "bytes": len(generated.content), "preview": generated.content[:160].decode("utf-8", errors="replace"),
+                })
+                if generated.ok and generated.content:
+                    try:
+                        mapped = parse_xbrl_rows(
+                            generated.content, symbol="BSE_PROBE",
+                            basis_text=first_record.get("subject", ""),
+                            source_url=generated_url,
+                        )
+                        print("BSE GENERATED XBRL PARSE", {
+                            "rows": len(mapped.get("rows", [])),
+                            "samples": [{"statement": row["statement"], "period_type": row["period_type"],
+                                         "period_end": row["period_end"], "basis": row["basis"],
+                                         "metric_count": len(row["data"])} for row in mapped.get("rows", [])[:6]],
+                            "reason": mapped.get("reason"),
+                        })
+                    except Exception as exc:
+                        print("BSE GENERATED XBRL PARSE FAILED", type(exc).__name__, str(exc)[:240])
             for record in announcements["records"][:3]:
                 print("BSE PDF INSPECTION", inspect_pdf_attachment(session, record))
             from diagnose_bse_financials import inspect_announcements
