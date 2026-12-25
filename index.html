@@ -2260,6 +2260,32 @@ html[data-ui-theme="blue"] #page-simple .sv-more{border-left-color:#2879e8}
 html[data-ui-theme="blue"] #page-news .nw-note{border-left-color:#2879e8}
 html[data-ui-theme="blue"] #page-sectors .sa-takeaway b{color:#f4f8fd}
 
+/* Sculpted Market Radar geometric bull crest emblem */
+nav.sidebar .brand-mark{
+  width:42px;height:42px;flex:0 0 42px;border-radius:11px;position:relative;overflow:hidden;
+  display:grid;place-items:center;
+  background:#000000;
+  border:1px solid rgba(139,92,246,.32);
+  box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 6px 18px -4px rgba(0,0,0,.78);
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .2s;
+}
+nav.sidebar .brand-mark::before,nav.sidebar .brand-mark::after{content:none!important;display:none!important}
+nav.sidebar .brand-mark img{
+  width:100%;height:100%;display:block;object-fit:cover;object-position:center;
+  transform:scale(1.52);mix-blend-mode:lighten;pointer-events:none;
+}
+nav.sidebar .brand:hover .brand-mark{transform:scale(1.05);border-color:rgba(167,139,250,.65);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 8px 22px -4px rgba(0,0,0,.84),0 0 18px -4px rgba(139,92,246,.35)}
+html[data-ui-theme="blue"] nav.sidebar .brand-mark{
+  background:#061121;
+  border-color:rgba(62,149,255,.36);
+}
+html[data-ui-theme="blue"] nav.sidebar .brand-mark img{
+  filter:hue-rotate(-38deg) saturate(1.08);
+}
+html[data-ui-theme="blue"] nav.sidebar .brand:hover .brand-mark{
+  border-color:rgba(121,181,255,.68);
+  box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 8px 22px -4px rgba(0,0,0,.84),0 0 18px -4px rgba(40,121,232,.36);
+}
 </style>
 </head>
 <body data-regime="calm">
@@ -2269,7 +2295,7 @@ html[data-ui-theme="blue"] #page-sectors .sa-takeaway b{color:#f4f8fd}
 
 <!-- Redesigned navigation shell; all production page modules and data logic remain unchanged -->
 <nav class="sidebar" id="siteSidebar" aria-label="Primary navigation">
- <div class="brand" onclick="go('homehub')" aria-label="Market Radar home"><div class="brand-mark"></div><span class="logo">MARKET RADAR<small>Market intelligence</small></span><button class="sidebar-close" type="button" aria-label="Close navigation" onclick="event.stopPropagation();toggleMobileMenu(false)">×</button></div>
+ <div class="brand" onclick="go('homehub')" aria-label="Market Radar home"><div class="brand-mark" aria-hidden="true"><img src="market-radar-logo.jpg" alt="" width="42" height="42"></div><span class="logo">MARKET RADAR<small>Market intelligence</small></span><button class="sidebar-close" type="button" aria-label="Close navigation" onclick="event.stopPropagation();toggleMobileMenu(false)">×</button></div>
  <div class="side-label">Workspace</div>
  <div class="nav-center" role="navigation" aria-label="Main pages">
   <button class="nav-btn active" data-page="homehub" onclick="go('homehub')"><i>▦</i>Dashboard</button>

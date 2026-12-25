@@ -18,6 +18,7 @@ const ALLOWED_STATIC_FILES = new Set([
   "history.csv",
   "nifty500.csv",
   "universe.csv",
+  "market-radar-logo.jpg",
 ]);
 
 const ALLOWED_IPO_FILES = new Set(["ipo.js", "data.json"]);
