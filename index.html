@@ -4177,7 +4177,7 @@ var ORDER={
 };
 var NOT_AMOUNT=/\bTax Rate\b|\bEPS\b|\bShares\b|\bShare Issued\b|\bRatio\b|\bNumber\b/;
 var S={dir:[],counts:{main:0,sme:0,etf:0},loaded:false,loading:false,q:"",seg:"all",ind:"",sortKey:"",sortDir:1,page:0,
- sym:"",co:null,view:"annual",stmt:"income",unit:"cr",basis:"all",dirScroll:0,req:0,cache:{},avail:{},prefetched:{},cur:null};
+ sym:"",co:null,view:"annual",stmt:"income",unit:"cr",basis:"all",dirScroll:0,req:0,cache:{},avail:{},prefetched:{},cur:null,coverage:{},coverageGeneratedAt:null,coverageError:null};
 
 function g(id){return document.getElementById(id);}
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -4222,10 +4222,15 @@ async function loadDirectory(){
   if(total!==null&&all.length!==total)throw new Error("Loaded "+all.length+" of "+total+" active records");
   if(all.length<MIN_UNIVERSE)throw new Error("Only "+all.length+" active records returned; expected the complete NSE universe");
   S.dir=dir;S.loaded=true;S.page=0;
+  try{
+   var ledger=await getJSON("./financial_coverage.json?ts="+Date.now(),{cache:"no-store"});
+   S.coverage={};(ledger.companies||[]).forEach(function(item){S.coverage[item.symbol]=item;});
+   S.coverageGeneratedAt=ledger.generated_at||null;S.coverageError=null;
+  }catch(coverageError){S.coverage={};S.coverageGeneratedAt=null;S.coverageError=coverageError&&coverageError.message?coverageError.message:"coverage ledger unavailable";}
   S.counts={main:0,sme:0,etf:0};
   dir.forEach(function(c){var s=seg(c);if(s==="Main Board")S.counts.main++;else if(s==="SME")S.counts.sme++;else if(s==="ETF")S.counts.etf++;});
   buildIndustries();render();
-  g("cf-meta").textContent="Supabase active NSE master · "+fmtN(dir.length)+" records · refreshed "+new Date().toLocaleTimeString("en-IN");
+  g("cf-meta").textContent="Supabase active NSE master · "+fmtN(dir.length)+" records · directory loaded "+new Date().toLocaleTimeString("en-IN")+(S.coverageGeneratedAt?" · coverage audit "+fmtDate(S.coverageGeneratedAt):" · coverage audit pending");
  }catch(e){
   var msg=e&&e.message?e.message:"unknown error";
   if(S.loaded){g("cf-meta").textContent="Refresh failed ("+msg+") — showing the previously loaded directory";}
