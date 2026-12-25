@@ -1,0 +1,35 @@
+name: Stock valuation tests
+on:
+  push:
+    branches: [feature/stock-valuation]
+    paths:
+      - 'valuation/**'
+      - 'tests/test_valuation_engine.js'
+      - 'tests/test_valuation_worker.js'
+      - 'cloudflare/news-ingest-worker.js'
+      - 'index.html'
+      - '.github/workflows/valuation-tests.yml'
+  pull_request:
+    paths:
+      - 'valuation/**'
+      - 'tests/test_valuation_engine.js'
+      - 'cloudflare/news-ingest-worker.js'
+      - 'index.html'
+  workflow_dispatch:
+jobs:
+  valuation-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check valuation/engine.js
+          node --check valuation/valuation.js
+          node --check cloudflare/news-ingest-worker.js
+      - name: Run valuation formula and data-integrity tests
+        run: node tests/test_valuation_engine.js
+      - name: Test read-only valuation API route
+        run: node tests/test_valuation_worker.js

@@ -1,0 +1,37 @@
+import assert from "node:assert/strict";
+import "../valuation/engine.js";
+const E=globalThis.MRValuationEngine;
+const basis="nse_consolidated";
+const payload={company:{industry:"Industrial Manufacturing"},statements:[
+{statement:"income",period_type:"annual",basis,period_end:"2025-03-31",unit:"absolute INR from NSE XBRL; EPS in INR/share",currency:"INR",normalized_data:{metrics:{revenue:1000000000,net_income:100000000,ebitda:180000000,ebit:150000000,basic_eps:10,diluted_eps:9,dividend_per_share:2}}},
+{statement:"balance_sheet",period_type:"annual",basis,period_end:"2025-03-31",unit:"absolute INR from NSE XBRL; EPS in INR/share",currency:"INR",normalized_data:{metrics:{ordinary_shares_number:10000000,total_equity:700000000,total_assets:1200000000,total_liabilities:500000000,total_debt:200000000,cash_and_cash_equivalents:50000000}}},
+{statement:"cash_flow",period_type:"annual",basis,period_end:"2025-03-31",unit:"INR",currency:"INR",normalized_data:{metrics:{free_cash_flow:80000000,operating_cash_flow:100000000,capital_expenditure:20000000}}}
+]};
+const f=E.buildFinancials(payload);
+assert.equal(f.shares,10000000);assert.equal(f.bookValuePerShare,70);assert.equal(f.netDebt,150000000);
+assert.equal(f.fcfValue,80000000);assert.equal(f.unitsVerified,true);assert.equal(f.cashFlowUnitsVerified,true);
+const c=E.calculate(f,150,{costOfEquity:.12,wacc:.11,terminalGrowth:.04,peMultiple:15,pbMultiple:2});
+assert.equal(c.models.find(x=>x.id==="pe").value,135);assert.equal(c.models.find(x=>x.id==="pb").value,140);
+assert.ok(c.eligibleCount>=4);assert.ok(c.models.find(x=>x.id==="fcfe").value>0);const negativeRi=E.calculate(f,150,{costOfEquity:.12,terminalGrowth:.04,roe:-.1}).models.find(x=>x.id==="residual-income");assert.ok(negativeRi.value<0);
+const no=E.calculate({...f,shares:null,bookValuePerShare:null},150,{});assert.equal(no.models.find(x=>x.id==="pb").value,null);
+const unverified=E.buildFinancials({company:payload.company,statements:payload.statements.map(x=>({...x,unit:"provider_native"}))});
+assert.equal(unverified.unitsVerified,false);assert.equal(unverified.cashFlowUnitsVerified,false);
+assert.equal(E.calculate(unverified,150,{}).models.find(x=>x.id==="pe").value,null);
+const quarters=[1,2,3,4].map(v=>({statement:"income",period_type:"quarterly",basis,period_end:"2025-0"+v+"-30",unit:"INR",currency:"INR",normalized_data:{metrics:{revenue:v*10}}}));
+const standalone={statement:"income",period_type:"annual",basis:"nse_standalone",period_end:"2025-03-31",unit:"INR",currency:"INR",normalized_data:{metrics:{revenue:999}}};
+const mixed=E.buildFinancials({company:payload.company,statements:[...payload.statements,...quarters,standalone]});
+assert.equal(mixed.basis,basis);assert.equal(mixed.revenue.value,100);
+const bank=E.buildFinancials({company:{industry:"Private Sector Bank"},statements:payload.statements});
+const bankModels=E.calculate(bank,150,{}).models;
+assert.equal(bank.financialInstitution,true);assert.equal(bankModels.find(x=>x.id==="fcfe").value,null);
+assert.equal(bankModels.find(x=>x.id==="epv").value,null);assert.equal(bankModels.find(x=>x.id==="ev-ebitda").value,null);
+
+const latestBalance={...payload.statements[1],period_type:"quarterly",period_end:"2025-12-31",normalized_data:{metrics:{ordinary_shares_number:10000000,total_equity:800000000,total_assets:1300000000,total_liabilities:500000000,total_debt:200000000,cash_and_cash_equivalents:50000000}}};
+const latest=E.buildFinancials({company:payload.company,statements:[...payload.statements,latestBalance]});
+assert.equal(latest.periods.balance,"2025-12-31");assert.equal(latest.bookValuePerShare,80);
+const nsePartial=payload.statements.filter(x=>x.statement!=="cash_flow");
+const yahooFallback=["income","balance_sheet","cash_flow"].map(statement=>({statement,period_type:"annual",basis:"provider_default",period_end:"2025-03-31",unit:"provider_native",currency:"INR",normalized_data:{metrics:{revenue:999}}}));
+const authoritative=E.buildFinancials({company:payload.company,statements:[...nsePartial,...yahooFallback]});
+assert.equal(authoritative.basis,basis);assert.equal(authoritative.unitsVerified,true);assert.equal(authoritative.cashFlowUnitsVerified,false);
+assert.equal(E.uniquePeriods([{period_end:"2025-03-31"},{period_end:"2025-03-31"},{period_end:"2024-03-31"}]).length,2);
+console.log("Valuation engine tests passed");

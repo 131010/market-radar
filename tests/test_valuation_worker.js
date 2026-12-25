@@ -1,0 +1,54 @@
+import assert from "node:assert/strict";
+import worker from "../cloudflare/news-ingest-worker.js";
+import { readFile } from "node:fs/promises";
+const html=await readFile(new URL("../index.html",import.meta.url),"utf8");
+assert.equal((html.match(/id="page-valuation"/g)||[]).length,1);
+assert.ok(html.includes('data-page="valuation"'));
+assert.ok(html.includes('href="valuation/valuation.css"'));
+assert.ok(html.includes('<script src="valuation/engine.js"></script>'));
+assert.ok(html.includes('<script src="valuation/valuation.js"></script>'));
+assert.ok(html.includes('if(page === "valuation" && window.valuationOnShow)'));
+const originalFetch=globalThis.fetch,seen=[];
+globalThis.fetch=async(url)=>{
+ const u=new URL(url);seen.push(u);let rows=[];
+ if(u.pathname.endsWith("/stocks")){
+  if(u.searchParams.get("symbol")==="eq.ABC")rows=[{symbol:"ABC",company_name:"ABC Limited",series:"EQ",industry:"Industrial Manufacturing",isin:"INE000000001"}];
+  else if(u.searchParams.get("industry")==="eq.Industrial Manufacturing")rows=[{symbol:"XYZ",company_name:"XYZ Limited",series:"EQ",industry:"Industrial Manufacturing",isin:"INE000000002"}];
+ }else if(u.pathname.endsWith("/company_financial_statements")){
+  const symbol=u.searchParams.get("symbol")==="in.(XYZ)"?"XYZ":"ABC";
+  const stmt=u.searchParams.get("statement");
+  const make=statement=>({symbol,statement,period_type:"annual",basis:"nse_consolidated",period_end:"2025-03-31",currency:"INR",unit:"absolute INR from NSE XBRL; EPS in INR/share",data:{},normalized_data:{metrics:{revenue:100}}});
+  rows=stmt==="in.(income,balance_sheet)"?[make("income"),make("balance_sheet")]:[make(String(stmt||"eq.income").replace("eq.",""))];
+ }else if(u.pathname.endsWith("/price_bars")){
+  const symbol=u.searchParams.get("symbol")==="in.(XYZ)"?"XYZ":"ABC";
+  rows=[{symbol,trading_date:"2026-12-24",provider:"nse_bhavcopy",close:symbol==="XYZ"?50:125,adjusted_close:null,volume:1000,retrieved_at:"2026-12-24T12:00:00Z"}];
+ }else if(u.pathname.endsWith("/data_freshness"))rows=[{dataset:"eod_prices_nse",provider:"nse_bhavcopy",status:"ok",last_success_at:"2026-12-24T12:00:00Z",last_data_at:"2026-12-24",notes:"mock"}];
+ return new Response(JSON.stringify(rows),{status:200,headers:{"Content-Type":"application/json"}});
+};
+try{
+ const env={SUPABASE_URL:"https://supabase.test",SUPABASE_SERVICE_ROLE_KEY:"test-secret"};
+ const response=await worker.fetch(new Request("https://worker.test/valuation-company?symbol=ABC"),env);
+ assert.equal(response.status,200);
+ const body=await response.json();
+ assert.equal(body.ok,true);assert.equal(body.company.symbol,"ABC");assert.equal(body.statements.length,3);
+ assert.equal(body.statements[0].normalized_data.metrics.revenue,100);
+ assert.equal(body.price.close,125);assert.equal(body.priceHistory.length,1);
+ assert.equal(body.freshness[0].dataset,"eod_prices_nse");assert.equal(seen.length,6);
+ assert.ok(seen.some(u=>u.pathname.endsWith("/company_financial_statements")&&u.searchParams.get("select").includes("normalized_data")));
+ assert.ok(seen.some(u=>u.pathname.endsWith("/price_bars")&&u.searchParams.get("provider")==="eq.nse_bhavcopy"&&u.searchParams.get("limit")==="1000"));
+ seen.length=0;
+ const peerResponse=await worker.fetch(new Request("https://worker.test/valuation-peers?symbol=ABC"),env);
+ assert.equal(peerResponse.status,200);
+ const peerBody=await peerResponse.json();
+ assert.equal(peerBody.peers.length,1);assert.equal(peerBody.peers[0].symbol,"XYZ");
+ assert.equal(peerBody.statements.length,2);assert.equal(peerBody.statements[0].symbol,"XYZ");
+ assert.equal(peerBody.prices.length,1);assert.equal(peerBody.prices[0].symbol,"XYZ");
+ assert.equal(seen.length,4);
+ assert.ok(seen.some(u=>u.pathname.endsWith("/company_financial_statements")&&u.searchParams.get("symbol")==="in.(XYZ)"));
+ assert.ok(seen.some(u=>u.pathname.endsWith("/price_bars")&&u.searchParams.get("symbol")==="in.(XYZ)"));
+ const unauthorized=await worker.fetch(new Request("https://worker.test/valuation-company?symbol=ABC"),{SUPABASE_URL:"https://supabase.test"});
+ assert.equal(unauthorized.status,503);
+ const invalid=await worker.fetch(new Request("https://worker.test/valuation-company?symbol=%2A%2A%2A"),env);
+ assert.equal(invalid.status,400);
+ console.log("Valuation page integration and Worker API tests passed");
+}finally{globalThis.fetch=originalFetch;}
