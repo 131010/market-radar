@@ -257,6 +257,28 @@ class IPOIngestTests(unittest.TestCase):
         self.assertEqual(quote["gmp"],21)
         self.assertEqual(quote["asOf"],"2026-12-25T08:00:00")
 
+    def test_recording_gmp_history_preserves_provider_quota_ledger(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as d:
+            path=Path(d)/"history.json"
+            path.write_text(json.dumps({"version":1,"retention_days":365,"observations":[],
+                "provider_usage":{"date":"2026-12-25","counts":{"EJI":5}}}),encoding="utf-8")
+            record_gmp_history([],path,datetime(2026,12,25,10,tzinfo=timezone.utc))
+            saved=json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(saved["provider_usage"]["counts"]["EJI"],5)
+
+    def test_closed_ipo_listing_fallback_does_not_spend_eji_gmp_quota(self):
+        row={"symbol":"ABC","companyName":"ABC Limited","securityType":"EQ",
+             "ipoEndDate":"2026-12-20","listingDate":"2026-12-23","issuePrice":"100"}
+        with patch("ipo.ingest.TODAY",date(2026,12,25)), \
+             patch("ipo.ingest.fetch_listing_open",return_value=None), \
+             patch("ipo.ingest.fetch_yahoo_listing_open",return_value=None), \
+             patch("ipo.ingest.fetch_eji_listing_open",side_effect=AssertionError("must not call EJI")):
+            result=normalise_closed(None,[row])
+        self.assertEqual(len(result),1)
+        self.assertIsNone(result[0]["listing_price"])
+
     def test_provider_request_budget_is_persistent_and_resets_daily(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory
