@@ -35,6 +35,14 @@ def main():
                 labels = [str(value) for value in table.iloc[:, 0].head(8).tolist()]
                 columns = [str(value) for value in table.columns[:8]]
                 summary.append({"rows": len(table), "columns": columns, "sample_labels": labels})
+            if symbol in ("AARADHYA", "AARNAV") and len(tables) >= 9:
+                for table_index in (1, 2, 7, 8):
+                    table = tables[table_index]
+                    print("SCREENER FINANCIAL TABLE", {
+                        "symbol": symbol, "table_index": table_index,
+                        "columns": [str(value) for value in table.columns],
+                        "rows": table.fillna("").to_dict("records"),
+                    }, flush=True)
             print("SCREENER PROBE", {
                 "symbol": symbol, "status": response.status_code, "url": response.url,
                 "bytes": len(response.content), "title": title.group(1)[:140] if title else None,
