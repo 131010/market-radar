@@ -4494,7 +4494,7 @@ function renderTable(p){
   /* Canonical rows already represent mapped raw provider fields. Only fall back
      to the raw payload when no canonical sections exist; otherwise this would
      duplicate every recognised metric in the table. */
-  if(!Object.keys(sections).length){
+  if(!Object.keys(sections).length&&!(nd.metrics&&typeof nd.metrics==="object")){
    Object.keys(raw).forEach(function(key){
     var label=key.replace(/_/g," ").replace(/\b\w/g,function(c){return c.toUpperCase();});
     addDisplayRow("raw:"+key,label,displayGroup("",label),"currency",ri,raw[key]);
