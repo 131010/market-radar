@@ -7,6 +7,7 @@ on:
       - 'scripts/probe_financial_sources.py'
       - 'scripts/probe_nse_integrated_curl.py'
       - 'scripts/probe_bse_rss.py'
+      - 'scripts/probe_screener_missing.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,3 +28,5 @@ jobs:
         run: python scripts/probe_nse_integrated_curl.py
       - name: Probe BSE financial-results RSS and XBRL
         run: python scripts/probe_bse_rss.py
+      - name: Probe Screener coverage for missing NSE companies
+        run: python scripts/probe_screener_missing.py
