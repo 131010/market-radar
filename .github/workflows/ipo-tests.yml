@@ -11,8 +11,9 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ipo-ingestion-tests
-  cancel-in-progress: false
+  # A newer commit supersedes an older validation run on the same ref.
+  group: ipo-ingestion-tests-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-latest
