@@ -14,9 +14,9 @@ MAX_FILINGS_PER_SYMBOL = 20
 # Keep the connect timeout bounded while allowing a realistic response window.
 REQUEST_TIMEOUT = (8, 18)
 LISTING_RETRIES = 1
-NSE_BASE = "https://www.nseindia.com"
+NSE_BASE = "https://www.nseindia.in"
 INTEGRATED_FILING_URL = (
-    "https://www.nseindia.com/companies-listing/corporate-integrated-filing"
+    "https://www.nseindia.in/companies-listing/corporate-integrated-filing"
 )
 
 # Avoid repeating a known NSE-wide homepage outage for every issuer in a batch.
@@ -148,7 +148,7 @@ annual_rows_from_filings = filing_rows_from_filings
 
 
 def fetch_nse_annual_statements(symbol, company_name, cookie):
-    """Fetch NSE Integrated Filing XBRL through NSE's primary nseindia.com host.
+    """Fetch NSE Integrated Filing XBRL through NSE's current nseindia.in host.
 
     Use the same host and browser-session conventions as the maintained nse-xbrl
     client. Own the HTTP transport here so cookies can be refreshed by the
@@ -212,7 +212,7 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
             name, value = part.split("=", 1)
             if name.strip():
                 _NSE_SESSION.cookies.set(
-                    name.strip(), value.strip(), domain=".nseindia.com", path="/"
+                    name.strip(), value.strip(), domain=".nseindia.in", path="/"
                 )
         _NSE_SESSION_COOKIE = cookie
         _NSE_SESSION_BOOTSTRAPPED = False
@@ -250,16 +250,13 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
                 last_error = exc
                 # Do not include str(exc): InvalidHeader exceptions can embed
                 # the complete Cookie header and leak the secret into Actions logs.
-                detail = str(exc)
-                for part in cookie.split(";"):
-                    if "=" in part:
-                        _, secret_value = part.split("=", 1)
-                        if secret_value.strip():
-                            detail = detail.replace(secret_value.strip(), "[REDACTED]")
+                import re
+                curl_match = re.search(r"curl:\s*\((\d+)\)", str(exc))
+                detail = f"libcurl error {curl_match.group(1)}" if curl_match else "transport failure"
                 logger.warning(
                     "NSE %s: request attempt %d/2 failed (%s; HTTP %s; %s)",
                     symbol, attempt, type(exc).__name__, status or "no response",
-                    detail[:180],
+                    detail,
                 )
                 if attempt < 2:
                     import time
@@ -273,7 +270,7 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
                 session.headers["Referer"] = f"{NSE_BASE}/"
                 home = request("GET", f"{NSE_BASE}/", timeout=(8, 15))
                 _NSE_HOME_FAILURES = 0
-                logger.info("NSE %s: NSE .com homepage established (HTTP %s)", symbol, home.status_code)
+                logger.info("NSE %s: NSE .in homepage established (HTTP %s)", symbol, home.status_code)
             except Exception as exc:
                 _NSE_HOME_FAILURES += 1
                 auth_rejected = "HTTP 401" in str(exc) or "HTTP 403" in str(exc)
@@ -356,8 +353,8 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
                 )
             except Exception as exc:
                 logger.warning(
-                    "NSE %s: filing %d download/parse failed: %s: %s",
-                    symbol, number, type(exc).__name__, str(exc)[:180]
+                    "NSE %s: filing %d download/parse failed: %s",
+                    symbol, number, type(exc).__name__
                 )
 
         rows = filing_rows_from_filings(symbol, parsed)
