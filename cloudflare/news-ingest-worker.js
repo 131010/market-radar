@@ -514,6 +514,95 @@ export default {
       });
     }
 
+    // Read-only valuation payload: company master, normalized statements, latest NSE EOD close and freshness metadata.
+    if (url.pathname === "/valuation-company" && request.method === "GET") {
+      if (!env.SUPABASE_SERVICE_ROLE_KEY) return Response.json({ ok: false, error: "Valuation data is not configured" }, { status: 503, headers: cors });
+      const symbol = (url.searchParams.get("symbol") || "").trim().toUpperCase().replace(/[^A-Z0-9&.-]/g, "").slice(0, 30);
+      if (!symbol) return Response.json({ ok: false, error: "A valid NSE symbol is required" }, { status: 400, headers: cors });
+      const base = getSupabaseUrl(env);
+      const headers = { "apikey": env.SUPABASE_SERVICE_ROLE_KEY, "Authorization": "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY };
+      async function readTable(table, params) {
+        const response = await fetch(base + "/rest/v1/" + table + "?" + params.toString(), { headers });
+        if (!response.ok) throw new Error(table + " query failed");
+        return response.json();
+      }
+      try {
+        const companyParams = new URLSearchParams({ select: "symbol,company_name,series,industry,isin,listing_date,face_value", exchange: "eq.NSE", symbol: "eq." + symbol, active: "eq.true", limit: "1" });
+        const statementParams = (statement) => new URLSearchParams({
+          select: "id,symbol,statement,period_type,basis,period_end,currency,unit,data,normalized_data,provider,source_url,fetched_at",
+          symbol: "eq." + symbol, statement: "eq." + statement, order: "period_end.desc", limit: "40"
+        });
+        const priceParams = new URLSearchParams({
+          select: "symbol,trading_date,provider,close,adjusted_close,volume,retrieved_at",
+          symbol: "eq." + symbol, provider: "eq.nse_bhavcopy", order: "trading_date.desc", limit: "1000"
+        });
+        const freshnessParams = new URLSearchParams({
+          select: "dataset,provider,status,last_success_at,last_data_at,notes", order: "dataset.asc", limit: "100"
+        });
+        const [companies, income, balance, cashflow, prices, freshness] = await Promise.all([
+          readTable("stocks", companyParams),
+          readTable("company_financial_statements", statementParams("income")),
+          readTable("company_financial_statements", statementParams("balance_sheet")),
+          readTable("company_financial_statements", statementParams("cash_flow")),
+          readTable("price_bars", priceParams),
+          readTable("data_freshness", freshnessParams)
+        ]);
+        if (!companies.length) return Response.json({ ok: false, error: "This symbol is not an active NSE equity in the security master" }, { status: 404, headers: cors });
+        return Response.json({
+          ok: true, company: companies[0],
+          statements: [...income, ...balance, ...cashflow],
+          price: prices[0] || null, priceHistory: prices,
+          freshness: freshness.filter(x => ["eod_prices_nse", "company_financial_statements", "company_financials_nse", "financial_normalization"].includes(x.dataset))
+        }, { headers: { ...cors, "Cache-Control": "public, max-age=180, s-maxage=180" } });
+      } catch (error) {
+        console.error("valuation_company_read_failed", symbol, String(error));
+        return Response.json({ ok: false, error: "Valuation source data is temporarily unavailable" }, { status: 502, headers: cors });
+      }
+    }
+
+    // Read-only peer universe and comparable financials for same-industry NSE stocks.
+    if (url.pathname === "/valuation-peers" && request.method === "GET") {
+      if (!env.SUPABASE_SERVICE_ROLE_KEY) return Response.json({ ok: false, error: "Peer data is not configured" }, { status: 503, headers: cors });
+      const symbol = (url.searchParams.get("symbol") || "").trim().toUpperCase().replace(/[^A-Z0-9&.-]/g, "").slice(0, 30);
+      if (!symbol) return Response.json({ ok: false, error: "A valid NSE symbol is required" }, { status: 400, headers: cors });
+      const base = getSupabaseUrl(env);
+      const headers = { "apikey": env.SUPABASE_SERVICE_ROLE_KEY, "Authorization": "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY };
+      async function readTable(table, params) {
+        const response = await fetch(base + "/rest/v1/" + table + "?" + params.toString(), { headers });
+        if (!response.ok) throw new Error(table + " peer query failed");
+        return response.json();
+      }
+      try {
+        const companyParams = new URLSearchParams({ select: "symbol,company_name,industry,series", exchange: "eq.NSE", symbol: "eq." + symbol, active: "eq.true", limit: "1" });
+        const companies = await readTable("stocks", companyParams);
+        if (!companies.length) return Response.json({ ok: false, error: "Company not found in active NSE universe" }, { status: 404, headers: cors });
+        const industry = companies[0].industry;
+        if (!industry) return Response.json({ ok: true, company: companies[0], peers: [], statements: [], prices: [], reason: "No industry classification is recorded for this company; reliable same-industry peers cannot be selected." }, { headers: { ...cors, "Cache-Control": "public, max-age=300, s-maxage=300" } });
+        const peerParams = new URLSearchParams({ select: "symbol,company_name,series,industry,isin", exchange: "eq.NSE", active: "eq.true", industry: "eq." + industry, symbol: "neq." + symbol, order: "company_name.asc", limit: "60" });
+        const candidates = await readTable("stocks", peerParams);
+        const peers = candidates.filter(x => !/ETF|MUTUAL FUND/i.test(x.company_name || "") && !/^ETF|^BEES/i.test(x.series || "")).slice(0, 12);
+        if (!peers.length) return Response.json({ ok: true, company: companies[0], peers: [], statements: [], prices: [], reason: "No other active NSE equities share this industry classification." }, { headers: { ...cors, "Cache-Control": "public, max-age=300, s-maxage=300" } });
+        const symbols = peers.map(x => x.symbol).join(",");
+        const statementParams = new URLSearchParams({
+          select: "id,symbol,statement,period_type,basis,period_end,currency,unit,data,normalized_data,provider,source_url,fetched_at",
+          symbol: "in.(" + symbols + ")", statement: "in.(income,balance_sheet)", period_type: "in.(annual,quarterly)", order: "symbol.asc,period_end.desc", limit: "1000"
+        });
+        const priceCutoff = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+        const priceParams = new URLSearchParams({
+          select: "symbol,trading_date,provider,close,adjusted_close,volume,retrieved_at",
+          symbol: "in.(" + symbols + ")", provider: "eq.nse_bhavcopy", trading_date: "gte." + priceCutoff, order: "symbol.asc,trading_date.desc", limit: "1000"
+        });
+        const [statements, prices] = await Promise.all([
+          readTable("company_financial_statements", statementParams),
+          readTable("price_bars", priceParams)
+        ]);
+        return Response.json({ ok: true, company: companies[0], peers, statements, prices, reason: null }, { headers: { ...cors, "Cache-Control": "public, max-age=300, s-maxage=300" } });
+      } catch (error) {
+        console.error("valuation_peers_read_failed", symbol, String(error));
+        return Response.json({ ok: false, error: "Peer source data is temporarily unavailable" }, { status: 502, headers: cors });
+      }
+    }
+
     if (url.pathname === "/news" && request.method === "GET") {
       const missingBindings = [];
       if (!env.SUPABASE_SERVICE_ROLE_KEY) missingBindings.push("SUPABASE_SERVICE_ROLE_KEY");

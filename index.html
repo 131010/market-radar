@@ -15,6 +15,7 @@
 <meta property="og:description" content="Which Indian stocks are in the news, and has the price already reacted? Explained simply.">
 <meta property="og:image" content="https://131010.github.io/India-market-radar/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="valuation/valuation.css">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 .sv-th{display:grid;gap:9px;margin:10px 0}.sv-th-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sv-sig{background:rgba(255,255,255,.025);border:1px solid var(--line);border-left:3px solid #71717e;border-radius:9px;padding:8px 10px;font-size:12px;line-height:1.5;color:#ccccd7}.sv-sig small{display:block;color:var(--mut);font-size:10px;text-transform:uppercase;margin-bottom:3px}.sv-th-for{color:#25c281;font-size:12px}.sv-th-watch{color:#ffb020;font-size:12px}.sv-th-meta,.sv-th-na{font-size:11px;color:var(--mut)}.rpt-back{max-width:1700px;margin:0 auto 6px}.rpt-back[hidden]{display:none}.rpt-back button{padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surf-solid);color:inherit;cursor:pointer}body.report-ctx #page-dossier .wrap{padding-top:8px!important}@media(max-width:700px){.sv-th-grid{grid-template-columns:1fr}}
@@ -2303,6 +2304,7 @@ html[data-ui-theme="blue"] nav.sidebar .brand:hover .brand-mark{
   <button class="nav-btn" data-page="ipo" onclick="go('ipo')"><i>▣</i>IPO Intelligence</button>
   <button class="nav-btn" data-page="sectors" onclick="go('sectors')"><i>▦</i>Sector Analysis</button>
   <button class="nav-btn" data-page="financials" onclick="go('financials')"><i>▤</i>Company Financials</button>
+  <button class="nav-btn" data-page="valuation" onclick="go('valuation')"><i>◈</i>Stock Valuation</button>
   <button class="nav-btn" data-page="news" onclick="go('news')"><i>◷</i>News Intelligence</button>
   <button class="nav-btn" data-page="fno" onclick="go('fno')"><i>⌁</i>F&amp;O Intelligence</button>
  </div>
@@ -2441,6 +2443,15 @@ html[data-ui-theme="blue"] nav.sidebar .brand:hover .brand-mark{
     <div class="dash-section-head"><h2>Explore Market Radar</h2><span class="dash-meta">Research tools</span></div>
     <div class="dash-explore-grid"><button class="dash-explore" onclick="go('simple')"><b>Today’s Stocks</b><p>Review tracked stocks, ranked signals, hidden gems and early movers.</p></button><button class="dash-explore" onclick="go('ipo')"><b>IPO Intelligence</b><p>Track open, upcoming and recently listed issues with GMP context.</p></button><button class="dash-explore" onclick="go('financials')"><b>Company Financials</b><p>Inspect reported statements, highlight metrics and period trends.</p></button><button class="dash-explore" onclick="go('news')"><b>News Intelligence</b><p>Follow live market headlines and NSE/BSE announcements.</p></button><button class="dash-explore" onclick="go('fno')"><b>F&amp;O Intelligence</b><p>Explore option strategies, Greeks and expiry payoff profiles.</p></button></div>
   </section>
+</main>
+<main id="page-valuation" class="page">
+ <section class="val-wrap">
+  <div class="val-head"><div><div class="eyebrow">MARKET RADAR · EQUITY RESEARCH</div><h1>Stock <span class="grad">Valuation</span></h1><p class="val-sub">A research-grade valuation workspace across the active NSE equity universe. Compare independent valuation methods, inspect reported financials, change assumptions and audit calculations.</p></div><div class="val-stamp">NSE UNIVERSE · REPORTED DATA FIRST<br><span id="val-stamp">Awaiting data connection</span></div></div>
+  <div class="val-layout">
+   <aside class="val-panel val-directory"><div class="val-dir-title"><h3>NSE stock universe</h3><span class="val-count" id="val-count">Loading</span></div><input id="val-search" class="val-search" type="search" placeholder="Search company, symbol or ISIN…" autocomplete="off"><div class="val-filters"><button class="val-filter on" data-filter="all">All stocks</button><button class="val-filter" data-filter="main">Main Board</button><button class="val-filter" data-filter="sme">SME</button><button class="val-filter" id="val-reload">↻ Refresh</button></div><div class="val-list" id="val-list"><div class="val-loading">Connecting to the NSE universe…</div></div></aside>
+   <div class="val-main" id="val-workspace"><div class="val-panel val-empty"><div class="eyebrow">SELECT A COMPANY</div><h3>Start with any NSE-listed stock</h3><p>Choose a company from the complete searchable universe. Its market snapshot, financial statements, valuation models and data-quality audit will appear here.</p></div></div>
+  </div>
+ </section>
 </main>
 <main id="page-financials" class="page"><section class="nse-universe cf-wrap">
 
@@ -3631,6 +3642,7 @@ function go(page, param, opts){
   requestAnimationFrame(() => {
     if(page === "simple"){ renderSimple(); }
     if(page === "financials" && window.cfOnShow){ cfOnShow(); }
+    if(page === "valuation" && window.valuationOnShow){ valuationOnShow(); }
     if(page === "fno" && window.fnoLoad){ fnoLoad(true); }
     if(page === "home"){ resizeRadar(); }
     if(page === "screener"){ renderTerminal(); }
@@ -7407,6 +7419,8 @@ window.setUiTheme = function(mode){
 })();
 </script>
 
+<script src="valuation/engine.js"></script>
+<script src="valuation/valuation.js"></script>
 <script src="ipo/ipo.js"></script>
 </body>
 </html>
