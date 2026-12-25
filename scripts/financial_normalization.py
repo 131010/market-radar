@@ -2,7 +2,7 @@
 import re
 from collections import defaultdict
 
-SCHEMA_VERSION = "1.8"
+SCHEMA_VERSION = "1.9"
 
 # metric: (statement, section, display label, value kind)
 METRICS = {
@@ -19,6 +19,7 @@ METRICS = {
 "trade_payables":("balance_sheet","other_liabilities","Trade Payables","currency"),
 "accounts_payable":("balance_sheet","other_liabilities","Accounts Payable","currency"),
 "other_current_liabilities":("balance_sheet","other_liabilities","Other Current Liabilities","currency"),
+"other_liabilities":("balance_sheet","other_liabilities","Other Liabilities","currency"),
 "current_liabilities":("balance_sheet","other_liabilities","Current Liabilities","currency"),
 "non_current_liabilities":("balance_sheet","other_liabilities","Non-current Liabilities","currency"),
 "total_liabilities":("balance_sheet","other_liabilities","Total Liabilities","currency"),
@@ -54,6 +55,8 @@ METRICS = {
 "other_expenses":("income","expenses","Other Expenses","currency"),
 "total_expenses":("income","expenses","Total Expenses","currency"),
 "operating_profit":("income","profitability","Operating Profit","currency"),
+"operating_profit_margin":("income","profitability","Operating Profit Margin","ratio"),
+"sales_growth":("income","profitability","Sales Growth","ratio"),
 "ebitda":("income","profitability","EBITDA","currency"),
 "ebit":("income","profitability","EBIT","currency"),
 "profit_before_tax":("income","profitability","Profit Before Tax","currency"),
@@ -66,8 +69,10 @@ METRICS = {
 "other_comprehensive_income":("income","comprehensive_income","Other Comprehensive Income","currency"),
 "total_comprehensive_income":("income","comprehensive_income","Total Comprehensive Income","currency"),
 "basic_eps":("income","per_share","Basic EPS","per_share"),
+"dividend_payout_ratio":("income","share_data","Dividend Payout %","ratio"),
 "diluted_eps":("income","per_share","Diluted EPS","per_share"),
 "operating_cash_flow":("cash_flow","operating","Cash Flow from Operating Activities","currency"),
+"cfo_ebitda_ratio":("cash_flow","operating","CFO/EBITDA","ratio"),
 "free_cash_flow":("cash_flow","operating","Free Cash Flow","currency"),
 "investing_cash_flow":("cash_flow","investing","Cash Flow from Investing Activities","currency"),
 "capital_expenditure":("cash_flow","investing","Capital Expenditure","currency"),
@@ -345,7 +350,8 @@ ALIASES = {
 "short_term_debt":["short term debt","shortterm debt","current notes payable","commercial paper"],
 "long_term_debt":["long term debt"],
 "lease_liabilities":["capital lease obligations","lease liabilities"],
-"total_debt":["total debt","total borrowings"],
+"total_debt":["total debt","total borrowings","borrowings"],
+"other_liabilities":["other liabilities"],
 "trade_payables":["trade payables","trade payables current"],
 "accounts_payable":["accounts payable"],
 "other_current_liabilities":["other current liabilities"],
@@ -368,27 +374,27 @@ ALIASES = {
 "intangible_assets":["intangible assets"],"goodwill":["goodwill"],
 "other_assets":["other assets"],"current_assets":["current assets"],
 "non_current_assets":["noncurrent assets","non current assets"],"total_assets":["total assets","assets"],
-"revenue":["revenue","total revenue","revenue from operations","operating revenue","revenuefromoperations"],
+"revenue":["revenue","total revenue","revenue from operations","operating revenue","revenuefromoperations","sales"],
 "other_income":["other income"],"total_income":["total income","income"],
 "cost_of_materials_consumed":["cost of materials consumed"],
 "purchases_of_stock_in_trade":["purchases of stock in trade"],
 "change_in_inventories":["change in inventories","changes in inventories of finished goods work in progress and stock in trade"],
 "employee_benefits_expense":["employee benefits expense","employee benefit expense"],
-"finance_costs":["finance costs","interest expense","interest expense non operating"],
+"finance_costs":["finance costs","interest expense","interest expense non operating","interest"],
 "depreciation_amortisation":["depreciation amortisation","depreciation and amortisation","depreciation depletion and amortisation expense","depreciation","depreciation income statement","depreciation and amortization in income statement","depreciation and amortization","reconciled depreciation","depreciation amortization depletion income statement"],
 "impairment_loss":["impairment of capital assets"],
-"other_expenses":["other expenses"],"total_expenses":["total expenses","total operating expenses"],
+"other_expenses":["other expenses"],"total_expenses":["total expenses","total operating expenses","expenses"],
 "operating_profit":["operating profit","operating income"],"ebitda":["ebitda","normalized ebitda"],"ebit":["ebit"],
 "profit_before_tax":["profit before tax","pretax income"],"exceptional_items":["exceptional items"],
 "profit_after_tax":["profit loss","profitloss","profit loss for the period","profit after tax","profit for the period","net profit","net profit after tax"],
 "net_income":["net income","net income common stockholders"],"current_tax":["current tax"],
 "deferred_tax":["deferred tax"],"tax_expense":["tax expense","income tax expense"],
 "other_comprehensive_income":["other comprehensive income"],"total_comprehensive_income":["total comprehensive income"],
-"basic_eps":["basic eps","basic earnings loss per share from continuing operations","basic earnings per share"],
+"basic_eps":["basic eps","basic earnings loss per share from continuing operations","basic earnings per share","eps in rs"],
 "diluted_eps":["diluted eps","diluted earnings loss per share from continuing operations","diluted earnings per share"],
-"operating_cash_flow":["operating cash flow","cash flow from operating activities","cash flows from used in operating activities","cashflowsfromusedinoperatingactivities","total cash from operating activities","cash flow from continuing operating activities","cash flows from used in operating activities direct","cash flowsfromusedin operating activities direct"],
-"investing_cash_flow":["investing cash flow","cash flow from investing activities","cash flows from used in investing activities","total cash from investing activities","cash flow from continuing investing activities"],
-"financing_cash_flow":["financing cash flow","cash flow from financing activities","cash flows from used in financing activities","total cash from financing activities","cash flow from continuing financing activities"],
+"operating_cash_flow":["operating cash flow","cash from operating activity","cash flow from operating activities","cash flows from used in operating activities","cashflowsfromusedinoperatingactivities","total cash from operating activities","cash flow from continuing operating activities","cash flows from used in operating activities direct","cash flowsfromusedin operating activities direct"],
+"investing_cash_flow":["investing cash flow","cash from investing activity","cash flow from investing activities","cash flows from used in investing activities","total cash from investing activities","cash flow from continuing investing activities"],
+"financing_cash_flow":["financing cash flow","cash from financing activity","cash flow from financing activities","cash flows from used in financing activities","total cash from financing activities","cash flow from continuing financing activities"],
 "capital_expenditure":["capital expenditure","capital expenditures","capex","purchase of ppe","purchase of property plant equipment"],
 "free_cash_flow":["free cash flow"],"cash_at_beginning":["cash at beginning of period"],
 "cash_at_end":["cash at end of period"],"net_change_in_cash":["net change in cash","change in cash and cash equivalents","net cash flow"],
@@ -411,7 +417,11 @@ ALIASES = {
 "net_income_including_noncontrolling":["net income including noncontrolling interests"],
 "diluted_net_income_available_common":["diluted ni availto com stockholders"],
 "tax_provision":["tax provision"],
-"tax_rate_for_calculations":["tax rate for calcs"],
+"tax_rate_for_calculations":["tax rate for calcs","tax rate"],
+"operating_profit_margin":["opm","opm percent","operating profit margin"],
+"sales_growth":["sales growth","yoy sales growth"],
+"dividend_payout_ratio":["dividend payout percent","dividend payout"],
+"cfo_ebitda_ratio":["cfo ebitda"],
 "tax_effect_unusual_items":["tax effect of unusual items"],
 "net_non_operating_interest_income_expense":["net non operating interest income expense"],
 "other_non_operating_income_expenses":["other non operating income expenses"],
@@ -680,7 +690,12 @@ def normalize_statement_row(row):
                 "source_fields":[x[0] for x in choices],"selected_field":choices[0][0],
                 "ignored_fields":[x[0] for x in choices[1:]]})
     source_unit = row.get("unit") or "provider_native"
-    value_unit = ("INR" if row.get("currency") == "INR" and "absolute inr" in source_unit.lower() else "provider_native")
+    source_unit_key = str(source_unit).lower()
+    value_unit = (
+        "INR" if row.get("currency") == "INR" and "absolute inr" in source_unit_key
+        else "INR_CRORE" if row.get("currency") == "INR" and "crore" in source_unit_key
+        else "provider_native"
+    )
     sections = {}
     for metric, value in metrics.items():
         _, section, label, kind = METRICS[metric]
