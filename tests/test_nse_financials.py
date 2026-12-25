@@ -72,6 +72,11 @@ class NSEFinancialMappingTests(unittest.TestCase):
         import requests
         import scripts.nse_financials as nse_module
         import nse_xbrl
+        nse_module._NSE_SESSION = None
+        nse_module._NSE_SESSION_COOKIE = None
+        nse_module._NSE_SESSION_BOOTSTRAPPED = False
+        nse_module._NSE_HOME_FAILURES = 0
+        nse_module._NSE_CIRCUIT_OPEN = False
 
         class Response:
             def __init__(self, url, payload=None, content=b"", content_type="application/json"):
