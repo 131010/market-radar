@@ -1,6 +1,7 @@
 """Read-only coverage probe for Screener pages of NSE securities missing statement rows."""
 import re
 import time
+import io
 import pandas as pd
 import requests
 from curl_cffi import requests as browser_requests
@@ -21,7 +22,7 @@ def main():
                 response = browser_requests.get(url, headers=HEADERS, timeout=25, impersonate="chrome")
             title = re.search(r"<title[^>]*>(.*?)</title>", response.text, re.I | re.S)
             try:
-                tables = pd.read_html(response.text, displayed_only=False) if response.ok else []
+                tables = pd.read_html(io.StringIO(response.text), displayed_only=False) if response.ok else []
             except Exception as exc:
                 tables = []
                 parse_error = f"{type(exc).__name__}: {str(exc)[:160]}"
