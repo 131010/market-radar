@@ -928,6 +928,8 @@ def main():
         message=f"EJI GMP: {type(exc).__name__}: {str(exc)[:220]}"
         errors.append(message);print(message,file=sys.stderr)
     try:
+        # On code pushes, IPO Guru may refresh once if no request has been used
+        # today; scheduled/manual runs retain the rest of the daily quota.
         ipoguru_feed=fetch_ipoguru_gmp()
         gmp_by_symbol=merge_gmp_feeds(gmp_by_symbol,ipoguru_feed)
         if ipoguru_feed: print(f"IPO Guru GMP feed loaded {len(ipoguru_feed)} issues.")
