@@ -4354,7 +4354,7 @@ function renderHeader(){
   var statusLabels={covered:"Covered",partial:"Partial",no_data:"No data",error:"Refresh error",not_attempted:"Not attempted",not_applicable:"Not applicable"};
   var status=statusLabels[cov.status]||"Unverified";
   coverageHtml='<span><span class="k">Core coverage</span>'+esc(status)+(cov.status==="not_applicable"?"":" · "+Number(cov.categories_available||0)+"/"+Number(cov.categories_expected||4))+'</span>';
-  if(cov.optional_categories_expected){
+  if(cov.optional_categories_expected&&cov.status!=="not_applicable"){
    coverageHtml+='<span><span class="k">Optional</span>'+Number(cov.optional_categories_available||0)+"/"+Number(cov.optional_categories_expected||2)+'</span>';
   }
   if(cov.last_success_at)coverageHtml+='<span><span class="k">Last success</span>'+esc(fmtDate(cov.last_success_at)||"unknown")+'</span>';
