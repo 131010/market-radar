@@ -969,6 +969,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 .cf-fin tr.cf-line-row:hover td{background-color:#122137}
 .cf-fin tr.cf-line-row:hover td:first-child{background:#142944}
 .cf-fin td{font-variant-numeric:tabular-nums}
+.cf-fin th .cf-period-frequency{display:block;font-size:10px;font-weight:600;color:#9aa9bc;margin-top:2px}
 .cf-fin tr.cf-total-row td{font-weight:800;color:#f3f7ff;border-top-color:#38516f;background:#101e30}
 .cf-fin tr.cf-total-row td:first-child{color:#fff}
 .cf-fin tr.cf-total-row td.cf-neg{color:#ff9da4}
@@ -4413,17 +4414,28 @@ async function loadStatement(){
   showMsg("Could not load "+esc(STMT_LABEL[stmt])+" for "+esc(sym)+": "+esc(e&&e.message?e.message:"unknown error")+". This is a connection problem, not an empty result. <button class=\"btn ghost sm\" type=\"button\" id=\"cf-retry\">Retry</button>","err");
  }
 }
-function basisOf(b){var s=String(b||"").toLowerCase();return s==="consolidated"?"Consolidated":s==="standalone"?"Standalone":"Unspecified";}
-var BASIS_LABEL={Consolidated:"Consolidated",Standalone:"Standalone",Unspecified:"Basis not specified"};
-function fmtVal(v,metric,rec){
+function basisOf(b){var s=String(b||"").toLowerCase();return s==="consolidated"?"Consolidated":s==="standalone"?"Standalone":s==="screener_consolidated"?"Screener consolidated":s==="screener_standalone"?"Screener standalone":"Unspecified";}
+var BASIS_LABEL={Consolidated:"Consolidated",Standalone:"Standalone","Screener consolidated":"Screener consolidated","Screener standalone":"Screener standalone",Unspecified:"Basis not specified"};
+function fmtVal(v,metric,rec,valueType){
  var n=typeof v==="number"?v:Number(v);
- if(NOT_AMOUNT.test(metric)){return n.toLocaleString("en-IN",{maximumFractionDigits:/Tax Rate/.test(metric)?4:/EPS/.test(metric)?2:0});}
- if(S.unit==="cr"&&String(rec.currency||"").toUpperCase()==="INR"){
-  var c=n/1e7;
-  if(n!==0&&Math.abs(c)<0.005)return (n<0?"-":"")+"<0.01";
-  return c.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+ if(valueType==="ratio"){
+  return n.toLocaleString("en-IN",{maximumFractionDigits:/Tax Rate/.test(metric)?4:2})+"%";
  }
- return n.toLocaleString("en-IN",{maximumFractionDigits:0});
+ if(valueType==="per_share"||valueType==="shares"||NOT_AMOUNT.test(metric)){
+  return n.toLocaleString("en-IN",{maximumFractionDigits:/EPS/.test(metric)||valueType==="per_share"?2:0});
+ }
+ var nd=rec.normalized_data||{};
+ var inCrore=nd.value_unit==="INR_CRORE"||/crore/i.test(String(rec.unit||""));
+ if(String(rec.currency||"").toUpperCase()==="INR"){
+  if(S.unit==="cr"){
+   var c=inCrore?n:n/1e7;
+   if(n!==0&&Math.abs(c)<0.005)return (n<0?"-":"")+"<0.01";
+   return c.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  var raw=inCrore?n*1e7:n;
+  return raw.toLocaleString("en-IN",{maximumFractionDigits:0});
+ }
+ return n.toLocaleString("en-IN",{maximumFractionDigits:2});
 }
 function renderTable(p){
  var rows=(p.statements||[]).slice(),co=S.co||{},nm=co.company_name||S.sym;
@@ -4520,16 +4532,16 @@ function renderTable(p){
  });
  var sectionDefs=SECTION_ORDER[S.stmt]||[["other","Other reported items"]];
  var LINE_ORDER={
-  assets:["Cash and Cash Equivalents","Cash Equivalents","Cash, Cash Equivalents and Short-term Investments","Investments","Trade Receivables","Accounts Receivable","Inventories","Other Current Assets","Current Assets","Property, Plant and Equipment","Fixed Assets","Capital Work in Progress","Intangible Assets","Goodwill","Non-current Assets","Total Assets"],
+  assets:["Cash and Cash Equivalents","Cash Equivalents","Cash, Cash Equivalents and Short-term Investments","Investments","Trade Receivables","Accounts Receivable","Inventories","Other Current Assets","Current Assets","Property, Plant and Equipment","Fixed Assets","Capital Work in Progress","Intangible Assets","Goodwill","Other Assets","Non-current Assets","Total Assets"],
   equity:["Equity Capital","Share Capital","Reserves","Retained Earnings","Other Equity","Total Equity"],
-  liabilities:["Trade Payables","Accounts Payable","Current Borrowings","Short-term Debt","Current Liabilities","Non-current Borrowings","Long-term Debt","Lease Liabilities","Non-current Liabilities","Total Borrowings","Total Liabilities"],
+  liabilities:["Trade Payables","Accounts Payable","Current Borrowings","Short-term Debt","Current Liabilities","Non-current Borrowings","Long-term Debt","Lease Liabilities","Non-current Liabilities","Other Liabilities","Total Borrowings","Total Liabilities","Total Equity and Liabilities"],
   revenue:["Revenue from Operations","Operating Revenue","Other Income","Interest Income","Total Income"],
   expenses:["Cost of Materials Consumed","Purchases of Stock-in-Trade","Change in Inventories","Employee Benefits Expense","Finance Costs","Depreciation and Amortisation","Other Expenses","Total Expenses"],
   profitability:["Gross Profit","Operating Profit","EBITDA","EBIT","Profit Before Tax","Exceptional Items","Profit After Tax","Net Income"],
-  operating:["Net Income from Continuing Operations","Depreciation and Amortisation","Change in Working Capital","Cash Flow from Operating Activities"],
-  investing:["Capital Expenditure","Purchase of Investment","Sale of Investment","Cash Flow from Investing Activities"],
-  financing:["Issuance of Debt","Repayment of Debt","Cash Dividends Paid","Cash Flow from Financing Activities"],
-  cash_reconciliation:["Cash at Beginning of Period","Net Change in Cash","Cash at End of Period"]
+  operating:["Operating Cash Flow","Net Income from Continuing Operations","Depreciation and Amortisation","Change in Working Capital","Cash Flow from Operating Activities"],
+  investing:["Investing Cash Flow","Capital Expenditure","Purchase of Investment","Sale of Investment","Cash Flow from Investing Activities"],
+  financing:["Financing Cash Flow","Issuance of Debt","Repayment of Debt","Cash Dividends Paid","Cash Flow from Financing Activities"],
+  cash_reconciliation:["Net Change in Cash","Free Cash Flow","Cash at Beginning of Period","Cash at End of Period"]
  };
  var rowsBySection={};sectionDefs.forEach(function(x){rowsBySection[x[0]]=[];});
  Object.keys(displayRows).forEach(function(id){
@@ -4539,7 +4551,7 @@ function renderTable(p){
  });
  var orderedGroups=sectionDefs.filter(function(x){return rowsBySection[x[0]]&&rowsBySection[x[0]].length;});
  var cols=vis.map(function(r){return fmtDate(r.period_end)||esc(r.period_end);});
- var head='<thead><tr><th scope="col">Particulars</th>'+vis.map(function(r,i){return '<th scope="col">'+cols[i]+(r.currency&&String(r.currency).toUpperCase()!=="INR"?' · '+esc(r.currency):'')+'</th>';}).join("")+'</tr></thead>';
+ var head='<thead><tr><th scope="col">Particulars</th>'+vis.map(function(r,i){var freq=(r.normalized_data||{}).reporting_frequency;return '<th scope="col">'+cols[i]+(freq==="half_yearly"?'<small class="cf-period-frequency">Half-yearly</small>':'')+(r.currency&&String(r.currency).toUpperCase()!=="INR"?' · '+esc(r.currency):'')+'</th>';}).join("")+'</tr></thead>';
  function meta(label,fn){return '<tr class="cf-metarow"><td>'+label+'</td>'+vis.map(function(r){return '<td>'+fn(r)+'</td>';}).join("")+'</tr>';}
  var body='<tbody>'+
   meta("Reporting basis",function(r){return '<span class="cf-badge '+(r._b==="Unspecified"?"warn":"ok")+'">'+esc(BASIS_LABEL[r._b])+'</span>';})+
@@ -4562,7 +4574,7 @@ function renderTable(p){
      if(v===null||v===undefined||v==="")return '<td class="cf-na'+inc+'" title="Not reported by the data source">—</td>';
      return '<td class="cf-na'+inc+'" title="Non-numeric value from the data source">'+esc(v)+'</td>';
     }
-    return '<td class="'+(Number(v)<0?"cf-neg":"")+inc+'">'+esc(fmtVal(v,item.label,r))+'</td>';
+    return '<td class="'+(Number(v)<0?"cf-neg":"")+inc+'">'+esc(fmtVal(v,item.label,r,item.valueType))+'</td>';
    }).join("")+'</tr>';
   });
  });
@@ -4586,7 +4598,7 @@ function renderTable(p){
  /* notes */
  var first=vis[0],src=/^https?:\/\//i.test(String(first.source_url||""))?' · <a href="'+esc(first.source_url)+'" target="_blank" rel="noopener noreferrer">source page</a>':'';
  var nonInr=uniq(vis.map(function(r){return String(r.currency||"").toUpperCase();}).filter(function(c){return c&&c!=="INR";}));
- var unitNote=S.unit==="cr"?'Amounts are in ₹ crore (1 crore = 10,000,000), converted from the provider’s INR values; EPS, share counts and rates are shown unconverted.':'Amounts are the provider’s raw INR values; EPS, share counts and rates are unconverted.';
+ var unitNote=S.unit==="cr"?'Monetary amounts are shown in ₹ crore. Values already supplied in crore are kept as-is; values stored in absolute INR are divided by 10,000,000. EPS, share counts and ratios retain their own units.':'Monetary amounts are shown in raw ₹. Values supplied in crore are multiplied by 10,000,000; EPS, share counts and ratios retain their own units.';
  if(nonInr.length)unitNote+=' Periods reported in '+esc(nonInr.join(", "))+' are not converted.';
  g("cf-notes").innerHTML=
   '<p>Source: '+esc(first.provider||"data provider")+src+'. '+unitNote+'</p>'+
