@@ -63,6 +63,19 @@ def main():
                                   f"HTTP {candidate.status_code}; type={candidate.headers.get('Content-Type','')}; bytes={len(candidate.content)}; xml={candidate.content[:100].lstrip().startswith(b'<?xml')}")
                         except Exception as exc:
                             print("BSE XML_NAME PATH FAILED", suffix, type(exc).__name__)
+                    for suffix in (".html", ".xml"):
+                        candidate_url = "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/" + xml_name + suffix
+                        try:
+                            candidate = session.get(candidate_url, headers=HEADERS, timeout=(8, 15))
+                            print("BSE XBRLFILES XML_NAME PATH", suffix,
+                                  f"HTTP {candidate.status_code}; type={candidate.headers.get('Content-Type','')}; bytes={len(candidate.content)}")
+                            if candidate.ok and suffix == ".html":
+                                sibling = candidate_url[:-5] + ".xml"
+                                xml_response = session.get(sibling, headers=HEADERS, timeout=(8, 15))
+                                print("BSE XBRLFILES SIBLING XML",
+                                      f"HTTP {xml_response.status_code}; type={xml_response.headers.get('Content-Type','')}; bytes={len(xml_response.content)}")
+                        except Exception as exc:
+                            print("BSE XBRLFILES PATH FAILED", suffix, type(exc).__name__)
         except Exception as exc:
             print("BSE ANNOUNCEMENTS FAILED", type(exc).__name__, str(exc)[:240])
 
