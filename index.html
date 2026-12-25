@@ -4348,14 +4348,26 @@ function back(){
  if(history.state&&history.state.imr==="cf"){history.back();}else{close();}
 }
 function renderHeader(){
- var c=S.co||{symbol:S.sym},s=seg(c),hasSeg=!!c.master_source;
+ var c=S.co||{symbol:S.sym},s=seg(c),hasSeg=!!c.master_source,cov=S.coverage[c.symbol],coverageHtml="";
  g("cf-co-name").textContent=c.company_name||c.symbol;
+ if(cov){
+  var statusLabels={covered:"Covered",partial:"Partial",no_data:"No data",error:"Refresh error",not_attempted:"Not attempted",not_applicable:"Not applicable"};
+  var status=statusLabels[cov.status]||"Unverified";
+  coverageHtml='<span><span class="k">Core coverage</span>'+esc(status)+(cov.status==="not_applicable"?"":" · "+Number(cov.categories_available||0)+"/"+Number(cov.categories_expected||4))+'</span>';
+  if(cov.optional_categories_expected){
+   coverageHtml+='<span><span class="k">Optional</span>'+Number(cov.optional_categories_available||0)+"/"+Number(cov.optional_categories_expected||2)+'</span>';
+  }
+  if(cov.last_success_at)coverageHtml+='<span><span class="k">Last success</span>'+esc(fmtDate(cov.last_success_at)||"unknown")+'</span>';
+  if(cov.last_attempt_at)coverageHtml+='<span><span class="k">Last attempt</span>'+esc(fmtDate(cov.last_attempt_at)||"unknown")+'</span>';
+  if(cov.provider)coverageHtml+='<span><span class="k">Provider</span>'+esc(cov.provider)+'</span>';
+ }
  g("cf-co-meta").innerHTML=
   '<span><span class="k">NSE</span>'+esc(c.symbol)+'</span>'+
   '<span><span class="k">ISIN</span>'+esc(c.isin||"not available")+'</span>'+
   (hasSeg?'<span class="cf-badge '+segCls(s)+'">'+esc(s)+'</span>':'')+
   (c.series?'<span><span class="k">Series</span>'+esc(c.series)+'</span>':'')+
-  (c.industry?'<span><span class="k">Industry</span>'+esc(c.industry)+'</span>':'');
+  (c.industry?'<span><span class="k">Industry</span>'+esc(c.industry)+'</span>':'')+
+  coverageHtml;
 }
 function syncControls(){
  document.querySelectorAll("#cf-controls button[data-g]").forEach(function(b){b.classList.toggle("on",S[b.dataset.g]===b.dataset.v);});
