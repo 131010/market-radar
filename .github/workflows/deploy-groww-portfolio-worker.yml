@@ -1,0 +1,50 @@
+name: Deploy private Groww portfolio Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "workers/groww-portfolio/**"
+      - ".github/workflows/deploy-groww-portfolio-worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: groww-portfolio-worker-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: workers/groww-portfolio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Worker dependencies
+        run: npm install --ignore-scripts
+      - name: Validate Worker bundle and Durable Object migration
+        run: npx wrangler@4 deploy --dry-run --outdir /tmp/portfolio-worker-dist
+      - name: Deploy private portfolio Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler@4 deploy
+      - name: Smoke-test deployed portfolio Worker
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE_URL="https://market-radar-groww-portfolio.hanshulrao789.workers.dev"
+          health="$(curl --fail --silent --show-error --max-time 20 "$BASE_URL/health")"
+          echo "$health" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True, d; print("Portfolio Worker health: OK")'
+          status="$(curl --fail --silent --show-error --max-time 20 "$BASE_URL/passkey/status")"
+          echo "$status" | python -c 'import json,sys; d=json.load(sys.stdin); assert "enrolled" in d, d; print("Passkey storage status: OK; enrolled:", d["enrolled"])'
+          code="$(curl --silent --output /tmp/portfolio-unauth.json --write-out "%{http_code}" --max-time 20 "$BASE_URL/portfolio")"
+          test "$code" = "401"
+          echo "Unauthenticated portfolio endpoint: correctly rejected (401)"
