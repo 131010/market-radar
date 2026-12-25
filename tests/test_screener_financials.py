@@ -15,6 +15,7 @@ class ScreenerParsingTests(unittest.TestCase):
         self.assertEqual(normalize_data_label("Tax"), "Tax Provision")
         self.assertEqual(normalize_data_label("OPM %"), "OPM")
         self.assertEqual(normalize_data_label("CFO/EBITDA Share of operating profit"), "CFO/EBITDA")
+        self.assertEqual(normalize_data_label("Total Liabilities"), "Total Equity and Liabilities")
 
     def test_numeric_parser_handles_percentages_and_parentheses(self):
         self.assertEqual(parse_number("1,234.50"), 1234.5)
@@ -75,6 +76,8 @@ class ScreenerParsingTests(unittest.TestCase):
         self.assertIn("equity", sections)
         self.assertIn("liabilities", sections)
         self.assertEqual(by_period["2026-03-31"]["normalized_data"]["metrics"]["other_liabilities"], 3.0)
+        self.assertEqual(by_period["2026-03-31"]["normalized_data"]["metrics"]["total_equity_and_liabilities"], 38.0)
+        self.assertNotIn("total_liabilities", by_period["2026-03-31"]["normalized_data"]["metrics"])
 
     def test_cash_flow_labels_map_to_operating_investing_and_financing(self):
         frame = pd.DataFrame([
