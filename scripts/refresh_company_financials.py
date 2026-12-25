@@ -30,6 +30,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mdlib  # noqa: E402
 from nse_financials import fetch_nse_annual_statements  # noqa: E402
 from financial_normalization import normalize_statement_row, SCHEMA_VERSION  # noqa: E402
+from screener_financials import fetch_screener_statements  # noqa: E402
+
+CORE_CATEGORIES = {
+    ("income", "annual"),
+    ("income", "quarterly"),
+    ("balance_sheet", "annual"),
+    ("cash_flow", "annual"),
+}
 
 STATEMENTS = (
     ("income", "annual", "income_stmt"),
@@ -60,13 +68,13 @@ def is_nse_outage(message):
     """True for source-wide failures; False for company-specific 'no filings'."""
     return bool(message) and any(marker in message for marker in NSE_OUTAGE_MARKERS)
 
-def determine_refresh_status(written, yahoo_errors, nse_note):
-    """Do not call an empty result 'no data' when the primary source was down."""
-    if written and not yahoo_errors:
+def determine_refresh_status(written, provider_errors, nse_note):
+    """A no-data result is valid only when every attempted fallback was healthy."""
+    if written and not provider_errors:
         return "success"
     if written:
         return "partial"
-    if yahoo_errors or is_nse_outage(nse_note):
+    if provider_errors or is_nse_outage(nse_note):
         return "error"
     return "no_data"
 
@@ -282,6 +290,33 @@ def main():
                     print(f"  {symbol}: Yahoo supplied {len(fallback_rows)} rows for missing categories", flush=True)
                 else:
                     print(f"  {symbol}: NSE supplied all six statement/frequency categories; Yahoo not needed", flush=True)
+
+                # Screener is a last-resort free fallback for missing core
+                # categories only. Do not request it for optional quarterly
+                # balance-sheet/cash-flow categories it does not reliably publish.
+                screener_errors = []
+                core_missing = CORE_CATEGORIES - {
+                    (row["statement"], row["period_type"]) for row in rows
+                }
+                if core_missing:
+                    print(f"  {symbol}: {len(core_missing)}/4 core categories still missing; checking Screener.in", flush=True)
+                    try:
+                        screener_rows = fetch_screener_statements(symbol)
+                        fallback_rows = [
+                            row for row in screener_rows
+                            if (row["statement"], row["period_type"]) in core_missing
+                        ]
+                        rows = missing_statement_fallback(rows, fallback_rows)
+                        remaining = CORE_CATEGORIES - {
+                            (row["statement"], row["period_type"]) for row in rows
+                        }
+                        if remaining:
+                            labels = ", ".join(f"{statement}_{period}" for statement, period in sorted(remaining))
+                            screener_errors.append(f"Screener returned no usable rows for: {labels}")
+                        print(f"  {symbol}: Screener supplied {len(fallback_rows)} rows for missing core categories", flush=True)
+                    except Exception as exc:
+                        screener_errors.append(f"Screener: {type(exc).__name__}: {str(exc)[:180]}")
+                        print(f"  {symbol}: Screener fallback unavailable: {type(exc).__name__}: {str(exc)[:120]}", flush=True)
                 # Add canonical classifications without modifying raw provider values.
                 for row in rows:
                     row['normalized_data'] = normalize_statement_row(row)
@@ -334,7 +369,7 @@ def main():
         mdlib.record_freshness(
             client, "company_financial_statements", PROVIDER, "delayed",
             rows=total_written, symbols=successes,
-            notes=f"Attempted {len(selected)} active NSE equity/SME symbols (ETFs and indices excluded); failures/no-data are tracked separately. NSE Integrated Filing XBRL primary; Yahoo Finance fallback."
+            notes=f"Attempted {len(selected)} active NSE equity/SME symbols (ETFs and indices excluded); failures/no-data are tracked separately. NSE Integrated Filing XBRL primary; Yahoo Finance fallback; Screener.in last-resort fallback for missing core categories."
         )
         mdlib.finish_run(client, run_id, "success", total_written)
     except Exception as exc:
