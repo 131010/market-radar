@@ -2,7 +2,7 @@ import json
 import unittest
 from datetime import date, datetime, timedelta, timezone
 from unittest.mock import patch
-from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_eji_listing_open, normalise_bse_row, classify_issue, normalise_open, parse_gmp_timestamp, gmp_freshness, fetch_ipoguru_gmp, should_fetch_ipoguru_gmp, merge_gmp_feeds, record_gmp_history, attach_history, load_gmp_history_feed, fetch_yahoo_listing_open, record_listing_history, calculate_gmp_accuracy
+from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_eji_listing_open, normalise_bse_row, classify_issue, normalise_open, parse_gmp_timestamp, gmp_freshness, fetch_ipoguru_gmp, should_fetch_ipoguru_gmp, merge_gmp_feeds, record_gmp_history, attach_history, load_gmp_history_feed, reserve_provider_request, fetch_yahoo_listing_open, record_listing_history, calculate_gmp_accuracy
 
 class IPOIngestTests(unittest.TestCase):
     def test_nse_dates(self):
@@ -246,6 +246,33 @@ class IPOIngestTests(unittest.TestCase):
         self.assertTrue(result["NAME:EXAMPLEIPO"]["as_of"].startswith("2026-12-20T"))
         self.assertIn("X-API-KEY",get.call_args.kwargs["headers"])
         self.assertNotIn("params",get.call_args.kwargs)
+
+    def test_eji_response_parser_unwraps_nested_latest_and_history(self):
+        from ipo.ingest import extract_latest_gmp_quote
+        nested={"latest":{"history":[
+            {"gmp":18,"asOf":"2026-12-24T08:00:00"},
+            {"gmp":21,"asOf":"2026-12-25T08:00:00"}],
+            "latest":{"gmp":None}}}
+        quote=extract_latest_gmp_quote(nested)
+        self.assertEqual(quote["gmp"],21)
+        self.assertEqual(quote["asOf"],"2026-12-25T08:00:00")
+
+    def test_provider_request_budget_is_persistent_and_resets_daily(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as d, patch.dict("os.environ",{"GITHUB_ACTIONS":"true"},clear=True):
+            path=Path(d)/"gmp-history.json"
+            day=datetime(2026,12,25,9,tzinfo=timezone.utc)
+            self.assertTrue(reserve_provider_request("EJI",2,path,day))
+            self.assertTrue(reserve_provider_request("EJI",2,path,day))
+            self.assertFalse(reserve_provider_request("EJI",2,path,day))
+            saved=json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(saved["provider_usage"]["counts"]["EJI"],2)
+            next_day=day+timedelta(days=1)
+            self.assertTrue(reserve_provider_request("EJI",2,path,next_day))
+            saved=json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(saved["provider_usage"]["date"],"2026-12-26")
+            self.assertEqual(saved["provider_usage"]["counts"]["EJI"],1)
 
     def test_saved_gmp_history_fills_missing_live_provider_quotes(self):
         from pathlib import Path
