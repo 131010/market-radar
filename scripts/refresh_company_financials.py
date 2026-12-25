@@ -68,13 +68,13 @@ def is_nse_outage(message):
     """True for source-wide failures; False for company-specific 'no filings'."""
     return bool(message) and any(marker in message for marker in NSE_OUTAGE_MARKERS)
 
-def determine_refresh_status(written, yahoo_errors, nse_note):
-    """Do not call an empty result 'no data' when the primary source was down."""
-    if written and not yahoo_errors:
+def determine_refresh_status(written, provider_errors, nse_note):
+    """A no-data result is valid only when every attempted fallback was healthy."""
+    if written and not provider_errors:
         return "success"
     if written:
         return "partial"
-    if yahoo_errors or is_nse_outage(nse_note):
+    if provider_errors or is_nse_outage(nse_note):
         return "error"
     return "no_data"
 
