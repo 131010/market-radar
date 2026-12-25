@@ -1421,7 +1421,8 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
   <div class="cf-controls" id="cf-controls">
     <div class="cf-group" role="group" aria-label="Reporting period"><span class="lbl">Period</span>
       <button class="on" data-g="view" data-v="annual" type="button">Annual</button>
-      <button data-g="view" data-v="quarterly" type="button">Quarterly</button></div>
+      <button data-g="view" data-v="quarterly" type="button">Quarterly</button>
+      <button id="cf-view-half" data-g="view" data-v="half_yearly" type="button">Half-yearly</button></div>
     <div class="cf-group" role="group" aria-label="Financial statement"><span class="lbl">Statement</span>
       <button class="on" data-g="stmt" data-v="income" type="button">Income Statement<small></small></button>
       <button data-g="stmt" data-v="balance_sheet" type="button">Balance Sheet<small></small></button>
@@ -4175,7 +4176,7 @@ load(false);
 var API="https://india-market-radar.hanshulrao789.workers.dev";
 var PAGE_SIZE=100,MIN_UNIVERSE=3000,TIMEOUT_MS=15000,CACHE_MS=300000;
 var STMT_LABEL={income:"Income Statement",balance_sheet:"Balance Sheet",cash_flow:"Cash Flow Statement"};
-var VIEW_LABEL={annual:"Annual",quarterly:"Quarterly"};
+var VIEW_LABEL={annual:"Annual",quarterly:"Quarterly",half_yearly:"Half-yearly"};
 /* Preferred row order; names verified against the stored line items. Anything else follows alphabetically. */
 var ORDER={
  income:["Total Revenue","Operating Revenue","Cost Of Revenue","Gross Profit","Operating Expense","Selling General And Administration","Operating Income","EBITDA","Normalized EBITDA","EBIT","Interest Expense","Pretax Income","Tax Provision","Net Income Including Noncontrolling Interests","Net Income Common Stockholders","Net Income","Basic EPS","Diluted EPS","Basic Average Shares","Diluted Average Shares","Tax Rate For Calcs"],
@@ -4371,6 +4372,7 @@ function renderHeader(){
 }
 function syncControls(){
  document.querySelectorAll("#cf-controls button[data-g]").forEach(function(b){b.classList.toggle("on",S[b.dataset.g]===b.dataset.v);});
+ var half=g("cf-view-half");if(half)half.hidden=S.stmt!=="income";
 }
 function updateBadges(){
  document.querySelectorAll('#cf-controls button[data-g="stmt"]').forEach(function(b){
@@ -4386,8 +4388,14 @@ function clearBody(){g("cf-table").innerHTML="";g("cf-notes").innerHTML="";g("cf
 async function fetchStatement(sym,stmt,view){
  var key=sym+"|"+stmt+"|"+view,hit=S.cache[key];
  if(hit&&Date.now()-hit.t<CACHE_MS)return hit.p;
- var p=await getJSON(API+"/company-financials?"+new URLSearchParams({symbol:sym,statement:stmt,period_type:view}).toString());
+ var apiView=view==="half_yearly"?"quarterly":view;
+ var p=await getJSON(API+"/company-financials?"+new URLSearchParams({symbol:sym,statement:stmt,period_type:apiView}).toString());
  if(!p||!Array.isArray(p.statements))throw new Error("unexpected response from the financial data service");
+ if(view==="half_yearly"){
+  p.statements=p.statements.filter(function(r){return String((r.normalized_data||{}).reporting_frequency||"").toLowerCase()==="half_yearly";});
+ }else if(view==="quarterly"){
+  p.statements=p.statements.filter(function(r){return String((r.normalized_data||{}).reporting_frequency||"").toLowerCase()!=="half_yearly";});
+ }
  S.cache[key]={t:Date.now(),p:p};S.avail[key]=p.statements.length;
  return p;
 }
@@ -4405,6 +4413,7 @@ async function loadStatement(){
    S.prefetched[sym]=true;
    Object.keys(STMT_LABEL).forEach(function(st){Object.keys(VIEW_LABEL).forEach(function(vw){
     if(st===stmt&&vw===view)return;
+    if(vw==="half_yearly"&&st!=="income")return;
     fetchStatement(sym,st,vw).then(function(){if(sym===S.sym)updateBadges();}).catch(function(){});
    });});
   }
@@ -4413,17 +4422,44 @@ async function loadStatement(){
   showMsg("Could not load "+esc(STMT_LABEL[stmt])+" for "+esc(sym)+": "+esc(e&&e.message?e.message:"unknown error")+". This is a connection problem, not an empty result. <button class=\"btn ghost sm\" type=\"button\" id=\"cf-retry\">Retry</button>","err");
  }
 }
-function basisOf(b){var s=String(b||"").toLowerCase();return s==="consolidated"?"Consolidated":s==="standalone"?"Standalone":"Unspecified";}
-var BASIS_LABEL={Consolidated:"Consolidated",Standalone:"Standalone",Unspecified:"Basis not specified"};
-function fmtVal(v,metric,rec){
+function basisOf(b){
+ var s=String(b||"").toLowerCase();
+ if(s.indexOf("screener")>=0)return s.indexOf("consolidated")>=0?"Screener · Consolidated":"Screener · Standalone";
+ if(s.indexOf("nse")>=0)return s.indexOf("consolidated")>=0?"NSE · Consolidated":"NSE · Standalone";
+ if(s.indexOf("bse")>=0)return s.indexOf("consolidated")>=0?"BSE · Consolidated":"BSE · Standalone";
+ if(s.indexOf("yahoo")>=0||s==="provider_default")return "Yahoo / provider default";
+ if(s.indexOf("consolidated")>=0)return "Consolidated";
+ if(s.indexOf("standalone")>=0)return "Standalone";
+ return "Unspecified";
+}
+var BASIS_LABEL={
+ "Screener · Consolidated":"Screener · Consolidated",
+ "Screener · Standalone":"Screener · Standalone",
+ "NSE · Consolidated":"NSE · Consolidated",
+ "NSE · Standalone":"NSE · Standalone",
+ "BSE · Consolidated":"BSE · Consolidated",
+ "BSE · Standalone":"BSE · Standalone",
+ "Yahoo / provider default":"Yahoo / provider default",
+ "Consolidated":"Consolidated",
+ "Standalone":"Standalone",
+ "Unspecified":"Basis not specified"
+};
+function fmtVal(v,metric,rec,valueType){
  var n=typeof v==="number"?v:Number(v);
- if(NOT_AMOUNT.test(metric)){return n.toLocaleString("en-IN",{maximumFractionDigits:/Tax Rate/.test(metric)?4:/EPS/.test(metric)?2:0});}
- if(S.unit==="cr"&&String(rec.currency||"").toUpperCase()==="INR"){
-  var c=n/1e7;
-  if(n!==0&&Math.abs(c)<0.005)return (n<0?"-":"")+"<0.01";
-  return c.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+ if(!isFinite(n))return "—";
+ var kind=String(valueType||"").toLowerCase();
+ if(["ratio","percent","percentage","per_share","shares","number"].indexOf(kind)>=0||NOT_AMOUNT.test(metric)){
+  return n.toLocaleString("en-IN",{maximumFractionDigits:/Tax Rate|%/.test(metric)||kind==="ratio"?2:/EPS/.test(metric)||kind==="per_share"?2:0});
  }
- return n.toLocaleString("en-IN",{maximumFractionDigits:0});
+ var currency=String(rec.currency||"").toUpperCase();
+ var valueUnit=String((rec.normalized_data||{}).value_unit||"").toUpperCase();
+ if(currency==="INR"&&S.unit==="cr"&&valueUnit!=="INR_CRORE"){
+  var crore=n/1e7;
+  if(n!==0&&Math.abs(crore)<0.005)return (n<0?"-":"")+"<0.01";
+  return crore.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+ }
+ if(currency==="INR"&&S.unit!=="cr"&&valueUnit==="INR_CRORE")n=n*1e7;
+ return n.toLocaleString("en-IN",{maximumFractionDigits:S.unit==="cr"?2:0,minimumFractionDigits:S.unit==="cr"?2:0});
 }
 function renderTable(p){
  var rows=(p.statements||[]).slice(),co=S.co||{},nm=co.company_name||S.sym;
@@ -4562,7 +4598,7 @@ function renderTable(p){
      if(v===null||v===undefined||v==="")return '<td class="cf-na'+inc+'" title="Not reported by the data source">—</td>';
      return '<td class="cf-na'+inc+'" title="Non-numeric value from the data source">'+esc(v)+'</td>';
     }
-    return '<td class="'+(Number(v)<0?"cf-neg":"")+inc+'">'+esc(fmtVal(v,item.label,r))+'</td>';
+    return '<td class="'+(Number(v)<0?"cf-neg":"")+inc+'">'+esc(fmtVal(v,item.label,r,item.valueType))+'</td>';
    }).join("")+'</tr>';
   });
  });
@@ -4598,11 +4634,16 @@ function renderEmpty(co,nm){
  clearBody();
  var item=S.coverage[S.sym],category=S.stmt+"_"+S.view;
  var notApplicable=item&&item.status==="not_applicable";
- var reason=item&&item.reason?item.reason:"The company-by-company coverage audit has not yet been published, so the reason for this missing statement is not verified."; 
- var categoryMissing=item&&Array.isArray(item.missing_categories)&&item.missing_categories.indexOf(category)>=0;
- var lead=notApplicable?"Company-style financial statements do not apply to this security.":(categoryMissing?"No rows are currently stored for this statement and period.":"The financial data service returned no rows for this statement and period.");
+ var reason=item&&item.reason?item.reason:"The company-by-company coverage audit has not yet been published, so the reason for this missing statement is not verified.";
+ var missingKey=(S.stmt==="income"&&(S.view==="quarterly"||S.view==="half_yearly"))?"income_periodic":category;
+ var categoryMissing=item&&Array.isArray(item.missing_categories)&&item.missing_categories.indexOf(missingKey)>=0;
+ var quarterlyCount=item&&item.periods&&item.periods.income_quarterly?Number(item.periods.income_quarterly.count||0):0;
+ var halfYearlyCount=item&&item.periods&&item.periods.income_half_yearly?Number(item.periods.income_half_yearly.count||0):0;
+ var lead=notApplicable?"Company-style financial statements do not apply to this security.":(categoryMissing?"No rows are currently stored for this statement and reporting frequency.":"The financial data service returned no rows for this statement and reporting frequency.");
+ if(S.stmt==="income"&&S.view==="quarterly"&&halfYearlyCount>0&&quarterlyCount===0)lead="This company publishes half-yearly income results; separate quarterly results are not available in the stored source data.";
+ if(S.stmt==="income"&&S.view==="half_yearly"&&quarterlyCount>0&&halfYearlyCount===0)lead="This company publishes quarterly income results; a separate half-yearly series is not available.";
  var status=item?("Coverage status: "+String(item.status||"unverified").replace(/_/g," ")+". "):"Coverage status: not yet verified. ";
- showMsg("<b>"+esc(STMT_LABEL[S.stmt])+" ("+esc(VIEW_LABEL[S.view].toLowerCase())+") is unavailable for "+esc(nm)+".</b> "+esc(lead)+" "+esc(status+reason)+" A missing value is not treated as zero. Other statements or reporting periods may still be available.",notApplicable?"": "warn");
+ showMsg("<b>"+esc(STMT_LABEL[S.stmt])+" ("+esc(VIEW_LABEL[S.view].toLowerCase())+") is unavailable for "+esc(nm)+".</b> "+esc(lead)+" "+esc(status+reason)+" A missing value is not treated as zero. Other statements or periods may still be available.",notApplicable?"": "warn");
 }
 
 /* ---------------- Wiring ---------------- */
