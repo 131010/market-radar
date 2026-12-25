@@ -296,8 +296,16 @@ def main():
         handle.write(f"- Companies not comparable: {summary['companies_not_comparable']}\n")
         handle.write("- Period: latest annual NSE period available for each company; see company rows for exact dates.\n")
         handle.write("- Unit: INR crore; absolute tolerance ₹2 crore or 1.5%, whichever is higher.\n")
-    if report["summary"]["status"] != "PASS":
+        if summary["status"] == "NOT_COMPARABLE":
+            handle.write("\n> **Warning:** No annual NSE XBRL rows were available for the sample. No comparison was made; this is not a financial mismatch.\n")
+        elif summary["status"] == "PARTIAL":
+            handle.write("\n> **Warning:** Fewer than 10 companies were fully comparable. Review the per-company reasons before treating this as verified.\n")
+        elif summary["status"] == "FAIL":
+            handle.write("\n> **Failure:** At least one comparable company had a financial mismatch beyond tolerance.\n")
+    if report["summary"]["status"] == "FAIL":
         raise SystemExit(1)
+    if report["summary"]["status"] != "PASS":
+        print(f"::warning::Screener validation status is {report['summary']['status']}; see the step summary and uploaded report.")
 
 
 if __name__ == "__main__":
