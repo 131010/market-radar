@@ -1,3 +1,5 @@
+// IPO cards render the latest published snapshot from ipo/data.json.
+// Data ingestion and provider freshness are handled by ipo/ingest.py.
 (() => {
   "use strict";
 
