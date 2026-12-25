@@ -1307,6 +1307,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
     </div>
 
     <div class="mr-groww-status" id="mrGrowwStatus"></div>
+    <button type="button" id="mrGrowwRecoverBtn" class="mr-groww-cancel" hidden onclick="mrGrowwOpenRecovery()">Lost access? Recover with access code</button>
     <div class="mr-groww-foot"><span class="mr-groww-meta" id="mrGrowwMeta"></span><span id="mrGrowwAsOf">Prices: not loaded</span></div>
   </section>
 
@@ -4529,6 +4530,7 @@ window.CF={open:open,back:back,close:close,state:S};
   let sessionExpiresAt = 0;
   let passkeyEnrolled = false;
   let passkeyStatusLoaded = false;
+  let recoveryMode = false;
   const el = id => document.getElementById(id);
   const money = value => value == null || !Number.isFinite(Number(value))
     ? "—"
@@ -4761,7 +4763,7 @@ window.CF={open:open,back:back,close:close,state:S};
     try{
       const r=await fetch(API+"/passkey/status",{cache:"no-store"}),data=await r.json();
       if(!r.ok)throw new Error(data.error||"Passkey status unavailable.");
-      passkeyEnrolled=!!data.enrolled;passkeyStatusLoaded=true;
+      passkeyEnrolled=!!data.enrolled;passkeyStatusLoaded=true;const rb=el("mrGrowwRecoverBtn");if(rb)rb.hidden=!passkeyEnrolled;
       if(!sessionToken){const b=el("mrGrowwAction");if(b)b.textContent=passkeyEnrolled?"Unlock with Face ID / Touch ID":"Unlock portfolio";}
     }catch(error){passkeyStatusLoaded=false;status("Biometric lock status could not be checked. Portfolio remains locked.",true);}
   }
@@ -4855,6 +4857,7 @@ window.CF={open:open,back:back,close:close,state:S};
     catch(error){status(error&&error.message?error.message:"Could not load the portfolio.",true);}
     finally{button.disabled=false;button.textContent=sessionToken?"Refresh portfolio":"Unlock with Face ID / Touch ID";}
   };
+  window.mrGrowwOpenRecovery=function(){recoveryMode=true;openPasscodeModal();};
   window.mrGrowwSubmitPasscode=async function(){
     const input=el("mrGrowwPasscode"),submit=el("mrGrowwSubmit"),errorBox=el("mrGrowwModalError");
     const passcode=input?input.value:"";
@@ -4862,7 +4865,7 @@ window.CF={open:open,back:back,close:close,state:S};
     if(submit)submit.disabled=true;
     if(errorBox)errorBox.textContent="Verifying access code…";
     try{
-      const auth=await fetch(API+"/session",{
+      const auth=await fetch(API+(recoveryMode?"/passkey/recover":"/session"),{
         method:"POST",
         headers:{"Content-Type":"application/json"},
         body:JSON.stringify({passcode})
@@ -4873,7 +4876,7 @@ window.CF={open:open,back:back,close:close,state:S};
       if(!authData.token)throw new Error("The Worker did not return a session token.");
       sessionToken=authData.token;
       sessionExpiresAt=Date.now()+Number(authData.expires_in||28800)*1000;
-      passkeyEnrolled=false;passkeyStatusLoaded=true;
+      passkeyEnrolled=false;passkeyStatusLoaded=true;recoveryMode=false;const rb=el("mrGrowwRecoverBtn");if(rb)rb.hidden=true;
       if(input)input.value="";
       window.mrGrowwCloseModal();
       const button=el("mrGrowwAction");if(button)button.disabled=true;
