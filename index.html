@@ -4183,7 +4183,7 @@ var ORDER={
  balance_sheet:["Total Assets","Current Assets","Cash And Cash Equivalents","Cash Cash Equivalents And Short Term Investments","Accounts Receivable","Inventory","Net PPE","Goodwill And Other Intangible Assets","Total Non Current Assets","Total Liabilities Net Minority Interest","Current Liabilities","Payables","Total Debt","Net Debt","Long Term Debt","Total Non Current Liabilities Net Minority Interest","Total Equity Gross Minority Interest","Stockholders Equity","Common Stock Equity","Working Capital","Invested Capital","Ordinary Shares Number","Share Issued"],
  cash_flow:["Operating Cash Flow","Investing Cash Flow","Financing Cash Flow","Capital Expenditure","Free Cash Flow","Net Income From Continuing Operations","Depreciation And Amortization","Change In Working Capital","Net Issuance Payments Of Debt","Cash Dividends Paid","Beginning Cash Position","Changes In Cash","End Cash Position"]
 };
-var NOT_AMOUNT=/\bTax Rate\b|\bEPS\b|\bShares\b|\bShare Issued\b|\bRatio\b|\bNumber\b|\bper share\b/i;
+var NOT_AMOUNT=/\bTax Rate\b|\bEPS\b|\bShares\b|\bShare Issued\b|\bRatio\b|\bNumber\b|\bper share\b|%|\bGrowth\b|\bMargin\b|\bPayout\b|CFO\s*\/\s*EBITDA|\bYield\b|\bDays\b/i;
 var S={dir:[],counts:{main:0,sme:0,etf:0},loaded:false,loading:false,q:"",seg:"all",ind:"",sortKey:"",sortDir:1,page:0,
  sym:"",co:null,view:"annual",stmt:"income",unit:"cr",basis:"all",dirScroll:0,req:0,cache:{},avail:{},prefetched:{},cur:null,coverage:{},coverageGeneratedAt:null,coverageError:null};
 
@@ -4688,6 +4688,8 @@ g("cf-controls").addEventListener("click",function(e){
  var b=e.target.closest("button[data-g]");if(!b)return;
  var grp=b.dataset.g,v=b.dataset.v;if(S[grp]===v)return;
  S[grp]=v;
+ if(grp==="stmt"&&v!=="income"&&S.view==="half_yearly")S.view="annual";
+ if(grp==="view"&&v==="half_yearly"&&S.stmt!=="income")return;
  if(grp==="view"||grp==="stmt"){S.basis="all";syncControls();updateBadges();loadStatement();}
  else{syncControls();if(S.cur)renderTable(S.cur);}
 });
