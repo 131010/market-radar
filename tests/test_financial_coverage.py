@@ -40,5 +40,21 @@ class FinancialCoverageLedgerTests(unittest.TestCase):
         self.assertEqual(ledger["universe_count"], 5)
 
 
+class FinancialCoverageSourceReasonTests(unittest.TestCase):
+    def test_nse_outage_is_not_mislabelled_as_company_no_data(self):
+        stock = [{"symbol": "MISSING", "company_name": "Missing Co", "security_type": "equity"}]
+        state = [{
+            "symbol": "MISSING", "status": "no_data",
+            "error": "NSE note: NSE skipped for this run after repeated outages; Yahoo used",
+            "provider": "Yahoo Finance via yfinance",
+        }]
+        ledger = build_ledger(stock, state, [])
+        company = ledger["companies"][0]
+        self.assertEqual(company["status"], "error")
+        self.assertIn("provider-access gap", company["reason"])
+        self.assertIsNone(company["provider"])
+        self.assertEqual(company["attempted_providers"], "Yahoo Finance via yfinance")
+
+
 if __name__ == "__main__":
     unittest.main()
