@@ -15,6 +15,7 @@ on:
       - 'tests/test_financial_coverage.py'
       - 'tests/test_nse_financials.py'
       - 'tests/test_bse_financials.py'
+      - 'scripts/bse_xbrl_mapping.py'
       - 'tests/test_bse_xbrl_mapping.py'
       - 'tests/test_screener_financials.py'
       - '.github/workflows/company-financials-tests.yml'
