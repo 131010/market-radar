@@ -430,11 +430,16 @@ def reserve_provider_request(provider, daily_limit, path=HISTORY_OUT, now=None):
         saved=json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     except (OSError,ValueError):
         saved={}
-    usage=saved.get("provider_usage",{}) if isinstance(saved,dict) else {}
+    if not isinstance(saved,dict):
+        saved={}
+    usage=saved.get("provider_usage",{})
     if not isinstance(usage,dict) or usage.get("date") != day:
         usage={"date":day,"counts":{}}
     counts=usage.setdefault("counts",{})
-    used=int(counts.get(provider,0) or 0)
+    try:
+        used=max(0,int(counts.get(provider,0) or 0))
+    except (TypeError,ValueError):
+        used=0
     if used >= daily_limit:
         print(f"{provider} daily API budget exhausted ({used}/{daily_limit}); skipping request.")
         return False
