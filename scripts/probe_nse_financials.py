@@ -3,11 +3,16 @@ import os
 import sys
 from collections import Counter
 
+import nse_financials
 from nse_financials import fetch_nse_annual_statements
 
 
 def main():
     cookie = os.environ.get("NSE_COOKIE", "")
+    # A smoke probe only needs a few recent filings to prove listing,
+    # archive download and XBRL parsing. Keep it bounded; production refresh
+    # continues to ingest the full configured filing window.
+    nse_financials.MAX_FILINGS_PER_SYMBOL = 3
     rows, error = fetch_nse_annual_statements(
         "RELIANCE", "Reliance Industries Limited", cookie
     )
