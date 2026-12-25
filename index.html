@@ -4294,7 +4294,7 @@ function coverageCell(c){
  var labels={covered:"Covered",partial:"Partial",no_data:"No data",error:"Refresh error",not_attempted:"Not attempted",not_applicable:"Not applicable",not_available:"Unverified"};
  var cls=item.status==="covered"?"ok":(item.status==="not_applicable"?"": "warn");
  var label=labels[item.status]||"Unverified";
- var count=item.status==="not_applicable"?"":(" · "+Number(item.categories_available||0)+"/6");
+ var count=item.status==="not_applicable"?"":(" · "+Number(item.categories_available||0)+"/"+Number(item.categories_expected||4)+" core · "+Number(item.optional_categories_available||0)+"/"+Number(item.optional_categories_expected||2)+" opt");
  return '<span class="cf-badge '+cls+'" title="'+esc(item.reason||"")+'">'+label+count+'</span>';
 }
 function render(){
