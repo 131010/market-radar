@@ -55,6 +55,9 @@ def normalize_data_label(label):
     key = re.sub(r"[^a-z0-9]+", " ", value.lower()).strip()
     if value.lower().strip() in {"tax %", "tax rate", "tax rate %"}:
         return "Tax Rate for Calculations"
+    if key == "total liabilities":
+        # Screener's balancing total includes equity capital and reserves.
+        return "Total Equity and Liabilities"
     if key == "tax":
         return "Tax Provision"
     if key == "opm":
@@ -245,6 +248,12 @@ def _existing_period_key(row):
         row.get("period_end"), frequency,
     )
 
+def _period_identity_key(row):
+    return (
+        row.get("symbol"), row.get("statement"),
+        row.get("period_type"), row.get("period_end"),
+    )
+
 
 def _is_exchange_provider(provider):
     text = str(provider or "").lower()
@@ -309,30 +318,22 @@ def process_company(client, stock, state, existing_rows, session, delay=1.0):
             new_rows, found_sections = parse_screener_html(
                 symbol, response.text, basis=basis, source_url=url, fetched_at=fetched_at
             )
-    existing_frequency_keys = set()
-    for row in existing_rows:
-        existing_frequency_keys.add(_existing_period_key(row))
-
     rows_to_write = []
     for row in new_rows:
         key = _existing_period_key(row)
-        if key in existing_frequency_keys:
-            # Refresh our own Screener rows, but do not overwrite a period
-            # supplied by an exchange filing.
-            same_provider = any(
-                _existing_period_key(old) == key and str(old.get("provider") or "").lower().startswith("screener")
-                for old in existing_rows
-            )
-            exchange_provider = any(
-                _existing_period_key(old) == key and _is_exchange_provider(old.get("provider"))
-                for old in existing_rows
-            )
-            if exchange_provider:
+        identity = _period_identity_key(row)
+        same_period = [old for old in existing_rows if _period_identity_key(old) == identity]
+        # Never replace an exchange filing for the same statement period,
+        # even if Screener labels that period as half-yearly rather than quarterly.
+        if any(_is_exchange_provider(old.get("provider")) for old in same_period):
+            continue
+        same_basis = [old for old in same_period if str(old.get("basis") or "") == str(row.get("basis") or "")]
+        if same_basis:
+            same_screener = [old for old in same_basis if str(old.get("provider") or "").lower().startswith("screener")]
+            # The database conflict key has no reporting_frequency column.
+            # Do not overwrite a different-frequency row under that same key.
+            if not any(_existing_period_key(old) == key for old in same_screener):
                 continue
-            if not same_provider:
-                # Yahoo is retained as a separate source; Screener is added
-                # under its own basis for transparent comparison.
-                pass
         rows_to_write.append(row)
 
     if rows_to_write:
@@ -404,7 +405,13 @@ def main():
         from audit_financial_coverage import build_ledger, read_all
         from mdlib import supabase_client
     client = supabase_client()
-    stocks = read_all(client, "stocks", "symbol,company_name,security_type", "symbol")
+    stocks = read_all(
+        client, "stocks", "symbol,company_name,security_type,active,exchange", "symbol"
+    )
+    stocks = [
+        stock for stock in stocks
+        if stock.get("active") is True and str(stock.get("exchange") or "").upper() == "NSE"
+    ]
     states = read_all(client, "company_financial_refresh_state",
                       "symbol,status,last_success_at,last_attempt_at,error,provider,statements_written", "symbol")
     statements = read_all(client, "company_financial_statements",
@@ -418,7 +425,7 @@ def main():
 
     candidates = [
         item for item in ledger["companies"]
-        if item.get("status") in {"partial", "no_data", "error", "not_attempted"}
+        if item.get("status") in {"partial", "no_data", "error", "not_attempted", "not_available"}
         and item.get("missing_categories")
     ]
     allow = {part.strip().upper() for part in args.symbols.split(",") if part.strip()}
