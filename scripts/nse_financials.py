@@ -222,9 +222,16 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
         last_error = None
         for attempt in range(1, 3):
             try:
-                response = session.request(
-                    method, url, params=params, timeout=timeout, allow_redirects=True
-                )
+                request_options = {
+                    "params": params,
+                    "timeout": timeout,
+                    "allow_redirects": True,
+                }
+                # NSE/Akamai resets HTTP/2 streams from GitHub-hosted runners.
+                # Keep the Chrome TLS fingerprint but force HTTP/1.1 transport.
+                if type(session).__module__.startswith("curl_cffi"):
+                    request_options["http_version"] = "v1"
+                response = session.request(method, url, **request_options)
                 logger.info(
                     "NSE %s: %s %s -> HTTP %s (%s)",
                     symbol, method, response.url.split("?")[0],
