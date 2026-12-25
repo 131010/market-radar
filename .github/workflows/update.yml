@@ -9,6 +9,8 @@ on:
       - 'index.html'
       - 'radar_data.py'
       - 'ipo/**'
+      - 'valuation/**'
+      - '.github/workflows/update.yml'
       - 'docs/EXTERNAL_SCHEDULER.md'
   schedule:
     # Run every 30 minutes, away from the busiest top-of-hour schedule minute.
