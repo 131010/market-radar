@@ -45,7 +45,7 @@ try:
         if isinstance(payload, list):
             payload.sort(key=filing_sort_date, reverse=True)
         n = len(payload) if isinstance(payload, list) else "-"
-        add("NSE", f"{s} financial results", r.ok and n != "-", f"HTTP {r.status_code}, {n} filings")
+        add("NSE", f"{s} financial results", r.ok and n != "-", f"HTTP {r.status_code}, {n} filings; newest={payload[0].get(chr(116)+chr(111)+chr(68)+chr(97)+chr(116)+chr(101)) if isinstance(payload,list) and payload else None}; oldest={payload[-1].get(chr(116)+chr(111)+chr(68)+chr(97)+chr(116)+chr(101)) if isinstance(payload,list) and payload else None}")
         if s == "RELIANCE" and isinstance(payload, list) and payload:
             sample = payload[0]
             safe_fields = {}
@@ -86,7 +86,7 @@ if annual_symbol:
         if isinstance(annual_payload, list):
             annual_payload.sort(key=filing_sort_date, reverse=True)
         annual_count = len(annual_payload) if isinstance(annual_payload, list) else "-"
-        add("NSE", "RELIANCE annual financial results", annual_response.ok and annual_count != "-", f"HTTP {annual_response.status_code}, {annual_count} filings")
+        add("NSE", "RELIANCE annual financial results", annual_response.ok and annual_count != "-", f"HTTP {annual_response.status_code}, {annual_count} filings; newest={annual_payload[0].get(chr(116)+chr(111)+chr(68)+chr(97)+chr(116)+chr(101)) if isinstance(annual_payload,list) and annual_payload else None}; oldest={annual_payload[-1].get(chr(116)+chr(111)+chr(68)+chr(97)+chr(116)+chr(101)) if isinstance(annual_payload,list) and annual_payload else None}")
         if isinstance(annual_payload, list) and annual_payload:
             annual_sample = annual_payload[0]
             annual_url = annual_sample.get("xbrl")
