@@ -1,6 +1,12 @@
 name: Verify financial normalisation coverage
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/financial-normalization-verify.yml'
+      - 'scripts/financial_normalization.py'
+      - 'tests/test_financial_normalization.py'
   workflow_run:
     workflows: ["Backfill financial statement normalisation"]
     types: [completed]
