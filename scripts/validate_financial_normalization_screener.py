@@ -279,7 +279,7 @@ def main():
         handle.write(f"## Screener validation: {summary['status']}\n\n")
         handle.write(f"- Companies passed: {summary['companies_passed']} / {summary['companies_tested']} comparable\n")
         handle.write(f"- Companies not comparable: {summary['companies_not_comparable']}\n")
-        handle.write("- Period: latest annual NSE period available for each company; see company rows for exact dates.\\n")
+        handle.write("- Period: latest annual NSE period available for each company; see company rows for exact dates.\n")
         handle.write("- Unit: INR crore; absolute tolerance ₹2 crore or 1.5%, whichever is higher.\n")
     if report["summary"]["status"] != "PASS":
         raise SystemExit(1)
