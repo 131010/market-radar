@@ -12,6 +12,7 @@ on:
       - 'tests/test_screener_financials.py'
       - 'tests/test_financial_normalization.py'
       - '.github/workflows/company-financials.yml'
+      - '.github/workflows/financial-normalization-backfill.yml'
       - 'tests/test_financial_coverage.py'
       - 'tests/test_nse_financials.py'
       - '.github/workflows/financial-coverage-audit.yml'
