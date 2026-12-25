@@ -37,6 +37,8 @@ jobs:
       - name: Syntax-check dashboard JavaScript
         run: node --check ipo/ipo.js
       - name: Validate IPO calculations
+        env:
+          IPO_GMP_TEST_MODE: "1"
         run: python -m unittest tests.test_ipo_ingest -v
       - name: Verify EJI API key is configured
         env:
@@ -65,6 +67,33 @@ jobs:
           EJI_API_KEY: ${{ secrets.EJI_API_KEY || vars.EJI_API_KEY }}
           IPOGURU_API_KEY: ${{ secrets.IPOGURU_API_KEY || vars.IPOGURU_API_KEY }}
         run: python ipo/ingest.py
+      - name: Report GMP coverage and freshness
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("ipo/data.json").read_text(encoding="utf-8"))
+          rows = data.get("open", [])
+          summary = data.get("gmp_summary", {})
+          matched = sum(1 for row in rows if row.get("gmp") is not None)
+          fresh = sum(1 for row in rows if row.get("gmp") is not None and row.get("gmp_freshness") == "fresh")
+          delayed = sum(1 for row in rows if row.get("gmp") is not None and row.get("gmp_freshness") == "delayed")
+          stale = sum(1 for row in rows if row.get("gmp") is not None and row.get("gmp_freshness") == "stale")
+          missing = len(rows) - matched
+          print(f"Open IPO GMP coverage: {matched}/{len(rows)}; {fresh} fresh, {delayed} delayed, {stale} stale, {missing} missing.")
+          with open("$GITHUB_STEP_SUMMARY", "a", encoding="utf-8") as report:
+              report.write("## IPO GMP coverage\\n")
+              report.write(f"- Matched: **{matched}/{len(rows)}**\\n")
+              report.write(f"- Fresh / delayed / stale: **{fresh} / {delayed} / {stale}**\\n")
+              report.write(f"- Missing: **{missing}**\\n")
+              report.write(f"- Provider status: {data.get('notes', {}).get('gmp', 'not reported')}\\n")
+          if rows and matched == 0:
+              print("::warning::No open IPO has a usable GMP quote. Check provider responses and daily API quota; the IPO refresh will still publish exchange data.")
+          elif missing:
+              print(f"::warning::{missing} open IPO(s) have no provider GMP quote.")
+          if summary.get("matched") != matched or summary.get("missing") != missing:
+              raise SystemExit("GMP coverage summary does not reconcile with published open IPO rows.")
+          PY
       - name: Commit refreshed data
         run: |
           if [ "${GITHUB_REF_NAME}" != "main" ]; then
