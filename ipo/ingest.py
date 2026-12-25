@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch and normalise IPO data from NSE's public IPO endpoints."""
 from __future__ import annotations
-import csv, io, json, os, re, sys, zipfile
+import csv, io, json, os, re, sys, time, zipfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -577,7 +577,7 @@ def fetch_gmp(s, open_rows=None):
             result = merge_gmp_feeds(result, {key: item})
     return result
 
-def fetch_gmp_for_open(s, rows, known_quotes=None):
+def fetch_gmp_for_open(s, rows, known_quotes=None, max_requests=1):
     """Fetch exact-issue GMP only when the bulk feed has no matching quote.
 
     EJI's free tier allows only ten requests per day. The bulk endpoint is
@@ -590,6 +590,7 @@ def fetch_gmp_for_open(s, rows, known_quotes=None):
         raise RuntimeError("EJI_API_KEY secret is not configured")
     known_quotes = known_quotes or {}
     result = {}
+    requests_made = 0
     for row in rows:
         symbol = str(row.get("symbol") or "").strip().upper()
         name_key = company_key(row.get("company_name"))
@@ -599,18 +600,25 @@ def fetch_gmp_for_open(s, rows, known_quotes=None):
             continue
         if not symbol:
             continue
+        if requests_made >= max(0, int(max_requests)):
+            break
         params = {}
         if row.get("start_date"):
             params["openDate"] = row["start_date"]
         try:
             if not reserve_provider_request("EJI",10):
                 break
+            # EJI's free plan is limited to one request per minute. The bulk
+            # snapshot has just been requested by main(), so wait before the
+            # single exact-issue fallback allowed in this run.
+            time.sleep(60)
             response = requests.get(
                 "https://fin.ejiapi.com/api/ipo/" + requests.utils.quote(symbol, safe="") + "/gmp",
                 params=params,
                 headers={"x-api-key": api_key, "Accept": "application/json"},
                 timeout=20,
             )
+            requests_made += 1
             if response.status_code == 404:
                 print(f"EJI_EXACT symbol={symbol} status=404 open_date={params.get('openDate')}")
                 continue
