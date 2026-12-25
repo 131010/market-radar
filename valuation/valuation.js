@@ -44,7 +44,7 @@ function renderOverview(el){
  const annual=(state.detail.statements||[]).filter(r=>r.statement==="income"&&r.period_type==="annual"&&(r.basis||"provider_default")===fin.basis).sort((a,b)=>String(a.period_end).localeCompare(String(b.period_end)));
  function growthFor(keys){if(annual.length<2)return null;const a=metricValue(annual[annual.length-2],keys),b=metricValue(annual[annual.length-1],keys);return a!==null&&b!==null&&a!==0?b/a-1:null;}
  const revGrowth=growthFor(["revenue","total_revenue","operating_revenue","revenue_from_operations"]),epsGrowth=growthFor(["eps","basic_eps","diluted_eps"]);
- const investedCapital=fin.equity!==null&&fin.debt!==null?fin.equity+fin.debt-(fin.cash||0):null;const roic=fin.unitsVerified&&fin.ebit.value!==null&&investedCapital!==null&&investedCapital>0?fin.ebit.value*(1-state.assumptions.taxRate)/investedCapital:null;
+ const investedCapital=fin.equity!==null&&fin.debt!==null&&fin.cash!==null?fin.equity+fin.debt-fin.cash:null;const roic=fin.unitsVerified&&fin.ebit.value!==null&&investedCapital!==null&&investedCapital>0?fin.ebit.value*(1-state.assumptions.taxRate)/investedCapital:null;
  const debtEquity=fin.debt!==null&&fin.equity>0?fin.debt/fin.equity:null;
  const fcfMargin=fin.fcfValue!==null&&fin.revenue.value>0?fin.fcfValue/fin.revenue.value:null;
  const related=[["Revenue growth (YoY)",pct(revGrowth)],["EPS growth (YoY)",pct(epsGrowth)],["ROIC (proxy)",pct(roic)],["Debt / equity",debtEquity===null?"—":fmt(debtEquity,2)],["FCF margin",pct(fcfMargin)]];
