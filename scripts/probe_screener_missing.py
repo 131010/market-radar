@@ -15,6 +15,18 @@ HEADERS = {
 }
 
 def main():
+    api = "https://india-market-radar.hanshulrao789.workers.dev/company-financials"
+    for period_type in ("annual", "quarterly", "half_yearly"):
+        try:
+            api_response = requests.get(api, params={"symbol": "AARADHYA", "statement": "income", "period_type": period_type}, headers=HEADERS, timeout=20)
+            payload = api_response.json() if api_response.ok else {}
+            print("FINANCIAL API PERIOD PROBE", {
+                "period_type": period_type, "status": api_response.status_code,
+                "statement_rows": len(payload.get("statements", [])) if isinstance(payload, dict) else None,
+                "error": payload.get("error") if isinstance(payload, dict) else None,
+            }, flush=True)
+        except Exception as exc:
+            print("FINANCIAL API PERIOD PROBE FAILED", period_type, type(exc).__name__, str(exc)[:160], flush=True)
     for symbol in SYMBOLS:
         url = f"https://www.screener.in/company/{symbol}/"
         try:
