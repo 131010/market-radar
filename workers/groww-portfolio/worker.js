@@ -197,6 +197,11 @@ async function storeChallenge(env,purpose,challenge){await passkeyStore(env,"/ch
 async function consumeChallenge(env,purpose){const d=await passkeyStore(env,"/consume","POST",{purpose});if(!d.challenge)throw new Error("Passkey challenge expired or already used.");return d.challenge;}
 function bearer(request){return (request.headers.get("Authorization")||"").replace(/^Bearer\s+/i,"");}
 async function requireSession(request,env,method){return Boolean(env.SESSION_SIGNING_SECRET&&await validSession(bearer(request),env.SESSION_SIGNING_SECRET,method));}
+async function isRateLimited(request,env,scope){
+  const ip=request.headers.get("CF-Connecting-IP")||"unknown";
+  const result=await passkeyStore(env,"/rate-limit","POST",{key:scope+":"+ip,limit:5,windowMs:60000});
+  return !result.allowed;
+}
 
 async function buildPortfolio(env) {
   const growwAuth = await growwToken(env);
@@ -284,6 +289,15 @@ export class PortfolioPasskeyStore {
       const b=await request.json();if(!["register","authenticate"].includes(b.purpose)||!b.challenge||!Number.isFinite(b.expiresAt))return Response.json({error:"Invalid challenge."},{status:400});
       await this.state.storage.put("challenge",{purpose:b.purpose,challenge:b.challenge,expiresAt:b.expiresAt});return Response.json({ok:true});
     }
+    if(url.pathname==="/rate-limit"&&request.method==="POST"){
+      const b=await request.json();
+      if(!b.key||!Number.isFinite(b.limit)||!Number.isFinite(b.windowMs))return Response.json({error:"Invalid rate-limit request."},{status:400});
+      const key="rate:"+String(b.key).slice(0,180),now=Date.now();
+      let bucket=await this.state.storage.get(key);
+      if(!bucket||bucket.resetAt<=now)bucket={count:0,resetAt:now+b.windowMs};
+      bucket.count+=1;await this.state.storage.put(key,bucket);
+      return Response.json({allowed:bucket.count<=b.limit,remaining:Math.max(0,b.limit-bucket.count),resetAt:bucket.resetAt});
+    }
     if(url.pathname==="/consume"&&request.method==="POST"){
       const b=await request.json(),saved=await this.state.storage.get("challenge");await this.state.storage.delete("challenge");
       if(!saved||saved.purpose!==b.purpose||saved.expiresAt<Date.now())return Response.json({error:"Challenge expired or unavailable."},{status:410});
@@ -308,6 +322,7 @@ export default {
       catch(e){return response({error:String(e.message||e)},503);}
     }
     if(url.pathname==="/session"&&request.method==="POST"){
+      if(await isRateLimited(request,env,"session"))return response({error:"Too many attempts. Wait one minute and try again."},429);
       let body={};try{body=await request.json();}catch{}
       if(!env.PORTFOLIO_ACCESS_CODE||!env.SESSION_SIGNING_SECRET)return response({error:"Worker secrets are not configured."},503);
       if(await readPasskey(env))return response({error:"A passkey is enrolled. Use biometric unlock or recovery."},403);
@@ -315,12 +330,14 @@ export default {
       return response({token:await issueSession(env.SESSION_SIGNING_SECRET,"passcode"),expires_in:SESSION_SECONDS,passkey_enrolled:false});
     }
     if(url.pathname==="/passkey/register/options"&&request.method==="POST"){
+      if(await isRateLimited(request,env,"register-options"))return response({error:"Too many attempts. Wait one minute and try again."},429);
       if(!await requireSession(request,env,"passcode"))return response({error:"Initial passcode authentication required."},401);
       if(await readPasskey(env))return response({error:"A passkey is already enrolled."},409);
       const challenge=server.randomChallenge();await storeChallenge(env,"register",challenge);
       return response({challenge,rpId:PASSKEY_RP_ID,userId:b64url(new TextEncoder().encode("market-radar-owner"))});
     }
     if(url.pathname==="/passkey/register/verify"&&request.method==="POST"){
+      if(await isRateLimited(request,env,"register-verify"))return response({error:"Too many attempts. Wait one minute and try again."},429);
       if(!await requireSession(request,env,"passcode"))return response({error:"Initial passcode authentication required."},401);
       if(await readPasskey(env))return response({error:"A passkey is already enrolled."},409);
       try{
@@ -332,11 +349,13 @@ export default {
       }catch(e){return response({error:"Passkey registration failed: "+String(e.message||e)},400);}
     }
     if(url.pathname==="/passkey/auth/options"&&request.method==="POST"){
+      if(await isRateLimited(request,env,"auth-options"))return response({error:"Too many attempts. Wait one minute and try again."},429);
       const credential=await readPasskey(env);if(!credential)return response({error:"No passkey is enrolled yet."},404);
       const challenge=server.randomChallenge();await storeChallenge(env,"authenticate",challenge);
       return response({challenge,rpId:PASSKEY_RP_ID,credentialId:credential.id});
     }
     if(url.pathname==="/passkey/auth/verify"&&request.method==="POST"){
+      if(await isRateLimited(request,env,"auth-verify"))return response({error:"Too many attempts. Wait one minute and try again."},429);
       try{
         const body=await request.json(),challenge=await consumeChallenge(env,"authenticate"),credential=await readPasskey(env);
         if(!credential)return response({error:"No passkey is enrolled."},404);
@@ -346,6 +365,7 @@ export default {
       }catch(e){return response({error:"Passkey authentication failed: "+String(e.message||e)},401);}
     }
     if(url.pathname==="/passkey/recover"&&request.method==="POST"){
+      if(await isRateLimited(request,env,"recovery"))return response({error:"Too many attempts. Wait one minute and try again."},429);
       let body={};try{body=await request.json();}catch{}
       if(!env.PORTFOLIO_ACCESS_CODE||!env.SESSION_SIGNING_SECRET)return response({error:"Recovery is not configured."},503);
       if(!safeEqual(String(body.passcode||""),env.PORTFOLIO_ACCESS_CODE))return response({error:"Invalid recovery code."},401);
