@@ -195,15 +195,15 @@
 
   const getFiltered = kind => {
     const list = payload && Array.isArray(payload[kind]) ? payload[kind] : [];
-    const q = ($("ipoSearch")?.value || "").trim().toLowerCase();
-    const seg = $("ipoSegment")?.value || "all";
-    const status = $("ipoStatus")?.value || "all";
+    const q = kind === "open" ? ($("ipoSearch")?.value || "").trim().toLowerCase() : "";
+    const seg = kind === "open" ? ($("ipoSegment")?.value || "all") : "all";
+    const status = kind === "open" ? ($("ipoStatus")?.value || "all") : "all";
 
     const rows = list.filter(x => {
-      if (q && ![x.company_name, x.symbol, x.exchange].some(v => String(v || "").toLowerCase().includes(q))) {
+      if (kind === "open" && q && ![x.company_name, x.symbol, x.exchange].some(v => String(v || "").toLowerCase().includes(q))) {
         return false;
       }
-      if (seg !== "all" && x.segment !== seg) return false;
+      if (kind === "open" && seg !== "all" && x.segment !== seg) return false;
       if (kind === "open" && status !== "all" && x.status !== status) return false;
       if (kind === "open" && gmpOnly && x.gmp == null) return false;
       return true;

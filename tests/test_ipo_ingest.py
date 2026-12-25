@@ -101,6 +101,16 @@ class IPOIngestTests(unittest.TestCase):
         self.assertEqual(result["NESTED"]["gmp"], 15)
         self.assertEqual(result["NESTED"]["as_of"], "2026-12-20T11:00:00")
 
+    def test_exact_issue_lookup_skips_symbols_already_covered_by_bulk_feed(self):
+        bulk={"ABC":{"gmp":22.0,"as_of":"2026-12-25T10:00:00Z"}}
+        with patch.dict("os.environ", {"EJI_API_KEY":"test-key"}):
+            with patch("ipo.ingest.requests.get") as get:
+                result=fetch_gmp_for_open(None,[{
+                    "symbol":"ABC","company_name":"ABC Limited","start_date":"2026-12-25"
+                }],bulk)
+        self.assertEqual(result,{})
+        get.assert_not_called()
+
     def test_exact_issue_gmp_lookup_uses_symbol_and_open_date(self):
         class FakeResponse:
             status_code = 200

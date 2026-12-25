@@ -577,18 +577,26 @@ def fetch_gmp(s, open_rows=None):
             result = merge_gmp_feeds(result, {key: item})
     return result
 
-def fetch_gmp_for_open(s, rows):
-    """Fetch GMP by the exact NSE symbol and issue open date.
+def fetch_gmp_for_open(s, rows, known_quotes=None):
+    """Fetch exact-issue GMP only when the bulk feed has no matching quote.
 
-    The bulk feed frequently has no symbol for SME rows. The per-issue
-    endpoint is the authoritative match and avoids guessing across names.
+    EJI's free tier allows only ten requests per day. The bulk endpoint is
+    refreshed on each scheduled run; avoid spending another request per IPO
+    when that snapshot already contains a usable symbol- or issuer-matched
+    quote. Exact lookups are reserved for issues missing from the bulk feed.
     """
     api_key = os.environ.get("EJI_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("EJI_API_KEY secret is not configured")
+    known_quotes = known_quotes or {}
     result = {}
     for row in rows:
         symbol = str(row.get("symbol") or "").strip().upper()
+        name_key = company_key(row.get("company_name"))
+        if (symbol and number((known_quotes.get(symbol) or {}).get("gmp")) is not None) or (
+            name_key and number((known_quotes.get("NAME:" + name_key) or {}).get("gmp")) is not None
+        ):
+            continue
         if not symbol:
             continue
         params = {}
@@ -870,7 +878,7 @@ def main():
     try:
         print('OPEN_IPO_ISSUERS ' + json.dumps([{'name': x.get('company_name'), 'symbol': x.get('symbol'), 'start_date': x.get('start_date')} for x in open_rows], ensure_ascii=False, default=str))
         eji_feed=fetch_gmp(s, open_rows)
-        exact_gmp=fetch_gmp_for_open(s,open_rows)
+        exact_gmp=fetch_gmp_for_open(s,open_rows,eji_feed)
         # Never let an older per-IPO response overwrite a newer bulk snapshot.
         # Both feeds are reconciled by the provider's source timestamp.
         eji_feed=merge_gmp_feeds(eji_feed,exact_gmp)

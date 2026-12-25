@@ -26,4 +26,8 @@ jobs:
       - name: Check dashboard JavaScript
         run: node --check ipo/ipo.js
       - name: Run IPO ingestion unit tests
+        env:
+          # Keep tests deterministic: do not read/write the production quota ledger
+          # or apply production-only restrictions to mocked provider responses.
+          IPO_GMP_TEST_MODE: "1"
         run: python -m unittest tests.test_ipo_ingest -v
