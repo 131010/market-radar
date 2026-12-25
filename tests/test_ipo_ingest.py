@@ -121,6 +121,37 @@ class IPOIngestTests(unittest.TestCase):
         self.assertEqual(get.call_args.kwargs["params"], {"openDate":"2026-12-17"})
         self.assertTrue(get.call_args.args[0].endswith("/api/ipo/ABC/gmp"))
 
+    def test_exact_issue_gmp_lookup_unwraps_double_nested_latest(self):
+        class FakeResponse:
+            status_code = 200
+            def raise_for_status(self): return None
+            def json(self):
+                return {"status":"success","data":{"symbol":"ABC","history":[],
+                    "latest":{"symbol":"ABC","history":[],"latest":{
+                        "gmp":24.5,"gmpPct":9.8,"impliedPrice":274.5,
+                        "asOf":"2026-12-25T12:02:00","source":"investorgain.com"}}}}
+        with patch.dict("os.environ", {"EJI_API_KEY":"test-key"}):
+            with patch("ipo.ingest.requests.get", return_value=FakeResponse()):
+                result=fetch_gmp_for_open(None,[{"symbol":"ABC","start_date":"2026-12-28"}])
+        self.assertEqual(result["ABC"]["gmp"],24.5)
+        self.assertEqual(result["ABC"]["as_of"],"2026-12-25T12:02:00")
+
+    def test_exact_issue_gmp_uses_newest_dated_history_if_latest_is_empty(self):
+        class FakeResponse:
+            status_code = 200
+            def raise_for_status(self): return None
+            def json(self):
+                return {"status":"success","data":{"symbol":"ABC","history":[],
+                    "latest":{"history":[
+                        {"gmp":18,"asOf":"2026-12-24T08:00:00","source":"investorgain.com"},
+                        {"gmp":21,"asOf":"2026-12-25T08:00:00","source":"investorgain.com"}],
+                        "latest":{"gmp":None}}}}
+        with patch.dict("os.environ", {"EJI_API_KEY":"test-key"}):
+            with patch("ipo.ingest.requests.get", return_value=FakeResponse()):
+                result=fetch_gmp_for_open(None,[{"symbol":"ABC","start_date":"2026-12-28"}])
+        self.assertEqual(result["ABC"]["gmp"],21)
+        self.assertEqual(result["ABC"]["as_of"],"2026-12-25T08:00:00")
+
     def test_exact_issue_gmp_lookup_keeps_missing_values_blank(self):
         class FakeResponse:
             status_code = 200
