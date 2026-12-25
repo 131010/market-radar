@@ -1,3 +1,4 @@
+import { server } from "@passwordless-id/webauthn";
 /**
  * India Market Radar — private Groww portfolio API.
  *
