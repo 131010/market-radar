@@ -359,12 +359,13 @@ def fetch_ipoguru_gmp():
     response=requests.get("https://www.ipoguru.in/api/v2/gmp",
         headers={"X-API-KEY":api_key,"Accept":"application/json"},timeout=25)
     response.raise_for_status()
+    status_code=getattr(response,"status_code",200)
     body=response.json()
     if not isinstance(body,dict) or body.get("success") is not True or not isinstance(body.get("data"),list):
-        raise RuntimeError(f"IPO Guru GMP API returned an unexpected response (HTTP {response.status_code}; keys={sorted(body) if isinstance(body,dict) else type(body).__name__})")
+        raise RuntimeError(f"IPO Guru GMP API returned an unexpected response (HTTP {status_code}; keys={sorted(body) if isinstance(body,dict) else type(body).__name__})")
     rows=body["data"]
     print("IPO_GURU_RESPONSE " + json.dumps({
-        "status":response.status_code,"count":len(rows),
+        "status":status_code,"count":len(rows),
         "sample":[{"keys":sorted(str(k) for k in row.keys()),
                    "name":row.get("name") or row.get("display_name") or row.get("company_name"),
                    "gmp_keys":sorted(str(k) for k in row.get("gmp",{}).keys()) if isinstance(row.get("gmp"),dict) else [],
