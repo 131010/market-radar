@@ -71,9 +71,12 @@ class ScreenerParsingTests(unittest.TestCase):
         self.assertEqual(by_period["2026-03-31"]["period_type"], "annual")
         self.assertEqual(by_period["2026-09-30"]["period_type"], "quarterly")
         sections = by_period["2026-03-31"]["normalized_data"]["sections"]
-        self.assertIn("assets", sections)
+        self.assertIn("fixed_assets", sections)
+        self.assertIn("investments", sections)
+        self.assertIn("other_assets", sections)
         self.assertIn("equity", sections)
-        self.assertIn("liabilities", sections)
+        self.assertIn("borrowings", sections)
+        self.assertIn("other_liabilities", sections)
         self.assertEqual(by_period["2026-03-31"]["normalized_data"]["metrics"]["other_liabilities"], 3.0)
 
     def test_cash_flow_labels_map_to_operating_investing_and_financing(self):
