@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 import requests
 
-from bse_financials import RSS_URL, HEADERS, parse_feed, xbrl_instance_url, inspect_xbrl_instance, discover_announcements, inspect_pdf_attachment, API_HEADERS
+from bse_financials import RSS_URL, HEADERS, parse_feed, xbrl_instance_url, inspect_xbrl_instance, discover_announcements, inspect_pdf_attachment, PDF_HEADERS
 from bse_xbrl_mapping import parse_xbrl_rows
 
 def main():
@@ -53,7 +53,7 @@ def main():
                     "https://www.bseindia.com/Msource/90D/CorpXbrlGen.aspx"
                     f"?Bsenewid={first_record['news_id']}&Scripcode={first_record['scrip_code']}"
                 )
-                generated = session.get(generated_url, headers=API_HEADERS, timeout=(8, 30))
+                generated = session.get(generated_url, headers=PDF_HEADERS, timeout=(8, 30))
                 print("BSE GENERATED XBRL", {
                     "url": generated_url, "http_status": generated.status_code,
                     "content_type": generated.headers.get("Content-Type", ""),
