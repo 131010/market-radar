@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/nse_financials.py'
       - 'scripts/probe_nse_financials.py'
+      - '.github/workflows/nse-financial-source-probe.yml'
   workflow_dispatch:
 
 permissions:
