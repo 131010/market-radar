@@ -47,7 +47,7 @@ jobs:
           python-version: '3.11'
           cache: pip
       - name: Install dependencies
-        run: pip install requests nse-xbrl==0.1.1 pandas yfinance pypdf beautifulsoup4
+        run: pip install -r requirements.txt pypdf
       - name: Compile validation and unmapped analysis scripts
         run: python -m py_compile scripts/validate_financial_normalization_screener.py scripts/analyze_financial_unmapped.py scripts/refresh_screener_financials.py
       - name: Run NSE financial mapping and transport tests
