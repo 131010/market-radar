@@ -83,7 +83,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run financial ingestion and coverage tests
         if: steps.guard.outputs.skip != 'true'
-        run: python -m unittest discover -s tests
+        run: python -m unittest tests.test_financial_coverage tests.test_financial_normalization tests.test_nse_financials
       - name: Build company-by-company coverage ledger
         if: steps.guard.outputs.skip != 'true'
         run: python scripts/audit_financial_coverage.py
