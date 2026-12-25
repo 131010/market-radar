@@ -113,10 +113,18 @@ try:
     add("NSE", "RELIANCE corporate announcements", announcements.ok and announcement_count != "-",
         f"HTTP {announcements.status_code}, {announcement_count} records")
     if isinstance(announcement_payload, list) and announcement_payload:
-        sample_announcement = announcement_payload[0]
-        fields = {key: str(value)[:240] for key, value in sample_announcement.items()
-                  if any(token in str(key).lower() for token in ("attach", "date", "desc", "symbol", "subject", "file", "xbrl"))}
-        add("NSE", "corporate announcement sample", True, fields)
+        candidates = [item for item in announcement_payload
+                      if any(term in str(item.get("desc") or "").lower()
+                             for term in ("financial result", "integrated filing", "financial statement"))]
+        add("NSE", "financial-related announcement matches", True, len(candidates))
+        if candidates:
+            sample_announcement = candidates[0]
+            fields = {key: str(value)[:300] for key, value in sample_announcement.items()}
+            add("NSE", "financial announcement sample", True, fields)
+            attachment = sample_announcement.get("attchmntFile")
+            if attachment:
+                pdf = requests.get(attachment, headers={**UA, "Referer": "https://www.nseindia.com/"}, timeout=25)
+                add("NSE", "financial announcement attachment", pdf.ok, f"HTTP {pdf.status_code}, bytes={len(pdf.content)}, type={pdf.headers.get('Content-Type','')}, pdf={pdf.content[:5] == b'%PDF-'}")
 except Exception as e:
     add("NSE", "corporate announcements", False, f"{type(e).__name__}: {e}")
 for name, url in (("homepage", "https://www.bseindia.com/"), ("api host", "https://api.bseindia.com/BseIndiaAPI/api/")):
