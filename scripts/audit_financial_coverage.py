@@ -56,11 +56,14 @@ def read_all(client, table, columns, order_column):
 def build_ledger(stocks, states, statement_rows):
     state_by_symbol = {r["symbol"]: r for r in states if r.get("symbol")}
     coverage = defaultdict(lambda: defaultdict(list))
+    providers_by_symbol = defaultdict(set)
     for row in statement_rows:
         symbol = row.get("symbol")
         key = (row.get("statement"), row.get("period_type"))
         if symbol and key in ALL_CATEGORIES:
             coverage[symbol][key].append(row.get("period_end"))
+            if row.get("provider"):
+                providers_by_symbol[symbol].add(str(row["provider"]))
 
     companies, counts = [], defaultdict(int)
     for stock in stocks:
@@ -106,6 +109,9 @@ def build_ledger(stocks, states, statement_rows):
         elif not state:
             status = "not_attempted"
             reason = "No refresh attempt is recorded yet; this company remains in the unprocessed coverage queue."
+        elif last_status == "no_data" and "skipped for this run after repeated outages" in error.lower():
+            status = "error"
+            reason = "The NSE Integrated Filing source was unavailable from the refresh runner, so NSE was skipped for this run; the Yahoo Finance fallback returned no statement rows. This is an unresolved provider-access gap, not evidence that the company has not filed accounts. Diagnostic: " + error[:600]
         elif last_status == "no_data":
             status = "no_data"
             reason = error[:900] if error else "The latest NSE XBRL and Yahoo Finance fallback attempt returned no reportable statement rows. This does not prove that the company has never filed accounts."
@@ -131,7 +137,8 @@ def build_ledger(stocks, states, statement_rows):
             "periods": periods,
             "last_attempt_at": state.get("last_attempt_at"),
             "last_success_at": state.get("last_success_at"),
-            "provider": state.get("provider"),
+            "provider": ", ".join(sorted(providers_by_symbol.get(symbol, set()))) or None,
+            "attempted_providers": state.get("provider"),
             "refresh_status": last_status or None,
             "statements_written": state.get("statements_written"),
         })
@@ -165,7 +172,7 @@ def main():
     )
     statement_rows = read_all(
         client, "company_financial_statements",
-        "id,symbol,statement,period_type,period_end",
+        "id,symbol,statement,period_type,period_end,provider,basis,unit",
         "id",
     )
     ledger = build_ledger(stocks, states, statement_rows)
