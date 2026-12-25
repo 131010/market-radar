@@ -6,13 +6,10 @@ on:
   push:
     branches: [main]
     paths:
+      # Only ingestion-code or its own workflow changes require a data refresh.
+      # UI, documentation and test-only edits are covered by their own workflows.
       - "ipo/ingest.py"
-      - "ipo/ipo.js"
-      - "ipo/README.md"
-      - "index.html"
       - ".github/workflows/ipo-ingest.yml"
-      - ".github/workflows/update.yml"
-      - "tests/test_ipo_ingest.py"
 permissions:
   contents: write
 concurrency:

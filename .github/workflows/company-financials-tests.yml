@@ -9,7 +9,10 @@ on:
       - 'scripts/backfill_financial_normalization.py'
       - 'scripts/validate_financial_normalization_screener.py'
       - 'scripts/analyze_financial_unmapped.py'
-      - 'tests/test_*.py'
+      - 'tests/test_financial_normalization.py'
+      - 'tests/test_nse_financials.py'
+      - 'tests/test_bse_financials.py'
+      - 'tests/test_bse_xbrl_mapping.py'
       - '.github/workflows/company-financials-tests.yml'
   pull_request:
     paths:
