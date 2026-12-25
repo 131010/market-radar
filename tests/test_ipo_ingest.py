@@ -2,7 +2,7 @@ import json
 import unittest
 from datetime import date, datetime, timedelta, timezone
 from unittest.mock import patch
-from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_eji_listing_open, normalise_bse_row, classify_issue, normalise_open, normalise_closed, parse_gmp_timestamp, gmp_freshness, fetch_ipoguru_gmp, should_fetch_ipoguru_gmp, should_fetch_eji_gmp, merge_gmp_feeds, record_gmp_history, attach_history, load_gmp_history_feed, reserve_provider_request, fetch_yahoo_listing_open, record_listing_history, calculate_gmp_accuracy
+from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_investorgain_gmp, fetch_eji_listing_open, normalise_bse_row, classify_issue, normalise_open, normalise_closed, parse_gmp_timestamp, gmp_freshness, fetch_ipoguru_gmp, should_fetch_ipoguru_gmp, should_fetch_eji_gmp, merge_gmp_feeds, record_gmp_history, attach_history, load_gmp_history_feed, reserve_provider_request, fetch_yahoo_listing_open, record_listing_history, calculate_gmp_accuracy
 
 class IPOIngestTests(unittest.TestCase):
     def test_nse_dates(self):
@@ -280,6 +280,25 @@ class IPOIngestTests(unittest.TestCase):
         self.assertTrue(should_fetch_ipoguru_gmp(datetime(2026,12,21,1,47,tzinfo=timezone.utc),"workflow_dispatch"))
         # One push may use the daily Guru request if no call has been made yet.
         self.assertTrue(should_fetch_ipoguru_gmp(datetime(2026,12,21,0,17,tzinfo=timezone.utc),"push"))
+
+    def test_investorgain_public_bulk_feed_parses_html_quote_and_timestamp(self):
+        class FakeResponse:
+            status_code=200
+            def raise_for_status(self): return None
+            def json(self):
+                return {"reportTableData":[{
+                    "Name":'<a href="/ipo/conceptia-ipo/">Conceptia Technologies</a>',
+                    "GMP":"&#8377;<b>20</b> (24.69%)",
+                    "Updated-On":"25 Dec, 10:30 AM",
+                    "~urlrewrite_folder_name":"/ipo/conceptia-ipo/"
+                }]}
+        with patch("ipo.ingest.requests.get",return_value=FakeResponse()) as get:
+            result=fetch_investorgain_gmp()
+        quote=result["NAME:CONCEPTIATECHNOLOGIES"]
+        self.assertEqual(quote["gmp"],20.0)
+        self.assertEqual(quote["gmp_pct"],24.69)
+        self.assertEqual(quote["source"],"InvestorGain")
+        self.assertIn("data-read/331/",get.call_args.args[0])
 
     def test_ipoguru_bulk_feed_normalisation(self):
         class FakeResponse:

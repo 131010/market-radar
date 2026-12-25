@@ -2,6 +2,7 @@
 """Fetch and normalise IPO data from NSE's public IPO endpoints."""
 from __future__ import annotations
 import csv, io, json, os, re, sys, time, zipfile
+from html import unescape
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -343,6 +344,63 @@ def should_fetch_ipoguru_gmp(now=None, event=None, path=HISTORY_OUT):
     if event != "schedule":
         return False
     return now.hour % 3 == 0
+
+
+def clean_feed_text(value):
+    """Strip the small HTML fragments returned by InvestorGain's public feed."""
+    raw=unescape(str(value or ""))
+    return re.sub(r"\\s+"," ",re.sub(r"<[^>]*>"," ",raw)).strip()
+
+
+def fetch_investorgain_gmp():
+    """Read InvestorGain's public bulk GMP table as a no-key fallback to EJI.
+
+    This is the same publisher as the EJI-derived primary feed, but uses the
+    public JSON endpoint behind InvestorGain's client-rendered GMP table.
+    It is intentionally one bulk request, never one request per IPO.
+    """
+    fy_start=TODAY.year if TODAY.month>=4 else TODAY.year-1
+    fy=f"{fy_start}-{str(fy_start+1)[-2:]}"
+    url=(f"https://webnodejs.investorgain.com/cloud/v2/report/data-read/331/1/"
+         f"{TODAY.month}/{TODAY.year}/{fy}/0/all")
+    headers={
+        "User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+        "Accept":"application/json",
+        "Referer":"https://www.investorgain.com/report/live-ipo-gmp/331/ipo/",
+        "Origin":"https://www.investorgain.com"
+    }
+    response=requests.get(url,params={"search":""},headers=headers,timeout=25)
+    response.raise_for_status()
+    body=response.json()
+    rows=body.get("reportTableData") if isinstance(body,dict) else None
+    if not isinstance(rows,list):
+        raise RuntimeError("InvestorGain public GMP feed returned an unexpected response")
+    result={}
+    for row in rows:
+        if not isinstance(row,dict): continue
+        name=clean_feed_text(row.get("Name") or row.get("name") or row.get("Company"))
+        name_key=company_key(name)
+        if not name_key: continue
+        raw_gmp=clean_feed_text(row.get("GMP"))
+        match=re.search(r"₹?\\s*([+-]?\\d+(?:\\.\\d+)?)\\s*\\(([-+]?\\d+(?:\\.\\d+)?)\\s*%\\)",raw_gmp)
+        if not match:
+            match=re.search(r"₹?\\s*([+-]?\\d+(?:\\.\\d+)?)",raw_gmp)
+        value=number(match.group(1)) if match else None
+        if value is None: continue
+        percent=number(match.group(2)) if match and match.lastindex and match.lastindex>=2 else None
+        raw_stamp=clean_feed_text(row.get("Updated-On") or row.get("Updated On") or row.get("UpdatedOn"))
+        if raw_stamp and "IST" not in raw_stamp.upper():
+            raw_stamp += " IST"
+        stamp=parse_gmp_timestamp(raw_stamp)
+        path=row.get("~urlrewrite_folder_name")
+        source_url=("https://www.investorgain.com"+str(path)) if path else "https://www.investorgain.com/report/live-ipo-gmp/331/ipo/"
+        result["NAME:"+name_key]={
+            "gmp":round(value,2),"gmp_pct":percent,"implied_price":None,
+            "as_of":stamp.isoformat() if stamp else raw_stamp or None,
+            "source":"InvestorGain","source_url":source_url
+        }
+    print(f"InvestorGain public GMP feed parsed {len(result)} quoted issues from {len(rows)} rows.")
+    return result
 
 
 def fetch_ipoguru_gmp():
@@ -949,8 +1007,15 @@ def main():
         message=f"EJI GMP: {type(exc).__name__}: {str(exc)[:220]}"
         errors.append(message);print(message,file=sys.stderr)
     try:
-        # On code pushes, IPO Guru may refresh once if no request has been used
-        # today; scheduled/manual runs retain the rest of the daily quota.
+        investorgain_feed=fetch_investorgain_gmp()
+        gmp_by_symbol=merge_gmp_feeds(gmp_by_symbol,investorgain_feed)
+        if investorgain_feed: print(f"InvestorGain public GMP feed loaded {len(investorgain_feed)} issues.")
+    except Exception as exc:
+        message=f"InvestorGain public GMP: {type(exc).__name__}: {str(exc)[:220]}"
+        errors.append(message);print(message,file=sys.stderr)
+    try:
+        # On code pushes, IPO Guru may refresh up to twice if quota remains;
+        # scheduled/manual runs retain the rest of the daily allowance.
         ipoguru_feed=fetch_ipoguru_gmp()
         gmp_by_symbol=merge_gmp_feeds(gmp_by_symbol,ipoguru_feed)
         if ipoguru_feed: print(f"IPO Guru GMP feed loaded {len(ipoguru_feed)} issues.")
