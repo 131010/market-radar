@@ -18,6 +18,11 @@ on:
         required: true
         default: '10'
         type: string
+      symbols:
+        description: 'Optional comma-separated NSE symbols for a targeted Screener fallback'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -69,4 +74,4 @@ jobs:
 
       - name: Fill remaining missing statement periods from Screener.in
         if: steps.guard.outputs.skip != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_run' || inputs.limit == '0')
-        run: python scripts/refresh_screener_financials.py --limit 0 --delay 1
+        run: python scripts/refresh_screener_financials.py --limit 0 --delay 1 --symbols "${{ inputs.symbols || '' }}"
