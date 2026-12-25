@@ -1,7 +1,43 @@
 import unittest
 from scripts.financial_normalization import normalize_statement_row, ALIAS_TO_METRIC
+from scripts.validate_financial_normalization_screener import select_latest_annual_rows
 
 class FinancialNormalisationTests(unittest.TestCase):
+
+    def test_screener_validation_selects_latest_complete_consolidated_period(self):
+        rows = [
+            {"basis":"nse_consolidated","statement":"income","period_end":"2025-03-31"},
+            {"basis":"nse_consolidated","statement":"balance_sheet","period_end":"2025-03-31"},
+            {"basis":"nse_consolidated","statement":"cash_flow","period_end":"2025-03-31"},
+            {"basis":"nse_consolidated","statement":"income","period_end":"2026-03-31"},
+            {"basis":"nse_consolidated","statement":"balance_sheet","period_end":"2026-03-31"},
+            {"basis":"nse_consolidated","statement":"cash_flow","period_end":"2026-03-31"},
+        ]
+        selected, basis, period = select_latest_annual_rows(rows)
+        self.assertEqual(basis, "nse_consolidated")
+        self.assertEqual(period, "2026-03-31")
+        self.assertEqual(set(selected), {"income", "balance_sheet", "cash_flow"})
+
+    def test_screener_validation_prefers_consolidated_over_newer_standalone(self):
+        rows = [
+            {"basis":"nse_consolidated","statement":s,"period_end":"2025-03-31"}
+            for s in ("income", "balance_sheet", "cash_flow")
+        ] + [
+            {"basis":"nse_standalone","statement":s,"period_end":"2026-03-31"}
+            for s in ("income", "balance_sheet", "cash_flow")
+        ]
+        selected, basis, period = select_latest_annual_rows(rows)
+        self.assertEqual(basis, "nse_consolidated")
+        self.assertEqual(period, "2025-03-31")
+
+    def test_screener_validation_does_not_treat_provider_default_as_exchange_data(self):
+        selected, basis, period = select_latest_annual_rows([
+            {"basis":"provider_default","statement":"income","period_end":"2026-03-31"}
+        ])
+        self.assertEqual(selected, {})
+        self.assertIsNone(basis)
+        self.assertIsNone(period)
+
     def test_total_equity_and_liabilities_has_a_distinct_canonical_metric(self):
         row = {
             "statement": "balance_sheet",
