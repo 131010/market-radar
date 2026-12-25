@@ -116,15 +116,26 @@ try:
         candidates = [item for item in announcement_payload
                       if any(term in str(item.get("desc") or "").lower()
                              for term in ("financial result", "integrated filing", "financial statement"))]
-        add("NSE", "financial-related announcement matches", True, len(candidates))
+        candidates.sort(key=lambda item: str(item.get("sort_date") or ""), reverse=True)
+        add("NSE", "financial-related announcement matches", True,
+            f"{len(candidates)} records; newest={candidates[0].get('sort_date') if candidates else None}; oldest={candidates[-1].get('sort_date') if candidates else None}")
         if candidates:
             sample_announcement = candidates[0]
             fields = {key: str(value)[:300] for key, value in sample_announcement.items()}
-            add("NSE", "financial announcement sample", True, fields)
+            add("NSE", "newest financial announcement sample", True, fields)
             attachment = sample_announcement.get("attchmntFile")
             if attachment:
                 pdf = requests.get(attachment, headers={**UA, "Referer": "https://www.nseindia.com/"}, timeout=25)
                 add("NSE", "financial announcement attachment", pdf.ok, f"HTTP {pdf.status_code}, bytes={len(pdf.content)}, type={pdf.headers.get('Content-Type','')}, pdf={pdf.content[:5] == b'%PDF-'}")
+                if pdf.ok and pdf.content[:5] == b"%PDF-":
+                    from io import BytesIO
+                    from pypdf import PdfReader
+                    from bse_pdf_statements import extract_statement_pages
+                    pages = extract_statement_pages(PdfReader(BytesIO(pdf.content)))
+                    add("NSE", "financial PDF statement extraction", bool(pages),
+                        [{"page": page["page"], "statement": page["statement"], "basis": page["basis"],
+                          "line_items": page["line_item_count"], "mapping_coverage": page["mapping_coverage"],
+                          "period_evidence": page["period_evidence"]} for page in pages[:12]])
 except Exception as e:
     add("NSE", "corporate announcements", False, f"{type(e).__name__}: {e}")
 for name, url in (("homepage", "https://www.bseindia.com/"), ("api host", "https://api.bseindia.com/BseIndiaAPI/api/")):
