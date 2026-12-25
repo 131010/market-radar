@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/bse_financials.py'
       - 'scripts/bse_xbrl_mapping.py'
+      - 'tests/test_bse_xbrl_mapping.py'
       - '.github/workflows/bse-integrated-xbrl-pilot.yml'
   workflow_dispatch:
     inputs:
