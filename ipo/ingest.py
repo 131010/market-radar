@@ -349,7 +349,7 @@ def should_fetch_ipoguru_gmp(now=None, event=None, path=HISTORY_OUT):
 def clean_feed_text(value):
     """Strip the small HTML fragments returned by InvestorGain's public feed."""
     raw=unescape(str(value or ""))
-    return re.sub(r"\\s+"," ",re.sub(r"<[^>]*>"," ",raw)).strip()
+    return re.sub(r"\s+"," ",re.sub(r"<[^>]*>"," ",raw)).strip()
 
 
 def fetch_investorgain_gmp():
@@ -382,9 +382,9 @@ def fetch_investorgain_gmp():
         name_key=company_key(name)
         if not name_key: continue
         raw_gmp=clean_feed_text(row.get("GMP"))
-        match=re.search(r"₹?\\s*([+-]?\\d+(?:\\.\\d+)?)\\s*\\(([-+]?\\d+(?:\\.\\d+)?)\\s*%\\)",raw_gmp)
+        match=re.search(r"₹?\s*([+-]?\d+(?:\.\d+)?)\s*\(([-+]?\d+(?:\.\d+)?)\s*%\)",raw_gmp)
         if not match:
-            match=re.search(r"₹?\\s*([+-]?\\d+(?:\\.\\d+)?)",raw_gmp)
+            match=re.search(r"₹?\s*([+-]?\d+(?:\.\d+)?)",raw_gmp)
         value=number(match.group(1)) if match else None
         if value is None: continue
         percent=number(match.group(2)) if match and match.lastindex and match.lastindex>=2 else None
