@@ -1223,6 +1223,182 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 }
 
 
+/* =====================================================================
+   F&O Intelligence — Market Radar Theme (Interactive Payoff Studio)
+   ===================================================================== */
+#page-fno .fno{max-width:1440px;margin:0 auto;padding:28px 28px 64px;font-family:var(--b);color:var(--ink)}
+#page-fno .fno-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+#page-fno .fno-head h1{font:700 clamp(28px,3vw,38px)/1.12 var(--b);margin:6px 0 8px;letter-spacing:-.03em;color:#f4f8fd;text-wrap:balance}
+#page-fno .fno-head p{color:#a9bad0;font:400 14.5px/1.55 var(--b);margin:0;max-width:700px}
+#page-fno .fno-disclaimer{font:400 12px/1.45 var(--b);color:#8fa6c2;text-align:right;max-width:340px}
+
+/* Compact Single-Row Outlook + Strategy Picker Bar */
+#page-fno .fno-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:10px 14px;border-radius:12px;background:#0c1726;border:1px solid #1f3148}
+#page-fno .fno-tabs{display:inline-flex;gap:4px;padding:3px;border-radius:9px;background:#08121f;flex-wrap:wrap}
+#page-fno .fno-tab{border:0;border-radius:7px;background:transparent;color:#9bb0c9;padding:7px 12px;font:600 12.5px var(--b);cursor:pointer;white-space:nowrap;transition:background .15s ease,color .15s ease}
+#page-fno .fno-tab:hover{color:#f2f6fc}
+#page-fno .fno-tab.on{background:#2879e8;color:#fff}
+#page-fno .fno-picker-wrap{display:flex;align-items:center;gap:8px;flex:1 1 320px;justify-content:flex-end;min-width:0}
+#page-fno .fno-select-shell{position:relative;flex:1 1 260px;max-width:420px;min-width:0}
+#page-fno .fno-strat-select{width:100%;height:38px;border:1px solid #2b4360;border-radius:8px;background:#08121f;color:#f2f6fc;padding:0 34px 0 12px;font:600 13px var(--b);cursor:pointer;appearance:none;-webkit-appearance:none;text-overflow:ellipsis;transition:border-color .15s ease,box-shadow .15s ease}
+#page-fno .fno-strat-select:hover{border-color:#456995}
+#page-fno .fno-strat-select:focus{outline:none;border-color:#3e95ff;box-shadow:0 0 0 3px rgba(40,121,232,.18)}
+#page-fno .fno-strat-select optgroup{background:#0b1524;color:#8fa6c2;font-weight:700}
+#page-fno .fno-strat-select option{background:#0b1524;color:#eef4fc;font-weight:500}
+#page-fno .fno-select-chev{position:absolute;right:11px;top:50%;transform:translateY(-50%);pointer-events:none;color:#8fa6c2;font-size:12px;line-height:1}
+#page-fno .fno-step-strat{width:36px;height:38px;flex:0 0 36px;border:1px solid #293a50;border-radius:8px;background:#101c2d;color:#dce8f5;font:600 15px/1 var(--b);cursor:pointer;display:grid;place-items:center;transition:background .14s ease,border-color .14s ease,color .14s ease}
+#page-fno .fno-step-strat:hover{background:#192e4a;border-color:#4b7bb4;color:#fff}
+#page-fno .fno-nav-count{font:600 11.5px var(--m);color:#8fa6c2;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:44px;text-align:right}
+
+/* 4-tile KPI Summary */
+#page-fno .fno-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+#page-fno .fno-kpi{border:1px solid #1f3148;background:linear-gradient(180deg,rgba(15,29,48,.82) 0%,#0c1726 100%);border-radius:12px;padding:15px 18px;display:flex;flex-direction:column;gap:5px;min-width:0}
+#page-fno .fno-kpi small{color:#8fa6c2;font:600 12px/1.3 var(--b)}
+#page-fno .fno-kpi b{font:700 clamp(20px,2vw,26px)/1.12 var(--m);letter-spacing:-.03em;color:#f4f8fd;font-variant-numeric:tabular-nums;word-break:break-word}
+#page-fno .fno-kpi b.is-pos{color:#5be2ab}
+#page-fno .fno-kpi b.is-neg{color:#f79296}
+#page-fno .fno-kpi-sub{font:500 12px/1.35 var(--b);color:#9bb0c9}
+
+/* Hero Chart Card */
+#page-fno .fno-chart-card{border:1px solid #1f3148;background:#0c1726;border-radius:14px;padding:20px 22px;margin-bottom:18px}
+#page-fno .fno-chart-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:16px}
+#page-fno .fno-inputs{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+#page-fno .fno-field{display:flex;flex-direction:column;gap:5px}
+#page-fno .fno-field label{font:600 11.5px/1.2 var(--b);color:#8fa6c2}
+#page-fno .fno-input-wrap{display:inline-flex;align-items:center;border:1px solid #293a50;border-radius:8px;background:#08121f;overflow:hidden;height:38px;transition:border-color .15s ease,box-shadow .15s ease}
+#page-fno .fno-input-wrap:focus-within{border-color:#3e95ff;box-shadow:0 0 0 3px rgba(40,121,232,.18)}
+#page-fno .fno-input-wrap input{border:0;background:transparent;color:#f2f6fc;font:600 13.5px var(--m);width:96px;padding:0 10px;height:100%;font-variant-numeric:tabular-nums;outline:none}
+#page-fno .fno-step{border:0;background:#101d30;color:#c2d0e0;width:30px;height:100%;font:700 15px/1 var(--b);cursor:pointer;transition:background .14s ease,color .14s ease}
+#page-fno .fno-step:hover{background:#1b304c;color:#fff}
+#page-fno .fno-presets{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
+#page-fno .fno-preset{border:1px solid #24364e;background:#0a1524;color:#9bb0c9;border-radius:6px;padding:4px 8px;font:500 11px var(--m);cursor:pointer;transition:background .14s ease,border-color .14s ease,color .14s ease}
+#page-fno .fno-preset:hover,#page-fno .fno-preset.on{background:#173e70;border-color:#3e95ff;color:#fff}
+#page-fno .fno-chart-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#page-fno .fno-seg{display:inline-flex;border:1px solid #293a50;border-radius:8px;overflow:hidden;background:#08121f}
+#page-fno .fno-seg button{height:36px;border:0;background:transparent;color:#9bb0c9;padding:0 11px;font:600 12px var(--m);cursor:pointer;white-space:nowrap;transition:background .14s ease,color .14s ease}
+#page-fno .fno-seg button:hover{background:#142237;color:#fff}
+#page-fno .fno-seg button.on{background:#1d3556;color:#fff}
+#page-fno .fno-t0-btn{height:38px;border:1px solid #293a50;border-radius:8px;background:#101c2d;color:#c2d0e0;padding:0 13px;font:600 12.5px var(--b);cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease}
+#page-fno .fno-t0-btn:hover{background:#16263c;border-color:#3e5c82;color:#fff}
+#page-fno .fno-t0-btn.on{background:rgba(40,121,232,.2);border-color:#3e95ff;color:#a8ceff}
+
+/* Model sliders bar (shown when T+0 enabled) */
+#page-fno .fno-model-bar{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:12px 14px;border-radius:10px;background:#08121f;border:1px solid #1b2c42;margin-bottom:14px}
+#page-fno .fno-model-bar[hidden]{display:none}
+#page-fno .fno-slider-grp{display:flex;align-items:center;gap:10px;min-width:210px;flex:1}
+#page-fno .fno-slider-grp label{font:600 12px var(--b);color:#9bb0c9;white-space:nowrap}
+#page-fno .fno-slider-grp input[type="range"]{flex:1;accent-color:#3e95ff;cursor:pointer;height:4px;padding:0;border:0;background:transparent}
+#page-fno .fno-slider-grp b{font:700 12.5px var(--m);color:#eef4fc;min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+#page-fno .fno-model-note{font:400 11.5px var(--b);color:#8fa6c2;margin-left:auto}
+
+/* Live readout strip above SVG */
+#page-fno .fno-graph-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;min-height:24px}
+#page-fno .fno-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font:500 12px var(--b);color:#9bb0c9}
+#page-fno .fno-leg-item{display:inline-flex;align-items:center;gap:6px}
+#page-fno .fno-swatch{display:inline-block;width:16px;height:3px;border-radius:2px}
+#page-fno .fno-swatch.pos{background:#3ef0a5}
+#page-fno .fno-swatch.neg{background:#ff6b78}
+#page-fno .fno-swatch.t0{background:transparent;border-top:2px dashed #5ea4ff;height:0}
+#page-fno .fno-swatch.spot{background:transparent;border-top:2px dotted #8abaff;height:0}
+#page-fno .fno-swatch.be{width:8px;height:8px;border-radius:50%;border:2px solid #f4f8fd;background:#08121f}
+#page-fno .fno-hv-inline{font:500 13px var(--b);color:#c2d0e0}
+#page-fno .fno-hv-inline b{font-family:var(--m);font-variant-numeric:tabular-nums}
+#page-fno .fno-hv-inline .is-pos{color:#5be2ab}
+#page-fno .fno-hv-inline .is-neg{color:#f79296}
+
+/* SVG Stage + Floating Tooltip */
+#page-fno .fno-stage{position:relative;border-radius:11px;background:radial-gradient(circle at 50% 0%,rgba(40,121,232,.07),transparent 58%),#07101c;border:1px solid #1b2c42;padding:8px 8px 4px;overflow:hidden}
+#page-fno #fno-ch{display:block;width:100%;height:auto;max-height:420px;touch-action:pan-y;cursor:crosshair}
+#page-fno .fno-tooltip{position:absolute;top:14px;pointer-events:none;background:rgba(10,20,34,.95);border:1px solid #2e4a6e;border-radius:10px;padding:10px 13px;min-width:190px;box-shadow:0 12px 30px rgba(0,0,0,.45);font:500 12px/1.45 var(--b);color:#dce8f5;opacity:0;transform:translateY(4px);transition:opacity .12s ease,transform .12s ease;z-index:5}
+#page-fno .fno-tooltip.on{opacity:1;transform:translateY(0)}
+#page-fno .fno-tt-spot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.08)}
+#page-fno .fno-tt-spot b{font:700 14px var(--m);color:#f4f8fd;font-variant-numeric:tabular-nums}
+#page-fno .fno-tt-spot span{font:600 11.5px var(--m);color:#9bb0c9;font-variant-numeric:tabular-nums}
+#page-fno .fno-tt-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:3px}
+#page-fno .fno-tt-row b{font:700 13px var(--m);font-variant-numeric:tabular-nums}
+#page-fno .fno-tt-row .is-pos{color:#5be2ab}
+#page-fno .fno-tt-row .is-neg{color:#f79296}
+#page-fno .fno-tt-row .is-t0{color:#7cb6ff}
+
+/* Two-Column Workspace: Leg Builder + Strategy Guide */
+#page-fno .fno-work{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.9fr);gap:16px;margin-bottom:18px;align-items:stretch}
+#page-fno .fno-panel{border:1px solid #1f3148;background:#0c1726;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+#page-fno .fno-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#page-fno .fno-panel-head h2{font:700 17px/1.25 var(--b);margin:0;color:#f4f8fd;letter-spacing:-.015em}
+#page-fno .fno-panel-meta{font:500 12px var(--b);color:#8fa6c2}
+
+/* Editable Legs Table */
+#page-fno .fno-legs-wrap{overflow-x:auto}
+#page-fno .fno-legs-tbl{width:100%;border-collapse:collapse;min-width:520px}
+#page-fno .fno-legs-tbl th{font:600 11.5px var(--b);color:#8fa6c2;text-align:left;padding:0 8px 10px;border-bottom:1px solid #1f3148;white-space:nowrap}
+#page-fno .fno-legs-tbl th.r,#page-fno .fno-legs-tbl td.r{text-align:right}
+#page-fno .fno-legs-tbl td{padding:9px 8px;border-bottom:1px solid rgba(255,255,255,.055);vertical-align:middle}
+#page-fno .fno-side-btn{border:1px solid transparent;border-radius:6px;padding:5px 10px;font:700 11.5px var(--m);cursor:pointer;min-width:56px;transition:filter .14s ease}
+#page-fno .fno-side-btn.buy{background:rgba(37,194,129,.16);border-color:rgba(37,194,129,.42);color:#7ef0c0}
+#page-fno .fno-side-btn.sell{background:rgba(240,100,105,.16);border-color:rgba(240,100,105,.42);color:#ffadb1}
+#page-fno .fno-side-btn:hover{filter:brightness(1.14)}
+#page-fno .fno-type-btn{border:1px solid #2c435f;border-radius:6px;background:#101f33;color:#dce8f5;padding:5px 9px;font:700 11.5px var(--m);cursor:pointer;min-width:44px}
+#page-fno .fno-type-btn:hover{border-color:#4c7cb6;color:#fff}
+#page-fno .fno-leg-inp{background:#08121f;border:1px solid #293a50;border-radius:7px;color:#f2f6fc;font:600 13px var(--m);padding:6px 8px;width:90px;font-variant-numeric:tabular-nums;text-align:right}
+#page-fno .fno-leg-inp.sm{width:64px;text-align:center}
+#page-fno .fno-leg-inp:focus{outline:none;border-color:#3e95ff}
+#page-fno .fno-cost-cell{font:600 12.5px var(--m);font-variant-numeric:tabular-nums;white-space:nowrap}
+#page-fno .fno-cost-cell.is-pos{color:#5be2ab}
+#page-fno .fno-cost-cell.is-neg{color:#f79296}
+#page-fno .fno-rm-btn{border:0;background:transparent;color:#7e93ad;font:600 16px/1 var(--b);width:28px;height:28px;border-radius:6px;cursor:pointer;transition:background .14s ease,color .14s ease}
+#page-fno .fno-rm-btn:hover{background:rgba(240,100,105,.16);color:#ffadb1}
+#page-fno .fno-rm-btn:disabled{opacity:.25;cursor:not-allowed;background:transparent}
+#page-fno .fno-leg-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px}
+#page-fno .fno-act-btn{border:1px solid #2b425e;background:#101f33;color:#dce8f5;border-radius:8px;padding:7px 12px;font:600 12px var(--b);cursor:pointer;transition:background .14s ease,border-color .14s ease,color .14s ease}
+#page-fno .fno-act-btn:hover{background:#182d49;border-color:#4b7bb4;color:#fff}
+#page-fno .fno-act-btn.subtle{margin-left:auto;background:transparent;border-color:transparent;color:#8fa6c2}
+#page-fno .fno-act-btn.subtle:hover{color:#dce8f5;background:rgba(255,255,255,.05)}
+
+#page-fno .fno-cost-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:auto;padding:12px 14px;border-radius:10px;background:#08121f;font:500 12.5px var(--b);color:#9bb0c9}
+#page-fno .fno-cost-bar b{font:700 13.5px var(--m);color:#eef4fc;font-variant-numeric:tabular-nums}
+
+/* Strategy Guide & Greeks Panel */
+#page-fno .fno-guide-bias{font:600 12px var(--b);color:#8ec0ff}
+#page-fno .fno-guide-bias[data-bias="bullish"]{color:#5be2ab}
+#page-fno .fno-guide-bias[data-bias="bearish"]{color:#f79296}
+#page-fno .fno-guide-bias[data-bias="neutral"]{color:#f2cb7a}
+#page-fno .fno-guide-why{font:400 14px/1.6 var(--b);color:#c8d6e6;margin:0}
+#page-fno .fno-greeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:13px 0;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07)}
+#page-fno .fno-greek small{display:block;font:500 11px var(--b);color:#8fa6c2;margin-bottom:3px}
+#page-fno .fno-greek b{display:block;font:700 14.5px var(--m);color:#f2f6fc;font-variant-numeric:tabular-nums}
+#page-fno .fno-greek span{display:block;font:400 10.5px var(--b);color:#7e93ad;margin-top:2px}
+#page-fno .fno-steps{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font:400 13px/1.5 var(--b);color:#c8d6e6}
+#page-fno .fno-steps b{color:#f4f8fd}
+#page-fno .fno-risk-note{margin-top:auto;padding:12px 14px;border-radius:10px;background:rgba(255,176,32,.07);color:#e9d3a3;font:400 12.5px/1.55 var(--b)}
+#page-fno .fno-risk-note b{color:#ffd275}
+
+/* Expiry Scenario Matrix */
+#page-fno .fno-scen-card{border:1px solid #1f3148;background:#0c1726;border-radius:14px;padding:20px 22px}
+#page-fno .fno-scen-wrap{overflow-x:auto;margin-top:12px}
+#page-fno .fno-scen-tbl{width:100%;border-collapse:collapse;min-width:720px}
+#page-fno .fno-scen-tbl th{background:#08121f;color:#8fa6c2;font:600 11.5px var(--b);padding:11px 14px;text-align:right;border-bottom:1px solid #1f3148;white-space:nowrap}
+#page-fno .fno-scen-tbl th:first-child,#page-fno .fno-scen-tbl td:first-child{text-align:left}
+#page-fno .fno-scen-tbl td{padding:11px 14px;border-top:1px solid rgba(255,255,255,.055);text-align:right;font:600 13px var(--m);color:#dce8f5;font-variant-numeric:tabular-nums;white-space:nowrap}
+#page-fno .fno-scen-tbl tbody tr{cursor:pointer;transition:background .14s ease}
+#page-fno .fno-scen-tbl tbody tr:hover{background:#122238}
+#page-fno .fno-scen-tbl tbody tr.is-spot{background:rgba(40,121,232,.1)}
+#page-fno .fno-scen-tbl tbody tr.is-pinned{background:rgba(40,121,232,.2)}
+#page-fno .fno-scen-tbl .is-pos{color:#5be2ab}
+#page-fno .fno-scen-tbl .is-neg{color:#f79296}
+#page-fno .fno-scen-tbl .fno-muted{color:#8fa6c2;font-weight:500}
+
+@media(max-width:1080px){
+  #page-fno .fno-work{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  #page-fno .fno{padding:20px 14px 48px}
+  #page-fno .fno-disclaimer{text-align:left}
+  #page-fno .fno-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #page-fno .fno-chart-card,#page-fno .fno-panel,#page-fno .fno-scen-card{padding:16px}
+  #page-fno .fno-picker-wrap{width:100%;justify-content:space-between}
+  #page-fno .fno-select-shell{max-width:none}
+  #page-fno .fno-greeks{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body data-regime="calm">
@@ -1433,8 +1609,6 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
     <div class="cf-group" id="cf-basis-group" role="group" aria-label="Reporting basis" hidden><span class="lbl">Basis</span><span id="cf-basis-btns"></span></div>
   </div>
 
-  <div id="cf-msg" class="cf-msg" role="status" aria-live="polite">Select a company from the directory to load its statements.</div>
-  <div id="cf-basis-note"></div>
   <div class="fin-table-wrap cf-fin-wrap" id="cf-table"></div>
   <div class="cf-notes" id="cf-notes"></div>
 </div>
@@ -1454,7 +1628,146 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 </div>
 <div id="svList" class="sv-list"></div>
 </section></main>
-<main id="page-fno" class="page"><div class="fno"><h1>F&amp;O Strategies</h1><p class="sub">Explore option strategies and their expiry payoffs.</p><div class="note">Educational tool with sample premiums only. Check current NSE lot size and live option prices before trading.</div><div class="chips" id="fno-sl"></div><div class="two"><div class="card"><div class="row"><div><label>Nifty level (spot)</label><input id="fno-sp" type="number" value="24000" oninput="fnoLoad(true)"></div><div><label>Lot size</label><input id="fno-lot" type="number" value="75" oninput="fnoDraw()"></div></div><div class="sc"><svg id="fno-ch" viewBox="0 0 640 300" width="100%"></svg></div><div id="fno-hv" class="sub">Move over graph to see expiry P&amp;L.</div><div class="stats" id="fno-st"></div></div><div class="card"><h2 id="fno-sn"></h2><div id="fno-sw" class="sub"></div><h2>Trade legs</h2><ol id="fno-stp"></ol><table id="fno-lg"></table><p class="sub" id="fno-sr"></p></div></div></div></main>
+<main id="page-fno" class="page">
+  <section class="fno">
+    <div class="fno-head">
+      <div>
+        <div class="eyebrow">Derivatives Lab · Index Options</div>
+        <h1>F&amp;O Intelligence</h1>
+        <p>Visualize expiry payoffs, compare classic strategies, customize every option leg, and preview estimated pre-expiry P&amp;L and Greeks.</p>
+      </div>
+      <div class="fno-disclaimer">Educational calculator with sample premiums only. Verify current NSE lot sizes and live option prices before trading.</div>
+    </div>
+
+    <div class="fno-nav">
+      <div class="fno-tabs" id="fno-outlook" role="tablist" aria-label="Filter strategies by market outlook">
+        <button type="button" class="fno-tab on" data-outlook="all" onclick="fnoSetOutlook('all')">All</button>
+        <button type="button" class="fno-tab" data-outlook="bullish" onclick="fnoSetOutlook('bullish')">Bullish</button>
+        <button type="button" class="fno-tab" data-outlook="bearish" onclick="fnoSetOutlook('bearish')">Bearish</button>
+        <button type="button" class="fno-tab" data-outlook="neutral" onclick="fnoSetOutlook('neutral')">Neutral</button>
+        <button type="button" class="fno-tab" data-outlook="volatile" onclick="fnoSetOutlook('volatile')">Volatile</button>
+      </div>
+      <div class="fno-picker-wrap">
+        <button type="button" class="fno-step-strat" aria-label="Previous strategy" title="Previous strategy" onclick="fnoStepStrategy(-1)">‹</button>
+        <div class="fno-select-shell">
+          <select id="fno-sl" class="fno-strat-select" aria-label="Choose option strategy template" onchange="fnoChoose(this.value)"></select>
+          <span class="fno-select-chev" aria-hidden="true">▾</span>
+        </div>
+        <button type="button" class="fno-step-strat" aria-label="Next strategy" title="Next strategy" onclick="fnoStepStrategy(1)">›</button>
+        <span class="fno-nav-count" id="fno-strat-count">1 / 13</span>
+      </div>
+    </div>
+
+    <div class="fno-kpis" id="fno-st"></div>
+
+    <div class="fno-chart-card">
+      <div class="fno-chart-top">
+        <div class="fno-inputs">
+          <div class="fno-field">
+            <label for="fno-sp">Underlying spot</label>
+            <div class="fno-input-wrap">
+              <button type="button" class="fno-step" aria-label="Decrease spot" onclick="fnoStepSpot(-50)">−</button>
+              <input id="fno-sp" type="number" step="50" value="24000" oninput="fnoLoad(true)">
+              <button type="button" class="fno-step" aria-label="Increase spot" onclick="fnoStepSpot(50)">+</button>
+            </div>
+          </div>
+          <div class="fno-field">
+            <label for="fno-lot">Lot size</label>
+            <div class="fno-input-wrap">
+              <input id="fno-lot" type="number" min="1" step="5" value="75" oninput="fnoDraw()">
+            </div>
+          </div>
+          <div class="fno-field">
+            <label>Quick index lot</label>
+            <div class="fno-presets" id="fno-presets">
+              <button type="button" class="fno-preset on" onclick="fnoPreset(24000,75,50,'Nifty',this)">Nifty · 75</button>
+              <button type="button" class="fno-preset" onclick="fnoPreset(51500,30,100,'BankNifty',this)">BankNifty · 30</button>
+              <button type="button" class="fno-preset" onclick="fnoPreset(23500,65,50,'FinNifty',this)">FinNifty · 65</button>
+              <button type="button" class="fno-preset" onclick="fnoPreset(79000,20,100,'Sensex',this)">Sensex · 20</button>
+            </div>
+          </div>
+        </div>
+        <div class="fno-chart-controls">
+          <div class="fno-seg" role="group" aria-label="Price range zoom">
+            <button type="button" data-range="0.06" class="on" onclick="fnoSetRange(0.06)">±6%</button>
+            <button type="button" data-range="0.10" onclick="fnoSetRange(0.10)">±10%</button>
+            <button type="button" data-range="0.15" onclick="fnoSetRange(0.15)">±15%</button>
+          </div>
+          <button type="button" class="fno-t0-btn on" id="fno-t0-btn" aria-pressed="true" onclick="fnoToggleT0()">T+0 curve &amp; Greeks</button>
+        </div>
+      </div>
+
+      <div class="fno-model-bar" id="fno-model-bar">
+        <div class="fno-slider-grp">
+          <label for="fno-dte">Days to expiry</label>
+          <input id="fno-dte" type="range" min="1" max="45" value="7" oninput="fnoDraw()">
+          <b id="fno-dte-val">7 d</b>
+        </div>
+        <div class="fno-slider-grp">
+          <label for="fno-iv">Implied volatility</label>
+          <input id="fno-iv" type="range" min="8" max="45" step="0.5" value="14" oninput="fnoDraw()">
+          <b id="fno-iv-val">14.0%</b>
+        </div>
+        <div class="fno-model-note">Black-Scholes estimate (r = 6.5%) for educational comparison.</div>
+      </div>
+
+      <div class="fno-graph-meta">
+        <div class="fno-legend">
+          <span class="fno-leg-item"><i class="fno-swatch pos"></i>Expiry profit</span>
+          <span class="fno-leg-item"><i class="fno-swatch neg"></i>Expiry loss</span>
+          <span class="fno-leg-item" id="fno-leg-t0"><i class="fno-swatch t0"></i>Today est. (T+0)</span>
+          <span class="fno-leg-item"><i class="fno-swatch spot"></i>Current spot</span>
+          <span class="fno-leg-item"><i class="fno-swatch be"></i>Break-even</span>
+        </div>
+        <div class="fno-hv-inline" id="fno-hv">Hover or touch the graph to inspect P&amp;L at any expiry level.</div>
+      </div>
+
+      <div class="fno-stage" id="fno-stage">
+        <svg id="fno-ch" viewBox="0 0 880 380" role="img" aria-label="Option strategy payoff diagram"></svg>
+        <div class="fno-tooltip" id="fno-tt" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="fno-work">
+      <div class="fno-panel">
+        <div class="fno-panel-head">
+          <h2>Trade leg builder</h2>
+          <span class="fno-panel-meta" id="fno-legs-meta">1 leg · Editable live</span>
+        </div>
+        <div class="fno-legs-wrap">
+          <table class="fno-legs-tbl" id="fno-lg"></table>
+        </div>
+        <div class="fno-leg-actions">
+          <button type="button" class="fno-act-btn" onclick="fnoAddLeg('C')">+ Add Call (CE)</button>
+          <button type="button" class="fno-act-btn" onclick="fnoAddLeg('P')">+ Add Put (PE)</button>
+          <button type="button" class="fno-act-btn subtle" onclick="fnoResetStrategy()">↻ Reset legs</button>
+        </div>
+        <div class="fno-cost-bar" id="fno-cost-bar"></div>
+      </div>
+
+      <div class="fno-panel">
+        <div class="fno-panel-head">
+          <h2 id="fno-sn">Long Call</h2>
+          <span class="fno-guide-bias" id="fno-bias">Bullish</span>
+        </div>
+        <p class="fno-guide-why" id="fno-sw"></p>
+        <div class="fno-greeks" id="fno-greeks"></div>
+        <ol class="fno-steps" id="fno-stp"></ol>
+        <div class="fno-risk-note" id="fno-sr"></div>
+      </div>
+    </div>
+
+    <div class="fno-scen-card">
+      <div class="fno-panel-head">
+        <h2>Expiry scenario matrix</h2>
+        <span class="fno-panel-meta">Click any row to highlight that level on the payoff graph</span>
+      </div>
+      <div class="fno-scen-wrap">
+        <table class="fno-scen-tbl" id="fno-scen"></table>
+      </div>
+    </div>
+  </section>
+</main>
 <main id="page-home" class="page">
   <section class="hero">
     <div class="wrap hero-grid">
@@ -4112,55 +4425,583 @@ requestAnimationFrame(animateRadar);
 </script>
 <script>
 (function(){
-const strategies={
-"Long Call":{legs:[["C",1,0,150]],why:"Bullish: you expect a strong rise.",risk:"Maximum loss is the premium paid; upside is unlimited."},
-"Long Put":{legs:[["P",1,0,140]],why:"Bearish: you expect a fall.",risk:"Maximum loss is the premium paid; profit is limited by the underlying reaching zero."},
-"Bull Call Spread":{legs:[["C",1,0,150],["C",-1,200,70]],why:"Mildly bullish: lower cost than a long call, with capped upside.",risk:"Both maximum profit and maximum loss are limited."},
-"Long Straddle":{legs:[["C",1,0,150],["P",1,0,140]],why:"You expect a large move but do not know the direction.",risk:"Maximum loss is the combined premium if expiry is near the strike."},
-"Iron Condor":{legs:[["P",1,-400,40],["P",-1,-200,80],["C",-1,200,75],["C",1,400,35]],why:"You expect the market to stay within a range.",risk:"Limited reward; loss is limited by the protective wings."},
-"Long Call Butterfly":{legs:[["C",1,-200,260],["C",-2,0,150],["C",1,200,80]],why:"You expect expiry near the middle strike.",risk:"Limited loss; maximum profit occurs at the middle strike."}
+"use strict";
+
+const strategies = {
+  "Long Call": {
+    bias: "bullish", tag: "Bullish",
+    hint: "Strong upside bet",
+    legs: [["C", 1, 0, 160]],
+    why: "You expect a decisive rally above the strike price before expiry. Profit grows rupee-for-rupee above the break-even while loss is capped at the premium paid.",
+    risk: "Maximum loss is limited to the premium paid. Time decay (Theta) works against this position every day."
+  },
+  "Bull Call Spread": {
+    bias: "bullish", tag: "Bullish",
+    hint: "Mildly bullish · Lower cost",
+    legs: [["C", 1, 0, 160], ["C", -1, 200, 75]],
+    why: "You expect a moderate rise. Selling a higher-strike Call trims the upfront cost and moves the break-even closer, at the cost of capping maximum upside.",
+    risk: "Both profit and loss are strictly limited. Best when the underlying closes at or above the short Call strike."
+  },
+  "Bull Put Spread": {
+    bias: "bullish", tag: "Bullish",
+    hint: "Credit spread · Stay above",
+    legs: [["P", -1, -100, 110], ["P", 1, -300, 50]],
+    why: "A bullish-to-sideways credit strategy. You earn the net premium if the underlying stays above the short Put strike through expiry.",
+    risk: "Profit is capped at the net credit received; loss is capped by the protective lower Put."
+  },
+  "Protective Put": {
+    bias: "bullish", tag: "Bullish",
+    hint: "Downside hedge concept",
+    legs: [["C", 1, -200, 290], ["P", 1, -200, 80]],
+    why: "Illustrates combining upside exposure with downside insurance via a Put option. Helps visualize the payoff floor when markets drop sharply.",
+    risk: "Paying for both legs increases break-even cost and accelerates daily time decay if spot drifts sideways."
+  },
+  "Long Put": {
+    bias: "bearish", tag: "Bearish",
+    hint: "Sharp downside bet",
+    legs: [["P", 1, 0, 150]],
+    why: "You expect a clear sell-off below the strike before expiry. Gains accelerate as the underlying falls while maximum risk remains strictly the premium paid.",
+    risk: "Loss is capped at the premium paid. Sideways or slowly drifting markets erode value via Theta."
+  },
+  "Bear Put Spread": {
+    bias: "bearish", tag: "Bearish",
+    hint: "Mildly bearish · Lower cost",
+    legs: [["P", 1, 0, 150], ["P", -1, -200, 72]],
+    why: "You expect a controlled decline. Selling a lower-strike Put offsets part of the debit and reduces sensitivity to time decay and falling volatility.",
+    risk: "Both maximum gain and loss are capped. Needs a move below the break-even before expiry."
+  },
+  "Bear Call Spread": {
+    bias: "bearish", tag: "Bearish",
+    hint: "Credit spread · Stay below",
+    legs: [["C", -1, 100, 112], ["C", 1, 300, 48]],
+    why: "A bearish-to-sideways income strategy. You keep the entire net credit as long as the underlying stays below the short Call strike at expiry.",
+    risk: "Gain is capped at the credit collected; loss is capped if the market breaks above the protective Call."
+  },
+  "Short Strangle": {
+    bias: "neutral", tag: "Neutral",
+    hint: "Wide range · Credit",
+    legs: [["P", -1, -250, 68], ["C", -1, 250, 64]],
+    why: "You expect the market to trade quietly inside a wide channel and benefit from time decay (Theta) on both sides.",
+    risk: "Uncapped risk on a sharp breakout in either direction. Always monitor position sizing and stop-losses."
+  },
+  "Iron Condor": {
+    bias: "neutral", tag: "Neutral",
+    hint: "Defined-risk range",
+    legs: [["P", 1, -400, 38], ["P", -1, -200, 82], ["C", -1, 200, 78], ["C", 1, 400, 34]],
+    why: "Combines a Bull Put Spread and a Bear Call Spread to collect credit while capping tail risk with outer protective wings.",
+    risk: "Both profit and loss are defined. Best when implied volatility cools and spot expires between the short strikes."
+  },
+  "Iron Butterfly": {
+    bias: "neutral", tag: "Neutral",
+    hint: "Pin near ATM · Credit",
+    legs: [["P", 1, -300, 52], ["P", -1, 0, 148], ["C", -1, 0, 155], ["C", 1, 300, 50]],
+    why: "Higher potential credit than an Iron Condor if the market settles tightly around the current ATM strike at expiry.",
+    risk: "Profit zone is narrower; losses are capped by the protective wings on either side."
+  },
+  "Long Call Butterfly": {
+    bias: "neutral", tag: "Neutral",
+    hint: "Low-cost pin target",
+    legs: [["C", 1, -200, 275], ["C", -2, 0, 155], ["C", 1, 200, 76]],
+    why: "Low upfront debit aiming for expiry right at the middle strike, where payout peaks sharply.",
+    risk: "Limited strictly to the small net debit paid, but requires precise expiry pinning for peak returns."
+  },
+  "Long Straddle": {
+    bias: "volatile", tag: "Volatile",
+    hint: "Big move · Either way",
+    legs: [["C", 1, 0, 158], ["P", 1, 0, 146]],
+    why: "You anticipate a major breakout (e.g., policy event or results) without committing to direction. Rising IV also helps before expiry.",
+    risk: "High combined premium means the market must move sharply past either break-even to profit."
+  },
+  "Long Strangle": {
+    bias: "volatile", tag: "Volatile",
+    hint: "Cheaper breakout play",
+    legs: [["C", 1, 150, 96], ["P", 1, -150, 90]],
+    why: "Similar to a Long Straddle at a lower upfront debit by buying slightly out-of-the-money options on both sides.",
+    risk: "Requires a wider move to break even than a straddle, though maximum loss is lower."
+  }
 };
-let current="Long Call",legs=[];
-const el=id=>document.getElementById(id);
-const money=n=>(n<0?"-":"")+"₹"+Math.abs(Math.round(n)).toLocaleString("en-IN");
+
+let current = "Bull Call Spread";
+let outlookFilter = "all";
+let legs = [];
+let strikeStep = 50;
+let underName = "Nifty";
+let rangePct = 0.06;
+let showT0 = true;
+let pinnedSpot = null;
+const RF = 0.065;
+
+const el = id => document.getElementById(id);
+const fmtNum = n => Math.round(n).toLocaleString("en-IN");
+const money = n => (n < 0 ? "−" : n > 0 ? "+" : "") + "₹" + Math.abs(Math.round(n)).toLocaleString("en-IN");
+const absMoney = n => "₹" + Math.abs(Math.round(n)).toLocaleString("en-IN");
+const compactMoney = n => {
+  const a = Math.abs(n);
+  const s = n < 0 ? "−" : n > 0 ? "+" : "";
+  if (a >= 100000) return s + "₹" + (a / 100000).toFixed(a >= 1000000 ? 1 : 2) + "L";
+  if (a >= 1000) return s + "₹" + (a / 1000).toFixed(a >= 10000 ? 0 : 1) + "k";
+  return s + "₹" + Math.round(a);
+};
+
+/* Standard normal PDF & CDF (Abramowitz-Stegun) */
+function normPdf(x){ return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI); }
+function normCdf(x){
+  const t = 1 / (1 + 0.2316419 * Math.abs(x));
+  const d = 0.3989422804014327 * Math.exp(-0.5 * x * x);
+  const p = d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return x >= 0 ? 1 - p : p;
+}
+function bsOption(type, S, K, T, r, sig){
+  if (S <= 0 || K <= 0) return { price: 0, delta: 0, gamma: 0, theta: 0, vega: 0 };
+  if (T <= 0.0001 || sig <= 0.0001) {
+    const intr = type === "C" ? Math.max(S - K, 0) : Math.max(K - S, 0);
+    return { price: intr, delta: type === "C" ? (S > K ? 1 : 0) : (S < K ? -1 : 0), gamma: 0, theta: 0, vega: 0 };
+  }
+  const sqT = Math.sqrt(T);
+  const d1 = (Math.log(S / K) + (r + 0.5 * sig * sig) * T) / (sig * sqT);
+  const d2 = d1 - sig * sqT;
+  const pdf = normPdf(d1);
+  const disc = Math.exp(-r * T);
+  let price, delta, theta;
+  if (type === "C") {
+    price = S * normCdf(d1) - K * disc * normCdf(d2);
+    delta = normCdf(d1);
+    theta = (-(S * pdf * sig) / (2 * sqT) - r * K * disc * normCdf(d2)) / 365;
+  } else {
+    price = K * disc * normCdf(-d2) - S * normCdf(-d1);
+    delta = normCdf(d1) - 1;
+    theta = (-(S * pdf * sig) / (2 * sqT) + r * K * disc * normCdf(-d2)) / 365;
+  }
+  const gamma = pdf / (S * sig * sqT);
+  const vega = (S * pdf * sqT) / 100;
+  return { price, delta, gamma, theta, vega };
+}
+
+function expiryPnl(S, lot){
+  return lot * legs.reduce((sum, x) => sum + x.qty * (Math.max(x.type === "C" ? S - x.strike : x.strike - S, 0) - x.premium), 0);
+}
+function t0Pnl(S, lot, T, sig){
+  return lot * legs.reduce((sum, x) => sum + x.qty * (bsOption(x.type, S, x.strike, T, RF, sig).price - x.premium), 0);
+}
+function netGreeks(S, lot, T, sig){
+  return legs.reduce((acc, x) => {
+    const g = bsOption(x.type, S, x.strike, T, RF, sig);
+    acc.delta += x.qty * g.delta * lot;
+    acc.theta += x.qty * g.theta * lot;
+    acc.vega  += x.qty * g.vega  * lot;
+    acc.gamma += x.qty * g.gamma * lot;
+    return acc;
+  }, { delta: 0, theta: 0, vega: 0, gamma: 0 });
+}
+
+function renderStrategyButtons(){
+  const visible = Object.keys(strategies).filter(k => outlookFilter === "all" || strategies[k].bias === outlookFilter);
+  const sel = el("fno-sl");
+  if (sel) {
+    if (outlookFilter === "all") {
+      const groups = [
+        { id: "bullish", label: "Bullish" },
+        { id: "bearish", label: "Bearish" },
+        { id: "neutral", label: "Neutral (Range-bound)" },
+        { id: "volatile", label: "Volatile (Big move)" }
+      ];
+      sel.innerHTML = groups.map(grp => {
+        const items = visible.filter(k => strategies[k].bias === grp.id);
+        return '<optgroup label="' + grp.label + '">' + items.map(k =>
+          '<option value="' + k + '"' + (k === current ? " selected" : "") + '>' + k + ' — ' + strategies[k].hint + '</option>'
+        ).join("") + '</optgroup>';
+      }).join("");
+    } else {
+      sel.innerHTML = visible.map(k =>
+        '<option value="' + k + '"' + (k === current ? " selected" : "") + '>' + k + ' — ' + strategies[k].hint + '</option>'
+      ).join("");
+    }
+    sel.value = current;
+  }
+  const idx = Math.max(0, visible.indexOf(current));
+  if (el("fno-strat-count")) el("fno-strat-count").textContent = (idx + 1) + " / " + visible.length;
+  document.querySelectorAll("#fno-outlook .fno-tab").forEach(b => b.classList.toggle("on", b.dataset.outlook === outlookFilter));
+}
+
 function load(keep){
- const spot=Number(el("fno-sp").value)||24000,atm=Math.round(spot/50)*50;
- if(!keep||!legs.length||legs._strategy!==current){legs=strategies[current].legs.map(x=>({type:x[0],qty:x[1],strike:atm+x[2],premium:x[3]}));legs._strategy=current;}
- else {legs=strategies[current].legs.map((x,i)=>({type:x[0],qty:x[1],strike:atm+x[2],premium:legs[i].premium}));legs._strategy=current;}
- document.querySelectorAll("#fno-sl button").forEach(b=>b.classList.toggle("on",b.dataset.strategy===current));
- draw();
+  const spot = Math.max(100, Number(el("fno-sp")?.value) || 24000);
+  const atm = Math.round(spot / strikeStep) * strikeStep;
+  const scale = strikeStep / 50;
+  if (!keep || !legs.length || legs._strategy !== current) {
+    legs = strategies[current].legs.map(x => ({
+      type: x[0],
+      qty: x[1],
+      strike: atm + Math.round((x[2] * scale) / strikeStep) * strikeStep,
+      premium: x[3]
+    }));
+    legs._strategy = current;
+  } else {
+    legs = strategies[current].legs.map((x, i) => ({
+      type: legs[i] ? legs[i].type : x[0],
+      qty: legs[i] ? legs[i].qty : x[1],
+      strike: atm + Math.round((x[2] * scale) / strikeStep) * strikeStep,
+      premium: legs[i] ? legs[i].premium : x[3]
+    }));
+    legs._strategy = current;
+  }
+  pinnedSpot = null;
+  renderStrategyButtons();
+  draw();
 }
-function pnl(spot,lot){return lot*legs.reduce((sum,x)=>sum+x.qty*(Math.max(x.type==="C"?spot-x.strike:x.strike-spot,0)-x.premium),0);}
+
+function computeStats(spot, lot){
+  const strikes = Array.from(new Set(legs.map(x => x.strike))).sort((a, b) => a - b);
+  const slopeRight = legs.reduce((a, x) => a + (x.type === "C" ? x.qty : 0), 0);
+  const hiTest = Math.max(spot * 3, (strikes[strikes.length - 1] || spot) * 2.5, 100000);
+  const testPts = [0, ...strikes, hiTest];
+  const testVals = testPts.map(x => expiryPnl(x, lot));
+
+  const maxProfitUnlimited = slopeRight > 0;
+  const maxLossUnlimited = slopeRight < 0;
+  const maxProfitVal = Math.max.apply(null, testVals);
+  const maxLossVal = Math.min.apply(null, testVals);
+
+  const breakevens = [];
+  for (let i = 0; i < testPts.length - 1; i++) {
+    const a = testVals[i], b = testVals[i + 1];
+    if (a === 0 && testPts[i] > 0) breakevens.push(Math.round(testPts[i]));
+    else if (a * b < 0) breakevens.push(Math.round(testPts[i] + (testPts[i + 1] - testPts[i]) * (-a / (b - a))));
+  }
+  const uniqBe = Array.from(new Set(breakevens)).sort((a, b) => a - b);
+  const net = legs.reduce((a, x) => a + x.qty * x.premium, 0) * lot;
+  return { strikes, maxProfitUnlimited, maxLossUnlimited, maxProfitVal, maxLossVal, breakevens: uniqBe, net };
+}
+
 function draw(){
- const spot=Number(el("fno-sp").value)||24000,lot=Math.max(1,Number(el("fno-lot").value)||1),strikes=legs.map(x=>x.strike).sort((a,b)=>a-b);
- const low=Math.max(0,Math.min(spot*.94,strikes[0]*.97)),high=Math.max(spot*1.06,strikes[strikes.length-1]*1.03);
- const pts=[low,...strikes.filter(x=>x>low&&x<high),high].sort((a,b)=>a-b),vals=pts.map(x=>pnl(x,lot));
- const callQty=legs.filter(x=>x.type==="C").reduce((a,x)=>a+x.qty,0);
- const riskPoints=[0,...strikes,high],riskValues=riskPoints.map(x=>pnl(x,lot));
- let maxProfit=callQty>0?"Unlimited":money(Math.max.apply(null,riskValues));
- let maxLoss=callQty<0?"Unlimited":money(Math.min.apply(null,riskValues));
- const breakevens=[];
- for(let i=0;i<pts.length-1;i++){const a=vals[i],b=vals[i+1];if(a===0)breakevens.push(Math.round(pts[i]));else if(a*b<0)breakevens.push(Math.round(pts[i]+(pts[i+1]-pts[i])*(-a/(b-a))));}
- const net=legs.reduce((a,x)=>a+x.qty*x.premium,0)*lot;
- el("fno-st").innerHTML='<div class="stat"><small>Max profit</small><b class="g">'+maxProfit+'</b></div><div class="stat"><small>Max loss</small><b class="r">'+maxLoss+'</b></div><div class="stat"><small>Break-even</small><b>'+(Array.from(new Set(breakevens)).join(" / ")||"—")+'</b></div><div class="stat"><small>'+(net>0?"Net debit":"Net credit")+'</small><b>'+money(Math.abs(net))+'</b></div>';
- const N=160,xs=[],ys=[];for(let i=0;i<=N;i++){const x=low+(high-low)*i/N;xs.push(x);ys.push(pnl(x,lot));}
- const ymin=Math.min(0,...ys),ymax=Math.max(0,...ys),pad=(ymax-ymin)*.12||1,Y0=ymin-pad,Y1=ymax+pad,W=640,H=300,L=66,R=12,T=12,B=30;
- const X=x=>L+(x-low)/(high-low)*(W-L-R),Y=y=>T+(Y1-y)/(Y1-Y0)*(H-T-B),zero=Y(0);
- let grid="";
- for(let i=0;i<=4;i++){const y=Y0+(Y1-Y0)*i/4;grid+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(y)+'" y2="'+Y(y)+'" stroke="#262a3d"/><text x="'+(L-7)+'" y="'+(Y(y)+4)+'" text-anchor="end">'+money(y)+'</text>';}
- for(let i=0;i<=5;i++){const x=low+(high-low)*i/5;grid+='<text x="'+X(x)+'" y="'+(H-8)+'" text-anchor="middle">'+Math.round(x)+'</text>';}
- const line=xs.map((x,i)=>(i?"L":"M")+X(x).toFixed(1)+","+Y(ys[i]).toFixed(1)).join("");
- el("fno-ch").innerHTML=grid+'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+zero+'" y2="'+zero+'" stroke="#9aa0b4"/><line x1="'+X(spot)+'" x2="'+X(spot)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#6ea8ff" stroke-dasharray="4 4"/><path d="'+line+'" fill="none" stroke="#fff" stroke-width="2"/>';
- el("fno-ch").onmousemove=el("fno-ch").ontouchmove=function(e){const r=el("fno-ch").getBoundingClientRect(),p=e.touches?e.touches[0].clientX:e.clientX,x=low+(((p-r.left)/r.width*W)-L)/(W-L-R)*(high-low);if(x<low||x>high)return;const v=pnl(x,lot);el("fno-hv").innerHTML="If Nifty expires at <b>"+Math.round(x)+"</b>: <b class='"+(v>=0?"g":"r")+"'>"+(v>=0?"profit ":"loss ")+money(Math.abs(v))+"</b>";};
- el("fno-sn").textContent=current;el("fno-sw").textContent=strategies[current].why;
- el("fno-sr").textContent="Risk: "+strategies[current].risk+" Payoff shown at expiry; excludes charges and slippage.";
- el("fno-stp").innerHTML=legs.map(x=>"<li><b>"+(x.qty>0?"Buy ":"Sell ")+Math.abs(x.qty)+"</b> "+x.strike+" "+(x.type==="C"?"Call":"Put")+" @ ₹"+x.premium+"</li>").join("");
- el("fno-lg").innerHTML="<tr><th>Leg</th><th>Strike</th><th>Premium ₹</th></tr>"+legs.map((x,i)=>"<tr><td>"+(x.qty>0?"Buy ":"Sell ")+Math.abs(x.qty)+" "+(x.type==="C"?"Call":"Put")+"</td><td><input type='number' style='width:90px' value='"+x.strike+"' onchange='window.fnoEdit("+i+",&#39;strike&#39;,this.value)'></td><td><input type='number' style='width:80px' value='"+x.premium+"' onchange='window.fnoEdit("+i+",&#39;premium&#39;,this.value)'></td></tr>").join("");
+  if (!legs.length) return;
+  const spot = Math.max(100, Number(el("fno-sp")?.value) || 24000);
+  const lot = Math.max(1, Number(el("fno-lot")?.value) || 1);
+  const dte = Math.max(1, Number(el("fno-dte")?.value) || 7);
+  const iv = Math.max(1, Number(el("fno-iv")?.value) || 14);
+  const T = dte / 365;
+  const sig = iv / 100;
+
+  if (el("fno-dte-val")) el("fno-dte-val").textContent = dte + " d";
+  if (el("fno-iv-val")) el("fno-iv-val").textContent = iv.toFixed(1) + "%";
+  if (el("fno-model-bar")) el("fno-model-bar").hidden = !showT0;
+  if (el("fno-leg-t0")) el("fno-leg-t0").style.display = showT0 ? "inline-flex" : "none";
+  if (el("fno-t0-btn")) {
+    el("fno-t0-btn").classList.toggle("on", showT0);
+    el("fno-t0-btn").setAttribute("aria-pressed", String(showT0));
+  }
+
+  const st = computeStats(spot, lot);
+  const rrText = (st.maxProfitUnlimited || st.maxLossUnlimited)
+    ? (st.maxProfitUnlimited && !st.maxLossUnlimited ? "Unlimited upside" : !st.maxProfitUnlimited && st.maxLossUnlimited ? "Uncapped risk" : "Two-sided")
+    : (st.maxLossVal < 0 ? "1 : " + (st.maxProfitVal / Math.abs(st.maxLossVal)).toFixed(2) : "—");
+
+  const beMain = st.breakevens.length ? st.breakevens.map(fmtNum).join(" / ") : "—";
+  const beSub = st.breakevens.length
+    ? st.breakevens.map(b => {
+        const mv = ((b - spot) / spot) * 100;
+        return (mv >= 0 ? "+" : "") + mv.toFixed(1) + "%";
+      }).join(" · ") + " from spot"
+    : "No zero-crossing found";
+
+  el("fno-st").innerHTML =
+    '<div class="fno-kpi"><small>Max profit</small><b class="is-pos">' + (st.maxProfitUnlimited ? "Unlimited" : absMoney(st.maxProfitVal)) + '</b><span class="fno-kpi-sub">' + (st.maxProfitUnlimited ? "No upper cap on rally" : (st.net > 0 ? Math.round((st.maxProfitVal / Math.max(st.net, 1)) * 100) + "% on debit paid" : "Net credit ceiling")) + '</span></div>' +
+    '<div class="fno-kpi"><small>Max loss</small><b class="is-neg">' + (st.maxLossUnlimited ? "Unlimited" : absMoney(st.maxLossVal)) + '</b><span class="fno-kpi-sub">' + (st.maxLossUnlimited ? "Uncapped adverse move" : (st.net > 0 ? "Capped at net debit" : "Protected by outer wing")) + '</span></div>' +
+    '<div class="fno-kpi"><small>Break-even ' + (st.breakevens.length > 1 ? "levels" : "level") + '</small><b>' + beMain + '</b><span class="fno-kpi-sub">' + beSub + '</span></div>' +
+    '<div class="fno-kpi"><small>Risk : Reward</small><b>' + rrText + '</b><span class="fno-kpi-sub">' + (st.net > 0 ? "Net debit " : st.net < 0 ? "Net credit " : "Zero cost ") + absMoney(st.net) + '</span></div>';
+
+  /* Compute chart bounds */
+  const loStrike = st.strikes[0], hiStrike = st.strikes[st.strikes.length - 1];
+  const low = Math.max(0, Math.min(spot * (1 - rangePct), loStrike - spot * 0.025));
+  const high = Math.max(spot * (1 + rangePct), hiStrike + spot * 0.025);
+
+  const N = 220;
+  const xs = [], ys = [], yT0 = [];
+  for (let i = 0; i <= N; i++) {
+    const x = low + ((high - low) * i) / N;
+    xs.push(x);
+    ys.push(expiryPnl(x, lot));
+    yT0.push(showT0 ? t0Pnl(x, lot, T, sig) : 0);
+  }
+
+  const allY = showT0 ? [0, ...ys, ...yT0] : [0, ...ys];
+  const ymin = Math.min.apply(null, allY);
+  const ymax = Math.max.apply(null, allY);
+  const pad = Math.max((ymax - ymin) * 0.16, 1000);
+  const Y0 = ymin - pad, Y1 = ymax + pad;
+
+  const W = 880, H = 380, L = 74, R = 24, Tpad = 30, B = 40;
+  const plotW = W - L - R, plotH = H - Tpad - B;
+  const X = x => L + ((x - low) / (high - low)) * plotW;
+  const Y = y => Tpad + ((Y1 - y) / (Y1 - Y0)) * plotH;
+  const zeroY = Y(0);
+
+  let gridSvg = "";
+  const yTicks = 5;
+  for (let i = 0; i <= yTicks; i++) {
+    const val = Y0 + ((Y1 - Y0) * i) / yTicks;
+    const yy = Y(val);
+    gridSvg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="rgba(255,255,255,.06)" stroke-width="1"/>';
+    gridSvg += '<text x="' + (L - 10) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" fill="#8fa6c2" font-family="JetBrains Mono,monospace" font-size="11">' + compactMoney(val) + '</text>';
+  }
+
+  const xTicks = 6;
+  for (let i = 0; i <= xTicks; i++) {
+    const val = low + ((high - low) * i) / xTicks;
+    const xx = X(val);
+    gridSvg += '<line x1="' + xx.toFixed(1) + '" x2="' + xx.toFixed(1) + '" y1="' + Tpad + '" y2="' + (H - B) + '" stroke="rgba(255,255,255,.035)" stroke-width="1"/>';
+    gridSvg += '<text x="' + xx.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" fill="#8fa6c2" font-family="JetBrains Mono,monospace" font-size="11">' + fmtNum(val) + '</text>';
+  }
+
+  /* Strike tick marks along x-axis baseline */
+  let strikeSvg = "";
+  st.strikes.forEach(s => {
+    if (s < low || s > high) return;
+    const sx = X(s);
+    strikeSvg += '<line x1="' + sx.toFixed(1) + '" x2="' + sx.toFixed(1) + '" y1="' + (H - B) + '" y2="' + (H - B + 6) + '" stroke="#4b688a" stroke-width="1.5"/>';
+  });
+
+  const lineD = xs.map((x, i) => (i ? "L" : "M") + X(x).toFixed(1) + "," + Y(ys[i]).toFixed(1)).join(" ");
+  const areaD = lineD + " L" + X(high).toFixed(1) + "," + zeroY.toFixed(1) + " L" + X(low).toFixed(1) + "," + zeroY.toFixed(1) + " Z";
+  const t0D = showT0 ? xs.map((x, i) => (i ? "L" : "M") + X(x).toFixed(1) + "," + Y(yT0[i]).toFixed(1)).join(" ") : "";
+
+  /* Breakeven dots */
+  let beSvg = "";
+  st.breakevens.forEach(b => {
+    if (b < low || b > high) return;
+    const bx = X(b);
+    beSvg += '<circle cx="' + bx.toFixed(1) + '" cy="' + zeroY.toFixed(1) + '" r="5" fill="#08121f" stroke="#f4f8fd" stroke-width="2"/>';
+    beSvg += '<text x="' + bx.toFixed(1) + '" y="' + (zeroY - 12).toFixed(1) + '" text-anchor="middle" fill="#f4f8fd" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600">BE ' + fmtNum(b) + '</text>';
+  });
+
+  const spotX = X(spot);
+  const svg = el("fno-ch");
+  svg.innerHTML =
+    '<defs>' +
+      '<linearGradient id="fnoGradPos" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="#25c281" stop-opacity="0.34"/>' +
+        '<stop offset="100%" stop-color="#25c281" stop-opacity="0.03"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="fnoGradNeg" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="#f06469" stop-opacity="0.04"/>' +
+        '<stop offset="100%" stop-color="#f06469" stop-opacity="0.34"/>' +
+      '</linearGradient>' +
+      '<clipPath id="fnoClipPos"><rect x="' + L + '" y="' + Tpad + '" width="' + plotW + '" height="' + Math.max(0, zeroY - Tpad).toFixed(1) + '"/></clipPath>' +
+      '<clipPath id="fnoClipNeg"><rect x="' + L + '" y="' + zeroY.toFixed(1) + '" width="' + plotW + '" height="' + Math.max(0, H - B - zeroY).toFixed(1) + '"/></clipPath>' +
+    '</defs>' +
+    gridSvg +
+    strikeSvg +
+    '<path d="' + areaD + '" fill="url(#fnoGradPos)" clip-path="url(#fnoClipPos)"/>' +
+    '<path d="' + areaD + '" fill="url(#fnoGradNeg)" clip-path="url(#fnoClipNeg)"/>' +
+    '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + zeroY.toFixed(1) + '" y2="' + zeroY.toFixed(1) + '" stroke="#5d728d" stroke-width="1.4"/>' +
+    '<line x1="' + spotX.toFixed(1) + '" x2="' + spotX.toFixed(1) + '" y1="' + Tpad + '" y2="' + (H - B) + '" stroke="#6faeff" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+    '<text x="' + spotX.toFixed(1) + '" y="' + (Tpad - 10) + '" text-anchor="middle" fill="#8abaff" font-family="JetBrains Mono,monospace" font-size="11" font-weight="600">' + underName + ' ' + fmtNum(spot) + '</text>' +
+    (showT0 ? '<path d="' + t0D + '" fill="none" stroke="#5ea4ff" stroke-width="2" stroke-dasharray="6 5" opacity="0.9"/>' : '') +
+    '<path d="' + lineD + '" fill="none" stroke="#3ef0a5" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#fnoClipPos)"/>' +
+    '<path d="' + lineD + '" fill="none" stroke="#ff6b78" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#fnoClipNeg)"/>' +
+    beSvg +
+    '<g id="fno-cursor" style="display:none;pointer-events:none">' +
+      '<line id="fno-cur-line" x1="0" x2="0" y1="' + Tpad + '" y2="' + (H - B) + '" stroke="rgba(255,255,255,.35)" stroke-width="1.2" stroke-dasharray="3 3"/>' +
+      '<circle id="fno-cur-dot-t0" cx="0" cy="0" r="4.5" fill="#5ea4ff" stroke="#08121f" stroke-width="2" style="display:none"/>' +
+      '<circle id="fno-cur-dot" cx="0" cy="0" r="5.5" fill="#3ef0a5" stroke="#08121f" stroke-width="2.2"/>' +
+    '</g>';
+
+  const stage = el("fno-stage");
+  const tt = el("fno-tt");
+  const hv = el("fno-hv");
+
+  function showHoverAt(xVal){
+    const clamped = Math.max(low, Math.min(high, xVal));
+    const cx = X(clamped);
+    const ev = expiryPnl(clamped, lot);
+    const tv = showT0 ? t0Pnl(clamped, lot, T, sig) : 0;
+    const mv = ((clamped - spot) / spot) * 100;
+    const cur = el("fno-cursor");
+    const cl = el("fno-cur-line");
+    const cd = el("fno-cur-dot");
+    const cdt0 = el("fno-cur-dot-t0");
+    if (cur && cl && cd) {
+      cur.style.display = "block";
+      cl.setAttribute("x1", cx.toFixed(1));
+      cl.setAttribute("x2", cx.toFixed(1));
+      cd.setAttribute("cx", cx.toFixed(1));
+      cd.setAttribute("cy", Y(ev).toFixed(1));
+      cd.setAttribute("fill", ev >= 0 ? "#3ef0a5" : "#ff6b78");
+      if (cdt0) {
+        if (showT0) {
+          cdt0.style.display = "block";
+          cdt0.setAttribute("cx", cx.toFixed(1));
+          cdt0.setAttribute("cy", Y(tv).toFixed(1));
+        } else {
+          cdt0.style.display = "none";
+        }
+      }
+    }
+    if (hv) {
+      hv.innerHTML = "At <b>" + fmtNum(clamped) + "</b> (" + (mv >= 0 ? "+" : "") + mv.toFixed(1) + "%): Expiry <b class='" + (ev >= 0 ? "is-pos" : "is-neg") + "'>" + money(ev) + "</b>" +
+        (showT0 ? " · Est. today <b style='color:#7cb6ff'>" + money(tv) + "</b>" : "");
+    }
+    if (tt && stage) {
+      const stageW = stage.getBoundingClientRect().width || W;
+      const pctX = cx / W;
+      const leftPx = pctX > 0.68 ? Math.max(12, pctX * stageW - 210) : Math.min(stageW - 210, pctX * stageW + 16);
+      tt.style.left = leftPx.toFixed(0) + "px";
+      tt.innerHTML =
+        '<div class="fno-tt-spot"><b>' + fmtNum(clamped) + '</b><span>' + (mv >= 0 ? "+" : "") + mv.toFixed(2) + '%</span></div>' +
+        '<div class="fno-tt-row"><span>Expiry P&amp;L</span><b class="' + (ev >= 0 ? "is-pos" : "is-neg") + '">' + money(ev) + '</b></div>' +
+        (showT0 ? '<div class="fno-tt-row"><span>Today est. (T+0)</span><b class="is-t0">' + money(tv) + '</b></div>' : '');
+      tt.classList.add("on");
+    }
+  }
+
+  function hideHover(){
+    if (pinnedSpot != null) { showHoverAt(pinnedSpot); return; }
+    const cur = el("fno-cursor");
+    if (cur) cur.style.display = "none";
+    if (tt) tt.classList.remove("on");
+  }
+
+  svg.onmousemove = svg.ontouchmove = function(e){
+    const r = svg.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const svgX = ((clientX - r.left) / r.width) * W;
+    const xVal = low + ((svgX - L) / plotW) * (high - low);
+    if (xVal < low || xVal > high) return;
+    pinnedSpot = null;
+    document.querySelectorAll("#fno-scen tbody tr").forEach(tr => tr.classList.remove("is-pinned"));
+    showHoverAt(xVal);
+  };
+  svg.onmouseleave = hideHover;
+
+  /* Editable legs table */
+  el("fno-legs-meta").textContent = legs.length + (legs.length === 1 ? " leg" : " legs") + " · Editable live";
+  el("fno-lg").innerHTML =
+    '<thead><tr><th>Side</th><th>Type</th><th style="text-align:center">Lots</th><th class="r">Strike</th><th class="r">Premium ₹</th><th class="r">Cash flow</th><th></th></tr></thead><tbody>' +
+    legs.map((x, i) => {
+      const cf = -x.qty * x.premium * lot;
+      return '<tr>' +
+        '<td><button type="button" class="fno-side-btn ' + (x.qty > 0 ? "buy" : "sell") + '" onclick="window.fnoToggleSide(' + i + ')">' + (x.qty > 0 ? "BUY" : "SELL") + '</button></td>' +
+        '<td><button type="button" class="fno-type-btn" onclick="window.fnoToggleType(' + i + ')">' + (x.type === "C" ? "CE" : "PE") + '</button></td>' +
+        '<td style="text-align:center"><input class="fno-leg-inp sm" type="number" min="1" step="1" value="' + Math.abs(x.qty) + '" onchange="window.fnoEditQty(' + i + ',this.value)" aria-label="Lots"></td>' +
+        '<td class="r"><input class="fno-leg-inp" type="number" step="' + strikeStep + '" value="' + x.strike + '" onchange="window.fnoEdit(' + i + ',\'strike\',this.value)" aria-label="Strike price"></td>' +
+        '<td class="r"><input class="fno-leg-inp" type="number" min="0" step="1" value="' + x.premium + '" onchange="window.fnoEdit(' + i + ',\'premium\',this.value)" aria-label="Premium"></td>' +
+        '<td class="r fno-cost-cell ' + (cf >= 0 ? "is-pos" : "is-neg") + '">' + money(cf) + '</td>' +
+        '<td class="r"><button type="button" class="fno-rm-btn" ' + (legs.length <= 1 ? "disabled" : "") + ' onclick="window.fnoRemoveLeg(' + i + ')" aria-label="Remove leg">×</button></td>' +
+      '</tr>';
+    }).join("") +
+    '</tbody>';
+
+  const netPerUnit = st.net / lot;
+  el("fno-cost-bar").innerHTML =
+    '<span>' + (st.net > 0 ? "Net debit per share " : st.net < 0 ? "Net credit per share " : "Net per share ") + '<b>' + absMoney(Math.abs(netPerUnit)) + '</b></span>' +
+    '<span>Total (' + lot + ' qty): <b class="' + (st.net > 0 ? "is-neg" : st.net < 0 ? "is-pos" : "") + '">' + (st.net > 0 ? "−" : st.net < 0 ? "+" : "") + absMoney(Math.abs(st.net)) + '</b></span>';
+
+  /* Guide & Greeks */
+  const meta = strategies[current];
+  el("fno-sn").textContent = current;
+  el("fno-bias").textContent = meta.tag + " · " + meta.hint;
+  el("fno-bias").setAttribute("data-bias", meta.bias);
+  el("fno-sw").textContent = meta.why;
+  el("fno-sr").innerHTML = '<b>Risk &amp; notes:</b> ' + meta.risk + ' Expiry payoff excludes brokerage, STT, taxes, and slippage.';
+  el("fno-stp").innerHTML = legs.map(x =>
+    '<li><b>' + (x.qty > 0 ? "Buy " : "Sell ") + Math.abs(x.qty) + '×</b> ' + fmtNum(x.strike) + ' ' + (x.type === "C" ? "Call (CE)" : "Put (PE)") + ' @ ₹' + x.premium + '</li>'
+  ).join("");
+
+  const g = netGreeks(spot, lot, T, sig);
+  el("fno-greeks").innerHTML =
+    '<div class="fno-greek"><small>Delta</small><b>' + (g.delta >= 0 ? "+" : "") + g.delta.toFixed(1) + '</b><span>per +1 pt</span></div>' +
+    '<div class="fno-greek"><small>Theta</small><b class="' + (g.theta >= 0 ? "is-pos" : "is-neg") + '">' + money(g.theta) + '</b><span>per day</span></div>' +
+    '<div class="fno-greek"><small>Vega</small><b>' + money(g.vega) + '</b><span>per +1% IV</span></div>' +
+    '<div class="fno-greek"><small>Gamma</small><b>' + g.gamma.toFixed(3) + '</b><span>delta shift</span></div>';
+
+  /* Expiry Scenario Matrix */
+  const shifts = [-0.08, -0.05, -0.03, -0.015, 0, 0.015, 0.03, 0.05, 0.08];
+  el("fno-scen").innerHTML =
+    '<thead><tr><th>Scenario</th><th>Expiry level</th><th>Move</th><th>Expiry P&amp;L</th><th>Return vs debit/credit</th>' + (showT0 ? '<th>Today est. (T+0)</th>' : '') + '</tr></thead><tbody>' +
+    shifts.map(sh => {
+      const lv = Math.round(spot * (1 + sh));
+      const ep = expiryPnl(lv, lot);
+      const tp = showT0 ? t0Pnl(lv, lot, T, sig) : 0;
+      const denom = Math.max(Math.abs(st.net), 1);
+      const retPct = st.net !== 0 ? (ep / denom) * 100 : null;
+      const label = sh === 0 ? "At current spot" : (sh > 0 ? "Rally " : "Drop ") + (sh > 0 ? "+" : "") + (sh * 100).toFixed(1).replace(/\.0$/, "") + "%";
+      const cls = (sh === 0 ? "is-spot " : "") + (pinnedSpot != null && Math.abs(pinnedSpot - lv) < 2 ? "is-pinned" : "");
+      return '<tr class="' + cls.trim() + '" onclick="window.fnoPinSpot(' + lv + ', this)">' +
+        '<td>' + label + '</td>' +
+        '<td>' + fmtNum(lv) + '</td>' +
+        '<td class="fno-muted">' + (sh > 0 ? "+" : "") + (sh * 100).toFixed(1).replace(/\.0$/, "") + '%</td>' +
+        '<td class="' + (ep >= 0 ? "is-pos" : "is-neg") + '">' + (ep > 0 ? "▲ " : ep < 0 ? "▼ " : "") + money(ep) + '</td>' +
+        '<td class="fno-muted">' + (retPct == null ? "—" : (retPct >= 0 ? "+" : "") + retPct.toFixed(0) + "%") + '</td>' +
+        (showT0 ? '<td class="' + (tp >= 0 ? "is-pos" : "is-neg") + '">' + money(tp) + '</td>' : '') +
+      '</tr>';
+    }).join("") +
+    '</tbody>';
+
+  if (pinnedSpot != null && pinnedSpot >= low && pinnedSpot <= high) {
+    showHoverAt(pinnedSpot);
+  }
 }
-window.fnoEdit=(i,k,v)=>{legs[i][k]=Number(v)||0;draw();};
-window.fnoLoad=load;window.fnoDraw=draw;
-el("fno-sl").innerHTML=Object.keys(strategies).map(k=>'<button data-strategy="'+k+'" onclick="window.fnoChoose(\''+k+'\')">'+k+'</button>').join("");
-window.fnoChoose=k=>{current=k;load(false);};
+
+window.fnoPinSpot = (lv, rowEl) => {
+  pinnedSpot = lv;
+  document.querySelectorAll("#fno-scen tbody tr").forEach(tr => tr.classList.remove("is-pinned"));
+  if (rowEl) rowEl.classList.add("is-pinned");
+  draw();
+};
+window.fnoSetOutlook = o => {
+  outlookFilter = o;
+  const keys = Object.keys(strategies).filter(k => outlookFilter === "all" || strategies[k].bias === outlookFilter);
+  if (keys.length && !keys.includes(current)) current = keys[0];
+  load(false);
+};
+window.fnoStepStrategy = dir => {
+  const keys = Object.keys(strategies).filter(k => outlookFilter === "all" || strategies[k].bias === outlookFilter);
+  if (!keys.length) return;
+  const idx = keys.indexOf(current);
+  current = keys[(idx + dir + keys.length) % keys.length];
+  load(false);
+};
+window.fnoSetRange = pct => {
+  rangePct = pct;
+  document.querySelectorAll("#page-fno .fno-seg button").forEach(b => b.classList.toggle("on", Number(b.dataset.range) === pct));
+  draw();
+};
+window.fnoToggleT0 = () => { showT0 = !showT0; draw(); };
+window.fnoStepSpot = delta => {
+  const inp = el("fno-sp");
+  if (!inp) return;
+  inp.value = Math.max(100, (Number(inp.value) || 24000) + delta);
+  load(true);
+};
+window.fnoPreset = (spotVal, lotVal, stepVal, label, btn) => {
+  strikeStep = stepVal;
+  underName = label;
+  if (el("fno-sp")) { el("fno-sp").value = spotVal; el("fno-sp").step = stepVal; }
+  if (el("fno-lot")) el("fno-lot").value = lotVal;
+  document.querySelectorAll("#fno-presets .fno-preset").forEach(b => b.classList.remove("on"));
+  if (btn) btn.classList.add("on");
+  load(false);
+};
+window.fnoEdit = (i, k, v) => { if (legs[i]) { legs[i][k] = Number(v) || 0; draw(); } };
+window.fnoEditQty = (i, v) => {
+  if (!legs[i]) return;
+  const sign = legs[i].qty >= 0 ? 1 : -1;
+  legs[i].qty = sign * Math.max(1, Math.round(Number(v) || 1));
+  draw();
+};
+window.fnoToggleSide = i => { if (legs[i]) { legs[i].qty = -legs[i].qty; draw(); } };
+window.fnoToggleType = i => { if (legs[i]) { legs[i].type = legs[i].type === "C" ? "P" : "C"; draw(); } };
+window.fnoRemoveLeg = i => { if (legs.length > 1) { legs.splice(i, 1); draw(); } };
+window.fnoAddLeg = type => {
+  const spot = Number(el("fno-sp")?.value) || 24000;
+  const atm = Math.round(spot / strikeStep) * strikeStep;
+  legs.push({ type: type === "P" ? "P" : "C", qty: 1, strike: atm + (type === "P" ? -strikeStep * 2 : strikeStep * 2), premium: 85 });
+  draw();
+};
+window.fnoResetStrategy = () => load(false);
+window.fnoLoad = load;
+window.fnoDraw = draw;
+window.fnoChoose = k => { current = k; load(false); };
+
 load(false);
 })();
 </script>
@@ -4383,8 +5224,8 @@ function updateBadges(){
   else{small.textContent=n+(n===1?" period":" periods");small.className="";}
  });
 }
-function showMsg(html,cls){var m=g("cf-msg");m.className="cf-msg "+(cls||"");m.innerHTML=html;}
-function clearBody(){g("cf-table").innerHTML="";g("cf-notes").innerHTML="";g("cf-basis-note").innerHTML="";g("cf-basis-group").hidden=true;}
+function showMsg(html,cls){var m=g("cf-msg");if(!m)return;m.className="cf-msg "+(cls||"");m.innerHTML=html;}
+function clearBody(){g("cf-table").innerHTML="";g("cf-notes").innerHTML="";var bn=g("cf-basis-note");if(bn)bn.innerHTML="";g("cf-basis-group").hidden=true;}
 async function fetchStatement(sym,stmt,view){
  var key=sym+"|"+stmt+"|"+view,hit=S.cache[key];
  if(hit&&Date.now()-hit.t<CACHE_MS)return hit.p;
@@ -4419,7 +5260,7 @@ async function loadStatement(){
   }
  }catch(e){
   if(id!==S.req||sym!==S.sym)return;
-  showMsg("Could not load "+esc(STMT_LABEL[stmt])+" for "+esc(sym)+": "+esc(e&&e.message?e.message:"unknown error")+". This is a connection problem, not an empty result. <button class=\"btn ghost sm\" type=\"button\" id=\"cf-retry\">Retry</button>","err");
+  g("cf-table").innerHTML='<div class="cf-msg err">Could not load '+esc(STMT_LABEL[stmt])+' for '+esc(sym)+': '+esc(e&&e.message?e.message:"unknown error")+'. This is a connection problem, not an empty result. <button class="btn ghost sm" type="button" id="cf-retry">Retry</button></div>';
  }
 }
 function basisOf(b){
@@ -4611,14 +5452,6 @@ function renderTable(p){
  if(nInc)line+='<br><b>'+nInc+' of '+vis.length+' '+(vis.length===1?'period':'periods')+(nInc===1?' is':' are')+' incomplete</b> — the source returned only a few line items for '+(nInc===1?'it':'them')+' (shaded). “—” means the item was not reported; it does not mean zero.';
  showMsg(line,nInc?"warn":"");
 
- /* basis note */
- var allB=uniq(rows.map(function(r){return r._b;}));
- var bn;
- if(allB.length===1&&allB[0]==="Unspecified")bn='<div class="cf-msg warn"><b>Standalone vs consolidated is not identified.</b> The connected data source (Yahoo Finance, provider default) does not label the reporting basis for these figures, so none is assumed. If the distinction matters, check the company’s own filing.</div>';
- else if(allB.length===1)bn='<div class="cf-msg">All figures shown are <b>'+esc(BASIS_LABEL[allB[0]])+'</b>.</div>';
- else bn='<div class="cf-msg">This company has figures on more than one basis ('+allB.map(function(b){return esc(BASIS_LABEL[b]);}).join(", ")+'). Each column is labelled; use the Basis filter to narrow them.</div>';
- g("cf-basis-note").innerHTML=bn;
-
  /* notes */
  var first=vis[0],src=/^https?:\/\//i.test(String(first.source_url||""))?' · <a href="'+esc(first.source_url)+'" target="_blank" rel="noopener noreferrer">source page</a>':'';
  var nonInr=uniq(vis.map(function(r){return String(r.currency||"").toUpperCase();}).filter(function(c){return c&&c!=="INR";}));
@@ -4643,7 +5476,7 @@ function renderEmpty(co,nm){
  if(S.stmt==="income"&&S.view==="quarterly"&&halfYearlyCount>0&&quarterlyCount===0)lead="This company publishes half-yearly income results; separate quarterly results are not available in the stored source data.";
  if(S.stmt==="income"&&S.view==="half_yearly"&&quarterlyCount>0&&halfYearlyCount===0)lead="This company publishes quarterly income results; a separate half-yearly series is not available.";
  var status=item?("Coverage status: "+String(item.status||"unverified").replace(/_/g," ")+". "):"Coverage status: not yet verified. ";
- showMsg("<b>"+esc(STMT_LABEL[S.stmt])+" ("+esc(VIEW_LABEL[S.view].toLowerCase())+") is unavailable for "+esc(nm)+".</b> "+esc(lead)+" "+esc(status+reason)+" A missing value is not treated as zero. Other statements or periods may still be available.",notApplicable?"": "warn");
+ g("cf-table").innerHTML='<div class="cf-msg '+(notApplicable?"":"warn")+'"><b>'+esc(STMT_LABEL[S.stmt])+' ('+esc(VIEW_LABEL[S.view].toLowerCase())+') is unavailable for '+esc(nm)+'.</b> '+esc(lead)+' '+esc(status+reason)+' A missing value is not treated as zero. Other statements or periods may still be available.</div>';
 }
 
 /* ---------------- Wiring ---------------- */
@@ -4693,7 +5526,7 @@ g("cf-controls").addEventListener("click",function(e){
  if(grp==="view"||grp==="stmt"){S.basis="all";syncControls();updateBadges();loadStatement();}
  else{syncControls();if(S.cur)renderTable(S.cur);}
 });
-g("cf-msg").addEventListener("click",function(e){if(e.target.closest("#cf-retry"))loadStatement();});
+g("cf-table").addEventListener("click",function(e){if(e.target.closest("#cf-retry"))loadStatement();});
 window.addEventListener("popstate",function(e){
  if(!g("page-financials").classList.contains("active"))return;
  var st=e.state;
