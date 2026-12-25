@@ -44,7 +44,6 @@ def main():
                     "mapping_reason": mapped.get("reason"),
                     "periods": mapped.get("periods", []),
                 })
-                break
             except Exception as exc:
                 print("XBRL FAILED", type(exc).__name__, str(exc)[:180])
         try:
