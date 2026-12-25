@@ -18,7 +18,7 @@ class FinancialCoverageLedgerTests(unittest.TestCase):
             {"symbol": "NONE", "status": "no_data", "error": "NSE returned no financial filings"},
         ]
         statement_rows = [
-            {"symbol": "FULL", "statement": s, "period_type": p, "period_end": "2026-03-31"}
+            {"symbol": "FULL", "statement": s, "period_type": ("quarterly" if p == "periodic" else p), "period_end": "2026-03-31"}
             for s, p in EXPECTED
         ] + [
             {"symbol": "PART", "statement": "income", "period_type": "annual", "period_end": "2026-03-31"},
@@ -38,6 +38,24 @@ class FinancialCoverageLedgerTests(unittest.TestCase):
         self.assertIn("unprocessed coverage queue", by_symbol["WAIT"]["reason"])
         self.assertEqual(by_symbol["ETF"]["status"], "not_applicable")
         self.assertEqual(ledger["universe_count"], 5)
+
+
+class FinancialCoverageFrequencyTests(unittest.TestCase):
+    def test_half_yearly_income_satisfies_periodic_reporting_without_being_counted_as_quarterly(self):
+        stock = [{"symbol": "HALF", "company_name": "Half Year Co", "security_type": "sme"}]
+        rows = [
+            {"symbol": "HALF", "statement": "income", "period_type": "annual", "period_end": "2026-03-31"},
+            {"symbol": "HALF", "statement": "income", "period_type": "quarterly", "period_end": "2026-09-30",
+             "normalized_data": {"reporting_frequency": "half_yearly"}},
+            {"symbol": "HALF", "statement": "balance_sheet", "period_type": "annual", "period_end": "2026-03-31"},
+            {"symbol": "HALF", "statement": "cash_flow", "period_type": "annual", "period_end": "2026-03-31"},
+        ]
+        company = build_ledger(stock, [], rows)["companies"][0]
+        self.assertEqual(company["status"], "covered")
+        self.assertEqual(company["categories_available"], 4)
+        self.assertEqual(company["periods"]["income_quarterly"]["count"], 0)
+        self.assertEqual(company["periods"]["income_half_yearly"]["count"], 1)
+        self.assertIn("half-yearly results", company["reason"].lower())
 
 
 class FinancialCoverageSourceReasonTests(unittest.TestCase):
