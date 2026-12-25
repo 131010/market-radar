@@ -16,7 +16,7 @@ const SITE_ORIGIN = "https://131010.github.io";
 const BASE = "https://api.groww.in";
 const DATA_URL = "https://131010.github.io/market-radar/data.json";
 const UNIVERSE_URL = "https://raw.githubusercontent.com/131010/market-radar/main/universe.csv";
-const SESSION_SECONDS = 15 * 60;
+const SESSION_SECONDS = 8 * 60 * 60;
 const PASSKEY_RP_ID = "131010.github.io";
 const TOKEN_CACHE_SECONDS = 4 * 60 * 60;
 
