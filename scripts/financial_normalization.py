@@ -417,7 +417,7 @@ ALIASES = {
 "net_income_including_noncontrolling":["net income including noncontrolling interests"],
 "diluted_net_income_available_common":["diluted ni availto com stockholders"],
 "tax_provision":["tax provision"],
-"tax_rate_for_calculations":["tax rate for calcs","tax rate"],
+"tax_rate_for_calculations":["tax rate for calcs","tax rate","tax rate for calculations"],
 "operating_profit_margin":["opm","opm percent","operating profit margin"],
 "sales_growth":["sales growth","yoy sales growth"],
 "dividend_payout_ratio":["dividend payout percent","dividend payout"],
