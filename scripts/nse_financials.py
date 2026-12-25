@@ -331,7 +331,10 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
             return [], "NSE .in XBRL documents parsed but contained no mapped statement rows"
         return rows, None
     except Exception as exc:
+        # Expired/invalid Akamai cookies are source-wide; stop hammering NSE.
+        message = str(exc)
+        if "HTTP 401" in message or "HTTP 403" in message:
+            _NSE_CIRCUIT_OPEN = True
+            _NSE_SESSION_BOOTSTRAPPED = False
         # Exception messages from requests can contain request headers.
         return [], f"NSE .in Integrated Filing failed: {type(exc).__name__} (details suppressed to protect credentials)"
-    finally:
-        session.close()
