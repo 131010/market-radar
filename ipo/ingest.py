@@ -375,6 +375,11 @@ def fetch_investorgain_gmp():
     rows=body.get("reportTableData") if isinstance(body,dict) else None
     if not isinstance(rows,list):
         raise RuntimeError("InvestorGain public GMP feed returned an unexpected response")
+    print("INVESTORGAIN_RESPONSE " + json.dumps({
+        "count":len(rows),
+        "sample":[{k:row.get(k) for k in ("Name","GMP","Updated-On","~ipo_status1","~Srt_Open","~Srt_Close")}
+                  for row in rows[:5] if isinstance(row,dict)]
+    },ensure_ascii=False,default=str))
     result={}
     for row in rows:
         if not isinstance(row,dict): continue
