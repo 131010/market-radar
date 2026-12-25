@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 import requests
 
-from bse_financials import RSS_URL, HEADERS, parse_feed, xbrl_instance_url, inspect_xbrl_instance, discover_announcements
+from bse_financials import RSS_URL, HEADERS, parse_feed, xbrl_instance_url, inspect_xbrl_instance, discover_announcements, inspect_pdf_attachment
 from bse_xbrl_mapping import parse_xbrl_rows
 
 def main():
@@ -47,6 +47,8 @@ def main():
                 "pages_requested": announcements["pages_requested"],
                 "records": announcements["records"][:5],
             })
+            for record in announcements["records"][:3]:
+                print("BSE PDF INSPECTION", inspect_pdf_attachment(session, record))
         except Exception as exc:
             print("BSE ANNOUNCEMENTS FAILED", type(exc).__name__, str(exc)[:240])
 
