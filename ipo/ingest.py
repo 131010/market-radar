@@ -163,7 +163,10 @@ def fetch_listing_open(s, symbol, listing, series):
     return None
 
 def fetch_eji_listing_open(symbol, listing):
-    """Fallback to EJI's NSE-sourced listing performance when bhavcopy lookup misses."""
+    """Legacy testable helper; not used in production to protect EJI GMP quota."""
+    if os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("IPO_GMP_TEST_MODE") != "1":
+        print("EJI listing-price fallback disabled in production; API budget is reserved for GMP.")
+        return None
     api_key = os.environ.get("EJI_API_KEY", "").strip()
     if not api_key or not symbol or not listing:
         return None
@@ -753,9 +756,9 @@ def normalise_closed(s,past):
         if listing_price is None and listing and listing<=TODAY:
             listing_price=fetch_yahoo_listing_open(sym,listing)
             if listing_price is not None: listing_price_source="Yahoo Finance historical daily open"
-        if listing_price is None and listing and listing<=TODAY:
-            listing_price=fetch_eji_listing_open(sym,listing)
-            if listing_price is not None: listing_price_source="EJI API (NSE listing performance)"
+        # Do not spend the scarce EJI daily request budget on closed-IPO
+        # listing-price fallbacks. GMP is the priority feed; NSE bhavcopy and
+        # Yahoo are used for listing prices.
         gain,gain_pct=listing_gain(issue,listing_price)
         start=parse_date(row.get("ipoStartDate"))
         result.append({"company_name":row.get("companyName") or row.get("company") or sym or "Unknown IPO","symbol":sym,
