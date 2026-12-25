@@ -2335,6 +2335,7 @@ function initSubviewBars(){
 function go(page, param, opts){
   opts=opts||{};
   if(page === "home") page = "homehub";
+  if(page === "homehub" && curPage !== "homehub" && window.mrGrowwLockForPageOpen) window.mrGrowwLockForPageOpen();
   if(!opts.ctx&&reportCtx){reportCtx=null;setReportChrome(false)}
   const pageEl = $("page-" + page);
   if(!pageEl){ page = "homehub"; }
@@ -4849,6 +4850,7 @@ window.CF={open:open,back:back,close:close,state:S};
     toggle.textContent=showing?"Show":"Hide";
     toggle.setAttribute("aria-label",showing?"Show passcode":"Hide passcode");
   };
+  window.mrGrowwLockForPageOpen=function(){sessionToken=null;sessionExpiresAt=0;resetValues();};
   window.mrGrowwUnlock=async function(){
     const button=el("mrGrowwAction");if(!button||button.disabled)return;
     if(!passkeyStatusLoaded)await refreshPasskeyStatus();
