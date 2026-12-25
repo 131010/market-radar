@@ -21,7 +21,7 @@ USER_AGENT = (
 TIMEOUT_SECONDS = 25
 CRORE_TO_INR = 10_000_000
 PERIOD_RE = re.compile(
-    r"^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\s+(20\\d{2})$",
+    r"^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(20\d{2})$",
     re.IGNORECASE,
 )
 
@@ -63,9 +63,9 @@ CASH_FLOW_LABELS = {
 
 
 def clean_label(value):
-    text = str(value or "").replace("\\xa0", " ").strip()
-    text = re.sub(r"\\s*\\+\\s*$", "", text)
-    return re.sub(r"\\s+", " ", text).strip().casefold()
+    text = str(value if value is not None else "").replace(chr(160), " ").strip()
+    text = re.sub(r"\s*\+\s*$", "", text)
+    return re.sub(r"\s+", " ", text).strip().casefold()
 
 
 def parse_period(value):
