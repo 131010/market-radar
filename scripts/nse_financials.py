@@ -245,7 +245,7 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
                 if status in (401, 403):
                     raise RuntimeError(
                         f"NSE rejected the session with HTTP {status}; "
-                        "refresh the NSE_COOKIE secret from a browser session on www.nseindia.com"
+                        "refresh the NSE_COOKIE secret from a browser session on www.nseindia.in"
                     ) from exc
                 last_error = exc
                 # Do not include str(exc): InvalidHeader exceptions can embed
