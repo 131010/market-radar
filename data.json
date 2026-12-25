@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T14:22:48.368039+00:00",
+  "generated_at": "2026-12-25T14:27:24.050563+00:00",
   "universe_count": 3268,
   "market": {
     "regime": "calm",
@@ -10,7 +10,7 @@
       "previous_as_of": "2026-12-23",
       "price_source": "NSE official bhavcopy",
       "provider_detail": "Supabase public.price_bars (provider=nse_bhavcopy)",
-      "data_status": "current",
+      "data_status": "stale_cached",
       "change_method": "NSE official close versus previous NSE bhavcopy close; common trading sessions",
       "universe_count": 3268,
       "valid_count": 3044,
@@ -30459,7 +30459,8 @@
           "as_of": "2026-12-24",
           "previous_as_of": "2026-12-23"
         }
-      ]
+      ],
+      "refresh_error": "APIError: {'message': 'canceling statement due to statement timeout', 'code': '57014', 'hint': None, 'details': None}"
     },
     "indices": {
       "nifty_50": {
@@ -30658,35 +30659,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 30,
-      "latency_ms": 45,
+      "latency_ms": 86,
       "detail": "30 headlines"
     },
     {
       "name": "Moneycontrol",
-      "status": "warn",
+      "status": "ok",
       "count": 0,
-      "latency_ms": 434,
+      "latency_ms": 4039,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 109,
-      "latency_ms": 360,
+      "latency_ms": 305,
       "detail": "109 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 35,
-      "latency_ms": 71,
+      "latency_ms": 95,
       "detail": "35 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 146,
+      "latency_ms": 143,
       "detail": "35 headlines"
     }
   ],
