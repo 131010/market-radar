@@ -84,7 +84,15 @@ def build_ledger(stocks, states, statement_rows):
         if not symbol:
             continue
         security_type = str(stock.get("security_type") or "").lower()
+        company_name = str(stock.get("company_name") or "")
         is_fund = security_type in {"etf", "index", "mutual_fund", "fund"}
+        # NSE rights-entitlement symbols (for example, WCART-RE) are temporary
+        # trading entitlements, not operating issuers with financial statements.
+        is_rights_entitlement = (
+            str(symbol).upper().endswith("-RE")
+            or company_name.strip().upper().endswith("-RE")
+            or "RIGHTS ENTITLEMENT" in company_name.upper()
+        )
         state = state_by_symbol.get(symbol, {})
         available = coverage[symbol]
         periodic_income = bool(available.get(("income", "quarterly")) or available.get(("income", "half_yearly")))
@@ -117,6 +125,9 @@ def build_ledger(stocks, states, statement_rows):
         if is_fund:
             status = "not_applicable"
             reason = "This is an ETF/fund/index, not an operating company; company financial statements are not applicable."
+        elif is_rights_entitlement:
+            status = "not_applicable"
+            reason = "This is a rights entitlement security, not an operating issuer; company financial statements are not applicable."
         elif len(present) == len(EXPECTED):
             status = "covered"
             quarterly_count = len(available.get(("income", "quarterly"), []))
