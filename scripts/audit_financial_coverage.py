@@ -15,14 +15,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mdlib  # noqa: E402
 
 PAGE_SIZE = 500
+# Core reporting categories used for completeness. Quarterly balance sheets and
+# cash flows are retained when available, but are not mandatory because they are
+# not consistently published as separate quarterly statements.
 EXPECTED = (
     ("income", "annual"),
     ("income", "quarterly"),
     ("balance_sheet", "annual"),
-    ("balance_sheet", "quarterly"),
     ("cash_flow", "annual"),
+)
+OPTIONAL = (
+    ("balance_sheet", "quarterly"),
     ("cash_flow", "quarterly"),
 )
+ALL_CATEGORIES = EXPECTED + OPTIONAL
 LABELS = {
     ("income", "annual"): "Annual income statement",
     ("income", "quarterly"): "Quarterly income statement",
@@ -53,7 +59,7 @@ def build_ledger(stocks, states, statement_rows):
     for row in statement_rows:
         symbol = row.get("symbol")
         key = (row.get("statement"), row.get("period_type"))
-        if symbol and key in EXPECTED:
+        if symbol and key in ALL_CATEGORIES:
             coverage[symbol][key].append(row.get("period_end"))
 
     companies, counts = [], defaultdict(int)
