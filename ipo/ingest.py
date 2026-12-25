@@ -302,13 +302,14 @@ def extract_latest_gmp_quote(payload):
     return None
 
 def should_fetch_ipoguru_gmp(now=None, event=None):
-    """Allow only the eight scheduled IPO Guru calls per UTC day.
+    """Call on the eight daily schedule slots or an explicit manual dispatch.
 
-    The workflow cron has exactly one run every three hours at :17 UTC.
-    Pushes, manual dispatches and retries never call the provider. The
-    three-hour spacing is safely above the one-request-per-minute limit.
+    The persisted eight-request daily budget is the hard limit, so retries
+    and repeated manual dispatches cannot exceed the free-tier allowance.
     """
     event = event if event is not None else os.environ.get("GITHUB_EVENT_NAME", "")
+    if event == "workflow_dispatch":
+        return True
     if event != "schedule":
         return False
     now = now or datetime.now(timezone.utc)
