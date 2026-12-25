@@ -10,10 +10,10 @@ statements, so including them only produced permanent false "error" rows.
 Refresh status reflects the data actually obtained, not NSE availability:
   success  - rows written and no Yahoo errors
   partial  - rows written but some Yahoo statement requests failed
-  error    - nothing written and Yahoo requests failed
-  no_data  - nothing written and no provider error (e.g. no statements exist)
-An NSE outage is recorded in the error text for diagnosis but no longer
-downgrades otherwise healthy Yahoo-sourced symbols.
+  error    - nothing written and a provider failed (including an NSE outage
+             when the Yahoo fallback also returned no usable rows)
+  no_data  - nothing written and provider checks completed without an error
+An NSE outage never downgrades a symbol when Yahoo supplied usable rows.
 """
 import argparse
 import os
