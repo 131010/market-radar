@@ -14,9 +14,9 @@ MAX_FILINGS_PER_SYMBOL = 20
 # Keep the connect timeout bounded while allowing a realistic response window.
 REQUEST_TIMEOUT = (8, 18)
 LISTING_RETRIES = 1
-NSE_BASE = "https://www.nseindia.in"
+NSE_BASE = "https://www.nseindia.com"
 INTEGRATED_FILING_URL = (
-    "https://www.nseindia.in/companies-listing/corporate-integrated-filing"
+    "https://www.nseindia.com/companies-listing/corporate-integrated-filing"
 )
 
 # Avoid repeating a known NSE-wide homepage outage for every issuer in a batch.
@@ -138,12 +138,11 @@ annual_rows_from_filings = filing_rows_from_filings
 
 
 def fetch_nse_annual_statements(symbol, company_name, cookie):
-    """Fetch NSE Integrated Filing XBRL through the current nseindia.in host.
+    """Fetch NSE Integrated Filing XBRL through NSE's primary nseindia.com host.
 
-    The pinned nse-xbrl 0.1.1 client hardcodes the legacy nseindia.com host.
-    Use its stable FilingResult parser, but own the HTTP transport and current
-    Integrated Filing endpoint here so host, headers, timeouts and diagnostics
-    are explicit and testable.
+    Use the same host and browser-session conventions as the maintained nse-xbrl
+    client. Own the HTTP transport here so cookies can be refreshed by the
+    requests session and timeouts/diagnostics remain explicit and testable.
     """
     import json
     import logging
@@ -180,16 +179,31 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
         _NSE_SESSION = requests.Session()
         _NSE_SESSION.headers.update({
             "User-Agent": (
-                "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                 "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
             ),
-            "Accept": "application/json, text/plain, */*",
+            "Accept": "*/*",
             "Accept-Language": "en-US,en;q=0.9",
             "Origin": NSE_BASE,
             "Referer": INTEGRATED_FILING_URL,
             "X-Requested-With": "XMLHttpRequest",
-            "Cookie": cookie,
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "same-origin",
         })
+        # Store cookies in the session jar instead of a fixed Cookie header.
+        # A fixed header prevents requests.Session from accepting refreshed
+        # Set-Cookie values during bootstrap and can keep sending expired
+        # Akamai cookies throughout the entire batch.
+        for part in cookie.split(";"):
+            part = part.strip()
+            if "=" not in part:
+                continue
+            name, value = part.split("=", 1)
+            if name.strip():
+                _NSE_SESSION.cookies.set(
+                    name.strip(), value.strip(), domain=".nseindia.com", path="/"
+                )
         _NSE_SESSION_COOKIE = cookie
         _NSE_SESSION_BOOTSTRAPPED = False
     session = _NSE_SESSION
@@ -213,8 +227,8 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
                 status = getattr(response, "status_code", None)
                 if status in (401, 403):
                     raise RuntimeError(
-                        f"NSE .in rejected the session with HTTP {status}; "
-                        "refresh the NSE_COOKIE secret from a browser session on www.nseindia.in"
+                        f"NSE rejected the session with HTTP {status}; "
+                        "refresh the NSE_COOKIE secret from a browser session on www.nseindia.com"
                     ) from exc
                 last_error = exc
                 # Do not include str(exc): InvalidHeader exceptions can embed
@@ -234,7 +248,7 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
             try:
                 home = request("GET", f"{NSE_BASE}/", timeout=(8, 15))
                 _NSE_HOME_FAILURES = 0
-                logger.info("NSE %s: NSE .in homepage established (HTTP %s)", symbol, home.status_code)
+                logger.info("NSE %s: NSE .com homepage established (HTTP %s)", symbol, home.status_code)
             except Exception as exc:
                 _NSE_HOME_FAILURES += 1
                 auth_rejected = "HTTP 401" in str(exc) or "HTTP 403" in str(exc)
@@ -324,11 +338,11 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
         logger.info("NSE %s: parsed %d/%d filings into %d statement-period rows",
                     symbol, len(parsed), min(len(filings_meta), MAX_FILINGS_PER_SYMBOL), len(rows))
         if not filings_meta:
-            return [], "NSE .in Integrated Filing API returned no financial filings for this symbol"
+            return [], "NSE Integrated Filing API returned no financial filings for this symbol"
         if not parsed:
-            return [], "NSE .in listing succeeded but no XBRL attachments could be downloaded and parsed"
+            return [], "NSE listing succeeded but no XBRL attachments could be downloaded and parsed"
         if not rows:
-            return [], "NSE .in XBRL documents parsed but contained no mapped statement rows"
+            return [], "NSE XBRL documents parsed but contained no mapped statement rows"
         return rows, None
     except Exception as exc:
         # Expired/invalid Akamai cookies are source-wide; stop hammering NSE.
@@ -337,4 +351,4 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
             _NSE_CIRCUIT_OPEN = True
             _NSE_SESSION_BOOTSTRAPPED = False
         # Exception messages from requests can contain request headers.
-        return [], f"NSE .in Integrated Filing failed: {type(exc).__name__} (details suppressed to protect credentials)"
+        return [], f"NSE Integrated Filing failed: {type(exc).__name__} (details suppressed to protect credentials)"
