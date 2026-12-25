@@ -16,8 +16,6 @@ import requests
 sys.path.insert(0, "scripts")
 import mdlib
 
-PERIOD_END = "2026-03-31"
-SCREENER_PERIOD = "Mar 2026"
 TOLERANCE_CRORE = 2.0
 RELATIVE_TOLERANCE = 0.015
 COMPANIES = [
@@ -78,7 +76,7 @@ def number(value):
     return -abs(result) if negative else result
 
 
-def screener_tables(symbol, basis):
+def screener_tables(symbol, basis, screener_period):
     suffix = "consolidated/" if basis == "nse_consolidated" else ""
     url = f"https://www.screener.in/company/{symbol}/{suffix}"
     headers = {
@@ -104,14 +102,21 @@ def screener_tables(symbol, basis):
             # Screener pages also contain quarterly tables with a Mar 2026
             # column. Require a long annual history (Mar 2015 + Mar 2026) so
             # quarterly March values can never be compared with annual rows.
-            has_annual_history = (
-                any("mar 2015" in col or "mar 2016" in col for col in flattened_columns)
-                and any(SCREENER_PERIOD.lower() in col for col in flattened_columns)
-            )
-            if not has_annual_history:
+            target_year_match = re.search(r"\\b(\\d{4})\\b", screener_period)
+            target_year = int(target_year_match.group(1)) if target_year_match else None
+            annual_years = {
+                int(match.group(1))
+                for col in flattened_columns
+                for match in [re.search(r"\\bmar\\s+(\\d{4})\\b", col)]
+                if match and (target_year is None or int(match.group(1)) <= target_year)
+            }
+            # Require a multi-year annual history and the exact selected NSE
+            # period. This avoids mistaking the quarterly table for annual data
+            # while allowing the validator to follow the latest available FY.
+            if len(annual_years) < 5 or target_year not in annual_years:
                 continue
             date_index = next((i for i, col in enumerate(columns)
-                               if SCREENER_PERIOD.lower() in str(col).lower()), None)
+                               if screener_period.lower() in str(col).lower()), None)
             if date_index is None:
                 continue
             labels = [norm_label(x) for x in df.iloc[:, 0].tolist()]
@@ -134,6 +139,37 @@ def screener_tables(symbol, basis):
     return url, extracted
 
 
+def select_latest_annual_rows(rows):
+    """Select the newest annual period, preferring complete consolidated data."""
+    priority = {"nse_consolidated": 0, "nse_standalone": 1}
+    by_basis = {}
+    for row in rows:
+        basis = row.get("basis")
+        period_end = str(row.get("period_end") or "")[:10]
+        if basis not in priority or not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", period_end):
+            continue
+        by_basis.setdefault(basis, {}).setdefault(period_end, {})[row.get("statement")] = row
+
+    candidates = []
+    for basis, periods in by_basis.items():
+        complete = [
+            period for period, statements in periods.items()
+            if set(CHECKS).issubset(statements)
+        ]
+        if complete:
+            period = max(complete)
+            return periods[period], basis, period
+        for period, statements in periods.items():
+            candidates.append((len(statements), priority[basis], period, basis, statements))
+
+    if not candidates:
+        return {}, None, None
+    # If no period has all three statement types, return the period with the
+    # most available NSE statements so the report can identify the exact gaps.
+    _, _, period, basis, selected = max(candidates, key=lambda item: (item[0], -item[1], item[2]))
+    return selected, basis, period
+
+
 def db_rows(client, symbol):
     rows = []
     start = 0
@@ -141,32 +177,19 @@ def db_rows(client, symbol):
         page = (client.table("company_financial_statements")
                 .select("symbol,statement,period_type,basis,period_end,currency,unit,provider,normalized_data")
                 .eq("symbol", symbol).eq("period_type", "annual")
-                .eq("period_end", PERIOD_END)
+                .in_("basis", ["nse_consolidated", "nse_standalone"])
                 .range(start, start + 99).execute().data or [])
         rows.extend(page)
         if len(page) < 100:
             break
         start += 100
-    # Prefer explicitly consolidated NSE filings; never silently compare a
-    # standalone filing with Screener's consolidated figures.
-    best_selected, best_basis = {}, None
-    for basis in ("nse_consolidated", "nse_standalone"):
-        selected = {}
-        for row in rows:
-            if row.get("basis") == basis:
-                selected[row["statement"]] = row
-        if len(selected) > len(best_selected):
-            best_selected, best_basis = selected, basis
-        if len(selected) == len(CHECKS):
-            return selected, basis
-    return best_selected, best_basis
+    return select_latest_annual_rows(rows)
 
 
 def main():
     client = mdlib.supabase_client()
     report = {
-        "period_end": PERIOD_END,
-        "screener_period": SCREENER_PERIOD,
+        "validation_period": "latest available annual NSE period for each company",
         "unit": "INR crore",
         "tolerance": {"absolute_crore": TOLERANCE_CRORE, "relative": RELATIVE_TOLERANCE},
         "companies": [],
@@ -174,11 +197,14 @@ def main():
     for symbol, name in COMPANIES:
         item = {"symbol": symbol, "company": name, "checks": [], "status": "FAIL"}
         try:
-            stored, basis = db_rows(client, symbol)
-            if not basis:
-                raise ValueError("No annual NSE consolidated or standalone rows for the validation period")
+            stored, basis, period_end = db_rows(client, symbol)
+            if not basis or not period_end:
+                raise ValueError("No annual NSE consolidated or standalone rows found for any available period")
             item["basis"] = basis
-            url, screener = screener_tables(symbol, basis)
+            item["period_end"] = period_end
+            screener_period = datetime.strptime(period_end, "%Y-%m-%d").strftime("%b %Y")
+            item["screener_period"] = screener_period
+            url, screener = screener_tables(symbol, basis, screener_period)
             item["screener_url"] = url
             for statement, metrics in CHECKS.items():
                 if statement not in screener:
