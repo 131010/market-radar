@@ -6,10 +6,26 @@ from scripts.refresh_screener_financials import (
     parse_number,
     parse_period_label,
     rows_from_section,
+    _existing_period_key,
+    _period_identity_key,
 )
 
 
 class ScreenerParsingTests(unittest.TestCase):
+    def test_half_yearly_rows_do_not_collide_with_quarterly_frequency_metadata(self):
+        half_yearly = {
+            "symbol": "TESTCO", "statement": "income", "period_type": "quarterly",
+            "period_end": "2026-09-30", "basis": "screener_standalone",
+            "normalized_data": {"reporting_frequency": "half_yearly"},
+        }
+        quarterly = {
+            "symbol": "TESTCO", "statement": "income", "period_type": "quarterly",
+            "period_end": "2026-09-30", "basis": "screener_standalone",
+            "normalized_data": {"reporting_frequency": "quarterly"},
+        }
+        self.assertEqual(_period_identity_key(half_yearly), _period_identity_key(quarterly))
+        self.assertNotEqual(_existing_period_key(half_yearly), _existing_period_key(quarterly))
+
     def test_screener_tax_and_ratio_labels_are_disambiguated(self):
         self.assertEqual(normalize_data_label("Tax %"), "Tax Rate for Calculations")
         self.assertEqual(normalize_data_label("Tax"), "Tax Provision")
