@@ -2,7 +2,7 @@ import json
 import unittest
 from datetime import date, datetime, timedelta, timezone
 from unittest.mock import patch
-from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_eji_listing_open, normalise_bse_row, classify_issue, normalise_open, normalise_closed, parse_gmp_timestamp, gmp_freshness, fetch_ipoguru_gmp, should_fetch_ipoguru_gmp, merge_gmp_feeds, record_gmp_history, attach_history, load_gmp_history_feed, reserve_provider_request, fetch_yahoo_listing_open, record_listing_history, calculate_gmp_accuracy
+from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_eji_listing_open, normalise_bse_row, classify_issue, normalise_open, normalise_closed, parse_gmp_timestamp, gmp_freshness, fetch_ipoguru_gmp, should_fetch_ipoguru_gmp, should_fetch_eji_gmp, merge_gmp_feeds, record_gmp_history, attach_history, load_gmp_history_feed, reserve_provider_request, fetch_yahoo_listing_open, record_listing_history, calculate_gmp_accuracy
 
 class IPOIngestTests(unittest.TestCase):
     def test_nse_dates(self):
@@ -245,6 +245,14 @@ class IPOIngestTests(unittest.TestCase):
         self.assertEqual(gmp_freshness("2026-12-19T18:00:00+00:00",now)[0],"delayed")
         self.assertEqual(gmp_freshness("2026-12-18T10:00:00+00:00",now)[0],"stale")
         self.assertEqual(gmp_freshness(None,now)[0],"unknown")
+
+    def test_eji_requests_are_skipped_on_push_but_allowed_on_schedule_and_manual(self):
+        with patch.dict("os.environ", {"GITHUB_ACTIONS":"true","GITHUB_EVENT_NAME":"push"}):
+            self.assertFalse(should_fetch_eji_gmp())
+        with patch.dict("os.environ", {"GITHUB_ACTIONS":"true","GITHUB_EVENT_NAME":"schedule"}):
+            self.assertTrue(should_fetch_eji_gmp())
+        with patch.dict("os.environ", {"GITHUB_ACTIONS":"true","GITHUB_EVENT_NAME":"workflow_dispatch"}):
+            self.assertTrue(should_fetch_eji_gmp())
 
     def test_ipoguru_free_tier_schedule_is_limited_to_eight_calls_daily(self):
         from datetime import datetime, timezone

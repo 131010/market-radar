@@ -301,6 +301,19 @@ def extract_latest_gmp_quote(payload):
             return max(dated,key=stamp) if dated else candidates[-1]
     return None
 
+def should_fetch_eji_gmp(event=None):
+    """Reserve EJI requests for scheduled or explicitly manual data refreshes.
+
+    Push-triggered UI/code deployments should not consume the ten-request
+    daily GMP allowance; the next scheduled refresh will fetch current quotes.
+    Local runs remain enabled unless explicitly running under a push event.
+    """
+    event = event if event is not None else os.environ.get("GITHUB_EVENT_NAME", "")
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        return event in {"schedule", "workflow_dispatch"}
+    return event != "push"
+
+
 def should_fetch_ipoguru_gmp(now=None, event=None):
     """Call on the eight daily schedule slots or an explicit manual dispatch.
 
@@ -886,13 +899,16 @@ def main():
     gmp_status="unavailable";gmp_by_symbol={};exact_gmp={}
     try:
         print('OPEN_IPO_ISSUERS ' + json.dumps([{'name': x.get('company_name'), 'symbol': x.get('symbol'), 'start_date': x.get('start_date')} for x in open_rows], ensure_ascii=False, default=str))
-        eji_feed=fetch_gmp(s, open_rows)
-        exact_gmp=fetch_gmp_for_open(s,open_rows,eji_feed)
-        # Never let an older per-IPO response overwrite a newer bulk snapshot.
-        # Both feeds are reconciled by the provider's source timestamp.
-        eji_feed=merge_gmp_feeds(eji_feed,exact_gmp)
-        gmp_by_symbol=merge_gmp_feeds(gmp_by_symbol,eji_feed)
-        print(f"EJI GMP feed loaded {len(eji_feed)} keyed records ({len(exact_gmp)} exact-symbol lookups).")
+        if should_fetch_eji_gmp():
+            eji_feed=fetch_gmp(s, open_rows)
+            exact_gmp=fetch_gmp_for_open(s,open_rows,eji_feed)
+            # Never let an older per-IPO response overwrite a newer bulk snapshot.
+            # Both feeds are reconciled by the provider's source timestamp.
+            eji_feed=merge_gmp_feeds(eji_feed,exact_gmp)
+            gmp_by_symbol=merge_gmp_feeds(gmp_by_symbol,eji_feed)
+            print(f"EJI GMP feed loaded {len(eji_feed)} keyed records ({len(exact_gmp)} exact-symbol lookups).")
+        else:
+            print("EJI GMP fetch skipped on push event to preserve the daily API quota.")
     except Exception as exc:
         message=f"EJI GMP: {type(exc).__name__}: {str(exc)[:220]}"
         errors.append(message);print(message,file=sys.stderr)
