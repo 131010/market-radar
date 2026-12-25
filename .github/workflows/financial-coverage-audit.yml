@@ -6,6 +6,8 @@ on:
     paths:
       - 'index.html'
       - 'scripts/audit_financial_coverage.py'
+      - 'scripts/backfill_financial_normalization.py'
+      - 'tests/test_backfill_financial_normalization.py'
       - 'scripts/nse_financials.py'
       - 'scripts/refresh_screener_financials.py'
       - 'scripts/financial_normalization.py'
@@ -57,7 +59,7 @@ jobs:
       - name: Install project dependencies
         run: pip install -r requirements.txt
       - name: Run focused financial module tests
-        run: python -m unittest tests.test_financial_coverage tests.test_financial_normalization tests.test_nse_financials tests.test_screener_financials
+        run: python -m unittest tests.test_financial_coverage tests.test_financial_normalization tests.test_nse_financials tests.test_screener_financials tests.test_backfill_financial_normalization
       - name: Validate the existing financial page JavaScript
         run: |
           python - <<'PY'

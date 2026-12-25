@@ -12,15 +12,21 @@ import mdlib
 from financial_normalization import normalize_statement_row, SCHEMA_VERSION
 
 PAGE_SIZE = 100
-WRITE_BATCH_SIZE = 100
+WRITE_BATCH_SIZE = 20
 MAX_RETRIES = 4
 
 
-def execute_with_retry(operation, description):
+def needs_backfill(row):
+    return str(row.get("normalization_version") or "") != SCHEMA_VERSION
+
+
+def execute_with_retry(operation, description, retry_statement_timeout=True):
     for attempt in range(MAX_RETRIES):
         try:
             return operation()
-        except Exception:
+        except Exception as exc:
+            if not retry_statement_timeout and "statement timeout" in str(exc).lower():
+                raise
             if attempt == MAX_RETRIES - 1:
                 raise
             delay = min(2 ** (attempt + 1), 20)
@@ -32,12 +38,35 @@ def execute_with_retry(operation, description):
             time.sleep(delay)
 
 
+def write_batch(client, batch, description):
+    """Write small batches and split automatically if Supabase times out."""
+    try:
+        execute_with_retry(
+            lambda: client.table("company_financial_statements")
+            .upsert(batch, on_conflict="id").execute(),
+            description,
+            retry_statement_timeout=False,
+        )
+    except Exception as exc:
+        if "statement timeout" not in str(exc).lower() or len(batch) <= 1:
+            raise
+        midpoint = max(1, len(batch) // 2)
+        print(
+            f"{description} timed out at {len(batch)} rows; retrying as "
+            f"{midpoint}-row chunks.",
+            flush=True,
+        )
+        write_batch(client, batch[:midpoint], f"{description} first chunk")
+        write_batch(client, batch[midpoint:], f"{description} second chunk")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=0, help="Maximum rows; 0 means all")
     args = parser.parse_args()
     client = mdlib.supabase_client()
     updated = 0
+    scanned = 0
     last_id = None
     first_id = None
 
@@ -59,6 +88,9 @@ def main():
             first_id = rows[0]["id"]
         pending = []
         for row in rows:
+            scanned += 1
+            if not needs_backfill(row):
+                continue
             # Upsert requires the existing NOT NULL columns to be present.
             # Start with the complete stored row so no provider/source fields
             # are accidentally replaced with NULL, then change only these two.
@@ -71,10 +103,8 @@ def main():
             batch_target = min(WRITE_BATCH_SIZE, args.limit - updated) if args.limit else WRITE_BATCH_SIZE
             if len(pending) >= batch_target:
                 batch = pending
-                execute_with_retry(
-                    lambda batch=batch: client.table("company_financial_statements")
-                    .upsert(batch, on_conflict="id").execute(),
-                    f"Write rows {updated + 1}-{updated + len(batch)}",
+                write_batch(
+                    client, batch, f"Write rows {updated + 1}-{updated + len(batch)}"
                 )
                 updated += len(batch)
                 pending = []
@@ -85,22 +115,20 @@ def main():
 
         if pending:
             batch = pending
-            execute_with_retry(
-                lambda batch=batch: client.table("company_financial_statements")
-                .upsert(batch, on_conflict="id").execute(),
-                f"Write rows {updated + 1}-{updated + len(batch)}",
+            write_batch(
+                client, batch, f"Write rows {updated + 1}-{updated + len(batch)}"
             )
             updated += len(batch)
 
         last_id = rows[-1]["id"]
-        print(f"Backfilled {updated} rows so far; last id {last_id}.", flush=True)
+        print(f"Scanned {scanned} rows; backfilled {updated} rows so far; last id {last_id}.", flush=True)
         if args.limit and updated >= args.limit:
             print(f"Backfilled {updated} financial statement rows.")
             return
         if len(rows) < PAGE_SIZE:
             break
 
-    print(json_summary := f"Completed: {updated} existing financial statement rows normalised; id range {first_id}–{last_id}; schema {SCHEMA_VERSION}.")
+    print(json_summary := f"Completed: scanned {scanned} rows; normalised {updated} rows; id range {first_id}–{last_id}; schema {SCHEMA_VERSION}.")
 
 
 if __name__ == "__main__":
