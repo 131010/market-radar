@@ -229,5 +229,23 @@ class NSEFinancialMappingTests(unittest.TestCase):
         self.assertIn("NSE_COOKIE is not configured", error)
 
 
+class NSEOutageStatusTests(unittest.TestCase):
+    def test_batch_circuit_breaker_is_not_misreported_as_no_data(self):
+        from scripts.refresh_company_financials import determine_refresh_status
+        note = "NSE skipped for this run after repeated outages; Yahoo used"
+        self.assertEqual(determine_refresh_status(0, [], note), "error")
+
+    def test_company_specific_empty_filing_result_can_be_no_data(self):
+        from scripts.refresh_company_financials import determine_refresh_status
+        note = "NSE .in Integrated Filing API returned no financial filings for this symbol"
+        self.assertEqual(determine_refresh_status(0, [], note), "no_data")
+
+    def test_existing_rows_are_retained_when_primary_source_is_down(self):
+        from scripts.refresh_company_financials import determine_refresh_status
+        note = "NSE source circuit breaker open after repeated homepage failures"
+        self.assertEqual(determine_refresh_status(12, [], note), "success")
+        self.assertEqual(determine_refresh_status(12, ["quarterly_cashflow: timeout"], note), "partial")
+
+
 if __name__ == "__main__":
     unittest.main()
