@@ -4520,16 +4520,16 @@ function renderTable(p){
  });
  var sectionDefs=SECTION_ORDER[S.stmt]||[["other","Other reported items"]];
  var LINE_ORDER={
-  assets:["Cash and Cash Equivalents","Cash Equivalents","Cash, Cash Equivalents and Short-term Investments","Investments","Trade Receivables","Accounts Receivable","Inventories","Other Current Assets","Current Assets","Property, Plant and Equipment","Fixed Assets","Capital Work in Progress","Intangible Assets","Goodwill","Non-current Assets","Total Assets"],
+  assets:["Cash and Cash Equivalents","Cash Equivalents","Cash, Cash Equivalents and Short-term Investments","Investments","Trade Receivables","Accounts Receivable","Inventories","Other Current Assets","Current Assets","Property, Plant and Equipment","Fixed Assets","Capital Work in Progress","Intangible Assets","Goodwill","Other Assets","Non-current Assets","Total Assets"],
   equity:["Equity Capital","Share Capital","Reserves","Retained Earnings","Other Equity","Total Equity"],
-  liabilities:["Trade Payables","Accounts Payable","Current Borrowings","Short-term Debt","Current Liabilities","Non-current Borrowings","Long-term Debt","Lease Liabilities","Non-current Liabilities","Total Borrowings","Total Liabilities"],
+  liabilities:["Trade Payables","Accounts Payable","Current Borrowings","Short-term Debt","Current Liabilities","Non-current Borrowings","Long-term Debt","Lease Liabilities","Non-current Liabilities","Other Liabilities","Total Borrowings","Total Liabilities","Total Equity and Liabilities"],
   revenue:["Revenue from Operations","Operating Revenue","Other Income","Interest Income","Total Income"],
   expenses:["Cost of Materials Consumed","Purchases of Stock-in-Trade","Change in Inventories","Employee Benefits Expense","Finance Costs","Depreciation and Amortisation","Other Expenses","Total Expenses"],
   profitability:["Gross Profit","Operating Profit","EBITDA","EBIT","Profit Before Tax","Exceptional Items","Profit After Tax","Net Income"],
-  operating:["Net Income from Continuing Operations","Depreciation and Amortisation","Change in Working Capital","Cash Flow from Operating Activities"],
-  investing:["Capital Expenditure","Purchase of Investment","Sale of Investment","Cash Flow from Investing Activities"],
-  financing:["Issuance of Debt","Repayment of Debt","Cash Dividends Paid","Cash Flow from Financing Activities"],
-  cash_reconciliation:["Cash at Beginning of Period","Net Change in Cash","Cash at End of Period"]
+  operating:["Operating Cash Flow","Net Income from Continuing Operations","Depreciation and Amortisation","Change in Working Capital","Cash Flow from Operating Activities"],
+  investing:["Investing Cash Flow","Capital Expenditure","Purchase of Investment","Sale of Investment","Cash Flow from Investing Activities"],
+  financing:["Financing Cash Flow","Issuance of Debt","Repayment of Debt","Cash Dividends Paid","Cash Flow from Financing Activities"],
+  cash_reconciliation:["Net Change in Cash","Free Cash Flow","Cash at Beginning of Period","Cash at End of Period"]
  };
  var rowsBySection={};sectionDefs.forEach(function(x){rowsBySection[x[0]]=[];});
  Object.keys(displayRows).forEach(function(id){
