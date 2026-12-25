@@ -25,6 +25,10 @@ const bank=E.buildFinancials({company:{industry:"Private Sector Bank"},statement
 const bankModels=E.calculate(bank,150,{}).models;
 assert.equal(bank.financialInstitution,true);assert.equal(bankModels.find(x=>x.id==="fcfe").value,null);
 assert.equal(bankModels.find(x=>x.id==="epv").value,null);assert.equal(bankModels.find(x=>x.id==="ev-ebitda").value,null);
+const nonFinancial=E.buildFinancials({company:{industry:"Non-Financial Services"},statements:payload.statements});
+assert.equal(nonFinancial.financialInstitution,false);
+const financialServices=E.buildFinancials({company:{industry:"Financial Services"},statements:payload.statements});
+assert.equal(financialServices.financialInstitution,true);
 
 const latestBalance={...payload.statements[1],period_type:"quarterly",period_end:"2025-12-31",normalized_data:{metrics:{ordinary_shares_number:10000000,total_equity:800000000,total_assets:1300000000,total_liabilities:500000000,total_debt:200000000,cash_and_cash_equivalents:50000000}}};
 const latest=E.buildFinancials({company:payload.company,statements:[...payload.statements,latestBalance]});
