@@ -58,6 +58,25 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run focused financial module tests
         run: python -m unittest tests.test_financial_coverage tests.test_financial_normalization tests.test_nse_financials tests.test_screener_financials
+      - name: Validate the existing financial page JavaScript
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from bs4 import BeautifulSoup
+          soup = BeautifulSoup(Path('index.html').read_text(encoding='utf-8'), 'html.parser')
+          scripts = []
+          for node in soup.find_all('script'):
+              if node.get('src'):
+                  continue
+              kind = (node.get('type') or 'text/javascript').split(';')[0].strip().lower()
+              if kind not in {'text/javascript', 'application/javascript'}:
+                  continue
+              scripts.append(node.string or node.get_text())
+          Path('/tmp/market-radar-inline.js').write_text('\n'.join(scripts), encoding='utf-8')
+          if not scripts:
+              raise SystemExit('No inline JavaScript found to validate')
+          PY
+          node --check /tmp/market-radar-inline.js
       - name: Smoke-test live Screener statement extraction
         run: |
           python - <<'PY'
