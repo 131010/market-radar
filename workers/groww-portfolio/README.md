@@ -41,3 +41,16 @@ The Dashboard will ask for the private portfolio passcode. The Worker exchanges 
 - `GET /portfolio` with `Authorization: Bearer <session-token>` — private portfolio summary.
 
 Allowed browser origin is restricted to `https://131010.github.io`.
+
+## Biometric / passkey lock
+
+The portfolio uses device passkeys (Face ID, Touch ID, Windows Hello, or the device's secure screen-lock verification). The browser never receives biometric data. The Worker verifies registration and every authentication assertion against the exact production origin and RP ID.
+
+- First-time setup uses the existing Portfolio Access Code once, then registers a platform passkey with user verification required.
+- After enrolment, the Worker refuses passcode-based sessions. The portfolio endpoint accepts only a session minted after a verified passkey assertion.
+- Public-key credential data and one-use, five-minute challenges are stored in a single-owner Durable Object. The private key remains on the device/passkey provider.
+- Each full page load starts without an in-memory session. Portfolio values remain masked until the user taps **Unlock with Face ID / Touch ID**. A refresh requires authentication again.
+- If the device is lost, use **Lost access? Recover with access code** to remove the old passkey and enrol a replacement. Keep the existing access code private.
+- Configure Cloudflare rate limiting for POST `/session`, POST `/passkey/recover`, POST `/passkey/auth/options`, and POST `/passkey/register/options` (suggested starting point: 5 requests per 60 seconds per IP). Keep the Worker restricted to the exact GitHub Pages origin.
+
+The Cloudflare Workers Build must use this folder as its root directory and run `npx wrangler deploy` so the Durable Object binding and `v1` SQLite migration are applied. Do not deploy this Worker using the repository-root Wrangler configuration.

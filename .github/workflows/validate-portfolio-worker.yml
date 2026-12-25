@@ -1,0 +1,37 @@
+name: Validate private portfolio Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "workers/groww-portfolio/**"
+      - ".github/workflows/validate-portfolio-worker.yml"
+  pull_request:
+    paths:
+      - "workers/groww-portfolio/**"
+      - ".github/workflows/validate-portfolio-worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: workers/groww-portfolio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: workers/groww-portfolio/package-lock.json
+      - name: Install Worker dependencies
+        run: npm install --ignore-scripts
+      - name: Check Worker syntax
+        run: node --check worker.js
+      - name: Validate Worker bundle and Durable Object migration
+        run: npx wrangler@4 deploy --dry-run --outdir /tmp/portfolio-worker-dist
