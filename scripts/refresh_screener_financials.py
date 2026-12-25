@@ -52,7 +52,7 @@ def normalize_data_label(label):
     """Give ambiguous Screener labels explicit canonical aliases."""
     value = clean_label(label)
     key = re.sub(r"[^a-z0-9]+", " ", value.lower()).strip()
-    if key == "tax %":
+    if value.lower().strip() in {"tax %", "tax rate", "tax rate %"}:
         return "Tax Rate for Calculations"
     if key == "tax":
         return "Tax Provision"
@@ -263,23 +263,51 @@ def process_company(client, stock, state, existing_rows, session, delay=1.0):
     basis = "screener_consolidated" if use_consolidated else "screener_standalone"
 
     fetched_at = datetime.now(timezone.utc).isoformat()
-    response, url = _get_page(session, symbol, consolidated=use_consolidated)
-    if response.status_code in (403, 429) and not use_consolidated:
-        # A public page may temporarily reject a request; retry once after a
-        # short pause, never hammer the host.
-        time.sleep(2)
-        response, url = _get_page(session, symbol, consolidated=False)
-    if not response.ok:
+    try:
+        response, url = _get_page(session, symbol, consolidated=use_consolidated)
+        if response.status_code in (403, 429):
+            time.sleep(2)
+            response, url = _get_page(session, symbol, consolidated=use_consolidated)
+        if use_consolidated and (response.status_code == 404 or not response.ok):
+            response, url = _get_page(session, symbol, consolidated=False)
+            basis = "screener_standalone"
+    except Exception as exc:
+        error = f"Screener.in request failed: {type(exc).__name__}: {str(exc)[:220]}"
+        update = {
+            "symbol": symbol, "status": "error", "last_attempt_at": fetched_at,
+            "provider": _state_provider(state.get("provider"), "Screener.in"),
+            "statements_written": 0, "error": error,
+        }
+        client.table("company_financial_refresh_state").upsert(update, on_conflict="symbol").execute()
         return {
             "symbol": symbol, "status": "error", "rows_written": 0,
-            "error": f"Screener.in returned HTTP {response.status_code} for {url}",
-            "last_attempt_at": fetched_at, "last_success_at": state.get("last_success_at"),
+            "error": error, "last_attempt_at": fetched_at,
+            "last_success_at": state.get("last_success_at"), "provider": update["provider"],
+        }
+    if not response.ok:
+        error = f"Screener.in returned HTTP {response.status_code} for {url}"
+        update = {
+            "symbol": symbol, "status": "error", "last_attempt_at": fetched_at,
             "provider": _state_provider(state.get("provider"), "Screener.in"),
+            "statements_written": 0, "error": error,
+        }
+        client.table("company_financial_refresh_state").upsert(update, on_conflict="symbol").execute()
+        return {
+            "symbol": symbol, "status": "error", "rows_written": 0,
+            "error": error, "last_attempt_at": fetched_at,
+            "last_success_at": state.get("last_success_at"), "provider": update["provider"],
         }
 
     new_rows, found_sections = parse_screener_html(
         symbol, response.text, basis=basis, source_url=url, fetched_at=fetched_at
     )
+    if use_consolidated and not new_rows:
+        response, url = _get_page(session, symbol, consolidated=False)
+        if response.ok:
+            basis = "screener_standalone"
+            new_rows, found_sections = parse_screener_html(
+                symbol, response.text, basis=basis, source_url=url, fetched_at=fetched_at
+            )
     existing_frequency_keys = set()
     for row in existing_rows:
         existing_frequency_keys.add(_existing_period_key(row))
