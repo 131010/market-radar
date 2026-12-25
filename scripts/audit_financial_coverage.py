@@ -29,6 +29,21 @@ OPTIONAL = (
     ("cash_flow", "quarterly"),
 )
 ALL_CATEGORIES = EXPECTED + OPTIONAL
+SOURCE_OUTAGE_MARKERS = (
+    "NSE skipped for this run after repeated outages",
+    "NSE XBRL:",
+    "Screener: HTTP 403",
+    "Screener: HTTP 429",
+    "Screener: TimeoutError",
+    "Screener page loaded but no supported financial statement tables",
+)
+
+
+def source_failure(error):
+    text = str(error or "")
+    return any(marker.casefold() in text.casefold() for marker in SOURCE_OUTAGE_MARKERS)
+
+
 LABELS = {
     ("income", "annual"): "Annual income statement",
     ("income", "quarterly"): "Quarterly income statement",
@@ -102,10 +117,11 @@ def build_ledger(stocks, states, statement_rows):
             reason = "Stored data exists for " + str(len(present)) + " of 4 core categories. No rows are currently stored for: " + ", ".join(missing_labels) + "."
             if error:
                 reason += " Latest provider diagnostic: " + error[:700]
-            elif last_status == "no_data":
-                reason += " The latest provider attempt returned no additional rows for those categories."
             else:
-                reason += " The configured NSE XBRL and Yahoo fallback ingestion did not store usable rows for these categories. This is an unresolved source-coverage gap, not proof that the company has not filed accounts."
+                reason += " The configured NSE XBRL and Yahoo fallback ingestion did not store usable rows for these categories."
+            if "Screener.in" not in str(state.get("provider") or "") and "Screener:" not in error:
+                reason += " The Screener.in last-resort fallback has not yet been attempted for this company."
+            reason += " This is an unresolved source-coverage gap, not proof that the company has not filed accounts."
         elif not state:
             status = "not_attempted"
             reason = "No refresh attempt is recorded yet; this company remains in the unprocessed coverage queue."
@@ -113,8 +129,19 @@ def build_ledger(stocks, states, statement_rows):
             status = "error"
             reason = "The NSE Integrated Filing source was unavailable from the refresh runner, so NSE was skipped for this run; the Yahoo Finance fallback returned no statement rows. This is an unresolved provider-access gap, not evidence that the company has not filed accounts. Diagnostic: " + error[:600]
         elif last_status == "no_data":
-            status = "no_data"
-            reason = error[:900] if error else "The latest NSE XBRL and Yahoo Finance fallback attempt returned no reportable statement rows. This does not prove that the company has never filed accounts."
+            if source_failure(error):
+                status = "error"
+                reason = "No statement rows are stored and at least one source was unavailable during the latest attempt. " + error[:700]
+                if "Screener.in" not in str(state.get("provider") or "") and "Screener:" not in error:
+                    reason += " The Screener.in last-resort fallback has not yet been attempted."
+                reason += " This is a source-coverage failure, not evidence that the company has no filings."
+            else:
+                status = "no_data"
+                reason = error[:700] if error else "The latest refresh returned no reportable statement rows."
+                if "Screener.in" not in str(state.get("provider") or "") and "Screener:" not in error:
+                    reason += " The Screener.in last-resort fallback has not yet been attempted, so this is not a confirmed absence of filings."
+                else:
+                    reason += " The configured providers returned no reportable statement rows; this does not prove that no filings exist."
         elif last_status in {"error", "partial"}:
             status = last_status
             reason = error[:900] if error else "The latest provider refresh failed before any usable statement rows were stored."
