@@ -28,6 +28,16 @@ _NSE_SESSION_COOKIE = None
 _NSE_SESSION_BOOTSTRAPPED = False
 
 
+def _new_nse_session():
+    """Create a browser-fingerprinted session to avoid NSE/Akamai TLS blocking."""
+    try:
+        from curl_cffi import requests as browser_requests
+        return browser_requests.Session(impersonate="chrome")
+    except ImportError:
+        import requests
+        return requests.Session()
+
+
 def _iso_date(value):
     if value is None:
         return None
@@ -176,7 +186,7 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
                 _NSE_SESSION.close()
             except Exception:
                 pass
-        _NSE_SESSION = requests.Session()
+        _NSE_SESSION = _new_nse_session()
         _NSE_SESSION.headers.update({
             "User-Agent": (
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -222,7 +232,7 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
                 )
                 response.raise_for_status()
                 return response
-            except requests.RequestException as exc:
+            except Exception as exc:
                 response = getattr(exc, "response", None)
                 status = getattr(response, "status_code", None)
                 if status in (401, 403):
