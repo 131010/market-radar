@@ -1,6 +1,11 @@
 name: Validate financial statements against Screener
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/validate_financial_normalization_screener.py'
+      - '.github/workflows/screener-financial-validation.yml'
   workflow_run:
     workflows: ["Verify financial normalisation coverage"]
     types: [completed]
@@ -16,7 +21,7 @@ concurrency:
 
 jobs:
   validate:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'cancelled'
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
