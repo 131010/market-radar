@@ -52,6 +52,17 @@ def main():
             from diagnose_bse_financials import inspect_announcements
             targeted = inspect_announcements(session, scrip_code="545055", limit=5, days=30)
             print("BSE TARGETED DIAGNOSTIC", targeted)
+            if targeted.get("sample_rows"):
+                xml_name = targeted["sample_rows"][0].get("xml_name")
+                if xml_name:
+                    for suffix in ("", ".xml", ".xbrl"):
+                        candidate_url = "https://www.bseindia.com/xml-data/corpfiling/AttachLive/" + xml_name + suffix
+                        try:
+                            candidate = session.get(candidate_url, headers=HEADERS, timeout=(8, 15))
+                            print("BSE XML_NAME PATH", suffix or "(no suffix)",
+                                  f"HTTP {candidate.status_code}; type={candidate.headers.get('Content-Type','')}; bytes={len(candidate.content)}; xml={candidate.content[:100].lstrip().startswith(b'<?xml')}")
+                        except Exception as exc:
+                            print("BSE XML_NAME PATH FAILED", suffix, type(exc).__name__)
         except Exception as exc:
             print("BSE ANNOUNCEMENTS FAILED", type(exc).__name__, str(exc)[:240])
 
