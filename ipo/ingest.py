@@ -490,10 +490,11 @@ def fetch_gmp(s, open_rows=None):
         params={"days": 90}, headers={"x-api-key": api_key, "Accept": "application/json"},
         timeout=30)
     response.raise_for_status()
+    response_headers=getattr(response,"headers",{}) or {}
     print("EJI_RATE_LIMIT " + json.dumps({
-        "limit":response.headers.get("X-RateLimit-Limit"),
-        "remaining":response.headers.get("X-RateLimit-Remaining"),
-        "plan":response.headers.get("X-Plan")
+        "limit":response_headers.get("X-RateLimit-Limit"),
+        "remaining":response_headers.get("X-RateLimit-Remaining"),
+        "plan":response_headers.get("X-Plan")
     }))
     body = response.json()
     if not isinstance(body, dict) or body.get("status") != "success":
