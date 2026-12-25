@@ -3,7 +3,7 @@ import os
 import sys
 from collections import Counter
 
-from scripts.nse_financials import fetch_nse_annual_statements
+from nse_financials import fetch_nse_annual_statements
 
 
 def main():
