@@ -20,7 +20,7 @@ PAGE_SIZE = 500
 # not consistently published as separate quarterly statements.
 EXPECTED = (
     ("income", "annual"),
-    ("income", "quarterly"),
+    ("income", "periodic"),
     ("balance_sheet", "annual"),
     ("cash_flow", "annual"),
 )
@@ -28,10 +28,20 @@ OPTIONAL = (
     ("balance_sheet", "quarterly"),
     ("cash_flow", "quarterly"),
 )
-ALL_CATEGORIES = EXPECTED + OPTIONAL
+ALL_CATEGORIES = (
+    ("income", "annual"),
+    ("income", "quarterly"),
+    ("income", "half_yearly"),
+    ("balance_sheet", "annual"),
+    ("balance_sheet", "quarterly"),
+    ("cash_flow", "annual"),
+    ("cash_flow", "quarterly"),
+)
 LABELS = {
     ("income", "annual"): "Annual income statement",
+    ("income", "periodic"): "Quarterly or half-yearly income statement",
     ("income", "quarterly"): "Quarterly income statement",
+    ("income", "half_yearly"): "Half-yearly income statement",
     ("balance_sheet", "annual"): "Annual balance sheet",
     ("balance_sheet", "quarterly"): "Quarterly balance sheet",
     ("cash_flow", "annual"): "Annual cash flow",
@@ -60,6 +70,9 @@ def build_ledger(stocks, states, statement_rows):
     for row in statement_rows:
         symbol = row.get("symbol")
         key = (row.get("statement"), row.get("period_type"))
+        normalized = row.get("normalized_data") or {}
+        if row.get("statement") == "income" and normalized.get("reporting_frequency") == "half_yearly":
+            key = ("income", "half_yearly")
         if symbol and key in ALL_CATEGORIES:
             coverage[symbol][key].append(row.get("period_end"))
             if row.get("provider"):
@@ -74,8 +87,15 @@ def build_ledger(stocks, states, statement_rows):
         is_fund = security_type in {"etf", "index", "mutual_fund", "fund"}
         state = state_by_symbol.get(symbol, {})
         available = coverage[symbol]
-        present = [key for key in EXPECTED if available.get(key)]
-        missing = [key for key in EXPECTED if not available.get(key)]
+        periodic_income = bool(available.get(("income", "quarterly")) or available.get(("income", "half_yearly")))
+        present = [
+            key for key in EXPECTED
+            if (periodic_income if key == ("income", "periodic") else bool(available.get(key)))
+        ]
+        missing = [
+            key for key in EXPECTED
+            if not (periodic_income if key == ("income", "periodic") else bool(available.get(key)))
+        ]
         optional_missing = [key for key in OPTIONAL if not available.get(key)]
         periods = {
             key[0] + "_" + key[1]: {
@@ -84,6 +104,14 @@ def build_ledger(stocks, states, statement_rows):
             }
             for key in ALL_CATEGORIES
         }
+        periodic_dates = [
+            x for category in (("income", "quarterly"), ("income", "half_yearly"))
+            for x in available.get(category, []) if x
+        ]
+        periods["income_periodic"] = {
+            "count": len(periodic_dates),
+            "latest_period_end": max(periodic_dates, default=None),
+        }
         last_status = str(state.get("status") or "").lower()
         error = (state.get("error") or "").strip()
         if is_fund:
@@ -91,7 +119,17 @@ def build_ledger(stocks, states, statement_rows):
             reason = "This is an ETF/fund/index, not an operating company; company financial statements are not applicable."
         elif len(present) == len(EXPECTED):
             status = "covered"
-            reason = "All 4 core statement categories have stored data: annual income, quarterly income, annual balance sheet and annual cash flow."
+            quarterly_count = len(available.get(("income", "quarterly"), []))
+            half_yearly_count = len(available.get(("income", "half_yearly"), []))
+            if half_yearly_count and not quarterly_count:
+                periodic_label = "half-yearly income"
+            elif quarterly_count and half_yearly_count:
+                periodic_label = "quarterly and half-yearly income"
+            else:
+                periodic_label = "quarterly income"
+            reason = "All 4 core statement categories have stored data: annual income, " + periodic_label + ", annual balance sheet and annual cash flow."
+            if half_yearly_count and not quarterly_count:
+                reason += " The company reports half-yearly results; no separate quarterly income series is present in the available source."
             if optional_missing:
                 reason += " Quarterly balance sheet/cash-flow statements are not consistently supplied as separate quarterly filings; missing optional categories: " + ", ".join(LABELS[k] for k in optional_missing) + "."
             if last_status in {"partial", "error"} and error:
@@ -172,7 +210,7 @@ def main():
     )
     statement_rows = read_all(
         client, "company_financial_statements",
-        "id,symbol,statement,period_type,period_end,provider,basis,unit",
+        "id,symbol,statement,period_type,period_end,provider,basis,unit,normalized_data",
         "id",
     )
     ledger = build_ledger(stocks, states, statement_rows)
