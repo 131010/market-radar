@@ -47,7 +47,8 @@ def main():
                         detail += "; response was not JSON"
                 print(label, detail)
             except Exception as exc:
-                print(label, f"FAILED {type(exc).__name__}")
+                response = getattr(exc, "response", None)
+                print(label, f"FAILED {type(exc).__name__}; status={getattr(response, 'status_code', None)}; detail={str(exc)[:180]}")
         session.close()
 
 if __name__ == "__main__":
