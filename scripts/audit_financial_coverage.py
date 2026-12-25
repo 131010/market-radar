@@ -149,8 +149,8 @@ def main():
     )
     statement_rows = read_all(
         client, "company_financial_statements",
-        "symbol,statement,period_type,period_end",
-        "symbol",
+        "id,symbol,statement,period_type,period_end",
+        "id",
     )
     ledger = build_ledger(stocks, states, statement_rows)
     output = Path(os.environ.get("FINANCIAL_COVERAGE_OUTPUT", "financial_coverage.json"))
