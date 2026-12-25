@@ -5,6 +5,7 @@ on:
     paths:
       - 'valuation/**'
       - 'tests/test_valuation_engine.js'
+      - 'tests/test_valuation_ui.js'
       - 'tests/test_valuation_worker.js'
       - 'cloudflare/news-ingest-worker.js'
       - 'index.html'
@@ -31,5 +32,7 @@ jobs:
           node --check cloudflare/news-ingest-worker.js
       - name: Run valuation formula and data-integrity tests
         run: node tests/test_valuation_engine.js
+      - name: Test valuation UI interactions and availability contracts
+        run: node tests/test_valuation_ui.js
       - name: Test read-only valuation API route
         run: node tests/test_valuation_worker.js
