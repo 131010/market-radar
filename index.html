@@ -4522,7 +4522,7 @@ function renderTable(p){
   body+='<tr class="cf-section-row"><th colspan="'+(vis.length+1)+'" scope="colgroup">'+esc(section[1])+' <span>'+groupRows.length+' line items</span></th></tr>';
   groupRows.sort(function(a,b){return a.label.localeCompare(b.label,"en",{sensitivity:"base"});});
   groupRows.forEach(function(item){
-   body+='<tr class="cf-line-row"><td>'+esc(item.label)+'</td>'+vis.map(function(r,ri){
+   body+='<tr class="cf-line-row'+(/\btotal\b|net income|profit after tax/i.test(item.label)?' cf-total-row':'')+'"><td>'+esc(item.label)+'</td>'+vis.map(function(r,ri){
     var v=item.values[ri],inc=r._inc?" cf-inc":"";
     if(!isNum(v)){
      if(v===null||v===undefined||v==="")return '<td class="cf-na'+inc+'" title="Not reported by the data source">—</td>';
