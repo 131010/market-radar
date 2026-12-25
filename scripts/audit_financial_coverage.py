@@ -1,0 +1,167 @@
+"""Build a per-company financial coverage ledger from the existing Supabase records.
+
+This is an audit of existing data only: it does not call NSE/Yahoo or change any
+financial statement rows. Every active NSE security is represented, including
+ETFs (marked not applicable) and companies that have never been attempted.
+"""
+import json
+import os
+import sys
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mdlib  # noqa: E402
+
+PAGE_SIZE = 500
+EXPECTED = (
+    ("income", "annual"),
+    ("income", "quarterly"),
+    ("balance_sheet", "annual"),
+    ("balance_sheet", "quarterly"),
+    ("cash_flow", "annual"),
+    ("cash_flow", "quarterly"),
+)
+LABELS = {
+    ("income", "annual"): "Annual income statement",
+    ("income", "quarterly"): "Quarterly income statement",
+    ("balance_sheet", "annual"): "Annual balance sheet",
+    ("balance_sheet", "quarterly"): "Quarterly balance sheet",
+    ("cash_flow", "annual"): "Annual cash flow",
+    ("cash_flow", "quarterly"): "Quarterly cash flow",
+}
+
+
+def read_all(client, table, columns, order_column):
+    rows, offset = [], 0
+    while True:
+        page = (
+            client.table(table).select(columns).order(order_column)
+            .range(offset, offset + PAGE_SIZE - 1).execute().data or []
+        )
+        rows.extend(page)
+        if len(page) < PAGE_SIZE:
+            return rows
+        offset += PAGE_SIZE
+
+
+def build_ledger(stocks, states, statement_rows):
+    state_by_symbol = {r["symbol"]: r for r in states if r.get("symbol")}
+    coverage = defaultdict(lambda: defaultdict(list))
+    for row in statement_rows:
+        symbol = row.get("symbol")
+        key = (row.get("statement"), row.get("period_type"))
+        if symbol and key in EXPECTED:
+            coverage[symbol][key].append(row.get("period_end"))
+
+    companies, counts = [], defaultdict(int)
+    for stock in stocks:
+        symbol = stock.get("symbol")
+        if not symbol:
+            continue
+        security_type = str(stock.get("security_type") or "").lower()
+        is_fund = security_type in {"etf", "index", "mutual_fund", "fund"}
+        state = state_by_symbol.get(symbol, {})
+        available = coverage[symbol]
+        present = [key for key in EXPECTED if available.get(key)]
+        missing = [key for key in EXPECTED if not available.get(key)]
+        periods = {
+            key[0] + "_" + key[1]: {
+                "count": len(available.get(key, [])),
+                "latest_period_end": max((x for x in available.get(key, []) if x), default=None),
+            }
+            for key in EXPECTED
+        }
+        last_status = str(state.get("status") or "").lower()
+        error = (state.get("error") or "").strip()
+        if is_fund:
+            status = "not_applicable"
+            reason = "This is an ETF/fund/index, not an operating company; company financial statements are not applicable."
+        elif len(present) == len(EXPECTED):
+            status = "covered"
+            reason = "All six annual/quarterly statement categories have stored data."
+            if last_status in {"partial", "error"} and error:
+                reason += " The latest refresh had an error, but previously stored statements remain available."
+        elif present:
+            status = "partial"
+            missing_labels = [LABELS[k] for k in missing]
+            reason = "Stored data exists for " + str(len(present)) + " of 6 categories. No rows are currently stored for: " + ", ".join(missing_labels) + "."
+            if error:
+                reason += " Latest provider diagnostic: " + error[:700]
+            elif last_status == "no_data":
+                reason += " The latest provider attempt returned no additional rows for those categories."
+            else:
+                reason += " The configured NSE XBRL and Yahoo fallback ingestion did not store usable rows for these categories. This is an unresolved source-coverage gap, not proof that the company has not filed accounts."
+        elif not state:
+            status = "not_attempted"
+            reason = "No refresh attempt is recorded yet; this company remains in the unprocessed coverage queue."
+        elif last_status == "no_data":
+            status = "no_data"
+            reason = error[:900] if error else "The latest NSE XBRL and Yahoo Finance fallback attempt returned no reportable statement rows. This does not prove that the company has never filed accounts."
+        elif last_status in {"error", "partial"}:
+            status = last_status
+            reason = error[:900] if error else "The latest provider refresh failed before any usable statement rows were stored."
+        else:
+            status = "not_available"
+            reason = error[:900] if error else "No statement rows are stored and the refresh state does not contain a more specific provider reason."
+        counts[status] += 1
+        companies.append({
+            "symbol": symbol,
+            "company_name": stock.get("company_name") or symbol,
+            "security_type": security_type or "unspecified",
+            "status": status,
+            "reason": reason,
+            "categories_available": len(present),
+            "categories_expected": len(EXPECTED),
+            "missing_categories": [k[0] + "_" + k[1] for k in missing],
+            "periods": periods,
+            "last_attempt_at": state.get("last_attempt_at"),
+            "last_success_at": state.get("last_success_at"),
+            "provider": state.get("provider"),
+            "refresh_status": last_status or None,
+            "statements_written": state.get("statements_written"),
+        })
+    companies.sort(key=lambda x: (x["company_name"].casefold(), x["symbol"]))
+    return {
+        "schema_version": 1,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "universe_count": len(companies),
+        "summary": dict(counts),
+        "expected_categories": [k[0] + "_" + k[1] for k in EXPECTED],
+        "companies": companies,
+    }
+
+
+def main():
+    client = mdlib.supabase_client()
+    stocks = read_all(
+        client, "stocks",
+        "symbol,company_name,security_type,active,exchange",
+        "symbol",
+    )
+    stocks = [
+        r for r in stocks
+        if r.get("active") is True and str(r.get("exchange") or "").upper() == "NSE"
+    ]
+    states = read_all(
+        client, "company_financial_refresh_state",
+        "symbol,status,error,last_attempt_at,last_success_at,provider,statements_written",
+        "symbol",
+    )
+    statement_rows = read_all(
+        client, "company_financial_statements",
+        "id,symbol,statement,period_type,period_end",
+        "id",
+    )
+    ledger = build_ledger(stocks, states, statement_rows)
+    output = Path(os.environ.get("FINANCIAL_COVERAGE_OUTPUT", "financial_coverage.json"))
+    output.write_text(json.dumps(ledger, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print("Financial coverage audit")
+    print("Active NSE securities:", ledger["universe_count"])
+    print("Coverage statuses:", json.dumps(ledger["summary"], sort_keys=True))
+    print("Output:", output)
+
+
+if __name__ == "__main__":
+    main()

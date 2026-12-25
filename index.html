@@ -953,8 +953,8 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 .cf-msg.err{background:#2a0f12;border-color:#7a2a30;color:#ffb3b7}
 .cf-msg button{margin-left:10px}
 .cf-fin-wrap{border:1px solid var(--line);border-radius:10px;background:#0d1726}
-.cf-fin{width:100%;border-collapse:collapse;font-size:12px}
-.cf-fin th,.cf-fin td{padding:9px 12px;text-align:right;border-top:1px solid var(--line);white-space:nowrap;color:#c8d5e5}
+.cf-fin{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5}
+.cf-fin th,.cf-fin td{padding:10px 14px;text-align:right;border-top:1px solid var(--line);white-space:nowrap;color:#c8d5e5}
 .cf-fin th:first-child,.cf-fin td:first-child{text-align:left;position:sticky;left:0;background:#0d1726;z-index:1;min-width:230px;font-weight:600;color:#e6eef9}
 .cf-fin thead th{background:#142237;color:#d8e4f2;font:700 11px var(--m);border-top:0;position:sticky;top:0;z-index:2}
 .cf-fin thead th:first-child{background:#142237;z-index:3}
@@ -963,6 +963,19 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 .cf-fin td.cf-na{color:#64748b}
 .cf-fin td.cf-neg{color:#f19a9d}
 .cf-fin td.cf-inc{background:#1c1704}
+.cf-fin tr.cf-section-row th{padding:11px 12px;text-align:left;background:#182b43;color:#f0f6ff;border-top:2px solid #304a68;font:800 11px var(--m);letter-spacing:.08em;text-transform:uppercase;position:sticky;left:0;z-index:2}
+.cf-fin tr.cf-section-row th span{float:right;color:#91a8c2;font:500 10px var(--m);letter-spacing:0;text-transform:none}
+.cf-fin tr.cf-line-row td:first-child{padding-left:24px;font-weight:550;color:#d5e2f1}
+.cf-fin tr.cf-line-row:hover td{background-color:#122137}
+.cf-fin tr.cf-line-row:hover td:first-child{background:#142944}
+.cf-fin td{font-variant-numeric:tabular-nums}
+.cf-fin tr.cf-total-row td{font-weight:800;color:#f3f7ff;border-top-color:#38516f;background:#101e30}
+.cf-fin tr.cf-total-row td:first-child{color:#fff}
+.cf-fin tr.cf-total-row td.cf-neg{color:#ff9da4}
+.cf-coverage-cell{min-width:135px}
+.cf-coverage-cell .cf-badge{white-space:normal;line-height:1.35}
+.cf-fin tr.cf-section-row th{box-shadow:inset 0 -1px 0 rgba(255,255,255,.06)}
+@media(max-width:650px){.cf-fin tr.cf-section-row th{position:static}.cf-fin tr.cf-section-row th span{float:none;margin-left:8px}}
 .cf-notes{font-size:10px;color:var(--mut);line-height:1.7;margin:14px 0 6px}
 .cf-notes a{color:#82baff}
 @media(max-width:650px){.cf-search{flex-direction:column;align-items:stretch}.cf-fin th:first-child,.cf-fin td:first-child{min-width:160px}}
@@ -1389,10 +1402,11 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
   <th scope="col" data-sort="board"><button class="cf-sort" type="button">Board <i>↕</i></button></th>
   <th scope="col" data-sort="series"><button class="cf-sort" type="button">Series <i>↕</i></button></th>
   <th scope="col" data-sort="industry"><button class="cf-sort" type="button">Industry <i>↕</i></button></th>
+  <th scope="col">Statement coverage</th>
   <th scope="col">Financials</th>
-</tr></thead><tbody id="cf-rows"><tr><td colspan="7">Loading the complete NSE universe…</td></tr></tbody></table></div>
+</tr></thead><tbody id="cf-rows"><tr><td colspan="8">Loading the complete NSE universe…</td></tr></tbody></table></div>
 <div class="nse-pager"><span id="cf-page-info">—</span><div><button class="btn ghost sm" id="cf-prev" type="button" disabled>Previous</button><button class="btn ghost sm" id="cf-next" type="button" disabled>Next</button></div></div>
-<p class="nse-foot">Directory fields come from the active NSE security master (main board, SME and ETF lists). Being listed here does not mean financial statements have been ingested for a company; availability is shown when you open it.</p>
+<p class="nse-foot">Directory fields come from the active NSE security master. Statement coverage is audited company by company; missing, partial, not-yet-attempted and not-applicable records are distinguished.</p>
 </div>
 
 <!-- ============ VIEW 2: COMPANY DETAIL (FINANCIAL STATEMENTS) ============ -->
@@ -4168,9 +4182,9 @@ var ORDER={
  balance_sheet:["Total Assets","Current Assets","Cash And Cash Equivalents","Cash Cash Equivalents And Short Term Investments","Accounts Receivable","Inventory","Net PPE","Goodwill And Other Intangible Assets","Total Non Current Assets","Total Liabilities Net Minority Interest","Current Liabilities","Payables","Total Debt","Net Debt","Long Term Debt","Total Non Current Liabilities Net Minority Interest","Total Equity Gross Minority Interest","Stockholders Equity","Common Stock Equity","Working Capital","Invested Capital","Ordinary Shares Number","Share Issued"],
  cash_flow:["Operating Cash Flow","Investing Cash Flow","Financing Cash Flow","Capital Expenditure","Free Cash Flow","Net Income From Continuing Operations","Depreciation And Amortization","Change In Working Capital","Net Issuance Payments Of Debt","Cash Dividends Paid","Beginning Cash Position","Changes In Cash","End Cash Position"]
 };
-var NOT_AMOUNT=/\bTax Rate\b|\bEPS\b|\bShares\b|\bShare Issued\b|\bRatio\b|\bNumber\b/;
+var NOT_AMOUNT=/\bTax Rate\b|\bEPS\b|\bShares\b|\bShare Issued\b|\bRatio\b|\bNumber\b|\bper share\b/i;
 var S={dir:[],counts:{main:0,sme:0,etf:0},loaded:false,loading:false,q:"",seg:"all",ind:"",sortKey:"",sortDir:1,page:0,
- sym:"",co:null,view:"annual",stmt:"income",unit:"cr",basis:"all",dirScroll:0,req:0,cache:{},avail:{},prefetched:{},cur:null};
+ sym:"",co:null,view:"annual",stmt:"income",unit:"cr",basis:"all",dirScroll:0,req:0,cache:{},avail:{},prefetched:{},cur:null,coverage:{},coverageGeneratedAt:null,coverageError:null};
 
 function g(id){return document.getElementById(id);}
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -4199,7 +4213,7 @@ async function getJSON(url,opts){
 async function loadDirectory(){
  if(S.loading)return;S.loading=true;
  g("cf-meta").textContent="Loading all active NSE securities…";
- if(!S.loaded)g("cf-rows").innerHTML='<tr><td colspan="7">Loading directory pages…</td></tr>';
+ if(!S.loaded)g("cf-rows").innerHTML='<tr><td colspan="8">Loading directory pages…</td></tr>';
  try{
   var all=[],limit=1000,offset=0,total=null;
   while(total===null||offset<total){
@@ -4215,16 +4229,21 @@ async function loadDirectory(){
   if(total!==null&&all.length!==total)throw new Error("Loaded "+all.length+" of "+total+" active records");
   if(all.length<MIN_UNIVERSE)throw new Error("Only "+all.length+" active records returned; expected the complete NSE universe");
   S.dir=dir;S.loaded=true;S.page=0;
+  try{
+   var ledger=await getJSON("./financial_coverage.json?ts="+Date.now(),{cache:"no-store"});
+   S.coverage={};(ledger.companies||[]).forEach(function(item){S.coverage[item.symbol]=item;});
+   S.coverageGeneratedAt=ledger.generated_at||null;S.coverageError=null;
+  }catch(coverageError){S.coverage={};S.coverageGeneratedAt=null;S.coverageError=coverageError&&coverageError.message?coverageError.message:"coverage ledger unavailable";}
   S.counts={main:0,sme:0,etf:0};
   dir.forEach(function(c){var s=seg(c);if(s==="Main Board")S.counts.main++;else if(s==="SME")S.counts.sme++;else if(s==="ETF")S.counts.etf++;});
   buildIndustries();render();
-  g("cf-meta").textContent="Supabase active NSE master · "+fmtN(dir.length)+" records · refreshed "+new Date().toLocaleTimeString("en-IN");
+  g("cf-meta").textContent="Supabase active NSE master · "+fmtN(dir.length)+" records · directory loaded "+new Date().toLocaleTimeString("en-IN")+(S.coverageGeneratedAt?" · coverage audit "+fmtDate(S.coverageGeneratedAt):" · coverage audit pending");
  }catch(e){
   var msg=e&&e.message?e.message:"unknown error";
   if(S.loaded){g("cf-meta").textContent="Refresh failed ("+msg+") — showing the previously loaded directory";}
   else{
    g("cf-meta").textContent="Directory unavailable";
-   g("cf-rows").innerHTML='<tr><td colspan="7">Could not load the complete directory: '+esc(msg)+'. <button class="cf-open" type="button" id="cf-retry-dir">Retry</button></td></tr>';
+   g("cf-rows").innerHTML='<tr><td colspan="8">Could not load the complete directory: '+esc(msg)+'. <button class="cf-open" type="button" id="cf-retry-dir">Retry</button></td></tr>';
    g("cf-summary").textContent="No partial directory is being presented as complete.";
   }
  }finally{S.loading=false;}
@@ -4269,15 +4288,29 @@ function filtered(){
  }
  return rows;
 }
+function coverageCell(c){
+ var item=S.coverage[c.symbol];
+ if(!item)return '<span class="cf-badge warn" title="The coverage audit has not been published yet.">Audit pending</span>';
+ var labels={covered:"Covered",partial:"Partial",no_data:"No data",error:"Refresh error",not_attempted:"Not attempted",not_applicable:"Not applicable",not_available:"Unverified"};
+ var cls=item.status==="covered"?"ok":(item.status==="not_applicable"?"": "warn");
+ var label=labels[item.status]||"Unverified";
+ var count=item.status==="not_applicable"?"":(" · "+Number(item.categories_available||0)+"/6");
+ return '<span class="cf-badge '+cls+'" title="'+esc(item.reason||"")+'">'+label+count+'</span>';
+}
 function render(){
  var a=filtered(),pages=Math.max(1,Math.ceil(a.length/PAGE_SIZE));
  S.page=Math.min(S.page,pages-1);
  var start=S.page*PAGE_SIZE,shown=a.slice(start,start+PAGE_SIZE);
  g("cf-summary").textContent=fmtN(a.length)+" matching · "+fmtN(S.dir.length)+" active NSE securities loaded ("+fmtN(S.counts.main)+" Main Board · "+fmtN(S.counts.sme)+" SME · "+fmtN(S.counts.etf)+" ETFs)";
+ var audited=Object.keys(S.coverage).length;
+ if(audited){
+  var cv={};Object.keys(S.coverage).forEach(function(k){var st=S.coverage[k].status||"not_available";cv[st]=(cv[st]||0)+1;});
+  g("cf-summary").textContent+=" · Coverage audit "+fmtN(audited)+"/"+fmtN(S.dir.length)+": "+fmtN(cv.covered||0)+" covered, "+fmtN(cv.partial||0)+" partial, "+fmtN(cv.no_data||0)+" no data, "+fmtN(cv.error||0)+" refresh errors, "+fmtN(cv.not_attempted||0)+" not attempted, "+fmtN(cv.not_applicable||0)+" not applicable";
+ }else{g("cf-summary").textContent+=" · Company coverage ledger not yet available";}
  g("cf-rows").innerHTML=shown.length?shown.map(function(c){
   var s=seg(c),nm=c.company_name||c.symbol;
-  return '<tr data-symbol="'+esc(encodeURIComponent(c.symbol))+'"><td>'+esc(nm)+'</td><td class="mono">'+esc(c.symbol)+'</td><td class="mono">'+esc(c.isin||"—")+'</td><td><span class="cf-badge '+segCls(s)+'">'+esc(s)+'</span></td><td class="mono">'+esc(c.series||"—")+'</td><td>'+esc(c.industry||"—")+'</td><td><button class="cf-open" type="button" aria-label="View financial statements for '+esc(nm)+'">View financials →</button></td></tr>';
- }).join(""):'<tr><td colspan="7">No securities match. Try a different name, symbol or ISIN, or reset the filters.</td></tr>';
+  return '<tr data-symbol="'+esc(encodeURIComponent(c.symbol))+'"><td>'+esc(nm)+'</td><td class="mono">'+esc(c.symbol)+'</td><td class="mono">'+esc(c.isin||"—")+'</td><td><span class="cf-badge '+segCls(s)+'">'+esc(s)+'</span></td><td class="mono">'+esc(c.series||"—")+'</td><td>'+esc(c.industry||"—")+'</td><td>'+coverageCell(c)+'</td><td><button class="cf-open" type="button" aria-label="View financial statements for '+esc(nm)+'">View financials →</button></td></tr>';
+ }).join(""):'<tr><td colspan="8">No securities match. Try a different name, symbol or ISIN, or reset the filters.</td></tr>';
  g("cf-page-info").textContent="Showing "+(a.length?fmtN(start+1):0)+"–"+fmtN(Math.min(start+PAGE_SIZE,a.length))+" of "+fmtN(a.length)+" · Page "+(S.page+1)+" / "+pages;
  g("cf-prev").disabled=S.page===0;g("cf-next").disabled=S.page>=pages-1;
  document.querySelectorAll("#cf-dir th[data-sort]").forEach(function(th){
@@ -4401,11 +4434,98 @@ function renderTable(p){
  vis.forEach(function(r,i){r._n=present[i];r._inc=present[i]<thr;});
  var nInc=vis.filter(function(r){return r._inc;}).length;
 
- /* row order */
- var keys={};vis.forEach(function(r){Object.keys(r.data||{}).forEach(function(k){keys[k]=1;});});
- var pref=ORDER[S.stmt]||[],metrics=pref.filter(function(k){return keys[k];})
-  .concat(Object.keys(keys).filter(function(k){return pref.indexOf(k)<0;}).sort(function(a,b){return a.localeCompare(b,"en",{sensitivity:"base"});}));
-
+ /* Build an ordered, statement-aware presentation from the canonical normalisation.
+    The raw provider fields remain available as a lossless fallback and are never discarded. */
+ var SECTION_ORDER={
+  balance_sheet:[["assets","Assets"],["equity","Equity"],["liabilities","Liabilities"],["other","Other reported items"]],
+  income:[["revenue","Revenue"],["expenses","Expenses"],["profitability","Profitability"],["tax","Tax"],["comprehensive_income","Comprehensive income"],["per_share","Per-share data"],["share_data","Share data"],["other","Other reported items"]],
+  cash_flow:[["operating","Operating activities"],["investing","Investing activities"],["financing","Financing activities"],["cash_reconciliation","Cash reconciliation"],["other","Other reported items"]]
+ };
+ function displayGroup(section,label){
+  var sec=String(section||"").toLowerCase(),name=String(label||"").toLowerCase();
+  if(S.stmt==="balance_sheet"){
+   if(["equity"].indexOf(sec)>=0||/equity|share capital|retained earnings|reserves/.test(name))return "equity";
+   if(["borrowings","other_liabilities"].indexOf(sec)>=0||/liabilit|borrow|debt|payable|provision|deposit/.test(name))return "liabilities";
+   if(["cash_and_bank","investments","fixed_assets","other_assets"].indexOf(sec)>=0||/asset|cash|bank|investment|receivable|inventory|inventor|ppe|property|plant|equipment|goodwill|intangible/.test(name))return "assets";
+   return "other";
+  }
+  if(S.stmt==="income"){
+   if(["revenue"].indexOf(sec)>=0||/revenue|income from|sales|interest income/.test(name))return "revenue";
+   if(["expenses"].indexOf(sec)>=0||/expense|cost|depreciation|impairment|provision/.test(name))return "expenses";
+   if(["tax"].indexOf(sec)>=0||/tax/.test(name))return "tax";
+   if(["comprehensive_income"].indexOf(sec)>=0||/comprehensive/.test(name))return "comprehensive_income";
+   if(["per_share"].indexOf(sec)>=0||/\beps\b|per share/.test(name))return "per_share";
+   if(["share_data"].indexOf(sec)>=0||/shares|share count/.test(name))return "share_data";
+   if(["profitability"].indexOf(sec)>=0||/profit|ebit|earnings|margin|net income/.test(name))return "profitability";
+   return "other";
+  }
+  if(S.stmt==="cash_flow"){
+   if(["operating"].indexOf(sec)>=0||/operat|working capital|depreciation|receivable|payable|tax paid/.test(name))return "operating";
+   if(["investing"].indexOf(sec)>=0||/invest|capital expenditure|purchase of ppe|sale of ppe/.test(name))return "investing";
+   if(["financing"].indexOf(sec)>=0||/financ|borrow|debt|dividend|share issue|repayment/.test(name))return "financing";
+   if(["cash_reconciliation"].indexOf(sec)>=0||/cash at|beginning cash|ending cash|net change in cash|exchange rate/.test(name))return "cash_reconciliation";
+  }
+  return "other";
+ }
+ var displayRows={},sectionSeen={};
+ function addDisplayRow(id,label,group,valueType,periodIndex,value){
+  if(!displayRows[id])displayRows[id]={id:id,label:label,group:group,valueType:valueType,values:{}};
+  var item=displayRows[id];
+  if(item.group==="other"&&group!=="other")item.group=group;
+  if(item.label===id&&label)item.label=label;
+  if(value!==undefined&&value!==null&&value!=="")item.values[periodIndex]=value;
+ }
+ vis.forEach(function(r,ri){
+  var nd=r.normalized_data||{},sections=nd.sections||{},used={};
+  Object.keys(sections).forEach(function(section){
+   (Array.isArray(sections[section])?sections[section]:[]).forEach(function(item){
+    if(!item||!item.metric)return;
+    used[item.metric]=true;
+    addDisplayRow(item.metric,item.label||item.metric,displayGroup(section,item.label),item.value_type,ri,item.value);
+   });
+  });
+  if(!Object.keys(sections).length&&nd.metrics&&typeof nd.metrics==="object"){
+   Object.keys(nd.metrics).forEach(function(metric){
+    var value=nd.metrics[metric],label=metric.replace(/_/g," ").replace(/\b\w/g,function(c){return c.toUpperCase();});
+    addDisplayRow(metric,label,displayGroup("",label),"currency",ri,value);used[metric]=true;
+   });
+  }
+  var raw=r.data||{};
+  /* Canonical rows already represent mapped raw provider fields. Only fall back
+     to the raw payload when no canonical sections exist; otherwise this would
+     duplicate every recognised metric in the table. */
+  if(!Object.keys(sections).length&&!(nd.metrics&&typeof nd.metrics==="object")){
+   Object.keys(raw).forEach(function(key){
+    var label=key.replace(/_/g," ").replace(/\b\w/g,function(c){return c.toUpperCase();});
+    addDisplayRow("raw:"+key,label,displayGroup("",label),"currency",ri,raw[key]);
+   });
+  }
+  var unmapped=nd.unmapped||{};
+  Object.keys(unmapped).forEach(function(key){
+   var label=key.replace(/_/g," ").replace(/\b\w/g,function(c){return c.toUpperCase();});
+   addDisplayRow("unmapped:"+key,label,"other","currency",ri,unmapped[key]);
+  });
+ });
+ var sectionDefs=SECTION_ORDER[S.stmt]||[["other","Other reported items"]];
+ var LINE_ORDER={
+  assets:["Cash and Cash Equivalents","Cash Equivalents","Cash, Cash Equivalents and Short-term Investments","Investments","Trade Receivables","Accounts Receivable","Inventories","Other Current Assets","Current Assets","Property, Plant and Equipment","Fixed Assets","Capital Work in Progress","Intangible Assets","Goodwill","Non-current Assets","Total Assets"],
+  equity:["Equity Capital","Share Capital","Reserves","Retained Earnings","Other Equity","Total Equity"],
+  liabilities:["Trade Payables","Accounts Payable","Current Borrowings","Short-term Debt","Current Liabilities","Non-current Borrowings","Long-term Debt","Lease Liabilities","Non-current Liabilities","Total Borrowings","Total Liabilities"],
+  revenue:["Revenue from Operations","Operating Revenue","Other Income","Interest Income","Total Income"],
+  expenses:["Cost of Materials Consumed","Purchases of Stock-in-Trade","Change in Inventories","Employee Benefits Expense","Finance Costs","Depreciation and Amortisation","Other Expenses","Total Expenses"],
+  profitability:["Gross Profit","Operating Profit","EBITDA","EBIT","Profit Before Tax","Exceptional Items","Profit After Tax","Net Income"],
+  operating:["Net Income from Continuing Operations","Depreciation and Amortisation","Change in Working Capital","Cash Flow from Operating Activities"],
+  investing:["Capital Expenditure","Purchase of Investment","Sale of Investment","Cash Flow from Investing Activities"],
+  financing:["Issuance of Debt","Repayment of Debt","Cash Dividends Paid","Cash Flow from Financing Activities"],
+  cash_reconciliation:["Cash at Beginning of Period","Net Change in Cash","Cash at End of Period"]
+ };
+ var rowsBySection={};sectionDefs.forEach(function(x){rowsBySection[x[0]]=[];});
+ Object.keys(displayRows).forEach(function(id){
+  var item=displayRows[id],group=rowsBySection[item.group]?item.group:"other";
+  if(!rowsBySection[group])rowsBySection[group]=[];
+  rowsBySection[group].push(item);
+ });
+ var orderedGroups=sectionDefs.filter(function(x){return rowsBySection[x[0]]&&rowsBySection[x[0]].length;});
  var cols=vis.map(function(r){return fmtDate(r.period_end)||esc(r.period_end);});
  var head='<thead><tr><th scope="col">Particulars</th>'+vis.map(function(r,i){return '<th scope="col">'+cols[i]+(r.currency&&String(r.currency).toUpperCase()!=="INR"?' · '+esc(r.currency):'')+'</th>';}).join("")+'</tr></thead>';
  function meta(label,fn){return '<tr class="cf-metarow"><td>'+label+'</td>'+vis.map(function(r){return '<td>'+fn(r)+'</td>';}).join("")+'</tr>';}
@@ -4413,17 +4533,28 @@ function renderTable(p){
   meta("Reporting basis",function(r){return '<span class="cf-badge '+(r._b==="Unspecified"?"warn":"ok")+'">'+esc(BASIS_LABEL[r._b])+'</span>';})+
   meta("Filing date",function(r){var f=fmtDate(r.filing_date||r.filed_on||r.filed_at||r.announcement_date);return f?esc(f):'<span class="cf-badge warn">Not provided</span>';})+
   meta("Data retrieved",function(r){var t=fmtTs(r.fetched_at);return t?esc(t):"—";})+
-  meta("Completeness",function(r){return r._inc?'<span class="cf-badge warn">Incomplete · '+r._n+' of '+max+' items</span>':'<span class="cf-badge ok">Complete · '+r._n+' items</span>';})+
-  metrics.map(function(m){
-   return '<tr><td>'+esc(m)+'</td>'+vis.map(function(r){
-    var v=(r.data||{})[m],inc=r._inc?" cf-inc":"";
+  meta("Completeness",function(r){return r._inc?'<span class="cf-badge warn">Incomplete · '+r._n+' of '+max+' items</span>':'<span class="cf-badge ok">Complete · '+r._n+' items</span>';});
+ orderedGroups.forEach(function(section){
+  var groupRows=rowsBySection[section[0]];
+  body+='<tr class="cf-section-row"><th colspan="'+(vis.length+1)+'" scope="colgroup">'+esc(section[1])+' <span>'+groupRows.length+' line items</span></th></tr>';
+  var preferred=LINE_ORDER&&LINE_ORDER[section[0]]?LINE_ORDER[section[0]]:[];
+  groupRows.sort(function(a,b){
+   var ai=preferred.indexOf(a.label),bi=preferred.indexOf(b.label);
+   if(ai>=0||bi>=0)return (ai<0?9999:ai)-(bi<0?9999:bi);
+   return a.label.localeCompare(b.label,"en",{sensitivity:"base"});
+  });
+  groupRows.forEach(function(item){
+   body+='<tr class="cf-line-row'+(/\btotal\b|net income|profit after tax/i.test(item.label)?' cf-total-row':'')+'"><td>'+esc(item.label)+'</td>'+vis.map(function(r,ri){
+    var v=item.values[ri],inc=r._inc?" cf-inc":"";
     if(!isNum(v)){
      if(v===null||v===undefined||v==="")return '<td class="cf-na'+inc+'" title="Not reported by the data source">—</td>';
      return '<td class="cf-na'+inc+'" title="Non-numeric value from the data source">'+esc(v)+'</td>';
     }
-    return '<td class="'+(Number(v)<0?"cf-neg":"")+inc+'">'+esc(fmtVal(v,m,r))+'</td>';
+    return '<td class="'+(Number(v)<0?"cf-neg":"")+inc+'">'+esc(fmtVal(v,item.label,r))+'</td>';
    }).join("")+'</tr>';
-  }).join("")+'</tbody>';
+  });
+ });
+ body+='</tbody>';
  g("cf-table").innerHTML='<table class="cf-fin">'+head+body+'</table>';
 
  /* status line */
@@ -4453,8 +4584,13 @@ function renderTable(p){
 }
 function renderEmpty(co,nm){
  clearBody();
- var etf=seg(co)==="ETF";
- showMsg('<b>'+esc(STMT_LABEL[S.stmt])+' ('+esc(VIEW_LABEL[S.view].toLowerCase())+') is not available for '+esc(nm)+'.</b> No such statement is stored for this company. This is a data-coverage gap, not a zero or a loss: the company may not have been ingested yet, or the data source may not publish this statement for it.'+(etf?' This security is an ETF; company-style financial statements generally do not apply to funds.':'')+' Other statements and periods may still be available — check the tabs above.','warn');
+ var item=S.coverage[S.sym],category=S.stmt+"_"+S.view;
+ var notApplicable=item&&item.status==="not_applicable";
+ var reason=item&&item.reason?item.reason:"The company-by-company coverage audit has not yet been published, so the reason for this missing statement is not verified."; 
+ var categoryMissing=item&&Array.isArray(item.missing_categories)&&item.missing_categories.indexOf(category)>=0;
+ var lead=notApplicable?"Company-style financial statements do not apply to this security.":(categoryMissing?"No rows are currently stored for this statement and period.":"The financial data service returned no rows for this statement and period.");
+ var status=item?("Coverage status: "+String(item.status||"unverified").replace(/_/g," ")+". "):"Coverage status: not yet verified. ";
+ showMsg("<b>"+esc(STMT_LABEL[S.stmt])+" ("+esc(VIEW_LABEL[S.view].toLowerCase())+") is unavailable for "+esc(nm)+".</b> "+esc(lead)+" "+esc(status+reason)+" A missing value is not treated as zero. Other statements or reporting periods may still be available.",notApplicable?"": "warn");
 }
 
 /* ---------------- Wiring ---------------- */
