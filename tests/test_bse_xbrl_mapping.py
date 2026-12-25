@@ -10,6 +10,7 @@ XML = b"""<xbrl xmlns="urn:bse" xmlns:xbrli="http://www.xbrl.org/2003/instance">
   <xbrli:context id="instant"><xbrli:entity><xbrli:identifier>500325</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:instant>2026-09-30</xbrli:instant></xbrli:period></xbrli:context>
   <xbrli:context id="instant_annual"><xbrli:entity><xbrli:identifier>500325</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:instant>2026-03-31</xbrli:instant></xbrli:period></xbrli:context>
   <xbrli:unit id="INR"><xbrli:measure>iso4217:INR</xbrli:measure></xbrli:unit>
+  <Symbol contextRef="q">RELIANCE</Symbol>
   <RevenueFromOperations contextRef="q" unitRef="INR" decimals="0">120</RevenueFromOperations>
   <RevenueFromOperations contextRef="ytd" unitRef="INR" decimals="0">220</RevenueFromOperations>
   <ProfitLoss contextRef="q" unitRef="INR" decimals="0">15</ProfitLoss>
@@ -48,6 +49,11 @@ class BSEXBRLMappingTests(unittest.TestCase):
         self.assertEqual(set(by_period), {"quarterly", "half_yearly"})
         self.assertEqual(by_period["quarterly"]["data"]["revenue"], 120.0)
         self.assertEqual(by_period["half_yearly"]["data"]["revenue"], 220.0)
+
+    def test_xbrl_symbol_overrides_numeric_bse_scrip_code(self):
+        result = parse_xbrl_rows(XML, "500325", "Standalone", "https://example.test/a.xml")
+        self.assertTrue(result["rows"])
+        self.assertEqual({row["symbol"] for row in result["rows"]}, {"RELIANCE"})
 
     def test_requires_explicit_basis(self):
         result = parse_xbrl_rows(XML, "ABC", "Financial Results", "https://example.test/a.xml")
