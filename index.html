@@ -4419,7 +4419,7 @@ var BASIS_LABEL={Consolidated:"Consolidated",Standalone:"Standalone","Screener c
 function fmtVal(v,metric,rec,valueType){
  var n=typeof v==="number"?v:Number(v);
  if(valueType==="ratio"){
-  return n.toLocaleString("en-IN",{maximumFractionDigits:/Tax Rate/.test(metric)?4:2})+"%";
+  return n.toLocaleString("en-IN",{maximumFractionDigits:/Tax Rate/.test(metric)?4:2});
  }
  if(valueType==="per_share"||valueType==="shares"||NOT_AMOUNT.test(metric)){
   return n.toLocaleString("en-IN",{maximumFractionDigits:/EPS/.test(metric)||valueType==="per_share"?2:0});
