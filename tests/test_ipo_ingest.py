@@ -2,7 +2,7 @@ import json
 import unittest
 from datetime import date, datetime, timedelta, timezone
 from unittest.mock import patch
-from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_investorgain_gmp, fetch_eji_listing_open, normalise_bse_row, classify_issue, normalise_open, normalise_closed, parse_gmp_timestamp, gmp_freshness, fetch_ipoguru_gmp, should_fetch_ipoguru_gmp, should_fetch_eji_gmp, merge_gmp_feeds, record_gmp_history, attach_history, load_gmp_history_feed, reserve_provider_request, fetch_yahoo_listing_open, record_listing_history, calculate_gmp_accuracy
+from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_eji_listing_open, normalise_bse_row, classify_issue, normalise_open, normalise_closed, parse_gmp_timestamp, gmp_freshness, should_fetch_eji_gmp, merge_gmp_feeds, record_gmp_history, attach_history, load_gmp_history_feed, reserve_provider_request, fetch_yahoo_listing_open, record_listing_history, calculate_gmp_accuracy
 
 class IPOIngestTests(unittest.TestCase):
     def test_nse_dates(self):
@@ -253,71 +253,6 @@ class IPOIngestTests(unittest.TestCase):
             self.assertTrue(should_fetch_eji_gmp())
         with patch.dict("os.environ", {"GITHUB_ACTIONS":"true","GITHUB_EVENT_NAME":"workflow_dispatch"}):
             self.assertTrue(should_fetch_eji_gmp())
-
-    def test_ipoguru_push_uses_only_an_unused_daily_request(self):
-        from pathlib import Path
-        from tempfile import TemporaryDirectory
-        now=datetime(2026,12,25,10,0,tzinfo=timezone.utc)
-        with TemporaryDirectory() as d:
-            path=Path(d)/"gmp-history.json"
-            self.assertTrue(should_fetch_ipoguru_gmp(now,event="push",path=path))
-            path.write_text(json.dumps({"provider_usage":{
-                "date":"2026-12-25","counts":{"IPO_GURU":1}
-            }}),encoding="utf-8")
-            self.assertTrue(should_fetch_ipoguru_gmp(now,event="push",path=path))
-            path.write_text(json.dumps({"provider_usage":{
-                "date":"2026-12-25","counts":{"IPO_GURU":2}
-            }}),encoding="utf-8")
-            self.assertFalse(should_fetch_ipoguru_gmp(now,event="push",path=path))
-
-    def test_ipoguru_free_tier_schedule_is_limited_to_eight_calls_daily(self):
-        from datetime import datetime, timezone
-        self.assertTrue(should_fetch_ipoguru_gmp(datetime(2026,12,21,0,17,tzinfo=timezone.utc),"schedule"))
-        self.assertTrue(should_fetch_ipoguru_gmp(datetime(2026,12,21,21,17,tzinfo=timezone.utc),"schedule"))
-        self.assertFalse(should_fetch_ipoguru_gmp(datetime(2026,12,21,1,17,tzinfo=timezone.utc),"schedule"))
-        self.assertTrue(should_fetch_ipoguru_gmp(datetime(2026,12,21,0,59,tzinfo=timezone.utc),"schedule"))
-        self.assertFalse(should_fetch_ipoguru_gmp(datetime(2026,12,21,2,17,tzinfo=timezone.utc),"schedule"))
-        self.assertTrue(should_fetch_ipoguru_gmp(datetime(2026,12,21,1,47,tzinfo=timezone.utc),"workflow_dispatch"))
-        # One push may use the daily Guru request if no call has been made yet.
-        self.assertTrue(should_fetch_ipoguru_gmp(datetime(2026,12,21,0,17,tzinfo=timezone.utc),"push"))
-
-    def test_investorgain_public_bulk_feed_parses_html_quote_and_timestamp(self):
-        class FakeResponse:
-            status_code=200
-            def raise_for_status(self): return None
-            def json(self):
-                return {"reportTableData":[{
-                    "Name":'<a href="/ipo/conceptia-ipo/">Conceptia Technologies</a>',
-                    "GMP":"&#8377;<b>20</b> (24.69%)",
-                    "Updated-On":"25 Dec, 10:30 AM",
-                    "~urlrewrite_folder_name":"/ipo/conceptia-ipo/"
-                }]}
-        with patch("ipo.ingest.requests.get",return_value=FakeResponse()) as get:
-            result=fetch_investorgain_gmp()
-        quote=result["NAME:CONCEPTIATECHNOLOGIES"]
-        self.assertEqual(quote["gmp"],20.0)
-        self.assertEqual(quote["gmp_pct"],24.69)
-        self.assertEqual(quote["source"],"InvestorGain")
-        self.assertIn("data-read/331/",get.call_args.args[0])
-
-    def test_ipoguru_bulk_feed_normalisation(self):
-        class FakeResponse:
-            def raise_for_status(self): return None
-            def json(self):
-                return {"success":True,"data":[{"name":"Example IPO Limited",
-                    "web_url":"https://www.ipoguru.in/ipo/example",
-                    "gmp":{"price":"12.5","percentage":"5.0%","estimated_listing_price":262.5,
-                           "updated_at_label":"20 Dec, 11:05 AM IST"}}]}
-        with patch.dict("os.environ",{"IPOGURU_API_KEY":"test-key"}):
-            with patch("ipo.ingest.should_fetch_ipoguru_gmp",return_value=True):
-                with patch("ipo.ingest.requests.get",return_value=FakeResponse()) as get:
-                    result=fetch_ipoguru_gmp()
-        self.assertEqual(result["NAME:EXAMPLEIPO"]["gmp"],12.5)
-        self.assertEqual(result["NAME:EXAMPLEIPO"]["source"],"IPO Guru")
-        self.assertEqual(result["NAME:EXAMPLEIPO"]["gmp_pct"],5.0)
-        self.assertTrue(result["NAME:EXAMPLEIPO"]["as_of"].startswith("2026-12-20T"))
-        self.assertIn("X-API-KEY",get.call_args.kwargs["headers"])
-        self.assertNotIn("params",get.call_args.kwargs)
 
     def test_eji_response_parser_unwraps_nested_latest_and_history(self):
         from ipo.ingest import extract_latest_gmp_quote

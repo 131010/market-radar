@@ -2,7 +2,6 @@
 """Fetch and normalise IPO data from NSE's public IPO endpoints."""
 from __future__ import annotations
 import csv, io, json, os, re, sys, time, zipfile
-from html import unescape
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -315,154 +314,6 @@ def should_fetch_eji_gmp(event=None):
     return event != "push"
 
 
-def should_fetch_ipoguru_gmp(now=None, event=None, path=HISTORY_OUT):
-    """Call on schedule/manual runs, or once on a code push if unused today.
-
-    The persisted eight-request daily budget is the hard limit. A push is
-    allowed up to two opportunistic calls only when fewer than two IPO Guru
-    requests have been reserved today; later pushes leave the remaining budget
-    for scheduled runs.
-    """
-    event = event if event is not None else os.environ.get("GITHUB_EVENT_NAME", "")
-    if event == "workflow_dispatch":
-        return True
-    now = now or datetime.now(timezone.utc)
-    if event == "push":
-        try:
-            saved=json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-        except (OSError,ValueError):
-            saved={}
-        usage=saved.get("provider_usage",{}) if isinstance(saved,dict) else {}
-        if not isinstance(usage,dict) or usage.get("date") != now.date().isoformat():
-            return True
-        counts=usage.get("counts",{}) if isinstance(usage,dict) else {}
-        try:
-            used=max(0,int(counts.get("IPO_GURU",0) or 0))
-        except (TypeError,ValueError):
-            used=0
-        return used < 2
-    if event != "schedule":
-        return False
-    return now.hour % 3 == 0
-
-
-def clean_feed_text(value):
-    """Strip the small HTML fragments returned by InvestorGain's public feed."""
-    raw=unescape(str(value or ""))
-    return re.sub(r"\s+"," ",re.sub(r"<[^>]*>"," ",raw)).strip()
-
-
-def fetch_investorgain_gmp():
-    """Read InvestorGain's public bulk GMP table as a no-key fallback to EJI.
-
-    This is the same publisher as the EJI-derived primary feed, but uses the
-    public JSON endpoint behind InvestorGain's client-rendered GMP table.
-    It is intentionally one bulk request, never one request per IPO.
-    """
-    fy_start=TODAY.year if TODAY.month>=4 else TODAY.year-1
-    fy=f"{fy_start}-{str(fy_start+1)[-2:]}"
-    url=(f"https://webnodejs.investorgain.com/cloud/v2/report/data-read/331/1/"
-         f"{TODAY.month}/{TODAY.year}/{fy}/0/all")
-    headers={
-        "User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
-        "Accept":"application/json",
-        "Referer":"https://www.investorgain.com/report/live-ipo-gmp/331/ipo/",
-        "Origin":"https://www.investorgain.com"
-    }
-    response=requests.get(url,params={"search":""},headers=headers,timeout=25)
-    response.raise_for_status()
-    body=response.json()
-    rows=body.get("reportTableData") if isinstance(body,dict) else None
-    if not isinstance(rows,list):
-        raise RuntimeError("InvestorGain public GMP feed returned an unexpected response")
-    print("INVESTORGAIN_RESPONSE " + json.dumps({
-        "count":len(rows),
-        "sample":[{k:row.get(k) for k in ("Name","GMP","Updated-On","~ipo_status1","~Srt_Open","~Srt_Close")}
-                  for row in rows[:5] if isinstance(row,dict)]
-    },ensure_ascii=False,default=str))
-    result={}
-    for row in rows:
-        if not isinstance(row,dict): continue
-        name=clean_feed_text(row.get("Name") or row.get("name") or row.get("Company"))
-        name_key=company_key(name)
-        if not name_key: continue
-        raw_gmp=clean_feed_text(row.get("GMP"))
-        match=re.search(r"₹?\s*([+-]?\d+(?:\.\d+)?)\s*\(([-+]?\d+(?:\.\d+)?)\s*%\)",raw_gmp)
-        if not match:
-            match=re.search(r"₹?\s*([+-]?\d+(?:\.\d+)?)",raw_gmp)
-        value=number(match.group(1)) if match else None
-        if value is None: continue
-        percent=number(match.group(2)) if match and match.lastindex and match.lastindex>=2 else None
-        raw_stamp=clean_feed_text(row.get("Updated-On") or row.get("Updated On") or row.get("UpdatedOn"))
-        if raw_stamp and "IST" not in raw_stamp.upper():
-            raw_stamp += " IST"
-        stamp=parse_gmp_timestamp(raw_stamp)
-        path=row.get("~urlrewrite_folder_name")
-        source_url=("https://www.investorgain.com"+str(path)) if path else "https://www.investorgain.com/report/live-ipo-gmp/331/ipo/"
-        result["NAME:"+name_key]={
-            "gmp":round(value,2),"gmp_pct":percent,"implied_price":None,
-            "as_of":stamp.isoformat() if stamp else raw_stamp or None,
-            "source":"InvestorGain","source_url":source_url
-        }
-    print(f"InvestorGain public GMP feed parsed {len(result)} quoted issues from {len(rows)} rows.")
-    return result
-
-
-def fetch_ipoguru_gmp():
-    """Fetch IPO Guru's independent bulk GMP snapshot when a key is configured."""
-    api_key=os.environ.get("IPOGURU_API_KEY","").strip()
-    if not api_key:
-        print("IPOGURU_API_KEY is not configured; only EJI (InvestorGain-derived) GMP is available.", file=sys.stderr)
-        return {}
-    if not should_fetch_ipoguru_gmp():
-        print("IPO Guru request skipped to stay within the free-tier daily quota.")
-        return {}
-    if not reserve_provider_request("IPO_GURU",8):
-        return {}
-    response=requests.get("https://www.ipoguru.in/api/v2/gmp",
-        headers={"X-API-KEY":api_key,"Accept":"application/json"},timeout=25)
-    response.raise_for_status()
-    status_code=getattr(response,"status_code",200)
-    body=response.json()
-    if not isinstance(body,dict) or body.get("success") is not True or not isinstance(body.get("data"),list):
-        raise RuntimeError(f"IPO Guru GMP API returned an unexpected response (HTTP {status_code}; keys={sorted(body) if isinstance(body,dict) else type(body).__name__})")
-    rows=body["data"]
-    print("IPO_GURU_RESPONSE " + json.dumps({
-        "status":status_code,"count":len(rows),
-        "sample":[{"keys":sorted(str(k) for k in row.keys()),
-                   "name":row.get("name") or row.get("display_name") or row.get("company_name"),
-                   "gmp_keys":sorted(str(k) for k in row.get("gmp",{}).keys()) if isinstance(row.get("gmp"),dict) else [],
-                   "gmp":row.get("gmp")} for row in rows[:5] if isinstance(row,dict)]
-    },ensure_ascii=False,default=str))
-    result={}
-    for row in rows:
-        if not isinstance(row,dict): continue
-        block=row.get("gmp") if isinstance(row.get("gmp"),dict) else {}
-        if isinstance(block.get("latest"),dict):
-            block=block["latest"]
-        raw_value=block.get("price")
-        if raw_value is None: raw_value=block.get("price_value")
-        if raw_value is None: raw_value=block.get("gmp")
-        value=number(raw_value)
-        name=row.get("name") or row.get("display_name") or row.get("company_name") or row.get("company") or row.get("slug")
-        name_key=company_key(name)
-        if value is None or not name_key: continue
-        raw_as_of=block.get("updated_at") or block.get("updated_at_label") or block.get("as_of") or block.get("timestamp")
-        parsed_as_of=parse_gmp_timestamp(raw_as_of)
-        raw_pct=block.get("percentage")
-        if raw_pct is None: raw_pct=block.get("gmp_pct")
-        implied=block.get("estimated_listing_price")
-        if implied is None: implied=block.get("implied_price")
-        # Preserve provider timestamps and attribution; never stamp fetch time.
-        result["NAME:"+name_key]={"gmp":round(value,2),
-            "gmp_pct":number(raw_pct),
-            "implied_price":number(implied),
-            "as_of":parsed_as_of.isoformat() if parsed_as_of else raw_as_of,
-            "source":"IPO Guru",
-            "source_url":row.get("web_url") or "https://www.ipoguru.in/ipo-gmp"}
-    print(f"IPO Guru GMP feed parsed {len(result)} quoted issues from {len(rows)} returned rows.")
-    return result
-
 def merge_gmp_feeds(primary, secondary):
     """Keep the newest source-timestamped quote for each key.
 
@@ -639,6 +490,11 @@ def fetch_gmp(s, open_rows=None):
         params={"days": 90}, headers={"x-api-key": api_key, "Accept": "application/json"},
         timeout=30)
     response.raise_for_status()
+    print("EJI_RATE_LIMIT " + json.dumps({
+        "limit":response.headers.get("X-RateLimit-Limit"),
+        "remaining":response.headers.get("X-RateLimit-Remaining"),
+        "plan":response.headers.get("X-Plan")
+    }))
     body = response.json()
     if not isinstance(body, dict) or body.get("status") != "success":
         raise RuntimeError("EJI GMP API returned an unsuccessful response")
@@ -1011,25 +867,9 @@ def main():
     except Exception as exc:
         message=f"EJI GMP: {type(exc).__name__}: {str(exc)[:220]}"
         errors.append(message);print(message,file=sys.stderr)
-    try:
-        investorgain_feed=fetch_investorgain_gmp()
-        gmp_by_symbol=merge_gmp_feeds(gmp_by_symbol,investorgain_feed)
-        if investorgain_feed: print(f"InvestorGain public GMP feed loaded {len(investorgain_feed)} issues.")
-    except Exception as exc:
-        message=f"InvestorGain public GMP: {type(exc).__name__}: {str(exc)[:220]}"
-        errors.append(message);print(message,file=sys.stderr)
-    try:
-        # On code pushes, IPO Guru may refresh up to twice if quota remains;
-        # scheduled/manual runs retain the rest of the daily allowance.
-        ipoguru_feed=fetch_ipoguru_gmp()
-        gmp_by_symbol=merge_gmp_feeds(gmp_by_symbol,ipoguru_feed)
-        if ipoguru_feed: print(f"IPO Guru GMP feed loaded {len(ipoguru_feed)} issues.")
-    except Exception as exc:
-        message=f"IPO Guru GMP: {type(exc).__name__}: {str(exc)[:220]}"
-        errors.append(message);print(message,file=sys.stderr)
-    # If the live feeds omit an issue (or IPO Guru is skipped by its daily
-    # quota), retain the latest saved observation with its original timestamp.
-    # Newer live provider quotes always win; old observations remain visibly stale.
+    # If the live EJI feed omits an issue or the daily quota is exhausted,
+    # retain the latest saved observation with its original timestamp.
+    # Newer live quotes win; old observations remain visibly stale.
     saved_gmp=load_gmp_history_feed()
     gmp_by_symbol=merge_gmp_feeds(gmp_by_symbol,saved_gmp)
     print(f"Saved GMP history fallback available for {len(saved_gmp)} issue identities.")
@@ -1040,7 +880,7 @@ def main():
     delayed_count=sum(1 for x in open_rows if x.get("gmp") is not None and x.get("gmp_freshness")=="delayed")
     stale_count=sum(1 for x in open_rows if x.get("gmp") is not None and x.get("gmp_freshness")=="stale")
     if gmp_by_symbol:
-        gmp_status=f"Matched {matched_open}/{len(open_rows)} open issues; {fresh_count} fresh, {delayed_count} delayed, {stale_count} stale. EJI and optional IPO Guru feeds; unofficial."
+        gmp_status=f"Matched {matched_open}/{len(open_rows)} open issues; {fresh_count} fresh, {delayed_count} delayed, {stale_count} stale. EJI feed; unofficial."
     else:
         gmp_status="No GMP provider returned usable data; values are left unavailable."
     history_by_key=record_gmp_history(open_rows+closed_rows)
@@ -1049,7 +889,7 @@ def main():
     all_gmp_observations=[point for points in history_by_key.values() for point in points]
     gmp_accuracy=calculate_gmp_accuracy(listing_archive,all_gmp_observations)
     payload={"generated_at_utc":datetime.now(timezone.utc).isoformat(),"as_of_date":TODAY.isoformat(),
-      "source":"NSE/BSE public issue endpoints; EJI and optional IPO Guru GMP feeds (unofficial)",
+      "source":"NSE/BSE public issue endpoints; EJI GMP feed (unofficial)",
       "open":open_rows,"closed":closed_rows,
       "gmp_accuracy":gmp_accuracy,
       "gmp_summary":{"matched":sum(1 for x in open_rows if x.get("gmp") is not None),
