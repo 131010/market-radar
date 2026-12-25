@@ -246,13 +246,26 @@ class IPOIngestTests(unittest.TestCase):
         self.assertEqual(gmp_freshness("2026-12-18T10:00:00+00:00",now)[0],"stale")
         self.assertEqual(gmp_freshness(None,now)[0],"unknown")
 
-    def test_eji_requests_are_skipped_on_push_but_allowed_on_schedule_and_manual(self):
-        with patch.dict("os.environ", {"GITHUB_ACTIONS":"true","GITHUB_EVENT_NAME":"push"}):
-            self.assertFalse(should_fetch_eji_gmp())
-        with patch.dict("os.environ", {"GITHUB_ACTIONS":"true","GITHUB_EVENT_NAME":"schedule"}):
-            self.assertTrue(should_fetch_eji_gmp())
-        with patch.dict("os.environ", {"GITHUB_ACTIONS":"true","GITHUB_EVENT_NAME":"workflow_dispatch"}):
-            self.assertTrue(should_fetch_eji_gmp())
+    def test_eji_push_allows_only_one_quota_header_probe(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        now=datetime(2026,12,25,10,0,tzinfo=timezone.utc)
+        with TemporaryDirectory() as d:
+            path=Path(d)/"gmp-history.json"
+            path.write_text(json.dumps({"provider_usage":{
+                "date":"2026-12-25","counts":{"EJI":9}
+            }}),encoding="utf-8")
+            self.assertFalse(should_fetch_eji_gmp("push",now,path))
+            path.write_text(json.dumps({"provider_usage":{
+                "date":"2026-12-25","counts":{"EJI":10}
+            }}),encoding="utf-8")
+            self.assertTrue(should_fetch_eji_gmp("push",now,path))
+            path.write_text(json.dumps({"provider_usage":{
+                "date":"2026-12-25","counts":{"EJI":11}
+            }}),encoding="utf-8")
+            self.assertFalse(should_fetch_eji_gmp("push",now,path))
+        self.assertTrue(should_fetch_eji_gmp("schedule",now))
+        self.assertTrue(should_fetch_eji_gmp("workflow_dispatch",now))
 
     def test_eji_response_parser_unwraps_nested_latest_and_history(self):
         from ipo.ingest import extract_latest_gmp_quote

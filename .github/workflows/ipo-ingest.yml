@@ -71,7 +71,7 @@ jobs:
           counts = usage.get("counts", {}) if isinstance(usage, dict) else {}
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as report:
               report.write("## IPO GMP coverage" + chr(10))
-              report.write(f"- EJI API requests reserved today (UTC): **{counts.get('EJI', 0)}/10**" + chr(10))
+              report.write(f"- EJI API requests reserved today (UTC): **{counts.get('EJI', 0)}/11**" + chr(10))
               report.write(f"- Matched: **{matched}/{len(rows)}**" + chr(10))
               report.write(f"- Fresh / delayed / stale: **{fresh} / {delayed} / {stale}**" + chr(10))
               report.write(f"- Missing: **{missing}**" + chr(10))

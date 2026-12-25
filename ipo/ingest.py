@@ -301,17 +301,32 @@ def extract_latest_gmp_quote(payload):
             return max(dated,key=stamp) if dated else candidates[-1]
     return None
 
-def should_fetch_eji_gmp(event=None):
-    """Reserve EJI requests for scheduled or explicitly manual data refreshes.
+def should_fetch_eji_gmp(event=None, now=None, path=HISTORY_OUT):
+    """Fetch EJI on schedule/manual runs, with one quota-header probe at 10/day.
 
-    Push-triggered UI/code deployments should not consume the ten-request
-    daily GMP allowance; the next scheduled refresh will fetch current quotes.
-    Local runs remain enabled unless explicitly running under a push event.
+    Push deployments never spend the normal daily allowance. If exactly ten
+    requests have already been reserved today, one push-triggered probe is
+    allowed to read the API's actual quota headers; a local cap prevents more.
     """
     event = event if event is not None else os.environ.get("GITHUB_EVENT_NAME", "")
-    if os.environ.get("GITHUB_ACTIONS") == "true":
-        return event in {"schedule", "workflow_dispatch"}
-    return event != "push"
+    if event in {"schedule", "workflow_dispatch"}:
+        return True
+    if event != "push":
+        return True
+    now=now or datetime.now(timezone.utc)
+    try:
+        saved=json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    except (OSError,ValueError):
+        saved={}
+    usage=saved.get("provider_usage",{}) if isinstance(saved,dict) else {}
+    if not isinstance(usage,dict) or usage.get("date") != now.date().isoformat():
+        return False
+    counts=usage.get("counts",{}) if isinstance(usage,dict) else {}
+    try:
+        used=max(0,int(counts.get("EJI",0) or 0))
+    except (TypeError,ValueError):
+        used=0
+    return used == 10
 
 
 def merge_gmp_feeds(primary, secondary):
@@ -484,7 +499,7 @@ def fetch_gmp(s, open_rows=None):
     api_key = os.environ.get("EJI_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("EJI_API_KEY secret is not configured")
-    if not reserve_provider_request("EJI",10):
+    if not reserve_provider_request("EJI",11):
         return {}
     response = requests.get("https://fin.ejiapi.com/api/ipo/gmp",
         params={"days": 90}, headers={"x-api-key": api_key, "Accept": "application/json"},
