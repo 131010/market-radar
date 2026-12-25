@@ -1,12 +1,22 @@
 """Probe which free sources return company financials from GitHub's servers.
 Run via the 'Probe financial sources' workflow (manual). Writes a report to the Actions summary; changes nothing."""
 import os, time, requests
+from datetime import datetime
 
 SYMS = ["TCS", "RELIANCE", "HDFCBANK", "TATASTEEL", "KELLTONTEC"]
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36", "Accept-Language": "en-US,en;q=0.9"}
 rows = []
 def add(src, what, ok, detail):
     rows.append((src, what, "OK" if ok else "FAIL", str(detail)[:1200]))
+
+def filing_sort_date(item):
+    raw = str(item.get("toDate") or item.get("fromDate") or "")
+    for fmt in ("%d-%b-%Y", "%d-%B-%Y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(raw, fmt)
+        except ValueError:
+            pass
+    return datetime.min
 
 try:
     import yfinance as yf
@@ -32,6 +42,8 @@ try:
                    params={"index": "equities", "symbol": s, "period": "Quarterly"},
                    headers={"Referer": "https://www.nseindia.com/companies-listing/corporate-filings-financial-results"}, timeout=25)
         payload = r.json() if r.ok else None
+        if isinstance(payload, list):
+            payload.sort(key=filing_sort_date, reverse=True)
         n = len(payload) if isinstance(payload, list) else "-"
         add("NSE", f"{s} financial results", r.ok and n != "-", f"HTTP {r.status_code}, {n} filings")
         if s == "RELIANCE" and isinstance(payload, list) and payload:
@@ -52,14 +64,14 @@ try:
                         from nse_financials import filing_rows_from_filings
                         filing = FilingResult.from_xbrl(
                             x.content.decode("utf-8-sig", errors="replace"),
-                            symbol=annual_symbol, company_name="Reliance Industries Limited",
+                            symbol="RELIANCE", company_name="Reliance Industries Limited",
                             seq_id=str(sample.get("seq_Id") or ""),
                             is_audited=str(sample.get("audited") or "").lower() == "audited",
                             is_consolidated=str(sample.get("consolidated") or "").lower() == "consolidated",
                             xbrl_url=xbrl_url,
                         )
-                        rows = filing_rows_from_filings("RELIANCE", [filing])
-                        add("NSE XBRL archive", "parse sample", bool(rows), f"period_end={getattr(filing, chr(112)+chr(101)+chr(114)+chr(105)+chr(111)+chr(100)+chr(95)+chr(101)+chr(110)+chr(100), None)}, ytd_end={getattr(filing, chr(121)+chr(116)+chr(100)+chr(95)+chr(101)+chr(110)+chr(100), None)}, rows={len(rows)}, statements={sorted({row[chr(115)+chr(116)+chr(97)+chr(116)+chr(101)+chr(109)+chr(101)+chr(110)+chr(116)] for row in rows})}")
+                        parsed_rows = filing_rows_from_filings("RELIANCE", [filing])
+                        add("NSE XBRL archive", "parse sample", bool(parsed_rows), f"period_end={getattr(filing, 'period_end', None)}, ytd_end={getattr(filing, 'ytd_end', None)}, rows={len(parsed_rows)}, statements={sorted({row['statement'] for row in parsed_rows})}")
                 except Exception as e:
                     add("NSE XBRL archive", "download/parse sample", False, f"{type(e).__name__}: {e}")
 except Exception as e:
@@ -69,8 +81,10 @@ annual_symbol = "RELIANCE"
 if annual_symbol:
     try:
         annual_response = requests.get("https://www.nseindia.com/api/corporates-financial-results",
-            params={"index": "equities", "symbol": s, "period": "Annual"}, headers={**UA, "Referer": "https://www.nseindia.com/companies-listing/corporate-filings-financial-results"}, timeout=25)
+            params={"index": "equities", "symbol": annual_symbol, "period": "Annual"}, headers={**UA, "Referer": "https://www.nseindia.com/companies-listing/corporate-filings-financial-results"}, timeout=25)
         annual_payload = annual_response.json() if annual_response.ok else None
+        if isinstance(annual_payload, list):
+            annual_payload.sort(key=filing_sort_date, reverse=True)
         annual_count = len(annual_payload) if isinstance(annual_payload, list) else "-"
         add("NSE", "RELIANCE annual financial results", annual_response.ok and annual_count != "-", f"HTTP {annual_response.status_code}, {annual_count} filings")
         if isinstance(annual_payload, list) and annual_payload:
@@ -87,7 +101,7 @@ if annual_symbol:
                     is_consolidated=str(annual_sample.get("consolidated") or "").lower() == "consolidated", xbrl_url=annual_url)
                 annual_rows = filing_rows_from_filings(annual_symbol, [annual_filing]) if annual_xbrl.ok else []
                 add("NSE XBRL archive", "annual parse", annual_xbrl.ok and bool(annual_rows),
-                    f"HTTP {annual_xbrl.status_code}, bytes={len(annual_xbrl.content)}, rows={len(annual_rows)}, statements={sorted({row[chr(115)+chr(116)+chr(97)+chr(116)+chr(101)+chr(109)+chr(101)+chr(110)+chr(116)] for row in annual_rows})}")
+                    f"HTTP {annual_xbrl.status_code}, bytes={len(annual_xbrl.content)}, rows={len(annual_rows)}, statements={sorted({row['statement'] for row in annual_rows})}, period={annual_sample.get('toDate')}")
     except Exception as e:
         add("NSE", "annual filing probe", False, f"{type(e).__name__}: {e}")
 for name, url in (("homepage", "https://www.bseindia.com/"), ("api host", "https://api.bseindia.com/BseIndiaAPI/api/")):
