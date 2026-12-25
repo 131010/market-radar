@@ -274,7 +274,8 @@ class IPOIngestTests(unittest.TestCase):
         self.assertTrue(should_fetch_ipoguru_gmp(datetime(2026,12,21,0,59,tzinfo=timezone.utc),"schedule"))
         self.assertFalse(should_fetch_ipoguru_gmp(datetime(2026,12,21,2,17,tzinfo=timezone.utc),"schedule"))
         self.assertTrue(should_fetch_ipoguru_gmp(datetime(2026,12,21,1,47,tzinfo=timezone.utc),"workflow_dispatch"))
-        self.assertFalse(should_fetch_ipoguru_gmp(datetime(2026,12,21,0,17,tzinfo=timezone.utc),"push"))
+        # One push may use the daily Guru request if no call has been made yet.
+        self.assertTrue(should_fetch_ipoguru_gmp(datetime(2026,12,21,0,17,tzinfo=timezone.utc),"push"))
 
     def test_ipoguru_bulk_feed_normalisation(self):
         class FakeResponse:
