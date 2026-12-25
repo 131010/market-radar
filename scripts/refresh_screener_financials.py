@@ -22,9 +22,10 @@ import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 
-from audit_financial_coverage import build_ledger, read_all, EXPECTED
-from financial_normalization import normalize_statement_row, SCHEMA_VERSION
-from mdlib import supabase_client
+try:
+    from .financial_normalization import normalize_statement_row, SCHEMA_VERSION
+except ImportError:
+    from financial_normalization import normalize_statement_row, SCHEMA_VERSION
 
 BASE_URL = "https://www.screener.in/company/{symbol}/{suffix}"
 USER_AGENT = (
@@ -341,6 +342,10 @@ def process_company(client, stock, state, existing_rows, session, delay=1.0):
             ).execute()
 
     combined = existing_rows + rows_to_write
+    try:
+        from .audit_financial_coverage import build_ledger
+    except ImportError:
+        from audit_financial_coverage import build_ledger
     one_company_ledger = build_ledger([stock], [state] if state else [], combined)
     coverage = one_company_ledger["companies"][0]
     missing = coverage.get("missing_categories") or []
@@ -392,6 +397,12 @@ def main():
     parser.add_argument("--symbols", default="", help="optional comma-separated symbol allow-list")
     args = parser.parse_args()
 
+    try:
+        from .audit_financial_coverage import build_ledger, read_all
+        from .mdlib import supabase_client
+    except ImportError:
+        from audit_financial_coverage import build_ledger, read_all
+        from mdlib import supabase_client
     client = supabase_client()
     stocks = read_all(client, "stocks", "symbol,company_name,security_type", "symbol")
     states = read_all(client, "company_financial_refresh_state",
