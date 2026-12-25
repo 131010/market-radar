@@ -567,9 +567,9 @@ def fetch_todaygmp_gmp(rows):
     response=requests.get(url,headers=headers,timeout=25)
     response.raise_for_status()
     page=unescape(re.sub(r"<[^>]*>"," ",str(getattr(response,"text","") or "")))
-    page=re.sub(r"\\s+"," ",page)
+    page=re.sub(r"\s+"," ",page)
     stamp_match=re.search(
-        r"Updated\\s+(\\d{1,2}\\s+[A-Za-z]{3}\\s+\\d{4},\\s+\\d{1,2}:\\d{2}\\s*[ap]m\\s*IST)",
+        r"Updated\s+(\d{1,2}\s+[A-Za-z]{3}\s+\d{4},\s+\d{1,2}:\d{2}\s*[ap]m\s*IST)",
         page,re.I
     )
     raw_stamp=stamp_match.group(1) if stamp_match else None
@@ -578,10 +578,10 @@ def fetch_todaygmp_gmp(rows):
     for row in rows:
         name=str(row.get("company_name") or "").strip()
         if not name: continue
-        name=re.sub(r"\\s+(?:LIMITED|LTD\\.?)$","",name,flags=re.I).strip()
+        name=re.sub(r"\s+(?:LIMITED|LTD\.?)$","",name,flags=re.I).strip()
         pattern=re.escape(name)
         match=re.search(
-            rf"{pattern}.{{0,240}}?GMP\\s*(?:₹\\s*([0-9,]+(?:\\.\\d+)?)\\s*\\(\\s*([+-]?[0-9]+(?:\\.\\d+)?)\\s*%\\s*\\)|Not quoted)",
+            rf"{pattern}.{{0,240}}?GMP\s*(?:₹\s*([0-9,]+(?:\.\d+)?)\s*\(\s*([+-]?[0-9]+(?:\.\d+)?)\s*%\s*\)|Not quoted)",
             page,re.I
         )
         if not match or not match.group(1): continue
