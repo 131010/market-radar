@@ -254,6 +254,18 @@ class IPOIngestTests(unittest.TestCase):
         with patch.dict("os.environ", {"GITHUB_ACTIONS":"true","GITHUB_EVENT_NAME":"workflow_dispatch"}):
             self.assertTrue(should_fetch_eji_gmp())
 
+    def test_ipoguru_push_uses_only_an_unused_daily_request(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        now=datetime(2026,12,25,10,0,tzinfo=timezone.utc)
+        with TemporaryDirectory() as d:
+            path=Path(d)/"gmp-history.json"
+            self.assertTrue(should_fetch_ipoguru_gmp(now,event="push",path=path))
+            path.write_text(json.dumps({"provider_usage":{
+                "date":"2026-12-25","counts":{"IPO_GURU":1}
+            }}),encoding="utf-8")
+            self.assertFalse(should_fetch_ipoguru_gmp(now,event="push",path=path))
+
     def test_ipoguru_free_tier_schedule_is_limited_to_eight_calls_daily(self):
         from datetime import datetime, timezone
         self.assertTrue(should_fetch_ipoguru_gmp(datetime(2026,12,21,0,17,tzinfo=timezone.utc),"schedule"))

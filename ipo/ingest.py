@@ -314,18 +314,33 @@ def should_fetch_eji_gmp(event=None):
     return event != "push"
 
 
-def should_fetch_ipoguru_gmp(now=None, event=None):
-    """Call on the eight daily schedule slots or an explicit manual dispatch.
+def should_fetch_ipoguru_gmp(now=None, event=None, path=HISTORY_OUT):
+    """Call on schedule/manual runs, or once on a code push if unused today.
 
-    The persisted eight-request daily budget is the hard limit, so retries
-    and repeated manual dispatches cannot exceed the free-tier allowance.
+    The persisted eight-request daily budget is the hard limit. A push is
+    allowed one opportunistic call only when no IPO Guru request has yet been
+    reserved today; later pushes leave the remaining budget for scheduled runs.
     """
     event = event if event is not None else os.environ.get("GITHUB_EVENT_NAME", "")
     if event == "workflow_dispatch":
         return True
+    now = now or datetime.now(timezone.utc)
+    if event == "push":
+        try:
+            saved=json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        except (OSError,ValueError):
+            saved={}
+        usage=saved.get("provider_usage",{}) if isinstance(saved,dict) else {}
+        if not isinstance(usage,dict) or usage.get("date") != now.date().isoformat():
+            return True
+        counts=usage.get("counts",{}) if isinstance(usage,dict) else {}
+        try:
+            used=max(0,int(counts.get("IPO_GURU",0) or 0))
+        except (TypeError,ValueError):
+            used=0
+        return used == 0
     if event != "schedule":
         return False
-    now = now or datetime.now(timezone.utc)
     return now.hour % 3 == 0
 
 
