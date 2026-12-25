@@ -20,9 +20,12 @@ INTEGRATED_FILING_URL = (
 )
 
 # Avoid repeating a known NSE-wide homepage outage for every issuer in a batch.
-_NSE_HOME_FAILURE_LIMIT = 2
+_NSE_HOME_FAILURE_LIMIT = 4
 _NSE_HOME_FAILURES = 0
 _NSE_CIRCUIT_OPEN = False
+_NSE_SESSION = None
+_NSE_SESSION_COOKIE = None
+_NSE_SESSION_BOOTSTRAPPED = False
 
 
 def _iso_date(value):
@@ -149,7 +152,7 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
     import requests
     from nse_xbrl import FilingResult
 
-    global _NSE_HOME_FAILURES, _NSE_CIRCUIT_OPEN
+    global _NSE_HOME_FAILURES, _NSE_CIRCUIT_OPEN, _NSE_SESSION, _NSE_SESSION_COOKIE, _NSE_SESSION_BOOTSTRAPPED
 
     if not cookie:
         return [], "NSE_COOKIE is not configured; NSE source skipped"
@@ -165,19 +168,31 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
         cookie = cookie.split(":", 1)[1].strip()
     if not cookie or any(ch in cookie for ch in ("\r", "\n")):
         return [], "NSE_COOKIE is empty or contains invalid header characters"
-    session = requests.Session()
-    session.headers.update({
-        "User-Agent": (
-            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-            "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-        ),
-        "Accept": "application/json, text/plain, */*",
-        "Accept-Language": "en-US,en;q=0.9",
-        "Origin": NSE_BASE,
-        "Referer": INTEGRATED_FILING_URL,
-        "X-Requested-With": "XMLHttpRequest",
-        "Cookie": cookie,
-    })
+    # Reuse one browser-like session for the whole refresh batch. Bootstrapping
+    # the homepage for every issuer creates needless NSE traffic and can trip
+    # the outage circuit breaker before the batch has made useful progress.
+    if _NSE_SESSION is None or _NSE_SESSION_COOKIE != cookie:
+        if _NSE_SESSION is not None:
+            try:
+                _NSE_SESSION.close()
+            except Exception:
+                pass
+        _NSE_SESSION = requests.Session()
+        _NSE_SESSION.headers.update({
+            "User-Agent": (
+                "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            ),
+            "Accept": "application/json, text/plain, */*",
+            "Accept-Language": "en-US,en;q=0.9",
+            "Origin": NSE_BASE,
+            "Referer": INTEGRATED_FILING_URL,
+            "X-Requested-With": "XMLHttpRequest",
+            "Cookie": cookie,
+        })
+        _NSE_SESSION_COOKIE = cookie
+        _NSE_SESSION_BOOTSTRAPPED = False
+    session = _NSE_SESSION
 
     def request(method, url, *, params=None, timeout=(8, 18)):
         last_error = None
