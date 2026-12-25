@@ -209,22 +209,25 @@
       return true;
     });
 
-    let sort = $("ipoSort")?.value || "gmp_pct_desc";
-    if (kind === "closed" && (sort === "gmp_pct_desc" || sort === "gmp_desc" || sort === "gmp_asc")) {
-      sort = "gain_desc";
-    }
+    let sort = $("ipoSort")?.value || (kind === "closed" ? "closed_date_desc" : "gmp_pct_desc");
+    if (kind === "closed" && !["closed_date_desc", "gmp_pct_desc"].includes(sort)) sort = "closed_date_desc";
 
     const numVal = (x, k) => (x[k] == null || Number.isNaN(Number(x[k])) ? null : Number(x[k]));
     rows.sort((a, b) => {
-      if (sort === "name_asc") {
-        return String(a.company_name || "").localeCompare(String(b.company_name || ""));
+      if (kind === "closed" && sort === "closed_date_desc") {
+        return String(b.end_date || "0000-00-00").localeCompare(String(a.end_date || "0000-00-00"));
       }
-      if (sort === "close_soon") {
-        const aa = kind === "closed" ? (a.listing_date || "0000-00-00") : (a.end_date || "9999-12-31");
-        const bb = kind === "closed" ? (b.listing_date || "0000-00-00") : (b.end_date || "9999-12-31");
-        return kind === "closed" ? bb.localeCompare(aa) : aa.localeCompare(bb);
+      if (kind === "closed" && sort === "gmp_pct_desc") {
+        const av = numVal(a, "gmp_pct");
+        const bv = numVal(b, "gmp_pct");
+        if (av == null && bv == null) return String(b.end_date || "").localeCompare(String(a.end_date || ""));
+        if (av == null) return 1;
+        if (bv == null) return -1;
+        return bv - av;
       }
-      const key = kind === "closed" ? "listing_gain_pct" : (sort === "gmp_pct_desc" ? "gmp_pct" : "gmp");
+      if (sort === "name_asc") return String(a.company_name || "").localeCompare(String(b.company_name || ""));
+      if (sort === "close_soon") return (a.end_date || "9999-12-31").localeCompare(b.end_date || "9999-12-31");
+      const key = sort === "gmp_pct_desc" ? "gmp_pct" : "gmp";
       const av = numVal(a, key);
       const bv = numVal(b, key);
       if (av == null && bv == null) {
@@ -759,7 +762,18 @@
     if ($("ipoOpenPanel")) $("ipoOpenPanel").hidden = !isOpen;
     if ($("ipoClosedPanel")) $("ipoClosedPanel").hidden = isOpen;
     if ($("ipoStatus")) $("ipoStatus").disabled = !isOpen;
-    if ($("ipoGmpOnlyBtn")) $("ipoGmpOnlyBtn").hidden = !isOpen;
+    ["ipoSearch", "ipoSegment", "ipoStatus", "ipoGmpOnlyBtn"].forEach(id => {
+      const el = $(id);
+      if (el) el.hidden = !isOpen;
+    });
+    const sortSelect = $("ipoSort");
+    if (sortSelect) {
+      Array.from(sortSelect.options).forEach(option => {
+        option.hidden = !isOpen && !["closed_date_desc", "gmp_pct_desc"].includes(option.value);
+      });
+      if (!isOpen && !["closed_date_desc", "gmp_pct_desc"].includes(sortSelect.value)) sortSelect.value = "closed_date_desc";
+      if (isOpen && sortSelect.value === "closed_date_desc") sortSelect.value = "gmp_pct_desc";
+    }
     window.ipoRender();
   };
 
