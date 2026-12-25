@@ -49,7 +49,7 @@ try:
                     add("NSE XBRL archive", "download sample", x.ok, f"HTTP {x.status_code}, {len(x.content)} bytes, {x.headers.get(chr(67)+chr(111)+chr(110)+chr(116)+chr(101)+chr(110)+chr(116)+chr(45)+chr(84)+chr(121)+chr(112)+chr(101), chr(117)+chr(110)+chr(107)+chr(110)+chr(111)+chr(119)+chr(110))}")
                     if x.ok and x.content:
                         from nse_xbrl import FilingResult
-                        from scripts.nse_financials import filing_rows_from_filings
+                        from nse_financials import filing_rows_from_filings
                         filing = FilingResult.from_xbrl(
                             x.content.decode("utf-8-sig", errors="replace"),
                             symbol="RELIANCE", company_name="Reliance Industries Limited",
