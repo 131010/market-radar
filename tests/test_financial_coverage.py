@@ -40,6 +40,16 @@ class FinancialCoverageLedgerTests(unittest.TestCase):
         self.assertEqual(by_symbol["ETF"]["status"], "not_applicable")
         self.assertEqual(ledger["universe_count"], 5)
 
+    def test_rights_entitlement_is_not_treated_as_an_operating_issuer(self):
+        stock = [{
+            "symbol": "WCART-RE",
+            "company_name": "Womancart Ltd-RE",
+            "security_type": "equity",
+        }]
+        company = build_ledger(stock, [], [])["companies"][0]
+        self.assertEqual(company["status"], "not_applicable")
+        self.assertIn("rights entitlement", company["reason"].lower())
+
 
 class FinancialCoverageFrequencyTests(unittest.TestCase):
     def test_half_yearly_income_satisfies_periodic_reporting_without_being_counted_as_quarterly(self):
