@@ -6,7 +6,7 @@ SYMS = ["TCS", "RELIANCE", "HDFCBANK", "TATASTEEL", "KELLTONTEC"]
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36", "Accept-Language": "en-US,en;q=0.9"}
 rows = []
 def add(src, what, ok, detail):
-    rows.append((src, what, "OK" if ok else "FAIL", str(detail)[:140]))
+    rows.append((src, what, "OK" if ok else "FAIL", str(detail)[:1200]))
 
 try:
     import yfinance as yf
