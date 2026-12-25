@@ -2,7 +2,7 @@ import json
 import unittest
 from datetime import date, datetime, timedelta, timezone
 from unittest.mock import patch
-from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_eji_listing_open, normalise_bse_row, classify_issue, normalise_open, normalise_closed, parse_gmp_timestamp, gmp_freshness, should_fetch_eji_gmp, merge_gmp_feeds, record_gmp_history, attach_history, load_gmp_history_feed, reserve_provider_request, fetch_yahoo_listing_open, record_listing_history, calculate_gmp_accuracy
+from ipo.ingest import parse_date, parse_band, retention_ok, listing_gain, is_ipo_row, compact_issue_size, attach_gmp, company_key, fetch_gmp, fetch_gmp_for_open, fetch_todaygmp_gmp, fetch_eji_listing_open, normalise_bse_row, classify_issue, normalise_open, normalise_closed, parse_gmp_timestamp, gmp_freshness, should_fetch_eji_gmp, merge_gmp_feeds, record_gmp_history, attach_history, load_gmp_history_feed, reserve_provider_request, fetch_yahoo_listing_open, record_listing_history, calculate_gmp_accuracy
 
 class IPOIngestTests(unittest.TestCase):
     def test_nse_dates(self):
@@ -100,6 +100,30 @@ class IPOIngestTests(unittest.TestCase):
         self.assertEqual(result["EXAMPLE"]["as_of"], "2026-12-20T10:00:00")
         self.assertEqual(result["NESTED"]["gmp"], 15)
         self.assertEqual(result["NESTED"]["as_of"], "2026-12-20T11:00:00")
+
+    def test_todaygmp_fallback_parses_live_board_quotes_and_page_timestamp(self):
+        class FakeResponse:
+            text="""
+            Updated 25 Dec 2026, 9:55 am IST
+            Conceptia Technologies SME Upcoming GMP ₹50 (+61.73%)
+            Oswal Cables Mainboard Upcoming GMP ₹6 (+5.66%)
+            Shriram Food Industry Mainboard Upcoming GMP Not quoted
+            Transline Technologies Mainboard Upcoming GMP ₹14 (+5.28%)
+            """
+            def raise_for_status(self): return None
+        rows=[
+            {"company_name":"Conceptia Technologies Limited"},
+            {"company_name":"Oswal Cables Limited"},
+            {"company_name":"Shriram Food Industry Limited"},
+            {"company_name":"Transline Technologies Limited"}
+        ]
+        with patch("ipo.ingest.requests.get",return_value=FakeResponse()):
+            result=fetch_todaygmp_gmp(rows)
+        self.assertEqual(result["NAME:CONCEPTIATECHNOLOGIES"]["gmp"],50.0)
+        self.assertEqual(result["NAME:OSWALCABLES"]["gmp_pct"],5.66)
+        self.assertNotIn("NAME:SHRIRAMFOODINDUSTRY",result)
+        self.assertEqual(result["NAME:TRANSLINETECHNOLOGIES"]["gmp"],14.0)
+        self.assertEqual(result["NAME:CONCEPTIATECHNOLOGIES"]["source"],"Today GMP (InvestorGain)")
 
     def test_exact_issue_lookup_skips_symbols_already_covered_by_bulk_feed(self):
         bulk={"ABC":{"gmp":22.0,"as_of":"2026-12-25T10:00:00Z"}}

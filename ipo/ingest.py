@@ -2,6 +2,7 @@
 """Fetch and normalise IPO data from NSE's public IPO endpoints."""
 from __future__ import annotations
 import csv, io, json, os, re, sys, time, zipfile
+from html import unescape
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -551,6 +552,51 @@ def fetch_gmp(s, open_rows=None):
             result = merge_gmp_feeds(result, {key: item})
     return result
 
+def fetch_todaygmp_gmp(rows):
+    """Fallback to Today GMP's public live board, which attributes quotes to InvestorGain.
+
+    Fetch one public page per ingestion run. Keep the page-level update stamp
+    and source attribution; never invent a quote for rows marked Not quoted.
+    """
+    url="https://todaygmp.online/active-ipo-gmp-today"
+    headers={
+        "User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+        "Accept":"text/html,application/xhtml+xml",
+        "Referer":"https://todaygmp.online/"
+    }
+    response=requests.get(url,headers=headers,timeout=25)
+    response.raise_for_status()
+    page=unescape(re.sub(r"<[^>]*>"," ",str(getattr(response,"text","") or "")))
+    page=re.sub(r"\\s+"," ",page)
+    stamp_match=re.search(
+        r"Updated\\s+(\\d{1,2}\\s+[A-Za-z]{3}\\s+\\d{4},\\s+\\d{1,2}:\\d{2}\\s*[ap]m\\s*IST)",
+        page,re.I
+    )
+    raw_stamp=stamp_match.group(1) if stamp_match else None
+    stamp=parse_gmp_timestamp(raw_stamp)
+    result={}
+    for row in rows:
+        name=str(row.get("company_name") or "").strip()
+        if not name: continue
+        name=re.sub(r"\\s+(?:LIMITED|LTD\\.?)$","",name,flags=re.I).strip()
+        pattern=re.escape(name)
+        match=re.search(
+            rf"{pattern}.{{0,240}}?GMP\\s*(?:₹\\s*([0-9,]+(?:\\.\\d+)?)\\s*\\(\\s*([+-]?[0-9]+(?:\\.\\d+)?)\\s*%\\s*\\)|Not quoted)",
+            page,re.I
+        )
+        if not match or not match.group(1): continue
+        value=number(match.group(1))
+        if value is None: continue
+        result["NAME:"+company_key(row.get("company_name"))]={
+            "gmp":round(value,2),"gmp_pct":number(match.group(2)),
+            "implied_price":None,
+            "as_of":stamp.isoformat() if stamp else raw_stamp,
+            "source":"Today GMP (InvestorGain)","source_url":url
+        }
+    print(f"Today GMP fallback parsed {len(result)} quotes for {len(rows)} open/upcoming IPOs; page_updated={raw_stamp or 'unknown'}.")
+    return result
+
+
 def fetch_gmp_for_open(s, rows, known_quotes=None, max_requests=1):
     """Fetch at most one exact issue only when the bulk feed has no quote.
 
@@ -867,8 +913,14 @@ def main():
     except Exception as exc:
         message=f"EJI GMP: {type(exc).__name__}: {str(exc)[:220]}"
         errors.append(message);print(message,file=sys.stderr)
-    # If the live EJI feed omits an issue or the daily quota is exhausted,
-    # retain the latest saved observation with its original timestamp.
+    try:
+        todaygmp_feed=fetch_todaygmp_gmp(open_rows)
+        gmp_by_symbol=merge_gmp_feeds(gmp_by_symbol,todaygmp_feed)
+    except Exception as exc:
+        message=f"Today GMP fallback: {type(exc).__name__}: {str(exc)[:220]}"
+        errors.append(message);print(message,file=sys.stderr)
+    # If both live sources omit an issue or EJI quota is exhausted, retain
+    # the latest saved observation with its original timestamp.
     # Newer live quotes win; old observations remain visibly stale.
     saved_gmp=load_gmp_history_feed()
     gmp_by_symbol=merge_gmp_feeds(gmp_by_symbol,saved_gmp)
@@ -880,7 +932,7 @@ def main():
     delayed_count=sum(1 for x in open_rows if x.get("gmp") is not None and x.get("gmp_freshness")=="delayed")
     stale_count=sum(1 for x in open_rows if x.get("gmp") is not None and x.get("gmp_freshness")=="stale")
     if gmp_by_symbol:
-        gmp_status=f"Matched {matched_open}/{len(open_rows)} open issues; {fresh_count} fresh, {delayed_count} delayed, {stale_count} stale. EJI feed; unofficial."
+        gmp_status=f"Matched {matched_open}/{len(open_rows)} open issues; {fresh_count} fresh, {delayed_count} delayed, {stale_count} stale. EJI/Today GMP feeds; unofficial."
     else:
         gmp_status="No GMP provider returned usable data; values are left unavailable."
     history_by_key=record_gmp_history(open_rows+closed_rows)
@@ -889,7 +941,7 @@ def main():
     all_gmp_observations=[point for points in history_by_key.values() for point in points]
     gmp_accuracy=calculate_gmp_accuracy(listing_archive,all_gmp_observations)
     payload={"generated_at_utc":datetime.now(timezone.utc).isoformat(),"as_of_date":TODAY.isoformat(),
-      "source":"NSE/BSE public issue endpoints; EJI GMP feed (unofficial)",
+      "source":"NSE/BSE public issue endpoints; EJI and Today GMP (InvestorGain) GMP feeds (unofficial)",
       "open":open_rows,"closed":closed_rows,
       "gmp_accuracy":gmp_accuracy,
       "gmp_summary":{"matched":sum(1 for x in open_rows if x.get("gmp") is not None),
