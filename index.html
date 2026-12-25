@@ -1399,6 +1399,326 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
   #page-fno .fno-select-shell{max-width:none}
   #page-fno .fno-greeks{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* ===== MARKET RADAR UNIFIED POLISH: DASHBOARD, FINANCIALS, OVERVIEW, SECTORS, WATCHLIST ===== */
+/* Shared flat dark-navy tokens aligned with News / IPO / F&O */
+#page-homehub,#page-financials,#page-home,#page-sectors,#page-watchlist{--mr-bg:#08121f;--mr-card:#0c1726;--mr-card-2:#0f1d30;--mr-line:#1f3148;--mr-line-2:#293a50;--mr-ink:#f4f8fd;--mr-body:#dce8f5;--mr-soft:#c2d0e0;--mr-mut:#9bb0c9;--mr-dim:#8fa6c2;--mr-blue:#3e95ff;--mr-grn:#25c281;--mr-grn-hi:#5be2ab;--mr-red:#f06469;--mr-red-hi:#f79296;--mr-amb:#ffb020;--mr-amb-hi:#f2cb7a}
+
+/* 1. DASHBOARD (#page-homehub) */
+#page-homehub{max-width:1400px;margin:0 auto;padding:24px 28px 64px}
+#page-homehub .dash-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;padding:0 0 18px;margin-bottom:18px;border-bottom:1px solid var(--mr-line)}
+#page-homehub .dash-head h1{font:800 clamp(26px,3.1vw,34px)/1.08 var(--b);letter-spacing:-.028em;color:var(--mr-ink);margin:4px 0 6px;text-wrap:balance}
+#page-homehub .dash-head .hub-lead{font-size:13.5px;line-height:1.5;color:var(--mr-mut);max-width:680px;margin:0}
+#page-homehub .dash-head .dash-meta{font:600 11px/1.3 var(--m);letter-spacing:.04em;color:var(--mr-dim);padding:6px 10px;background:var(--mr-card);border:1px solid var(--mr-line);border-radius:8px;white-space:nowrap}
+#page-homehub .dash-section{margin-top:20px}
+#page-homehub .dash-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+#page-homehub .dash-section-head h2{font:700 16px/1.2 var(--b);letter-spacing:-.015em;color:var(--mr-ink);margin:0}
+#page-homehub .dash-section-head h3{font:700 14.5px/1.2 var(--b);letter-spacing:-.01em;color:var(--mr-ink);margin:0}
+#page-homehub .dash-meta{font:500 11.5px/1.3 var(--b);color:var(--mr-dim)}
+#page-homehub .dash-link{background:none;border:1px solid var(--mr-line);border-radius:7px;padding:4px 10px;font:600 11.5px/1.3 var(--b);color:#8ec0ff;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+#page-homehub .dash-link:hover{background:#12243b;border-color:#2f4c70;color:#cfe4ff}
+#page-homehub .dash-index-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#page-homehub .dash-index{background:var(--mr-card);border:1px solid var(--mr-line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:4px;min-width:0;transition:border-color .15s}
+#page-homehub .dash-index:hover{border-color:var(--mr-line-2)}
+#page-homehub .dash-index small{font:700 10px/1.2 var(--m);letter-spacing:.08em;color:var(--mr-dim)}
+#page-homehub .dash-index strong{font:800 20px/1.15 var(--m);font-variant-numeric:tabular-nums;color:var(--mr-ink);letter-spacing:-.02em}
+#page-homehub .dash-change{font:600 11.5px/1.3 var(--b);font-variant-numeric:tabular-nums}
+#page-homehub .dash-feed-note{font-size:10.5px;line-height:1.35;color:var(--mr-dim);margin-top:auto;padding-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#page-homehub .dash-grid-main{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:stretch}
+#page-homehub .dash-panel{background:var(--mr-card);border:1px solid var(--mr-line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;min-width:0}
+#page-homehub .dash-panel-sub{font-size:12px;line-height:1.45;color:var(--mr-dim);margin:0 0 12px}
+#page-homehub .dash-news-list{display:flex;flex-direction:column}
+#page-homehub .dash-events-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#page-homehub .dash-event{background:var(--mr-card);border:1px solid var(--mr-line);border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,background .15s}
+#page-homehub .dash-event:hover{border-color:var(--mr-line-2);background:var(--mr-card-2)}
+#page-homehub .dash-event b{font:700 13.5px/1.35 var(--b);color:var(--mr-ink)}
+#page-homehub .dash-event p{font-size:12px;line-height:1.45;color:var(--mr-mut);margin:4px 0 0}
+#page-homehub .dash-explore-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#page-homehub .dash-explore{background:var(--mr-card);border:1px solid var(--mr-line);border-radius:12px;padding:14px 15px;text-align:left;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:5px;transition:border-color .15s,background .15s}
+#page-homehub .dash-explore:hover{border-color:#2f4c70;background:var(--mr-card-2)}
+#page-homehub .dash-explore b{font:700 13.5px/1.25 var(--b);color:var(--mr-ink)}
+#page-homehub .dash-explore p{font-size:12px;line-height:1.4;color:var(--mr-mut);margin:0}
+#page-homehub .dash-ipo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#page-homehub .dash-ipo-card{background:var(--mr-card);border:1px solid var(--mr-line);border-radius:12px;padding:14px 15px;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;color:inherit;transition:border-color .15s,background .15s;min-width:0}
+#page-homehub .dash-ipo-card:hover{border-color:#2f4c70;background:var(--mr-card-2)}
+#page-homehub .dash-ipo-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#page-homehub .dash-ipo-name{font:700 13.5px/1.3 var(--b);color:var(--mr-ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#page-homehub .dash-ipo-status{font:700 10px/1.2 var(--m);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;flex-shrink:0}
+#page-homehub .dash-ipo-status.open{color:var(--mr-grn-hi)}
+#page-homehub .dash-ipo-status.up{color:var(--mr-amb-hi)}
+#page-homehub .dash-ipo-gmp{background:#091525;border:1px solid var(--mr-line);border-radius:9px;padding:9px 11px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#page-homehub .dash-ipo-gmp b{font:800 17px/1 var(--m);font-variant-numeric:tabular-nums;color:var(--mr-grn-hi)}
+#page-homehub .dash-ipo-gmp b.neg{color:var(--mr-red-hi)}
+#page-homehub .dash-ipo-gmp b.na{color:var(--mr-dim);font-size:13px;font-weight:700}
+#page-homehub .dash-ipo-gmp span{font:700 11.5px/1 var(--m);font-variant-numeric:tabular-nums;color:var(--mr-soft)}
+#page-homehub .dash-ipo-meta{font:500 11.5px/1.4 var(--b);color:var(--mr-dim);font-variant-numeric:tabular-nums;margin-top:auto}
+#page-homehub .dash-empty{font-size:12.5px;color:var(--mr-dim);padding:14px 4px}
+@media(max-width:1180px){#page-homehub .dash-index-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#page-homehub .dash-ipo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#page-homehub .dash-explore-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){#page-homehub .dash-grid-main{grid-template-columns:1fr}#page-homehub .dash-events-grid{grid-template-columns:1fr}}
+@media(max-width:640px){#page-homehub{padding:18px 16px 56px}#page-homehub .dash-index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#page-homehub .dash-ipo-grid,#page-homehub .dash-explore-grid{grid-template-columns:1fr}}
+
+/* 2. MARKET OVERVIEW (#page-home) */
+#page-home .ov-hero{padding:26px 0 22px;border-bottom:1px solid var(--mr-line);background:var(--mr-bg)}
+#page-home .ov-wrap{max-width:1380px;margin:0 auto;padding:0 28px}
+#page-home .ov-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:24px;align-items:stretch}
+#page-home .ov-copy{display:flex;flex-direction:column;justify-content:center;gap:14px}
+#page-home .ov-copy h1{font:800 clamp(28px,3.6vw,42px)/1.08 var(--b);letter-spacing:-.03em;color:var(--mr-ink);margin:0;text-wrap:balance}
+#page-home .ov-lead{font-size:14.5px;line-height:1.58;color:var(--mr-mut);margin:0;max-width:540px}
+#page-home .ov-mode{display:inline-flex;gap:4px;padding:3px;background:var(--mr-card);border:1px solid var(--mr-line);border-radius:10px;width:fit-content}
+#page-home .ov-mode button{border:0;background:transparent;color:var(--mr-mut);font:600 12.5px/1.2 var(--b);padding:7px 14px;border-radius:7px;cursor:pointer;transition:background .15s,color .15s}
+#page-home .ov-mode button:hover{color:var(--mr-ink)}
+#page-home .ov-mode button.on{background:#18304d;color:#f4f8fd}
+#page-home .ov-mode button.silent.on{background:#11362a;color:#9df0ca}
+#page-home .ov-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+#page-home .ov-btn{border:1px solid var(--mr-line-2);background:var(--mr-card);color:var(--mr-body);font:600 12.5px/1.2 var(--b);padding:9px 14px;border-radius:9px;cursor:pointer;transition:background .15s,border-color .15s}
+#page-home .ov-btn:hover{background:var(--mr-card-2);border-color:#3b5575}
+#page-home .ov-btn.primary{background:#1d6de0;border-color:#2d81f5;color:#fff}
+#page-home .ov-btn.primary:hover{background:#2879e8}
+#page-home .radar-stage{background:var(--mr-card);border:1px solid var(--mr-line);border-radius:16px;overflow:hidden;min-height:420px;box-shadow:none}
+#page-home .radar-hud-top,#page-home .radar-hud-bot{background:rgba(8,18,31,.82);border-color:var(--mr-line);color:var(--mr-dim)}
+#page-home .tape{background:var(--mr-card);border-bottom:1px solid var(--mr-line);border-top:0}
+#page-home .ov-body{max-width:1380px;margin:0 auto;padding:24px 28px 64px}
+#page-home .kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
+#page-home .kpi-card{background:var(--mr-card);border:1px solid var(--mr-line);border-radius:12px;padding:15px 16px;box-shadow:none}
+#page-home .kpi-card small{font:700 10.5px/1.2 var(--m);letter-spacing:.07em;text-transform:uppercase;color:var(--mr-dim)}
+#page-home .kpi-card b{font:800 28px/1.15 var(--m);font-variant-numeric:tabular-nums;margin-top:6px;display:block}
+#page-home .kpi-card .delta{font-size:12px;color:var(--mr-dim);margin-top:3px}
+#page-home .ov-sec-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin:6px 0 14px}
+#page-home .ov-sec-head h2{font:800 22px/1.15 var(--b);letter-spacing:-.02em;color:var(--mr-ink);margin:2px 0 0}
+#page-home .bento-3,#page-home .chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#page-home .setup-card,#page-home .chap{background:var(--mr-card);border:1px solid var(--mr-line);border-radius:14px;padding:18px;box-shadow:none;transition:border-color .15s,background .15s}
+#page-home .setup-card:hover,#page-home .chap:hover{border-color:#2f4c70;background:var(--mr-card-2)}
+#page-home .ov-meta-line{font:600 11.5px/1.3 var(--m);color:var(--mr-dim);font-variant-numeric:tabular-nums}
+#page-home .ov-meta-line .early{color:#8ec0ff}
+#page-home .ov-meta-line .mid{color:var(--mr-amb-hi)}
+#page-home .ov-meta-line .late{color:var(--mr-red-hi)}
+#page-home .ov-chap-num{font:800 12px/1 var(--m);color:#8ec0ff;letter-spacing:.1em;margin-bottom:8px}
+#page-home .chap h3{font:700 15.5px/1.3 var(--b);color:var(--mr-ink);margin:0 0 8px}
+#page-home .chap p{font-size:13px;line-height:1.52;color:var(--mr-mut);margin:0 0 14px}
+@media(max-width:1020px){#page-home .ov-grid{grid-template-columns:1fr}#page-home .radar-stage{min-height:360px}}
+@media(max-width:860px){#page-home .kpi-row{grid-template-columns:repeat(2,minmax(0,1fr))}#page-home .bento-3,#page-home .chapters{grid-template-columns:1fr}}
+@media(max-width:640px){#page-home .ov-wrap,#page-home .ov-body{padding-left:16px;padding-right:16px}}
+
+/* 3. SECTOR ANALYSIS (#page-sectors) — CLEAN VISUAL FLOW */
+#page-sectors{max-width:1320px;margin:0 auto;padding:28px 32px 76px}
+
+/* Header */
+#page-sectors .sa-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--mr-line);margin-bottom:22px}
+#page-sectors .sa-head h1{font:800 clamp(28px,3.2vw,36px)/1.08 var(--b);letter-spacing:-.03em;color:var(--mr-ink);margin:4px 0 8px}
+#page-sectors .sa-takeaway{font-size:15px;line-height:1.5;color:var(--mr-soft);margin:0;max-width:680px}
+#page-sectors .sa-takeaway b{color:var(--mr-ink);font-weight:700}
+#page-sectors .sa-takeaway .pos{color:var(--mr-grn-hi);font-family:var(--m);font-weight:700}
+#page-sectors .sa-takeaway .neg{color:var(--mr-red-hi);font-family:var(--m);font-weight:700}
+#page-sectors .sa-submeta{font:500 12px/1.3 var(--m);color:var(--mr-dim);margin-top:8px}
+#page-sectors .sa-seg{display:inline-flex;gap:3px;padding:3px;background:#08121f;border:1px solid var(--mr-line);border-radius:10px}
+#page-sectors .sa-seg button{border:0;background:transparent;color:var(--mr-dim);font:600 12.5px/1.2 var(--b);padding:8px 15px;border-radius:7px;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap}
+#page-sectors .sa-seg button:hover{color:var(--mr-ink)}
+#page-sectors .sa-seg button.on{background:#18304d;color:var(--mr-ink)}
+
+/* 3 Hero Spotlight Cards */
+#page-sectors .sa-spot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:24px}
+#page-sectors .sa-spot-card{background:var(--mr-card);border:1px solid var(--mr-line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;text-align:left;color:inherit;cursor:pointer;transition:border-color .16s,background .16s;min-width:0}
+#page-sectors .sa-spot-card:hover{border-color:#2f4e74;background:var(--mr-card-2)}
+#page-sectors .sa-spot-lbl{font:700 10.5px/1.2 var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mr-dim)}
+#page-sectors .sa-spot-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#page-sectors .sa-spot-name{font:800 19px/1.2 var(--b);color:var(--mr-ink);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page-sectors .sa-spot-num{font:800 22px/1 var(--m);font-variant-numeric:tabular-nums;white-space:nowrap}
+#page-sectors .sa-spot-num.pos{color:var(--mr-grn-hi)}
+#page-sectors .sa-spot-num.neg{color:var(--mr-red-hi)}
+#page-sectors .sa-spot-num.blu{color:#8ec0ff}
+#page-sectors .sa-spot-desc{font-size:13px;line-height:1.4;color:var(--mr-mut)}
+
+/* Centerpiece Map / Ranking Card */
+#page-sectors .sa-stage{background:var(--mr-card);border:1px solid var(--mr-line);border-radius:16px;padding:20px 22px;margin-bottom:22px}
+#page-sectors .sa-stage-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+#page-sectors .sa-stage-title h2{font:800 18px/1.2 var(--b);letter-spacing:-.02em;color:var(--mr-ink);margin:0}
+#page-sectors .sa-stage-title span{display:block;font-size:12.5px;color:var(--mr-dim);margin-top:3px}
+#page-sectors .sa-stage-ctrls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#page-sectors .sa-filter{display:inline-flex;gap:4px}
+#page-sectors .sa-filter button{border:1px solid var(--mr-line);background:#08121f;color:var(--mr-dim);font:600 12px/1.2 var(--b);padding:6px 12px;border-radius:8px;cursor:pointer;transition:border-color .14s,color .14s,background .14s}
+#page-sectors .sa-filter button:hover{border-color:#2f4c70;color:var(--mr-ink)}
+#page-sectors .sa-filter button.on{background:#18304d;border-color:#3e95ff;color:var(--mr-ink)}
+
+/* Clean Spacious Heatmap Mosaic */
+#page-sectors .sa-map{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+#page-sectors .sa-tile{position:relative;min-height:112px;border:1px solid rgba(255,255,255,.07);border-radius:13px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;text-align:left;color:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .15s;min-width:0}
+#page-sectors .sa-tile:hover{border-color:#8ec0ff;transform:translateY(-1px)}
+#page-sectors .sa-tile.on{border-color:#3e95ff;box-shadow:inset 0 0 0 1px rgba(62,149,255,.55),0 0 0 1px rgba(62,149,255,.25)}
+#page-sectors .sa-tile-name{font:700 14.5px/1.25 var(--b);color:#f4f8fd}
+#page-sectors .sa-tile-bot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+#page-sectors .sa-tile-val{font:800 22px/1 var(--m);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#page-sectors .sa-tile-sub{font:500 12px/1.2 var(--b);color:rgba(220,232,245,.82);white-space:nowrap}
+
+/* Clean Spacious Ranking Bars */
+#page-sectors .sa-rank{display:flex;flex-direction:column;gap:8px}
+#page-sectors .sa-rank-row{width:100%;display:grid;grid-template-columns:34px minmax(170px,260px) 1fr 92px 112px;gap:14px;align-items:center;background:#091524;border:1px solid var(--mr-line);border-radius:11px;padding:12px 16px;color:inherit;text-align:left;cursor:pointer;transition:border-color .14s,background .14s}
+#page-sectors .sa-rank-row:hover{border-color:#2f4c70;background:#0e1d31}
+#page-sectors .sa-rank-row.on{border-color:#3e95ff;background:#10243d}
+#page-sectors .sa-rank-idx{font:700 12px/1 var(--m);color:var(--mr-dim)}
+#page-sectors .sa-rank-name{font:700 14px/1.25 var(--b);color:var(--mr-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page-sectors .sa-rank-news{color:#8ec0ff;font:600 11px/1 var(--m);margin-left:6px}
+#page-sectors .sa-axis{position:relative;height:14px;display:flex;align-items:center}
+#page-sectors .sa-axis-track{position:relative;width:100%;height:10px;background:#102237;border-radius:999px;overflow:hidden}
+#page-sectors .sa-axis-bar{position:absolute;top:0;bottom:0;border-radius:999px}
+#page-sectors .sa-axis-bar.pos{left:50%;background:linear-gradient(90deg,#1a9e69,#3ee09e)}
+#page-sectors .sa-axis-bar.neg{right:50%;background:linear-gradient(270deg,#d84852,#f67b81)}
+#page-sectors .sa-axis-zero{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#3a5270}
+#page-sectors .sa-rank-ret{text-align:right;font:800 15px/1 var(--m);font-variant-numeric:tabular-nums}
+#page-sectors .sa-rank-ret.pos{color:var(--mr-grn-hi)}
+#page-sectors .sa-rank-ret.neg{color:var(--mr-red-hi)}
+#page-sectors .sa-rank-br{text-align:right;font:500 12px/1 var(--b);color:var(--mr-dim);white-space:nowrap}
+
+/* Selected Sector Full-Width Stage */
+#page-sectors .sa-focus{background:var(--mr-card);border:1px solid var(--mr-line);border-radius:16px;padding:24px 26px}
+#page-sectors .sa-focus-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--mr-line);margin-bottom:18px}
+#page-sectors .sa-focus-head h2{font:800 clamp(22px,2.4vw,28px)/1.12 var(--b);letter-spacing:-.025em;color:var(--mr-ink);margin:4px 0 6px}
+#page-sectors .sa-focus-summary{font-size:14.5px;line-height:1.45;color:var(--mr-soft);margin:0}
+#page-sectors .sa-focus-meta{font:500 12px/1.3 var(--m);color:var(--mr-dim);margin-top:8px}
+#page-sectors .sa-focus-big{text-align:right}
+#page-sectors .sa-focus-big b{display:block;font:800 clamp(28px,3.2vw,38px)/1 var(--m);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+#page-sectors .sa-focus-big span{display:block;font:600 11px/1.3 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--mr-dim);margin-top:4px}
+
+#page-sectors .sa-br-wrap{margin-bottom:22px}
+#page-sectors .sa-br-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#132438;gap:3px;margin-bottom:8px}
+#page-sectors .sa-br-bar i{display:block;height:100%}
+#page-sectors .sa-br-lbls{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:600 12.5px/1.2 var(--b);font-variant-numeric:tabular-nums;color:var(--mr-dim)}
+#page-sectors .sa-br-lbls .up{color:var(--mr-grn-hi)}
+#page-sectors .sa-br-lbls .dn{color:var(--mr-red-hi)}
+
+#page-sectors .sa-movers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:18px}
+#page-sectors .sa-col h3{font:700 13px/1.2 var(--m);letter-spacing:.07em;text-transform:uppercase;color:var(--mr-dim);margin:0 0 10px}
+#page-sectors .sa-col h3.up{color:var(--mr-grn-hi)}
+#page-sectors .sa-col h3.dn{color:var(--mr-red-hi)}
+#page-sectors .sa-st-list{display:flex;flex-direction:column;gap:8px}
+#page-sectors .sa-st{display:grid;grid-template-columns:1fr auto 30px;gap:12px;align-items:center;background:#091524;border:1px solid var(--mr-line);border-radius:11px;padding:11px 14px;transition:border-color .14s,background .14s}
+#page-sectors .sa-st.link{cursor:pointer}
+#page-sectors .sa-st:hover{border-color:#2f4c70;background:#0e1d31}
+#page-sectors .sa-st-left{min-width:0}
+#page-sectors .sa-st-sym{display:flex;align-items:baseline;gap:8px}
+#page-sectors .sa-st-sym b{font:800 14px/1.2 var(--m);color:var(--mr-ink)}
+#page-sectors .sa-st-sym span{font:600 11px/1.2 var(--b);color:#8ec0ff}
+#page-sectors .sa-st-name{font-size:12px;color:var(--mr-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+#page-sectors .sa-st-bar{height:4px;background:#14253a;border-radius:999px;overflow:hidden;margin-top:6px;max-width:190px}
+#page-sectors .sa-st-bar i{display:block;height:100%;border-radius:999px}
+#page-sectors .sa-st-num{text-align:right;font:800 14.5px/1.2 var(--m);font-variant-numeric:tabular-nums}
+#page-sectors .sa-st-num small{display:block;font:500 11px/1.2 var(--m);color:var(--mr-dim);margin-top:2px}
+#page-sectors .sa-watch{width:30px;height:30px;border-radius:8px;border:1px solid var(--mr-line);background:#08121f;color:var(--mr-dim);font:700 15px/1 var(--b);cursor:pointer;display:grid;place-items:center;padding:0;transition:border-color .14s,color .14s,background .14s}
+#page-sectors .sa-watch:hover{border-color:#3e95ff;color:#8ec0ff}
+#page-sectors .sa-watch.on{border-color:#25c281;background:rgba(37,194,129,.14);color:#5be2ab}
+
+/* News strip inside selected sector */
+#page-sectors .sa-news-box{border-top:1px solid var(--mr-line);padding-top:18px;margin-top:6px}
+#page-sectors .sa-news-box h3{font:700 13px/1.2 var(--m);letter-spacing:.07em;text-transform:uppercase;color:#8ec0ff;margin:0 0 10px}
+#page-sectors .sa-news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+#page-sectors .sa-news-card{background:#0b1a2e;border:1px solid #243e5e;border-radius:11px;padding:13px 15px;text-align:left;color:inherit;cursor:pointer;transition:border-color .14s,background .14s;display:flex;flex-direction:column;gap:5px}
+#page-sectors .sa-news-card:hover{border-color:#3e95ff;background:#102440}
+#page-sectors .sa-news-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:700 13px/1.2 var(--m);color:var(--mr-ink)}
+#page-sectors .sa-news-card p{font-size:12.5px;line-height:1.42;color:var(--mr-soft);margin:0}
+#page-sectors .sa-news-card span{font:600 11px/1.2 var(--m);color:var(--mr-dim)}
+
+/* Expandable All Stocks Table */
+#page-sectors .sa-expand{border-top:1px solid var(--mr-line);padding-top:16px;margin-top:16px}
+#page-sectors .sa-expand-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#page-sectors .sa-btn{background:#08121f;border:1px solid var(--mr-line-2);border-radius:9px;color:#cfe4ff;font:600 12.5px/1.2 var(--b);padding:8px 15px;cursor:pointer;transition:border-color .14s,background .14s}
+#page-sectors .sa-btn:hover{border-color:#3e95ff;background:#10243d}
+#page-sectors .sa-q{background:#08121f;border:1px solid var(--mr-line);border-radius:9px;color:var(--mr-ink);font:500 12.5px/1.2 var(--b);padding:8px 12px;min-width:220px}
+#page-sectors .sa-q:focus{outline:none;border-color:#3e95ff}
+#page-sectors .sa-all-wrap{margin-top:12px;overflow-x:auto;border:1px solid var(--mr-line);border-radius:11px;background:#091524}
+#page-sectors .sa-tbl{width:100%;border-collapse:collapse;font-size:13px}
+#page-sectors .sa-tbl th{padding:10px 14px;text-align:left;font:700 10.5px/1.2 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--mr-dim);border-bottom:1px solid var(--mr-line);background:#0c192b}
+#page-sectors .sa-tbl th.r,#page-sectors .sa-tbl td.r{text-align:right;font-variant-numeric:tabular-nums}
+#page-sectors .sa-tbl td{padding:10px 14px;border-bottom:1px solid rgba(31,49,72,.5);color:var(--mr-body)}
+#page-sectors .sa-tbl tr:last-child td{border-bottom:0}
+#page-sectors .sa-tbl tr.link{cursor:pointer}
+#page-sectors .sa-tbl tr:hover td{background:rgba(24,48,77,.35)}
+#page-sectors .sa-empty{padding:30px 16px;text-align:center;color:var(--mr-dim);font-size:13.5px}
+
+@media(max-width:980px){#page-sectors .sa-spot{grid-template-columns:1fr}#page-sectors .sa-movers{grid-template-columns:1fr}#page-sectors .sa-rank-row{grid-template-columns:28px 1fr 78px}#page-sectors .sa-axis,#page-sectors .sa-rank-br{display:none}}
+@media(max-width:640px){#page-sectors{padding:18px 16px 60px}#page-sectors .sa-stage,#page-sectors .sa-focus{padding:16px}#page-sectors .sa-tile{min-height:92px;padding:13px 14px}}
+
+/* 4. WATCHLIST (#page-watchlist) */
+#page-watchlist{max-width:1380px;margin:0 auto;padding:24px 28px 64px}
+#page-watchlist .wl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--mr-line);margin-bottom:18px}
+#page-watchlist .wl-head h1{font:800 clamp(26px,3.1vw,34px)/1.08 var(--b);letter-spacing:-.028em;color:var(--mr-ink);margin:4px 0 6px}
+#page-watchlist .wl-head p{font-size:13.5px;line-height:1.5;color:var(--mr-mut);margin:0;max-width:620px}
+#page-watchlist .wl-saved{font:600 11px/1.2 var(--m);color:var(--mr-dim);letter-spacing:.04em}
+#page-watchlist .wl-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+#page-watchlist .wl-kpi{background:var(--mr-card);border:1px solid var(--mr-line);border-radius:12px;padding:13px 15px}
+#page-watchlist .wl-kpi small{display:block;font:700 10.5px/1.2 var(--m);letter-spacing:.07em;text-transform:uppercase;color:var(--mr-dim)}
+#page-watchlist .wl-kpi b{display:block;font:800 24px/1.15 var(--m);font-variant-numeric:tabular-nums;color:var(--mr-ink);margin-top:4px}
+#page-watchlist .wl-kpi span{display:block;font-size:11.5px;color:var(--mr-dim);margin-top:2px}
+#page-watchlist .wl-toolbar{display:flex;flex-direction:column;gap:10px;background:var(--mr-card);border:1px solid var(--mr-line);border-radius:14px;padding:13px 15px;margin-bottom:16px}
+#page-watchlist .wl-addrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#page-watchlist .wl-addrow input{flex:1;min-width:220px;background:#08121f;border:1px solid var(--mr-line-2);border-radius:9px;padding:9px 12px;color:var(--mr-ink);font:500 13px/1.3 var(--b)}
+#page-watchlist .wl-addrow input:focus{outline:none;border-color:#3e95ff}
+#page-watchlist .wl-filterrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#page-watchlist .wl-chips{display:flex;gap:6px;flex-wrap:wrap}
+#page-watchlist .wl-chips button{background:#08121f;border:1px solid var(--mr-line);color:var(--mr-mut);font:600 12px/1.2 var(--b);padding:6px 11px;border-radius:8px;cursor:pointer;transition:background .14s,border-color .14s,color .14s}
+#page-watchlist .wl-chips button:hover{border-color:#2f4c70;color:var(--mr-ink)}
+#page-watchlist .wl-chips button.on{background:#18304d;border-color:#3e95ff;color:var(--mr-ink)}
+#page-watchlist .wl-sort{display:inline-flex;align-items:center;gap:7px;font:600 12px/1.2 var(--b);color:var(--mr-dim)}
+#page-watchlist .wl-sort select{background:#08121f;border:1px solid var(--mr-line);border-radius:8px;color:var(--mr-body);font:600 12px/1.2 var(--b);padding:6px 10px}
+#page-watchlist .wl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#page-watchlist .wl-card{background:var(--mr-card);border:1px solid var(--mr-line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:border-color .15s,background .15s;min-width:0}
+#page-watchlist .wl-card:hover{border-color:#2f4c70;background:var(--mr-card-2)}
+#page-watchlist .wl-card.quiet{cursor:default;opacity:.82}
+#page-watchlist .wl-card.quiet:hover{border-color:var(--mr-line);background:var(--mr-card)}
+#page-watchlist .wl-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#page-watchlist .wl-sym{font:800 16px/1.15 var(--m);color:var(--mr-ink)}
+#page-watchlist .wl-name{font-size:12px;color:var(--mr-dim);margin-top:2px}
+#page-watchlist .wl-rm{width:28px;height:28px;border-radius:7px;background:#08121f;border:1px solid var(--mr-line);color:var(--mr-dim);font:600 13px/1 var(--b);cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:border-color .14s,color .14s}
+#page-watchlist .wl-rm:hover{border-color:#f06469;color:#f79296}
+#page-watchlist .wl-headline{font:600 13.5px/1.42 var(--b);color:var(--mr-body);margin:0}
+#page-watchlist .wl-status{font:600 11.5px/1.3 var(--m);color:var(--mr-dim)}
+#page-watchlist .wl-status .early{color:#8ec0ff}
+#page-watchlist .wl-status .mid{color:var(--mr-amb-hi)}
+#page-watchlist .wl-status .late{color:var(--mr-red-hi)}
+#page-watchlist .wl-status .warn{color:var(--mr-amb-hi)}
+#page-watchlist .wl-spark-wrap{background:#091524;border:1px solid var(--mr-line);border-radius:9px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#page-watchlist .wl-spark-wrap .lbl{font:600 10.5px/1.2 var(--m);letter-spacing:.05em;text-transform:uppercase;color:var(--mr-dim)}
+#page-watchlist .wl-spark-wrap .val{font:800 15px/1.2 var(--m);font-variant-numeric:tabular-nums;margin-top:2px}
+#page-watchlist .wl-meter-lbl{display:flex;justify-content:space-between;font:600 11px/1.2 var(--m);color:var(--mr-dim);margin-bottom:4px}
+#page-watchlist .wl-meter{height:5px;border-radius:999px;background:#15263a;overflow:hidden}
+#page-watchlist .wl-meter i{display:block;height:100%;border-radius:999px}
+#page-watchlist .wl-foot{display:flex;justify-content:space-between;font:600 11.5px/1.2 var(--m);color:var(--mr-dim);padding-top:8px;border-top:1px solid var(--mr-line);margin-top:auto}
+#page-watchlist .wl-foot b{color:var(--mr-body)}
+#page-watchlist .wl-empty{grid-column:1/-1;background:var(--mr-card);border:1px dashed var(--mr-line-2);border-radius:14px;padding:40px 24px;text-align:center}
+#page-watchlist .wl-empty h3{font:700 17px/1.25 var(--b);color:var(--mr-ink);margin:0 0 6px}
+#page-watchlist .wl-empty p{font-size:13.5px;color:var(--mr-mut);margin:0 0 16px}
+@media(max-width:1040px){#page-watchlist .wl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#page-watchlist{padding:18px 16px 56px}#page-watchlist .wl-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#page-watchlist .wl-grid{grid-template-columns:1fr}}
+
+/* 5. COMPANY FINANCIALS (#page-financials) */
+#page-financials .cf-wrap{max-width:1380px;margin:0 auto;padding:24px 28px 64px}
+#page-financials .nse-head{padding-bottom:16px;border-bottom:1px solid var(--mr-line);margin-bottom:16px}
+#page-financials .nse-head h1,#page-financials .cf-cohead h1{font:800 clamp(26px,3vw,34px)/1.08 var(--b);letter-spacing:-.028em;color:var(--mr-ink)}
+#page-financials .cf-search input{background:var(--mr-card);border-color:var(--mr-line-2);color:var(--mr-ink);border-radius:10px}
+#page-financials .cf-search input:focus{outline:none;border-color:#3e95ff}
+#page-financials .nse-table-wrap,#page-financials .cf-fin-wrap{background:var(--mr-card);border:1px solid var(--mr-line);border-radius:14px}
+#page-financials .cf-controls{background:var(--mr-card);border:1px solid var(--mr-line);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+#page-financials .cf-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+#page-financials .cf-kpis[hidden]{display:none}
+#page-financials .cf-kpi{background:var(--mr-card);border:1px solid var(--mr-line);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:4px;min-width:0}
+#page-financials .cf-kpi small{font:700 10.5px/1.2 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--mr-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page-financials .cf-kpi b{font:800 21px/1.15 var(--m);font-variant-numeric:tabular-nums;color:var(--mr-ink);letter-spacing:-.02em}
+#page-financials .cf-kpi span{font:600 11.5px/1.25 var(--m);font-variant-numeric:tabular-nums;color:var(--mr-dim)}
+#page-financials .cf-kpi span.pos{color:var(--mr-grn-hi)}
+#page-financials .cf-kpi span.neg{color:var(--mr-red-hi)}
+#page-financials .cf-chart-card{background:var(--mr-card);border:1px solid var(--mr-line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+#page-financials .cf-chart-card[hidden]{display:none}
+#page-financials .cf-chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+#page-financials .cf-chart-head h3{font:700 14.5px/1.2 var(--b);color:var(--mr-ink);margin:0}
+#page-financials .cf-chart-sub{font:500 11.5px/1.2 var(--m);color:var(--mr-dim)}
+#page-financials .cf-chart-tabs{display:flex;gap:5px;flex-wrap:wrap}
+#page-financials .cf-chart-tabs button{background:#08121f;border:1px solid var(--mr-line);color:var(--mr-mut);font:600 11.5px/1.2 var(--b);padding:5px 10px;border-radius:7px;cursor:pointer;transition:background .14s,border-color .14s,color .14s}
+#page-financials .cf-chart-tabs button:hover{border-color:#2f4c70;color:var(--mr-ink)}
+#page-financials .cf-chart-tabs button.on{background:#18304d;border-color:#3e95ff;color:var(--mr-ink)}
+#page-financials .cf-chart-svg{width:100%;height:190px;display:block}
+#page-financials .cf-yoy{display:block;font:600 10.5px/1.2 var(--m);font-variant-numeric:tabular-nums;margin-top:2px;color:var(--mr-dim)}
+#page-financials .cf-yoy.pos{color:var(--mr-grn-hi)}
+#page-financials .cf-yoy.neg{color:var(--mr-red-hi)}
+@media(max-width:960px){#page-financials .cf-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#page-financials .cf-wrap{padding:18px 16px 56px}#page-financials .cf-kpis{grid-template-columns:1fr}}
 </style>
 </head>
 <body data-regime="calm">
@@ -1528,15 +1848,19 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
   </section>
   <section class="dash-section">
     <div class="dash-grid-main">
-      <div class="dash-panel"><div class="dash-section-head"><h3>Market heatmap</h3><button class="dash-link" onclick="go('screener')">Explore stocks →</button></div><p class="dash-panel-sub" id="dashHeatmapMeta">24 stocks · proportional to full-market advances, declines and unchanged.</p><div class="dash-heatmap" id="dashHeatmap"><div class="dash-empty">Loading the production stock universe…</div></div></div>
-      <div class="dash-panel"><div class="dash-section-head"><h3>Market pulse</h3><button class="dash-link" onclick="go('screener')">Full screener →</button></div><p class="dash-panel-sub">Advances, declines and unchanged stocks across the scanned NSE EQ universe.</p><div id="dashPulse"></div></div>
+      <div class="dash-panel"><div class="dash-section-head"><h3>Market heatmap</h3><button class="dash-link" onclick="go('simple')">Today’s Stocks →</button></div><p class="dash-panel-sub" id="dashHeatmapMeta">24 stocks · proportional to full-market advances, declines and unchanged.</p><div class="dash-heatmap" id="dashHeatmap"><div class="dash-empty">Loading the production stock universe…</div></div></div>
+      <div class="dash-panel"><div class="dash-section-head"><h3>Market pulse</h3><button class="dash-link" onclick="go('simple')">Signal view →</button></div><p class="dash-panel-sub">Advances, declines and unchanged stocks across the scanned NSE EQ universe.</p><div id="dashPulse"></div></div>
     </div>
   </section>
   <section class="dash-section">
     <div class="dash-grid-main">
-      <div class="dash-panel"><div class="dash-section-head"><h3>Top gainers &amp; losers</h3><button class="dash-link" onclick="go('screener')">View all →</button></div><p class="dash-panel-sub">Ranked by daily close-to-close percentage change across the scanned NSE EQ universe.</p><div class="dash-movers" id="dashMovers"></div></div>
+      <div class="dash-panel"><div class="dash-section-head"><h3>Top gainers &amp; losers</h3><button class="dash-link" onclick="go('simple')">View all →</button></div><p class="dash-panel-sub">Ranked by daily close-to-close percentage change across the scanned NSE EQ universe.</p><div class="dash-movers" id="dashMovers"></div></div>
       <div class="dash-panel"><div class="dash-section-head"><h3>Sector performance</h3><button class="dash-link" onclick="go('sectors')">Sector analysis →</button></div><p class="dash-panel-sub">Average daily percentage change across priced NSE stocks; unclassified companies are grouped under Other.</p><div class="dash-sector-list" id="dashSectors"></div></div>
     </div>
+  </section>
+  <section class="dash-section" id="dashIpoSection">
+    <div class="dash-section-head"><h2>Top open IPO GMP</h2><button class="dash-link" onclick="go('ipo')">IPO Intelligence →</button></div>
+    <div class="dash-ipo-grid" id="dashIpoGrid"><div class="dash-empty">Loading live IPO grey-market data…</div></div>
   </section>
   <section class="dash-section">
     <div class="dash-section-head"><h2>Market news intelligence</h2><button class="dash-link" onclick="go('news')">All headlines →</button></div>
@@ -1548,7 +1872,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
   </section>
   <section class="dash-section">
     <div class="dash-section-head"><h2>Explore Market Radar</h2><span class="dash-meta">Research tools</span></div>
-    <div class="dash-explore-grid"><button class="dash-explore" onclick="go('simple')" style="text-align:left;color:inherit;cursor:pointer"><b>Today’s Stocks</b><p>Review tracked stocks, screener chart, hidden gems and early movers.</p></button><button class="dash-explore" onclick="go('financials')" style="text-align:left;color:inherit;cursor:pointer"><b>Company Financials</b><p>Inspect reported company statements and valuation context.</p></button><button class="dash-explore" onclick="go('news')" style="text-align:left;color:inherit;cursor:pointer"><b>News Intelligence</b><p>Follow live market headlines and NSE/BSE announcements.</p></button><button class="dash-explore" onclick="go('fno')" style="text-align:left;color:inherit;cursor:pointer"><b>F&amp;O Intelligence</b><p>Explore option strategies and expiry payoff profiles.</p></button><button class="dash-explore" onclick="go('ipo')" style="text-align:left;color:inherit;cursor:pointer"><b>IPO Intelligence</b><p>Track upcoming, open and recently listed public issues.</p></button></div>
+    <div class="dash-explore-grid"><button class="dash-explore" onclick="go('simple')"><b>Today’s Stocks</b><p>Review tracked stocks, ranked signals, hidden gems and early movers.</p></button><button class="dash-explore" onclick="go('ipo')"><b>IPO Intelligence</b><p>Track open, upcoming and recently listed issues with GMP context.</p></button><button class="dash-explore" onclick="go('financials')"><b>Company Financials</b><p>Inspect reported statements, highlight metrics and period trends.</p></button><button class="dash-explore" onclick="go('news')"><b>News Intelligence</b><p>Follow live market headlines and NSE/BSE announcements.</p></button><button class="dash-explore" onclick="go('fno')"><b>F&amp;O Intelligence</b><p>Explore option strategies, Greeks and expiry payoff profiles.</p></button></div>
   </section>
 </main>
 <main id="page-financials" class="page"><section class="nse-universe cf-wrap">
@@ -1609,6 +1933,8 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
     <div class="cf-group" id="cf-basis-group" role="group" aria-label="Reporting basis" hidden><span class="lbl">Basis</span><span id="cf-basis-btns"></span></div>
   </div>
 
+  <div class="cf-kpis" id="cf-kpis" hidden aria-label="Latest period highlights"></div>
+  <div class="cf-chart-card" id="cf-chart" hidden></div>
   <div class="fin-table-wrap cf-fin-wrap" id="cf-table"></div>
   <div class="cf-notes" id="cf-notes"></div>
 </div>
@@ -1769,21 +2095,21 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
   </section>
 </main>
 <main id="page-home" class="page">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow">● Indian stock market · news, explained simply</div>
-        <div class="mode-switch">
-          <button class="on" id="modeHeatBtn" onclick="setHeroMode('heat')">🔥 Most talked about</button>
-          <button class="silent" id="modeSilentBtn" onclick="setHeroMode('silent')">🛰️ Quietly interesting</button>
+  <section class="ov-hero">
+    <div class="ov-wrap ov-grid">
+      <div class="ov-copy">
+        <div class="eyebrow">Indian equity market · price reaction radar</div>
+        <div class="ov-mode" role="tablist" aria-label="Radar stock filter">
+          <button type="button" class="on" id="modeHeatBtn" onclick="setHeroMode('heat')">Most talked about</button>
+          <button type="button" class="silent" id="modeSilentBtn" onclick="setHeroMode('silent')">Quietly interesting</button>
         </div>
-        <h1>See if the price has <span class="grad">already reacted</span> to the news.</h1>
-        <p class="lead" id="heroLead">Every stock in the news today, placed on a radar that shows one thing: has the price already reacted? Near the centre means you may still be early.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:10px">
-          <button class="btn" onclick="go('screener')">Browse today’s stocks →</button>
-          <button class="btn ghost" onclick="go('leakage')">See early movers</button>
-          <button class="btn ghost" onclick="openCmd()">Search a stock</button>
-          <button class="btn ghost" onclick="openTour(0)">New here? 60-second tour</button>
+        <h1>See if the price has already reacted to the news.</h1>
+        <p class="ov-lead" id="heroLead">Every tracked stock in the news, plotted by how much of the usual move has happened and business quality. Near the centre means the move may still be early.</p>
+        <div class="ov-actions">
+          <button type="button" class="ov-btn primary" onclick="go('simple')">Browse Today’s Stocks →</button>
+          <button type="button" class="ov-btn" onclick="go('leakage')">Early movers</button>
+          <button type="button" class="ov-btn" onclick="openCmd()">Search stocks</button>
+          <button type="button" class="ov-btn" onclick="openTour(0)">Quick guide</button>
         </div>
       </div>
 
@@ -1796,47 +2122,47 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
         <div class="radar-tip" id="radarTip"></div>
         <div class="radar-hud-bot">
           <div class="legend">
-            <span><i style="background:var(--cyan)"></i>Early: not in the price yet</span>
-            <span><i style="background:var(--amb)"></i>Partly in the price</span>
-            <span><i style="background:var(--red)"></i>Late: mostly in the price</span>
-            <span><i style="border:2px solid var(--amb);background:transparent"></i>Moved before the news</span>
+            <span><i style="background:var(--cyan)"></i>Early: not in price</span>
+            <span><i style="background:var(--amb)"></i>Partly priced in</span>
+            <span><i style="background:var(--red)"></i>Late: mostly priced in</span>
+            <span><i style="border:2px solid var(--amb);background:transparent"></i>Moved before news</span>
           </div>
-          <span class="mono" style="font-size:11px">DISTANCE FROM CENTRE = PRICED IN · HEIGHT = QUALITY</span>
+          <span class="mono" style="font-size:10.5px">RADIUS = PRICED IN · HEIGHT = QUALITY</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Live Scrolling Alpha Ticker -->
   <div class="tape"><div class="tape-track" id="tapeTrack"></div></div>
 
-  <div class="wrap">
-    <!-- Live KPI Strip -->
+  <div class="ov-body">
     <div class="kpi-row" id="homeKpis"></div>
 
-    <!-- Top 3 Asymmetric Setups -->
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+    <div class="ov-sec-head">
       <div>
-        <div class="eyebrow">Worth a closer look today</div>
-        <h2>Three stocks worth a closer look.</h2>
+        <div class="eyebrow">Worth a closer look</div>
+        <h2>Three early-reaction setups</h2>
       </div>
-      <button class="btn ghost sm" onclick="go('screener')">See all stocks →</button>
+      <button type="button" class="ov-btn" onclick="go('simple')">See all stocks →</button>
     </div>
     <div class="bento-3" id="topSetups"></div>
 
-    <!-- Editorial 01 / 02 / 03 Narrative Strip -->
-    <div class="eyebrow" style="margin-top:20px">Why this is different</div>
-    <h2>Three checks most apps skip.</h2>
+    <div class="ov-sec-head" style="margin-top:28px">
+      <div>
+        <div class="eyebrow">Methodology</div>
+        <h2>Three checks behind every signal</h2>
+      </div>
+    </div>
     <div class="chapters">
-      <div class="spot-card chap"><div class="num">01</div><h3>Beating the market, not just rising</h3>
-        <p class="sub" style="margin-bottom:16px">If a stock is up 3% on a day when the whole market is up 2.5%, the news did very little. We subtract Nifty 50’s move first, so you see what the news itself did.</p>
-        <button class="btn ghost sm" onclick="go('methodology')">Try the formula sandbox →</button></div>
-      <div class="spot-card chap"><div class="num">02</div><h3>Did it move before the news?</h3>
-        <p class="sub" style="margin-bottom:16px">Prices sometimes climb for days before a headline appears. We measure that early move, so you know if you are arriving late.</p>
-        <button class="btn ghost sm" onclick="go('leakage')">See early movers →</button></div>
-      <div class="spot-card chap"><div class="num">03</div><h3>Test the rules honestly</h3>
-        <p class="sub" style="margin-bottom:16px">In the live version, every pick is saved and compared with what the stock did over the next days, so the rules can be tested honestly.</p>
-        <button class="btn ghost sm" onclick="go('track')">Try the what-if simulator →</button></div>
+      <div class="chap"><div class="ov-chap-num">01</div><h3>Beating the market, not just rising</h3>
+        <p>We subtract Nifty 50’s move over the same window first, isolating the stock-specific move tied to the headline.</p>
+        <button type="button" class="ov-btn" onclick="go('methodology')">Open formula sandbox →</button></div>
+      <div class="chap"><div class="ov-chap-num">02</div><h3>Did it move before the news?</h3>
+        <p>Prices sometimes drift higher before a headline breaks. We flag that 5-day pre-news move so late entries stand out.</p>
+        <button type="button" class="ov-btn" onclick="go('leakage')">See early movers →</button></div>
+      <div class="chap"><div class="ov-chap-num">03</div><h3>Test the rules honestly</h3>
+        <p>Adjust quality, priced-in threshold and early-move filters in the interactive simulator to inspect historical rule behaviour.</p>
+        <button type="button" class="ov-btn" onclick="go('track')">Open simulator →</button></div>
     </div>
   </div>
 </main>
@@ -2030,15 +2356,43 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 <!-- PAGE 04: SECTOR HEAT MAP                                               -->
 <!-- ====================================================================== -->
 <main id="page-sectors" class="page">
-  <div class="wrap" style="padding-top:112px">
-    <div class="eyebrow">Market breadth · sector performance</div>
-    <h1>Sector Analysis</h1>
-    <p class="lead">Compare sector-level performance and drill into the stocks behind each move.</p>
-    <h2 style="font-size:clamp(22px,3vw,32px);margin:8px 0 14px">Sector heatmap</h2>
-    <p class="sub">Select a sector to inspect the stocks driving its news activity and relative performance.</p>
-    <div class="sector-grid" id="sectorGrid"></div>
-    <div id="sectorDetail" style="display:none"></div>
-  </div>
+  <header class="sa-head">
+    <div>
+      <div class="eyebrow">Where money is moving today</div>
+      <h1>Sector Analysis</h1>
+      <p class="sa-takeaway" id="saTakeaway">Reading today’s sector performance across NSE…</p>
+      <div class="sa-submeta" id="saSessionMeta"></div>
+    </div>
+    <div class="sa-seg" id="saSourceBar" role="group" aria-label="Choose sector view">
+      <button type="button" class="on" data-src="market" onclick="setSectorSource('market')">All NSE Sectors</button>
+      <button type="button" data-src="news" onclick="setSectorSource('news')">In the News</button>
+    </div>
+  </header>
+
+  <section class="sa-spot" id="sectorSpot" aria-label="Key sector highlights"></section>
+
+  <section class="sa-stage">
+    <div class="sa-stage-top">
+      <div class="sa-stage-title">
+        <h2 id="saStageTitle">Sector heatmap</h2>
+        <span id="saStageNote">Bigger tiles hold more stocks. Click any sector below to see what moved inside it.</span>
+      </div>
+      <div class="sa-stage-ctrls">
+        <div class="sa-filter" id="saFilterBar" role="group" aria-label="Filter by direction">
+          <button type="button" class="on" data-f="all" onclick="setSectorFilter('all')">All</button>
+          <button type="button" data-f="up" onclick="setSectorFilter('up')">Up</button>
+          <button type="button" data-f="down" onclick="setSectorFilter('down')">Down</button>
+        </div>
+        <div class="sa-seg" id="saViewBar" role="group" aria-label="Layout">
+          <button type="button" class="on" data-view="map" onclick="setSectorView('map')">Heatmap</button>
+          <button type="button" data-view="rank" onclick="setSectorView('rank')">Ranking</button>
+        </div>
+      </div>
+    </div>
+    <div id="saMainCanvas"></div>
+  </section>
+
+  <section class="sa-focus" id="sectorDetail" aria-label="Selected sector breakdown"></section>
 </main>
 
 <!-- ====================================================================== -->
@@ -2129,19 +2483,45 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 <!-- PAGE 09: MY WATCHLIST                                                  -->
 <!-- ====================================================================== -->
 <main id="page-watchlist" class="page">
-  <div class="wrap">
-    <div class="controls-bar">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1">
-        <input type="search" id="wlInput" placeholder="Add stock symbols (e.g. BEL, TRENT, KPITTECH)" style="min-width:260px;flex:1">
-        <button class="btn sm" onclick="addWatchlistBatch()">+ Add Stocks</button>
-        <button class="btn ghost sm" onclick="loadSampleWatchlist()">Load Sample List</button>
-      </div>
-      <span class="mono" style="font-size:12px;color:var(--mut)" id="wlCount">0 tracked</span>
+  <div class="wl-head">
+    <div>
+      <div class="eyebrow">Personal tracking hub</div>
+      <h1>Watchlist</h1>
+      <p>Monitor tracked NSE symbols for news catalysts, early price moves and how much of the usual reaction is already priced in.</p>
     </div>
-
-    <div id="wlAlertBanner" style="margin-bottom:18px"></div>
-    <div class="bento-3" id="wlGrid"></div>
+    <span class="wl-saved" id="wlCount">0 tracked · stored locally</span>
   </div>
+
+  <div class="wl-kpis" id="wlAlertBanner"></div>
+
+  <div class="wl-toolbar">
+    <div class="wl-addrow">
+      <input type="search" id="wlInput" placeholder="Add stock symbols separated by commas (e.g. BEL, TRENT, KPITTECH)" onkeydown="if(event.key==='Enter')addWatchlistBatch()" aria-label="Add stock symbols to watchlist">
+      <button type="button" class="btn sm" onclick="addWatchlistBatch()">+ Add stocks</button>
+      <button type="button" class="btn ghost sm" onclick="loadSampleWatchlist()">Load sample list</button>
+    </div>
+    <div class="wl-filterrow">
+      <div class="wl-chips" id="wlFilters" role="group" aria-label="Filter watchlist">
+        <button type="button" class="on" data-f="all" onclick="setWlFilter('all')">All</button>
+        <button type="button" data-f="early" onclick="setWlFilter('early')">Early</button>
+        <button type="button" data-f="part" onclick="setWlFilter('part')">Partly in</button>
+        <button type="button" data-f="late" onclick="setWlFilter('late')">Late</button>
+        <button type="button" data-f="leaky" onclick="setWlFilter('leaky')">Moved before news</button>
+        <button type="button" data-f="quiet" onclick="setWlFilter('quiet')">Quiet</button>
+      </div>
+      <label class="wl-sort">Sort
+        <select id="wlSort" onchange="setWlSort(this.value)" aria-label="Sort watchlist">
+          <option value="priority">Priority (in news first)</option>
+          <option value="alpha">Vs Nifty (high to low)</option>
+          <option value="early">Priced in (low to high)</option>
+          <option value="quality">Quality (high to low)</option>
+          <option value="sym">Symbol (A–Z)</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="wl-grid" id="wlGrid"></div>
 </main>
 
 <!-- ====================================================================== -->
@@ -2949,24 +3329,21 @@ function renderHome(){
 
   const top3 = [...STOCKS].filter(s => !s.leaky && s.priced_in < 40).sort((a,b) => (b.quality + b.timing) - (a.quality + a.timing)).slice(0,3);
   $("topSetups").innerHTML = top3.map(s => `
-    <div class="spot-card setup-card" onclick="go('dossier','${s.symbol}')">
+    <div class="setup-card" onclick="go('dossier','${s.symbol}')">
       <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-          <span class="mono" style="font-weight:700;font-size:16px">${s.symbol}</span>
-          <span class="tag t-b">${s.priced_in}% priced in</span>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px">
+          <span class="mono" style="font-weight:800;font-size:16px;color:var(--mr-ink)">${s.symbol}</span>
+          <span class="ov-meta-line"><span class="early">${s.priced_in}% priced in</span></span>
         </div>
-        <div style="font-size:13.5px;color:var(--mut);margin-bottom:8px">${s.name} · ${s.event}</div>
-        <div style="font-size:14px;font-weight:600;line-height:1.4;margin-bottom:10px">${esc(s.headlines[0].t)}</div>
-        <div style="display:flex;flex-wrap:wrap;gap:5px">
-          <span class="tag t-g">${s.conv}</span>
-          ${s.filing_only ? '<span class="tag t-v">Exchange Filing · 0 Media Articles</span>' : ''}
-        </div>
+        <div style="font-size:12.5px;color:var(--mr-dim);margin-bottom:8px">${esc(s.name)} · ${esc(s.event)}</div>
+        <div style="font-size:14px;font-weight:600;line-height:1.42;color:var(--mr-body);margin-bottom:10px">${esc(s.headlines[0].t)}</div>
+        <div class="ov-meta-line">${esc(s.conv)}${s.filing_only ? ' · Exchange filing' : ''}</div>
       </div>
-      <div>
-        ${sparkSVG(s.ser, "#1ee38b")}
-        <div class="mono" style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:6px">
-          <span>Vs market <b style="color:var(--grn)">${sg(s.alpha)}%</b></span>
-          <span>Quality <b>${s.quality}</b> · Timing <b>${s.timing}</b></span>
+      <div style="margin-top:12px">
+        ${sparkSVG(s.ser, "#25c281")}
+        <div class="mono" style="display:flex;justify-content:space-between;font-size:12px;color:var(--mr-dim);margin-top:8px;padding-top:8px;border-top:1px solid var(--mr-line)">
+          <span>Vs Nifty <b style="color:${s.alpha>=0?'var(--mr-grn-hi)':'var(--mr-red-hi)'}">${sg(s.alpha)}%</b></span>
+          <span>Quality <b style="color:var(--mr-ink)">${s.quality}</b> · Timing <b style="color:var(--mr-ink)">${s.timing}</b></span>
         </div>
       </div>
     </div>
@@ -3045,6 +3422,39 @@ function renderDashboard(){
  if(eventBox){
   const fmtDate=d=>new Date(d+"T00:00:00Z").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
   eventBox.innerHTML=events.length?events.slice(0,5).map(e=>'<a class="dash-event" href="'+escNews(e.url||"#")+'" target="_blank" rel="noopener noreferrer"><b>'+escNews(e.title)+'</b><div class="dash-event-date">'+fmtDate(e.date)+(e.end_date?" – "+fmtDate(e.end_date):"")+'</div><small>'+escNews(e.category||"Market event")+' · '+escNews(e.source||"Official source")+'</small><p>'+escNews(e.detail||"See the official source for details.")+'</p></a>').join(""):'<div class="dash-event"><b>No confirmed future events</b><p>The calendar will show upcoming events when official dates are available.</p></div>';
+ }
+ loadDashIpoSnapshot();
+}
+let DASH_IPO_LOADED=false;
+async function loadDashIpoSnapshot(){
+ const box=$("dashIpoGrid");if(!box||DASH_IPO_LOADED)return;
+ DASH_IPO_LOADED=true;
+ try{
+  const res=await fetch("ipo/data.json",{cache:"no-store"});
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  const d=await res.json();
+  const list=Array.isArray(d.open)?d.open:[];
+  if(!list.length){box.innerHTML='<div class="dash-empty">No open or upcoming IPOs in the current feed.</div>';return;}
+  const ranked=[...list].sort((a,b)=>{
+   const ap=a.gmp_pct!=null?Number(a.gmp_pct):-999,bp=b.gmp_pct!=null?Number(b.gmp_pct):-999;
+   if(bp!==ap)return bp-ap;
+   return String(a.start_date||"").localeCompare(String(b.start_date||""));
+  }).slice(0,4);
+  const fmtBand=x=>x.price_low!=null&&x.price_high!=null?"₹"+x.price_low+"–₹"+x.price_high:(x.price_high!=null?"₹"+x.price_high:"Price TBA");
+  box.innerHTML=ranked.map(x=>{
+   const hasGmp=x.gmp!=null&&Number.isFinite(Number(x.gmp));
+   const gVal=hasGmp?Number(x.gmp):0,gPct=x.gmp_pct!=null&&Number.isFinite(Number(x.gmp_pct))?Number(x.gmp_pct):null;
+   const isOpen=String(x.status||"").toLowerCase()==="open";
+   const stLbl=isOpen?"Open":"Upcoming";
+   const est=hasGmp&&x.gmp_implied_price!=null?"Est. ₹"+Number(x.gmp_implied_price).toLocaleString("en-IN"):(x.segment||"IPO");
+   const gmpHtml=hasGmp
+    ?'<div class="dash-ipo-gmp"><b class="'+(gVal<0?"neg":"")+'">'+(gVal>0?"+":"")+'₹'+gVal.toLocaleString("en-IN")+'</b><span>'+(gPct!=null?(gPct>0?"+":"")+gPct.toFixed(1)+"%":"")+'</span></div>'
+    :'<div class="dash-ipo-gmp"><b class="na">No GMP quote</b><span>'+escNews(x.segment||"")+'</span></div>';
+   return '<button type="button" class="dash-ipo-card" onclick="go(\'ipo\')"><div class="dash-ipo-top"><span class="dash-ipo-name">'+escNews(x.company_name||x.symbol||"IPO")+'</span><span class="dash-ipo-status '+(isOpen?"open":"up")+'">'+stLbl+'</span></div>'+gmpHtml+'<div class="dash-ipo-meta">'+escNews(x.segment||"IPO")+' · '+fmtBand(x)+' · '+escNews(est)+'</div></button>';
+  }).join("");
+ }catch(err){
+  DASH_IPO_LOADED=false;
+  box.innerHTML='<div class="dash-empty">Live IPO feed unavailable right now. Open IPO Intelligence to retry.</div>';
  }
 }
 
@@ -3427,33 +3837,331 @@ function exportSnapshotPNG(){
   toast(`Saved ${s.symbol} 1200×630 Share Card (PNG)`);
 }
 
-/* ==================== PAGE 04: SECTORS ==================== */
-function renderSectors(){
-  const map = {};
-  STOCKS.forEach(s => {
-    const g = map[s.sector] || (map[s.sector] = { sector:s.sector, heat:0, alphaSum:0, items:[] });
-    g.heat += s.heat; g.alphaSum += s.alpha; g.items.push(s);
-  });
-  const secs = Object.values(map).sort((a,b) => b.heat - a.heat);
-  if(!map[selectedSector]) selectedSector = secs[0].sector;
+/* ==================== PAGE 04: SECTORS (CLEAN VISUAL FLOW) ==================== */
+let saSource = "market";
+let saView = "map";
+let saFilter = "all";
+let saExpanded = false;
+let saStockQuery = "";
+let saBuckets = [];
 
-  $("sectorGrid").innerHTML = secs.map((sec, idx) => {
-    const avgA = sec.alphaSum / sec.items.length;
-    const span = idx === 0 ? 5 : idx === 1 ? 4 : idx === 2 ? 3 : 4;
-    const bg = avgA >= 2.5 ? "rgba(30,227,139,.18)" : avgA >= 0.8 ? "rgba(59,130,255,.18)" : avgA >= 0 ? "rgba(255,176,32,.15)" : "rgba(255,43,74,.18)";
-    return `
-      <div class="sec-tile ${sec.sector===selectedSector?'selected':''}" style="grid-column:span ${span};background:${bg}" role="button" tabindex="0" aria-label="Open ${sec.sector} details" onclick="openSector('${sec.sector}')" onkeydown="if(event.key==='Enter')openSector('${sec.sector}')">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <b style="font:700 17px var(--h)">${sec.sector}</b>
-          <span class="mono" style="font-size:12px;opacity:.8">${sec.items.length} stocks</span>
-        </div>
-        <div>
-          <div class="mono" style="font-size:28px;font-weight:800;color:${avgA>=0?'#fff':'#ff99a8'}">${sg(avgA)}% vs Nifty</div>
-          <div class="mono" style="font-size:11.5px;color:var(--mut)">News Heat ${sec.heat}</div>
-        </div>
+function saHasMarket(){
+  return !!(DASH_MARKET && DASH_MARKET.breadth && Array.isArray(DASH_MARKET.breadth.stocks) && DASH_MARKET.breadth.stocks.length > 0);
+}
+function saFmt(v, dec=2){
+  if(!Number.isFinite(v)) return "—";
+  return (v > 0 ? "+" : "") + v.toFixed(dec) + "%";
+}
+function saMed(nums){
+  if(!nums.length) return 0;
+  const a = nums.slice().sort((x,y) => x - y), m = a.length >> 1;
+  return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+}
+function setSectorSource(src){
+  saSource = src === "news" ? "news" : "market";
+  saExpanded = false;
+  saStockQuery = "";
+  const bar = $("saSourceBar");
+  if(bar) bar.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.src === saSource));
+  renderSectors();
+}
+function setSectorView(v){
+  saView = v === "rank" ? "rank" : "map";
+  const bar = $("saViewBar");
+  if(bar) bar.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.view === saView));
+  renderSectors();
+}
+function setSectorFilter(f){
+  saFilter = (f === "up" || f === "down") ? f : "all";
+  const bar = $("saFilterBar");
+  if(bar) bar.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.f === saFilter));
+  renderSectors();
+}
+function saPickSector(name, scrollToFocus){
+  selectedSector = name;
+  saExpanded = false;
+  saStockQuery = "";
+  renderSectors();
+  if(scrollToFocus){
+    const el = $("sectorDetail");
+    if(el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+function saToggleAll(){
+  saExpanded = !saExpanded;
+  renderSectorFocus(saBuckets.find(x => x.sector === selectedSector) || saBuckets[0]);
+}
+function saSetQuery(val){
+  saStockQuery = String(val || "").trim().toLowerCase();
+  renderSectorFocus(saBuckets.find(x => x.sector === selectedSector) || saBuckets[0], true);
+}
+function saWatch(sym){
+  if(typeof toggleWatch === "function") toggleWatch(sym);
+  renderSectorFocus(saBuckets.find(x => x.sector === selectedSector) || saBuckets[0]);
+}
+
+function buildSectorData(){
+  const newsMap = {};
+  STOCKS.forEach(s => {
+    const k = s.sector || "Other / unclassified";
+    (newsMap[k] || (newsMap[k] = [])).push(s);
+  });
+  const useMkt = saSource === "market" && saHasMarket();
+  const map = {};
+  if(useMkt){
+    DASH_MARKET.breadth.stocks.forEach(x => {
+      const k = x.sector || "Other / unclassified";
+      if(/^other/i.test(k)) return;
+      const g = map[k] || (map[k] = { sector: k, items: [], news: newsMap[k] || [], up: 0, dn: 0, flat: 0, vals: [], mode: "market" });
+      const ch = Number(x.change_pct) || 0;
+      g.vals.push(ch);
+      if(ch > 0.05) g.up++; else if(ch < -0.05) g.dn++; else g.flat++;
+      g.items.push({ symbol: x.symbol, name: x.name || x.symbol, price: Number(x.price), ret: ch, hasReport: STOCKS.some(s => s.symbol === x.symbol) });
+    });
+  } else {
+    STOCKS.forEach(s => {
+      const k = s.sector || "Other / unclassified";
+      const g = map[k] || (map[k] = { sector: k, items: [], news: newsMap[k] || [], up: 0, dn: 0, flat: 0, vals: [], mode: "news" });
+      const ret = Number(s.alpha) || 0;
+      g.vals.push(ret);
+      if(ret > 0.05) g.up++; else if(ret < -0.05) g.dn++; else g.flat++;
+      g.items.push({ symbol: s.symbol, name: s.name || s.symbol, price: Number(s.price), ret, hasReport: true });
+    });
+  }
+  return Object.values(map).map(g => {
+    const n = g.items.length || 1;
+    const avg = g.vals.reduce((a,b) => a + b, 0) / n;
+    return {
+      ...g, count: g.items.length, avg, median: saMed(g.vals),
+      upPct: (g.up / n) * 100,
+      min: Math.min(...g.vals), max: Math.max(...g.vals)
+    };
+  }).sort((a,b) => b.avg - a.avg);
+}
+
+function saPlainStory(sec){
+  const isMkt = sec.mode === "market";
+  const noun = isMkt ? "stocks rose" : "tracked stocks beat Nifty 50";
+  if(sec.avg >= 0.4 && sec.upPct >= 60) return `Broad strength — ${sec.up} of ${sec.count} ${noun} today.`;
+  if(sec.avg >= 0 && sec.upPct < 50) return `Mixed picture — average is positive, though only ${sec.up} of ${sec.count} ${noun}.`;
+  if(sec.avg < 0 && sec.upPct >= 50) return `A few sharp drops pulled the average down, even though ${sec.up} of ${sec.count} ${noun}.`;
+  if(sec.avg <= -0.4 && sec.upPct <= 40) return `Broad weakness — ${sec.dn} of ${sec.count} stocks finished in the red.`;
+  return `Calm, mixed session — ${sec.up} up and ${sec.dn} down across ${sec.count} stocks.`;
+}
+
+function renderSectorHeatmap(list){
+  const maxAbs = Math.max(1.2, ...list.map(s => Math.abs(s.avg)));
+  return `<div class="sa-map">${list.map(s => {
+    const t = Math.min(1, Math.abs(s.avg) / maxAbs);
+    const a = (0.14 + t * 0.34).toFixed(2);
+    const bg = s.avg > 0.05 ? `rgba(37,194,129,${a})` : s.avg < -0.05 ? `rgba(240,100,105,${a})` : `rgba(88,108,136,0.22)`;
+    const grow = Math.max(1, Math.round(Math.sqrt(s.count)));
+    const basis = Math.min(285, Math.max(165, 145 + Math.round(Math.sqrt(s.count) * 18)));
+    return `<button type="button" class="sa-tile ${s.sector===selectedSector?'on':''}" data-sec="${esc(s.sector)}" style="background:${bg};flex:${grow} 1 ${basis}px">
+      <div class="sa-tile-name">${esc(s.sector)}</div>
+      <div class="sa-tile-bot">
+        <span class="sa-tile-val" style="color:${s.avg>=0?'#e6fff3':'#ffe7ea'}">${saFmt(s.avg,1)}</span>
+        <span class="sa-tile-sub">${s.up} up · ${s.dn} down</span>
       </div>
+    </button>`;
+  }).join("")}</div>`;
+}
+
+function renderSectorRanking(list){
+  const maxAbs = Math.max(1, ...list.map(s => Math.abs(s.avg)));
+  return `<div class="sa-rank">${list.map((s, idx) => {
+    const w = Math.min(49, Math.max(3, (Math.abs(s.avg) / maxAbs) * 49));
+    return `<button type="button" class="sa-rank-row ${s.sector===selectedSector?'on':''}" data-sec="${esc(s.sector)}">
+      <span class="sa-rank-idx">${idx + 1}</span>
+      <span class="sa-rank-name">${esc(s.sector)}${s.news.length?`<span class="sa-rank-news">· ${s.news.length} news</span>`:''}</span>
+      <span class="sa-axis" aria-hidden="true"><span class="sa-axis-track"><span class="sa-axis-bar ${s.avg>=0?'pos':'neg'}" style="width:${w.toFixed(1)}%"></span></span><span class="sa-axis-zero"></span></span>
+      <span class="sa-rank-ret ${s.avg>=0?'pos':'neg'}">${saFmt(s.avg)}</span>
+      <span class="sa-rank-br">${s.up} of ${s.count} up</span>
+    </button>`;
+  }).join("")}</div>`;
+}
+
+function renderStockMiniRow(st, maxAbs){
+  const bw = Math.min(100, Math.max(6, (Math.abs(st.ret) / maxAbs) * 100));
+  const inW = typeof watchlist !== "undefined" && watchlist.includes(st.symbol);
+  const col = st.ret >= 0 ? "#25c281" : "#f06469";
+  return `<div class="sa-st ${st.hasReport?'link':''}" ${st.hasReport?`onclick="go('dossier','${esc(st.symbol)}')"`:''}>
+    <div class="sa-st-left">
+      <div class="sa-st-sym"><b>${esc(st.symbol)}</b>${st.hasReport?'<span>Open report →</span>':''}</div>
+      <div class="sa-st-name">${esc(st.name)}</div>
+      <div class="sa-st-bar"><i style="width:${bw.toFixed(1)}%;background:${col}"></i></div>
+    </div>
+    <div class="sa-st-num" style="color:${st.ret>=0?'var(--mr-grn-hi)':'var(--mr-red-hi)'}">${saFmt(st.ret)}<small>${Number.isFinite(st.price)?'₹'+st.price.toLocaleString('en-IN',{maximumFractionDigits:2}):'—'}</small></div>
+    <button type="button" class="sa-watch ${inW?'on':''}" title="${inW?'Remove from':'Add to'} Watchlist" aria-label="${inW?'Remove':'Add'} ${esc(st.symbol)} watchlist" onclick="event.stopPropagation();saWatch('${esc(st.symbol)}')">${inW?'✓':'+'}</button>
+  </div>`;
+}
+
+function renderSectorFocus(sec, keepFocus){
+  const el = $("sectorDetail"); if(!el) return;
+  if(!sec){ el.innerHTML = `<div class="sa-empty">Select a sector above to see its breakdown.</div>`; return; }
+  const caret = keepFocus && $("saStockSearch") ? $("saStockSearch").selectionStart : null;
+  const isMkt = sec.mode === "market";
+  const upW = (sec.up / sec.count) * 100, dnW = (sec.dn / sec.count) * 100, flW = Math.max(0, 100 - upW - dnW);
+  const sorted = sec.items.slice().sort((a,b) => b.ret - a.ret);
+  const gainers = sorted.filter(x => x.ret >= 0).slice(0, 5);
+  const drops = sorted.slice().reverse().filter(x => x.ret < 0).slice(0, 5);
+  const maxAbs = Math.max(1, ...sec.items.map(x => Math.abs(x.ret)));
+
+  const newsBlock = sec.news.length ? `
+    <div class="sa-news-box">
+      <h3>In the news in ${esc(sec.sector)}</h3>
+      <div class="sa-news-grid">
+        ${sec.news.slice(0, 3).map(s => `<button type="button" class="sa-news-card" onclick="go('dossier','${esc(s.symbol)}')">
+          <div class="sa-news-card-top"><b>${esc(s.symbol)}</b><span style="color:${s.alpha>=0?'var(--mr-grn-hi)':'var(--mr-red-hi)'}">${sg(s.alpha)}% vs Nifty</span></div>
+          <p>${esc(s.headlines[0].t)}</p>
+          <span>${esc(s.event)} · ${s.priced_in}% priced in · Open report →</span>
+        </button>`).join("")}
+      </div>
+    </div>` : "";
+
+  let allRows = sorted;
+  if(saStockQuery) allRows = allRows.filter(x => x.symbol.toLowerCase().includes(saStockQuery) || x.name.toLowerCase().includes(saStockQuery));
+
+  const expandBlock = sec.count > 5 ? `
+    <div class="sa-expand">
+      <div class="sa-expand-bar">
+        <button type="button" class="sa-btn" onclick="saToggleAll()">${saExpanded ? 'Hide full list' : 'View all ' + sec.count + ' stocks'}</button>
+        ${saExpanded ? `<input type="search" class="sa-q" id="saStockSearch" placeholder="Find a stock in ${esc(sec.sector)}…" value="${esc(saStockQuery)}" oninput="saSetQuery(this.value)" aria-label="Filter sector stocks">` : ''}
+      </div>
+      ${saExpanded ? `<div class="sa-all-wrap"><table class="sa-tbl"><thead><tr><th>Symbol</th><th>Company</th><th class="r">Close</th><th class="r">${isMkt?'Day %':'vs Nifty'}</th><th class="r">Watch</th></tr></thead><tbody>
+        ${allRows.map(st => {
+          const inW = typeof watchlist !== "undefined" && watchlist.includes(st.symbol);
+          return `<tr class="${st.hasReport?'link':''}" ${st.hasReport?`onclick="go('dossier','${esc(st.symbol)}')"`:''}>
+            <td><b class="mono">${esc(st.symbol)}</b></td>
+            <td style="color:var(--mr-mut)">${esc(st.name)}</td>
+            <td class="r mono">${Number.isFinite(st.price)?'₹'+st.price.toLocaleString('en-IN',{maximumFractionDigits:2}):'—'}</td>
+            <td class="r mono" style="font-weight:700;color:${st.ret>=0?'var(--mr-grn-hi)':'var(--mr-red-hi)'}">${saFmt(st.ret)}</td>
+            <td class="r"><button type="button" class="sa-watch ${inW?'on':''}" style="display:inline-grid" onclick="event.stopPropagation();saWatch('${esc(st.symbol)}')" aria-label="Watchlist toggle">${inW?'✓':'+'}</button></td>
+          </tr>`;
+        }).join("") || `<tr><td colspan="5" class="sa-empty">No stocks match “${esc(saStockQuery)}”.</td></tr>`}
+      </tbody></table></div>` : ''}
+    </div>` : "";
+
+  el.innerHTML = `
+    <div class="sa-focus-head">
+      <div>
+        <div class="eyebrow" style="margin:0">Selected sector</div>
+        <h2>${esc(sec.sector)}</h2>
+        <p class="sa-focus-summary">${saPlainStory(sec)}</p>
+        <div class="sa-focus-meta">${sec.count} stocks · Typical (median) move ${saFmt(sec.median)} · Range ${saFmt(sec.min,1)} to ${saFmt(sec.max,1)}</div>
+      </div>
+      <div class="sa-focus-big">
+        <b style="color:${sec.avg>=0?'var(--mr-grn-hi)':'var(--mr-red-hi)'}">${saFmt(sec.avg)}</b>
+        <span>${isMkt ? 'average today' : 'avg vs Nifty 50'}</span>
+      </div>
+    </div>
+
+    <div class="sa-br-wrap">
+      <div class="sa-br-bar">
+        <i style="width:${upW.toFixed(1)}%;background:#25c281"></i>
+        <i style="width:${flW.toFixed(1)}%;background:#596b82"></i>
+        <i style="width:${dnW.toFixed(1)}%;background:#f06469"></i>
+      </div>
+      <div class="sa-br-lbls">
+        <span class="up">${sec.up} rising (${Math.round(upW)}%)</span>
+        <span>${sec.flat} flat</span>
+        <span class="dn">${sec.dn} falling (${Math.round(dnW)}%)</span>
+      </div>
+    </div>
+
+    <div class="sa-movers">
+      <div class="sa-col">
+        <h3 class="up">Top gainers</h3>
+        <div class="sa-st-list">${gainers.length ? gainers.map(st => renderStockMiniRow(st, maxAbs)).join("") : `<div class="sa-empty" style="padding:16px">No stocks ended positive here.</div>`}</div>
+      </div>
+      <div class="sa-col">
+        <h3 class="dn">Biggest drops</h3>
+        <div class="sa-st-list">${drops.length ? drops.map(st => renderStockMiniRow(st, maxAbs)).join("") : `<div class="sa-empty" style="padding:16px">No stocks ended negative here.</div>`}</div>
+      </div>
+    </div>
+
+    ${newsBlock}
+    ${expandBlock}
+  `;
+
+  if(keepFocus && $("saStockSearch")){
+    const inp = $("saStockSearch");
+    inp.focus();
+    if(caret != null) try{ inp.setSelectionRange(caret, caret); }catch(e){}
+  }
+}
+
+function renderSectors(){
+  const all = buildSectorData();
+  saBuckets = all;
+  if(!all.length){
+    const c = $("saMainCanvas"); if(c) c.innerHTML = `<div class="sa-empty">Loading sector data…</div>`;
+    return;
+  }
+
+  const isMkt = saSource === "market" && saHasMarket();
+  const lead = all[0], lag = all[all.length - 1];
+  const broad = all.slice().sort((a,b) => b.upPct - a.upPct || b.avg - a.avg)[0];
+  const upCount = all.filter(s => s.avg >= 0).length;
+  const totalStocks = all.reduce((sum, s) => sum + s.count, 0);
+
+  const tk = $("saTakeaway");
+  if(tk){
+    tk.innerHTML = `<b>${esc(lead.sector)}</b> leads today (<span class="${lead.avg>=0?'pos':'neg'}">${saFmt(lead.avg,1)}</span>), while <b>${esc(lag.sector)}</b> lags (<span class="${lag.avg>=0?'pos':'neg'}">${saFmt(lag.avg,1)}</span>). <b>${upCount} of ${all.length}</b> sectors are in the green.`;
+  }
+  const sm = $("saSessionMeta");
+  if(sm){
+    sm.textContent = isMkt
+      ? `${all.length} NSE sectors · ${totalStocks.toLocaleString("en-IN")} stocks${DASH_MARKET.breadth.as_of ? ' · ' + DASH_MARKET.breadth.as_of : ''}`
+      : `${all.length} sectors with news · ${totalStocks} tracked stocks`;
+  }
+
+  const spot = $("sectorSpot");
+  if(spot){
+    spot.innerHTML = `
+      <button type="button" class="sa-spot-card" data-sec="${esc(lead.sector)}">
+        <span class="sa-spot-lbl">Strongest sector</span>
+        <div class="sa-spot-row"><span class="sa-spot-name">${esc(lead.sector)}</span><span class="sa-spot-num ${lead.avg>=0?'pos':'neg'}">${saFmt(lead.avg,1)}</span></div>
+        <span class="sa-spot-desc">${lead.up} of ${lead.count} stocks moved up today</span>
+      </button>
+      <button type="button" class="sa-spot-card" data-sec="${esc(lag.sector)}">
+        <span class="sa-spot-lbl">Weakest sector</span>
+        <div class="sa-spot-row"><span class="sa-spot-name">${esc(lag.sector)}</span><span class="sa-spot-num ${lag.avg>=0?'pos':'neg'}">${saFmt(lag.avg,1)}</span></div>
+        <span class="sa-spot-desc">${lag.dn} of ${lag.count} stocks moved down today</span>
+      </button>
+      <button type="button" class="sa-spot-card" data-sec="${esc(broad.sector)}">
+        <span class="sa-spot-lbl">Broadest participation</span>
+        <div class="sa-spot-row"><span class="sa-spot-name">${esc(broad.sector)}</span><span class="sa-spot-num blu">${Math.round(broad.upPct)}% up</span></div>
+        <span class="sa-spot-desc">${broad.up} green out of ${broad.count} total stocks</span>
+      </button>
     `;
-  }).join("");
+    spot.onclick = e => {
+      const card = e.target.closest("[data-sec]");
+      if(card) saPickSector(card.getAttribute("data-sec"), true);
+    };
+  }
+
+  const vis = all.filter(s => saFilter === "up" ? s.avg >= 0 : saFilter === "down" ? s.avg < 0 : true);
+  if(!all.some(x => x.sector === selectedSector)) selectedSector = (vis[0] || lead).sector;
+
+  const stTitle = $("saStageTitle"), stNote = $("saStageNote");
+  if(stTitle) stTitle.textContent = saView === "rank" ? "Sector ranking" : "Sector heatmap";
+  if(stNote) stNote.textContent = saView === "rank"
+    ? "Ranked from strongest to weakest. Click any row to see its top movers below."
+    : "Bigger tiles hold more stocks. Click any tile to see its top movers below.";
+
+  const canvas = $("saMainCanvas");
+  if(canvas){
+    canvas.innerHTML = !vis.length
+      ? `<div class="sa-empty">No ${saFilter === 'up' ? 'advancing' : 'declining'} sectors right now.</div>`
+      : saView === "rank" ? renderSectorRanking(vis) : renderSectorHeatmap(vis);
+    canvas.onclick = e => {
+      const target = e.target.closest("[data-sec]");
+      if(target) saPickSector(target.getAttribute("data-sec"), false);
+    };
+  }
+
+  renderSectorFocus(all.find(x => x.sector === selectedSector) || vis[0] || lead);
 }
 
 /* ==================== PAGE 05: HIDDEN GEMS ==================== */
@@ -3664,45 +4372,104 @@ function loadSampleWatchlist(){
   watchlist = ["BEL","TRENT","KPITTECH","SUNPHARMA","ZOMATO","CUMMINSIND"];
   saveWatch(); renderWatchlist(); toast("Loaded sample 6-stock watchlist");
 }
+let wlFilter = "all", wlSort = "priority";
+function setWlFilter(f){
+  wlFilter = f || "all";
+  const el = $("wlFilters");
+  if(el) el.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.f === wlFilter));
+  renderWatchlist();
+}
+function setWlSort(s){
+  wlSort = s || "priority";
+  renderWatchlist();
+}
 function renderWatchlist(){
-  $("wlCount").textContent = `${watchlist.length} stocks tracked locally`;
-  const active = watchlist.map(sym => ({ sym, data: STOCKS.find(s=>s.symbol===sym) }));
-  const inNews = active.filter(x => x.data).length;
-  const leaky = active.filter(x => x.data && x.data.leaky).length;
+  $("wlCount").textContent = `${watchlist.length} tracked · stored locally`;
+  const active = watchlist.map(sym => ({ sym, data: STOCKS.find(s => s.symbol === sym) }));
+  const liveItems = active.filter(x => x.data);
+  const inNews = liveItems.length;
+  const earlyCnt = liveItems.filter(x => x.data.priced_in < 40).length;
+  const leakyCnt = liveItems.filter(x => x.data.leaky).length;
+  const avgAlpha = inNews ? (liveItems.reduce((sum, x) => sum + x.data.alpha, 0) / inNews) : null;
 
   $("wlAlertBanner").innerHTML = `
-    <div class="spot-card" style="padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-color:var(--accent-a)">
-      <div><b>Watchlist Check:</b> <span class="mono" style="color:var(--cyan)">${inNews}</span> of your ${watchlist.length} stocks are in the news today${leaky?` · <span style="color:var(--amb)">⚠ ${leaky} moved early before the news</span>`:""}.</div>
-      <span class="tag t-g">Saved in Browser Only</span>
-    </div>
+    <div class="wl-kpi"><small>Tracked symbols</small><b>${watchlist.length}</b><span>Saved in this browser</span></div>
+    <div class="wl-kpi"><small>Avg vs Nifty 50</small><b style="color:${avgAlpha==null?'var(--mr-dim)':avgAlpha>=0?'var(--mr-grn-hi)':'var(--mr-red-hi)'}">${avgAlpha==null?'—':sg(avgAlpha.toFixed(1))+'%'}</b><span>${inNews?`Across ${inNews} active stock${inNews>1?'s':''}`:'No active news items'}</span></div>
+    <div class="wl-kpi"><small>In the news</small><b style="color:#8ec0ff">${inNews}</b><span>${leakyCnt?`${leakyCnt} moved before news`:'No early-move flags'}</span></div>
+    <div class="wl-kpi"><small>Early setups</small><b style="color:var(--mr-grn-hi)">${earlyCnt}</b><span>Under 40% priced in</span></div>
   `;
 
-  $("wlGrid").innerHTML = active.map(({sym, data}) => data ? `
-    <div class="spot-card setup-card" onclick="go('dossier','${sym}')">
+  let rows = active.filter(({data}) => {
+    if(wlFilter === "all") return true;
+    if(wlFilter === "quiet") return !data;
+    if(!data) return false;
+    if(wlFilter === "early") return data.priced_in < 40;
+    if(wlFilter === "part") return data.priced_in >= 40 && data.priced_in < 85;
+    if(wlFilter === "late") return data.priced_in >= 85;
+    if(wlFilter === "leaky") return !!data.leaky;
+    return true;
+  });
+
+  rows.sort((a,b) => {
+    if(wlSort === "sym") return a.sym.localeCompare(b.sym);
+    if(!a.data && !b.data) return a.sym.localeCompare(b.sym);
+    if(!a.data) return 1;
+    if(!b.data) return -1;
+    if(wlSort === "alpha") return b.data.alpha - a.data.alpha;
+    if(wlSort === "early") return a.data.priced_in - b.data.priced_in;
+    if(wlSort === "quality") return b.data.quality - a.data.quality;
+    return (b.data.quality - a.data.quality) || (a.data.priced_in - b.data.priced_in);
+  });
+
+  if(!watchlist.length){
+    $("wlGrid").innerHTML = `<div class="wl-empty"><h3>Your watchlist is empty</h3><p>Add NSE symbols above (like BEL, TRENT or KPITTECH) or load a starter list to track news catalysts and priced-in moves.</p><button type="button" class="btn sm" onclick="loadSampleWatchlist()">Load sample list</button></div>`;
+    return;
+  }
+  if(!rows.length){
+    $("wlGrid").innerHTML = `<div class="wl-empty"><h3>No stocks match this filter</h3><p>Try switching back to All to inspect every tracked symbol.</p><button type="button" class="btn ghost sm" onclick="setWlFilter('all')">Show all tracked</button></div>`;
+    return;
+  }
+
+  $("wlGrid").innerHTML = rows.map(({sym, data}) => {
+    if(!data){
+      return `<div class="wl-card quiet">
+        <div class="wl-card-top">
+          <div><div class="wl-sym">${esc(sym)}</div><div class="wl-name">NSE symbol</div></div>
+          <button type="button" class="wl-rm" onclick="toggleWatch('${esc(sym)}')" aria-label="Remove ${esc(sym)}">×</button>
+        </div>
+        <p style="font-size:13px;color:var(--mr-dim);margin:6px 0 0">Quiet — no tracked material headlines in the last 3 days.</p>
+      </div>`;
+    }
+    const piCls = data.priced_in < 40 ? "early" : data.priced_in < 85 ? "mid" : "late";
+    const piLbl = data.priced_in < 40 ? "Early" : data.priced_in < 85 ? "Partly in" : "Late";
+    const piCol = data.priced_in < 40 ? "#3e95ff" : data.priced_in < 85 ? "#ffb020" : "#f06469";
+    return `<div class="wl-card" onclick="go('dossier','${sym}')">
+      <div class="wl-card-top">
+        <div>
+          <div class="wl-sym">${esc(sym)}</div>
+          <div class="wl-name">${esc(data.name)} · ${esc(data.event)}</div>
+        </div>
+        <button type="button" class="wl-rm" onclick="event.stopPropagation();toggleWatch('${sym}')" aria-label="Remove ${esc(sym)}">×</button>
+      </div>
+      <div class="wl-status"><span class="${piCls}">${piLbl}</span> · ${esc(data.conv)}${data.leaky?' · <span class="warn">Moved early</span>':''}</div>
+      <p class="wl-headline">${esc(data.headlines[0].t)}</p>
+      <div class="wl-spark-wrap">
+        <div>
+          <div class="lbl">Vs Nifty 50</div>
+          <div class="val" style="color:${data.alpha>=0?'var(--mr-grn-hi)':'var(--mr-red-hi)'}">${sg(data.alpha)}%</div>
+        </div>
+        <div style="width:110px;flex-shrink:0">${sparkSVG(data.ser, data.alpha >= 0 ? "#25c281" : "#f06469")}</div>
+      </div>
       <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-          <b class="mono" style="font-size:17px">${sym}</b>
-          <button class="btn ghost sm" onclick="event.stopPropagation();toggleWatch('${sym}')">✕</button>
-        </div>
-        <div style="font-size:13px;color:var(--mut);margin-bottom:8px">${data.name} · ${data.event}</div>
-        <div style="font-size:14px;margin-bottom:10px">${esc(data.headlines[0].t)}</div>
-        <div style="display:flex;flex-wrap:wrap;gap:5px">
-          <span class="tag ${data.priced_in<40?'t-b':data.priced_in<85?'t-a':'t-r'}">${data.priced_in}% Priced In</span>
-          <span class="tag ${data.conv==='Quiet Accumulation'?'t-g':'t-r'}">${data.conv}</span>
-          ${data.leaky?'<span class="tag t-a">⚠ Moved Early</span>':''}
-        </div>
+        <div class="wl-meter-lbl"><span>Priced in</span><span>${data.priced_in}%</span></div>
+        <div class="wl-meter"><i style="width:${Math.min(100,Math.max(4,data.priced_in))}%;background:${piCol}"></i></div>
       </div>
-      <div class="mono" style="font-size:12px;color:var(--mut)">Vs market <b style="color:${data.alpha>=0?'var(--grn)':'var(--red)'}">${sg(data.alpha)}%</b> · Quality <b style="color:#fff">${data.quality}</b></div>
-    </div>
-  ` : `
-    <div class="spot-card" style="opacity:.7">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <b class="mono">${esc(sym)}</b>
-        <button class="btn ghost sm" onclick="toggleWatch('${esc(sym)}')">✕</button>
+      <div class="wl-foot">
+        <span>Quality <b>${data.quality}</b></span>
+        <span>Timing <b>${data.timing}</b></span>
       </div>
-      <p style="font-size:13px;color:var(--mut);margin:10px 0 0">Quiet — no material headlines in the last 3 days.</p>
-    </div>
-  `).join("");
+    </div>`;
+  }).join("");
 }
 
 /* ==================== PAGE 10: FORMULA SANDBOX ==================== */
@@ -3941,14 +4708,17 @@ el.innerHTML=`<b>In plain English</b><p>${esc(s.name)} is in the news for: <b>${
   el.insertAdjacentHTML("beforeend", extra);
 }
 
-function openSector(name){selectedSector=name;if(curPage==="sectors")renderSectors();
-const it=STOCKS.filter(s=>s.sector===name),heat=it.reduce((a,s)=>a+s.heat,0),avg=it.reduce((a,s)=>a+s.alpha,0)/it.length,strong=it.filter(s=>s.alpha>=1).length;
-const v=it.length<3?["Too few stocks to tell","Only "+it.length+" stock"+(it.length>1?"s":"")+" from this sector "+(it.length>1?"are":"is")+" in the news, so we cannot say whether the whole industry is moving."]:strong/it.length>=.6?["A sector-wide move","Most stocks here are beating the market, so the whole industry looks to be in favour."]:["Individual stories","Only some stocks are moving. The news is about specific companies, not the whole industry."];
-showModal(`<div class="g-kick">Sector</div><h2 id="modT">${esc(name)}</h2><p class="mut">${it.length} stock${it.length>1?"s":""} in the news. Click a stock to open its full Stock Report.</p>
-<div class="m-stats"><div><b data-count="${it.length}">0</b><span>stocks</span></div><div><b data-count="${heat}">0</b><span data-tip="How much news coverage this sector is getting.">news heat</span></div><div><b class="${avg>=0?"up":"dn"}">${sg(avg)}%</b><span data-tip="Average extra move versus Nifty 50 since the news.">vs Nifty 50</span></div></div>
-<div class="m-verdict"><b>${v[0]}</b><p>${v[1]}</p></div><h3>Stocks in this sector</h3>
-${it.map(s=>`<button class="srow" onclick="closeModal();go('dossier','${s.symbol}')"><div class="sr-top"><b>${esc(s.name)} <span class="mono mut">${s.symbol}</span></b><span class="tag ${s.priced_in<40?"t-b":s.priced_in<85?"t-a":"t-r"}">${s.priced_in<40?"Early":s.priced_in<85?"Partly in":"Late"}</span></div><div class="mut sr-ev">${esc(s.event)} · ${sg(s.alpha)}% vs Nifty 50</div><div class="sr-hd">${esc(s.headlines[0].t)}</div><div class="pbar" aria-label="${s.priced_in}% priced in"><i style="width:0" data-w="${Math.min(100,s.priced_in)}"></i></div><div class="mut sr-pi">${s.priced_in}% of the usual move has already happened</div></button>`).join("")}`);
-$("modBody").querySelectorAll("[data-count]").forEach(countUp);requestAnimationFrame(()=>setTimeout(()=>$("modBody").querySelectorAll("[data-w]").forEach(e=>e.style.width=e.dataset.w+"%"),60))}
+function openSector(name){
+  selectedSector = name;
+  if(curPage === "sectors"){ renderSectors(); return; }
+  const it=STOCKS.filter(s=>s.sector===name),heat=it.reduce((a,s)=>a+s.heat,0),avg=it.reduce((a,s)=>a+s.alpha,0)/it.length,strong=it.filter(s=>s.alpha>=1).length;
+  const v=it.length<3?["Too few stocks to tell","Only "+it.length+" stock"+(it.length>1?"s":"")+" from this sector "+(it.length>1?"are":"is")+" in the news, so we cannot say whether the whole industry is moving."]:strong/it.length>=.6?["A sector-wide move","Most stocks here are beating the market, so the whole industry looks to be in favour."]:["Individual stories","Only some stocks are moving. The news is about specific companies, not the whole industry."];
+  showModal(`<div class="g-kick">Sector</div><h2 id="modT">${esc(name)}</h2><p class="mut">${it.length} stock${it.length>1?"s":""} in the news. Click a stock to open its full Stock Report.</p>
+  <div class="m-stats"><div><b data-count="${it.length}">0</b><span>stocks</span></div><div><b data-count="${heat}">0</b><span data-tip="How much news coverage this sector is getting.">news heat</span></div><div><b class="${avg>=0?"up":"dn"}">${sg(avg)}%</b><span data-tip="Average extra move versus Nifty 50 since the news.">vs Nifty 50</span></div></div>
+  <div class="m-verdict"><b>${v[0]}</b><p>${v[1]}</p></div><h3>Stocks in this sector</h3>
+  ${it.map(s=>`<button class="srow" onclick="closeModal();go('dossier','${s.symbol}')"><div class="sr-top"><b>${esc(s.name)} <span class="mono mut">${s.symbol}</span></b><span class="tag ${s.priced_in<40?"t-b":s.priced_in<85?"t-a":"t-r"}">${s.priced_in<40?"Early":s.priced_in<85?"Partly in":"Late"}</span></div><div class="mut sr-ev">${esc(s.event)} · ${sg(s.alpha)}% vs Nifty 50</div><div class="sr-hd">${esc(s.headlines[0].t)}</div><div class="pbar" aria-label="${s.priced_in}% priced in"><i style="width:0" data-w="${Math.min(100,s.priced_in)}"></i></div><div class="mut sr-pi">${s.priced_in}% of the usual move has already happened</div></button>`).join("")}`);
+  $("modBody").querySelectorAll("[data-count]").forEach(countUp);requestAnimationFrame(()=>setTimeout(()=>$("modBody").querySelectorAll("[data-w]").forEach(e=>e.style.width=e.dataset.w+"%"),60))
+}
 
 function openHelp(term){const g=PAGE_GUIDE[curPage]||PAGE_GUIDE.home;
 showModal(`<div class="g-kick">Help</div><h2 id="modT">${g.title}</h2><p>${g.what}</p><ol class="g-steps">${g.steps.map(s=>`<li>${s}</li>`).join("")}</ol><p><button class="btn sm" onclick="openTour(0)">Take the 60-second tour</button></p><h3>Glossary: plain-English meanings</h3><input type="search" id="glQ" placeholder="Search a word, for example alpha" oninput="renderGloss()" aria-label="Search the glossary"><div id="glList"></div>`);
@@ -5225,7 +5995,7 @@ function updateBadges(){
  });
 }
 function showMsg(html,cls){var m=g("cf-msg");if(!m)return;m.className="cf-msg "+(cls||"");m.innerHTML=html;}
-function clearBody(){g("cf-table").innerHTML="";g("cf-notes").innerHTML="";var bn=g("cf-basis-note");if(bn)bn.innerHTML="";g("cf-basis-group").hidden=true;}
+function clearBody(){g("cf-table").innerHTML="";g("cf-notes").innerHTML="";var bn=g("cf-basis-note");if(bn)bn.innerHTML="";var kp=g("cf-kpis");if(kp){kp.innerHTML="";kp.hidden=true;}var ch=g("cf-chart");if(ch){ch.innerHTML="";ch.hidden=true;}g("cf-basis-group").hidden=true;}
 async function fetchStatement(sym,stmt,view){
  var key=sym+"|"+stmt+"|"+view,hit=S.cache[key];
  if(hit&&Date.now()-hit.t<CACHE_MS)return hit.p;
@@ -5433,18 +6203,121 @@ function renderTable(p){
    return a.label.localeCompare(b.label,"en",{sensitivity:"base"});
   });
   groupRows.forEach(function(item){
+   var showYoY=/\b(revenue|total income|operating revenue|profit after tax|net income|ebitda|operating profit|profit before tax|total assets|total equity|total borrowings|operating cash flow|free cash flow|cash flow from operating)/i.test(item.label);
    body+='<tr class="cf-line-row'+(/\btotal\b|net income|profit after tax/i.test(item.label)?' cf-total-row':'')+'"><td>'+esc(item.label)+'</td>'+vis.map(function(r,ri){
     var v=item.values[ri],inc=r._inc?" cf-inc":"";
     if(!isNum(v)){
      if(v===null||v===undefined||v==="")return '<td class="cf-na'+inc+'" title="Not reported by the data source">—</td>';
      return '<td class="cf-na'+inc+'" title="Non-numeric value from the data source">'+esc(v)+'</td>';
     }
-    return '<td class="'+(Number(v)<0?"cf-neg":"")+inc+'">'+esc(fmtVal(v,item.label,r,item.valueType))+'</td>';
+    var deltaHtml="";
+    if(showYoY&&ri+1<vis.length){
+     var prev=item.values[ri+1];
+     if(isNum(prev)&&Number(prev)!==0){
+      var pct=((Number(v)-Number(prev))/Math.abs(Number(prev)))*100;
+      if(isFinite(pct)&&Math.abs(pct)<=999){
+       deltaHtml='<span class="cf-yoy '+(pct>0?'pos':pct<0?'neg':'')+'">'+(pct>0?'+':'')+pct.toFixed(1)+'%</span>';
+      }
+     }
+    }
+    return '<td class="'+(Number(v)<0?"cf-neg":"")+inc+'">'+esc(fmtVal(v,item.label,r,item.valueType))+deltaHtml+'</td>';
    }).join("")+'</tr>';
   });
  });
  body+='</tbody>';
  g("cf-table").innerHTML='<table class="cf-fin">'+head+body+'</table>';
+
+ /* Highlight KPI cards + Interactive SVG trend bar chart */
+ var allChartItems=[];
+ orderedGroups.forEach(function(section){
+  (rowsBySection[section[0]]||[]).forEach(function(it){
+   var count=0;vis.forEach(function(r,ri){if(isNum(it.values[ri]))count++;});
+   if(count>=1)allChartItems.push(it);
+  });
+ });
+ var PREFERRED_BY_STMT={
+  income:[/revenue from operations|operating revenue/i,/total income/i,/operating profit|ebitda/i,/profit before tax/i,/profit after tax|net income/i,/\beps\b/i],
+  balance_sheet:[/total assets/i,/total equity/i,/total borrowings|total debt/i,/cash and cash equivalents/i,/current assets/i],
+  cash_flow:[/operating cash flow|cash flow from operating/i,/free cash flow/i,/investing cash flow|cash flow from investing/i,/financing cash flow|cash flow from financing/i,/net change in cash/i]
+ };
+ var picks=[],seenIds={};
+ (PREFERRED_BY_STMT[S.stmt]||[]).forEach(function(rx){
+  var hit=allChartItems.find(function(it){return !seenIds[it.id]&&rx.test(it.label);});
+  if(hit){picks.push(hit);seenIds[hit.id]=true;}
+ });
+ if(picks.length<4){
+  allChartItems.forEach(function(it){if(picks.length<5&&!seenIds[it.id]){picks.push(it);seenIds[it.id]=true;}});
+ }
+ var kpiEl=g("cf-kpis");
+ if(kpiEl){
+  var kpiRows=picks.slice(0,4);
+  if(kpiRows.length){
+   var unitLbl=S.unit==="cr"?"₹ Cr":"₹";
+   kpiEl.hidden=false;
+   kpiEl.innerHTML=kpiRows.map(function(it){
+    var latestVal=it.values[0],prevVal=vis.length>1?it.values[1]:undefined;
+    var valTxt=isNum(latestVal)?esc(fmtVal(latestVal,it.label,vis[0],it.valueType)):"—";
+    var deltaTxt=esc(cols[0]||"Latest period"),dCls="";
+    if(isNum(latestVal)&&isNum(prevVal)&&Number(prevVal)!==0){
+     var pct=((Number(latestVal)-Number(prevVal))/Math.abs(Number(prevVal)))*100;
+     if(isFinite(pct)&&Math.abs(pct)<=999){
+      dCls=pct>0?"pos":pct<0?"neg":"";
+      deltaTxt=(pct>0?"+":"")+pct.toFixed(1)+"% vs prior period";
+     }
+    }
+    var suffix=(isNum(latestVal)&&!/eps|per share|shares|ratio|margin|%/i.test(it.label))?" "+unitLbl:"";
+    return '<div class="cf-kpi"><small>'+esc(it.label)+'</small><b>'+valTxt+suffix+'</b><span class="'+dCls+'">'+deltaTxt+'</span></div>';
+   }).join("");
+  }else{kpiEl.hidden=true;kpiEl.innerHTML="";}
+ }
+ var chartEl=g("cf-chart");
+ var chartItems=picks.filter(function(it){var c=0;vis.forEach(function(r,ri){if(isNum(it.values[ri]))c++;});return c>=2;}).slice(0,5);
+ if(chartEl&&chartItems.length){
+  S.chartMetric=(chartItems.some(function(it){return it.id===S.chartMetric;}))?S.chartMetric:chartItems[0].id;
+  function drawCfChart(){
+   var active=chartItems.find(function(it){return it.id===S.chartMetric;})||chartItems[0];
+   var seq=[];
+   for(var i=vis.length-1;i>=0;i--){
+    var rawV=active.values[i];
+    if(isNum(rawV)){
+     var n=Number(rawV);
+     var vu=String((vis[i].normalized_data||{}).value_unit||"").toUpperCase();
+     var cur=String(vis[i].currency||"").toUpperCase();
+     var isMoney=!/eps|per share|shares|ratio|margin|%/i.test(active.label);
+     var scaled=(isMoney&&cur==="INR")?(S.unit==="cr"?(vu==="INR_CRORE"?n:n/1e7):(vu==="INR_CRORE"?n*1e7:n)):n;
+     seq.push({lbl:cols[i],val:scaled,raw:rawV,rec:vis[i]});
+    }
+   }
+   var vals=seq.map(function(x){return x.val;});
+   var minV=Math.min(0,Math.min.apply(null,vals)),maxV=Math.max(0,Math.max.apply(null,vals));
+   var span=(maxV-minV)||1;
+   var W=760,H=188,padL=14,padR=14,padT=26,padB=30;
+   var plotW=W-padL-padR,plotH=H-padT-padB;
+   var zeroY=padT+(maxV/span)*plotH;
+   var slotW=plotW/Math.max(1,seq.length);
+   var barW=Math.min(64,Math.max(18,slotW*0.56));
+   var bars=seq.map(function(pt,idx){
+    var cx=padL+idx*slotW+slotW/2;
+    var yVal=padT+((maxV-pt.val)/span)*plotH;
+    var top=Math.min(yVal,zeroY),bh=Math.max(3,Math.abs(zeroY-yVal));
+    var fill=pt.val<0?"#f06469":(idx===seq.length-1?"#3e95ff":"#24558d");
+    var disp=fmtVal(pt.raw,active.label,pt.rec,active.valueType);
+    var valY=pt.val<0?Math.min(H-18,top+bh+13):Math.max(14,top-6);
+    return '<g><rect x="'+(cx-barW/2).toFixed(1)+'" y="'+top.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="4" fill="'+fill+'"/>'+
+     '<text x="'+cx.toFixed(1)+'" y="'+valY.toFixed(1)+'" text-anchor="middle" fill="#dce8f5" font-size="10.5" font-family="JetBrains Mono,monospace" font-weight="700">'+esc(disp)+'</text>'+
+     '<text x="'+cx.toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" fill="#8fa6c2" font-size="10.5" font-family="JetBrains Mono,monospace">'+esc(pt.lbl)+'</text></g>';
+   }).join("");
+   var tabs=chartItems.map(function(it){
+    return '<button type="button" class="'+(it.id===active.id?"on":"")+'" onclick="window.cfPickChart(\''+esc(it.id).replace(/'/g,"\\'")+'\')">'+esc(it.label.replace(/ from Operations$/i,"").replace(/Cash Flow from /i,""))+'</button>';
+   }).join("");
+   chartEl.hidden=false;
+   chartEl.innerHTML='<div class="cf-chart-head"><div><h3>'+esc(active.label)+' trend</h3><span class="cf-chart-sub">'+esc(VIEW_LABEL[S.view])+' · '+(S.unit==="cr"?"₹ crore":"raw ₹")+' · '+seq.length+' periods</span></div><div class="cf-chart-tabs">'+tabs+'</div></div>'+
+    '<svg class="cf-chart-svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+esc(active.label)+' trend chart">'+
+    '<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+zeroY.toFixed(1)+'" y2="'+zeroY.toFixed(1)+'" stroke="#293a50" stroke-width="1"/>'+bars+'</svg>';
+  }
+  window.cfPickChart=function(id){S.chartMetric=id;drawCfChart();};
+  drawCfChart();
+ }else if(chartEl){chartEl.hidden=true;chartEl.innerHTML="";}
 
  /* status line */
  var latest=fmtDate(vis[0].period_end)||vis[0].period_end;
