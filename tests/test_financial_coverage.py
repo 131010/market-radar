@@ -77,6 +77,14 @@ class FinancialCoverageSourceReasonTests(unittest.TestCase):
         self.assertIn("Screener.in last-resort fallback has not yet been attempted", company["reason"])
         self.assertIn("not proof", company["reason"])
 
+    def test_no_data_after_screener_check_has_a_source_reason(self):
+        stock = [{"symbol": "EMPTY", "company_name": "Empty Co", "security_type": "equity"}]
+        state = [{"symbol": "EMPTY", "status": "no_data", "provider": "Yahoo Finance via yfinance, Screener.in",
+                  "error": "Screener.in page loaded but no supported financial statement tables were found"}]
+        company = build_ledger(stock, state, [])["companies"][0]
+        self.assertEqual(company["status"], "no_data")
+        self.assertIn("Screener.in page loaded", company["reason"])
+
     def test_nse_outage_is_not_mislabelled_as_company_no_data(self):
         stock = [{"symbol": "MISSING", "company_name": "Missing Co", "security_type": "equity"}]
         state = [{
