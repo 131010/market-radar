@@ -321,6 +321,8 @@ def fetch_ipoguru_gmp():
     if not should_fetch_ipoguru_gmp():
         print("IPO Guru request skipped to stay within the free-tier daily quota.")
         return {}
+    if not reserve_provider_request("IPO_GURU",8):
+        return {}
     response=requests.get("https://www.ipoguru.in/api/v2/gmp",
         headers={"X-API-KEY":api_key,"Accept":"application/json"},timeout=25)
     response.raise_for_status()
@@ -390,6 +392,7 @@ def record_gmp_history(rows, path=HISTORY_OUT, now=None):
         if found is None: observations.append(point)
         else: observations[found]=point
     observations.sort(key=lambda p:p.get("captured_at",""))
+    provider_usage=saved.get("provider_usage") if isinstance(saved,dict) else None
     by_key={}
     for point in observations: by_key.setdefault(point["key"],[]).append(point)
     for key,points in by_key.items():
@@ -398,7 +401,10 @@ def record_gmp_history(rows, path=HISTORY_OUT, now=None):
             observations=[p for p in observations if p.get("key")!=key or id(p) in keep]
     path.parent.mkdir(parents=True,exist_ok=True)
     tmp=path.with_suffix(".tmp")
-    tmp.write_text(json.dumps({"version":1,"retention_days":365,"observations":observations},ensure_ascii=False,indent=2),encoding="utf-8")
+    history_payload={"version":1,"retention_days":365,"observations":observations}
+    if isinstance(provider_usage,dict):
+        history_payload["provider_usage"]=provider_usage
+    tmp.write_text(json.dumps(history_payload,ensure_ascii=False,indent=2),encoding="utf-8")
     tmp.replace(path)
     return by_key
 
@@ -410,6 +416,36 @@ def attach_history(rows, history):
         row["gmp_history"]=[{"as_of":p.get("as_of"),"captured_at":p.get("captured_at"),
             "gmp":p.get("gmp"),"gmp_pct":p.get("gmp_pct"),"source":p.get("source")} for p in points[-180:]]
     return rows
+
+def reserve_provider_request(provider, daily_limit, path=HISTORY_OUT, now=None):
+    """Persist a per-UTC-day API request budget across scheduled workflow runs."""
+    if os.environ.get("IPO_GMP_TEST_MODE") == "1" or os.environ.get("GITHUB_ACTIONS") != "true":
+        return True
+    now=now or datetime.now(timezone.utc)
+    day=now.date().isoformat()
+    try:
+        saved=json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    except (OSError,ValueError):
+        saved={}
+    usage=saved.get("provider_usage",{}) if isinstance(saved,dict) else {}
+    if not isinstance(usage,dict) or usage.get("date") != day:
+        usage={"date":day,"counts":{}}
+    counts=usage.setdefault("counts",{})
+    used=int(counts.get(provider,0) or 0)
+    if used >= daily_limit:
+        print(f"{provider} daily API budget exhausted ({used}/{daily_limit}); skipping request.")
+        return False
+    counts[provider]=used+1
+    saved["version"]=saved.get("version",1)
+    saved["retention_days"]=saved.get("retention_days",365)
+    saved["observations"]=saved.get("observations",[])
+    saved["provider_usage"]=usage
+    path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_suffix(".usage.tmp")
+    tmp.write_text(json.dumps(saved,ensure_ascii=False,indent=2),encoding="utf-8")
+    tmp.replace(path)
+    print(f"{provider} daily API budget reserved: {used+1}/{daily_limit}.")
+    return True
 
 def load_gmp_history_feed(path=HISTORY_OUT):
     """Return the latest source-timestamped GMP per identity from saved history.
@@ -476,6 +512,8 @@ def fetch_gmp(s, open_rows=None):
     api_key = os.environ.get("EJI_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("EJI_API_KEY secret is not configured")
+    if not reserve_provider_request("EJI",10):
+        return {}
     response = requests.get("https://fin.ejiapi.com/api/ipo/gmp",
         params={"days": 90}, headers={"x-api-key": api_key, "Accept": "application/json"},
         timeout=30)
@@ -548,6 +586,8 @@ def fetch_gmp_for_open(s, rows):
         if row.get("start_date"):
             params["openDate"] = row["start_date"]
         try:
+            if not reserve_provider_request("EJI",10):
+                break
             response = requests.get(
                 "https://fin.ejiapi.com/api/ipo/" + requests.utils.quote(symbol, safe="") + "/gmp",
                 params=params,
