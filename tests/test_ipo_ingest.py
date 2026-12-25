@@ -264,6 +264,10 @@ class IPOIngestTests(unittest.TestCase):
             path.write_text(json.dumps({"provider_usage":{
                 "date":"2026-12-25","counts":{"IPO_GURU":1}
             }}),encoding="utf-8")
+            self.assertTrue(should_fetch_ipoguru_gmp(now,event="push",path=path))
+            path.write_text(json.dumps({"provider_usage":{
+                "date":"2026-12-25","counts":{"IPO_GURU":2}
+            }}),encoding="utf-8")
             self.assertFalse(should_fetch_ipoguru_gmp(now,event="push",path=path))
 
     def test_ipoguru_free_tier_schedule_is_limited_to_eight_calls_daily(self):

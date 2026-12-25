@@ -318,8 +318,9 @@ def should_fetch_ipoguru_gmp(now=None, event=None, path=HISTORY_OUT):
     """Call on schedule/manual runs, or once on a code push if unused today.
 
     The persisted eight-request daily budget is the hard limit. A push is
-    allowed one opportunistic call only when no IPO Guru request has yet been
-    reserved today; later pushes leave the remaining budget for scheduled runs.
+    allowed up to two opportunistic calls only when fewer than two IPO Guru
+    requests have been reserved today; later pushes leave the remaining budget
+    for scheduled runs.
     """
     event = event if event is not None else os.environ.get("GITHUB_EVENT_NAME", "")
     if event == "workflow_dispatch":
@@ -338,7 +339,7 @@ def should_fetch_ipoguru_gmp(now=None, event=None, path=HISTORY_OUT):
             used=max(0,int(counts.get("IPO_GURU",0) or 0))
         except (TypeError,ValueError):
             used=0
-        return used == 0
+        return used < 2
     if event != "schedule":
         return False
     return now.hour % 3 == 0
@@ -360,23 +361,42 @@ def fetch_ipoguru_gmp():
     response.raise_for_status()
     body=response.json()
     if not isinstance(body,dict) or body.get("success") is not True or not isinstance(body.get("data"),list):
-        raise RuntimeError("IPO Guru GMP API returned an unexpected response")
+        raise RuntimeError(f"IPO Guru GMP API returned an unexpected response (HTTP {response.status_code}; keys={sorted(body) if isinstance(body,dict) else type(body).__name__})")
+    rows=body["data"]
+    print("IPO_GURU_RESPONSE " + json.dumps({
+        "status":response.status_code,"count":len(rows),
+        "sample":[{"keys":sorted(str(k) for k in row.keys()),
+                   "name":row.get("name") or row.get("display_name") or row.get("company_name"),
+                   "gmp_keys":sorted(str(k) for k in row.get("gmp",{}).keys()) if isinstance(row.get("gmp"),dict) else [],
+                   "gmp":row.get("gmp")} for row in rows[:5] if isinstance(row,dict)]
+    },ensure_ascii=False,default=str))
     result={}
-    for row in body["data"]:
+    for row in rows:
         if not isinstance(row,dict): continue
         block=row.get("gmp") if isinstance(row.get("gmp"),dict) else {}
-        value=number(block.get("price"))
-        name_key=company_key(row.get("name"))
+        if isinstance(block.get("latest"),dict):
+            block=block["latest"]
+        raw_value=block.get("price")
+        if raw_value is None: raw_value=block.get("price_value")
+        if raw_value is None: raw_value=block.get("gmp")
+        value=number(raw_value)
+        name=row.get("name") or row.get("display_name") or row.get("company_name") or row.get("company") or row.get("slug")
+        name_key=company_key(name)
         if value is None or not name_key: continue
-        raw_as_of=block.get("updated_at") or block.get("updated_at_label")
+        raw_as_of=block.get("updated_at") or block.get("updated_at_label") or block.get("as_of") or block.get("timestamp")
         parsed_as_of=parse_gmp_timestamp(raw_as_of)
+        raw_pct=block.get("percentage")
+        if raw_pct is None: raw_pct=block.get("gmp_pct")
+        implied=block.get("estimated_listing_price")
+        if implied is None: implied=block.get("implied_price")
         # Preserve provider timestamps and attribution; never stamp fetch time.
         result["NAME:"+name_key]={"gmp":round(value,2),
-            "gmp_pct":number(block.get("percentage")),
-            "implied_price":number(block.get("estimated_listing_price")),
+            "gmp_pct":number(raw_pct),
+            "implied_price":number(implied),
             "as_of":parsed_as_of.isoformat() if parsed_as_of else raw_as_of,
             "source":"IPO Guru",
             "source_url":row.get("web_url") or "https://www.ipoguru.in/ipo-gmp"}
+    print(f"IPO Guru GMP feed parsed {len(result)} quoted issues from {len(rows)} returned rows.")
     return result
 
 def merge_gmp_feeds(primary, secondary):
