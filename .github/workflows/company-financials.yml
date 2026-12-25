@@ -5,7 +5,6 @@ on:
     branches: [main]
     paths:
       - 'scripts/refresh_company_financials.py'
-      - 'scripts/refresh_screener_financials.py'
   schedule:
     # Run after the Indian market close; statements are provider-delayed, not tick data.
     - cron: '30 14 * * 1-5'
@@ -71,14 +70,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run company-financials.yml --ref main -f limit=50 -f force=false -f refresh_hours=168 -f backfill=true
-
-      - name: Fill requested missing statement periods from Screener.in
-        if: success() && inputs.symbols
-        run: python scripts/refresh_screener_financials.py --limit 0 --delay 1 --symbols "$SYMBOLS"
-
-      - name: Fill remaining missing statement periods from Screener.in
-        if: success() && steps.refresh.outputs.batch_selected != '50' && (github.event_name == 'push' || github.event_name == 'schedule' || inputs.backfill == true) && !inputs.symbols
-        run: python scripts/refresh_screener_financials.py --limit 0 --delay 1
 
       - name: Backfill canonical financial data after the final universe batch
         if: success() && steps.refresh.outputs.batch_selected != '50' && (github.event_name == 'push' || github.event_name == 'schedule' || inputs.backfill == true) && !inputs.symbols
