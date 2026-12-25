@@ -52,12 +52,23 @@ NSE_OUTAGE_MARKERS = (
     "NSE_COOKIE",
     "was not JSON",
     "NSE XBRL:",
+    "skipped for this run after repeated outages",
 )
 
 
 def is_nse_outage(message):
     """True for source-wide failures; False for company-specific 'no filings'."""
     return bool(message) and any(marker in message for marker in NSE_OUTAGE_MARKERS)
+
+def determine_refresh_status(written, yahoo_errors, nse_note):
+    """Do not call an empty result 'no data' when the primary source was down."""
+    if written and not yahoo_errors:
+        return "success"
+    if written:
+        return "partial"
+    if yahoo_errors or is_nse_outage(nse_note):
+        return "error"
+    return "no_data"
 
 
 @contextmanager
@@ -284,12 +295,7 @@ def main():
                     written += len(result.data or batch)
                 # Status reflects the data obtained. NSE outages are diagnostic
                 # notes only and never downgrade a symbol that Yahoo served.
-                status = (
-                    "success" if written and not yahoo_errors else
-                    "partial" if written else
-                    "error" if yahoo_errors else
-                    "no_data"
-                )
+                status = determine_refresh_status(written, yahoo_errors, nse_note)
                 error_parts = list(yahoo_errors)
                 if nse_note:
                     error_parts.append(f"NSE note: {nse_note}")
