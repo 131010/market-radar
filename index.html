@@ -4823,6 +4823,11 @@ window.CF={open:open,back:back,close:close,state:S};
     const error=el("mrGrowwModalError");
     if(!modal)return;
     if(error)error.textContent="";
+    const title=el("mrGrowwModalTitle"),copy=modal.querySelector("p"),label=modal.querySelector("label"),submit=el("mrGrowwSubmit");
+    if(title)title.textContent=recoveryMode?"Recover portfolio access":"Unlock your portfolio";
+    if(copy)copy.textContent=recoveryMode?"Enter your recovery access code to remove the lost passkey and enrol a replacement.":"Use your device passkey (Face ID / Touch ID) to unlock your portfolio. First-time setup uses your Portfolio Access Code.";
+    if(label)label.textContent=recoveryMode?"Recovery access code":"Portfolio access code";
+    if(submit)submit.textContent=recoveryMode?"Recover access":"Unlock portfolio";
     if(input){input.value="";input.type="password";}
     const toggle=el("mrGrowwPassToggle");if(toggle)toggle.textContent="Show";
     modal.hidden=false;
@@ -4833,6 +4838,7 @@ window.CF={open:open,back:back,close:close,state:S};
     const modal=el("mrGrowwModal");
     if(modal)modal.hidden=true;
     document.body.style.overflow="";
+    recoveryMode=false;
     const button=el("mrGrowwAction");if(button)button.focus();
   };
   window.mrGrowwTogglePasscode=function(){
