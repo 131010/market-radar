@@ -6,6 +6,7 @@ on:
       - '.github/workflows/probe-financials.yml'
       - 'scripts/probe_financial_sources.py'
       - 'scripts/probe_nse_integrated_curl.py'
+      - 'scripts/probe_bse_rss.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,3 +25,5 @@ jobs:
       - run: python scripts/probe_financial_sources.py
       - name: Probe Integrated Filing with Chrome TLS impersonation
         run: python scripts/probe_nse_integrated_curl.py
+      - name: Probe BSE financial-results RSS and XBRL
+        run: python scripts/probe_bse_rss.py
