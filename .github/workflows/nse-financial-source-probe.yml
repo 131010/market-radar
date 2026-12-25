@@ -1,0 +1,33 @@
+name: Probe NSE financial source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/nse_financials.py'
+      - 'scripts/probe_nse_financials.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nse-financial-source-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      NSE_COOKIE: ${{ secrets.NSE_COOKIE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Probe one official NSE XBRL issuer
+        run: python scripts/probe_nse_financials.py
