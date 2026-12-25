@@ -8,11 +8,14 @@ on:
       - 'scripts/financial_normalization.py'
       - 'scripts/backfill_financial_normalization.py'
       - 'scripts/validate_financial_normalization_screener.py'
+      - 'scripts/refresh_screener_financials.py'
+      - 'requirements.txt'
       - 'scripts/analyze_financial_unmapped.py'
       - 'tests/test_financial_normalization.py'
       - 'tests/test_nse_financials.py'
       - 'tests/test_bse_financials.py'
       - 'tests/test_bse_xbrl_mapping.py'
+      - 'tests/test_screener_financials.py'
       - '.github/workflows/company-financials-tests.yml'
   pull_request:
     paths:
@@ -21,6 +24,9 @@ on:
       - 'scripts/financial_normalization.py'
       - 'tests/test_financial_normalization.py'
       - 'scripts/diagnose_nse_connectivity.py'
+      - 'scripts/refresh_screener_financials.py'
+      - 'tests/test_screener_financials.py'
+      - 'requirements.txt'
       - 'tests/test_nse_financials.py'
       - '.github/workflows/company-financials-tests.yml'
   workflow_dispatch:
@@ -41,11 +47,13 @@ jobs:
           python-version: '3.11'
           cache: pip
       - name: Install dependencies
-        run: pip install requests nse-xbrl==0.1.1 pandas yfinance pypdf
+        run: pip install requests nse-xbrl==0.1.1 pandas yfinance pypdf beautifulsoup4
       - name: Compile validation and unmapped analysis scripts
-        run: python -m py_compile scripts/validate_financial_normalization_screener.py scripts/analyze_financial_unmapped.py
+        run: python -m py_compile scripts/validate_financial_normalization_screener.py scripts/analyze_financial_unmapped.py scripts/refresh_screener_financials.py
       - name: Run NSE financial mapping and transport tests
         run: python -m unittest discover -s tests -p 'test_financial_normalization.py' -v
+      - name: Run Screener fallback parser tests
+        run: python tests/test_screener_financials.py
       - name: Run existing NSE financial tests
         run: python tests/test_nse_financials.py
       - name: Run existing BSE financial tests
