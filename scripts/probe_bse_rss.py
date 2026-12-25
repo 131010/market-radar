@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 import requests
 
-from bse_financials import RSS_URL, HEADERS, parse_feed, xbrl_instance_url, inspect_xbrl_instance, discover_announcements, inspect_pdf_attachment, PDF_HEADERS
+from bse_financials import RSS_URL, HEADERS, parse_feed, xbrl_instance_url, inspect_xbrl_instance, discover_announcements, inspect_pdf_attachment, PDF_HEADERS, API_HEADERS
 from bse_xbrl_mapping import parse_xbrl_rows
 
 def main():
@@ -80,6 +80,26 @@ def main():
             from diagnose_bse_financials import inspect_announcements
             targeted = inspect_announcements(session, scrip_code="545055", limit=5, days=30)
             print("BSE TARGETED DIAGNOSTIC", targeted)
+            for scrip_code in ("545055", "500325"):
+                for endpoint in ("QuarterlyRslts/w", "AnnualReport/w"):
+                    try:
+                        result = session.get(
+                            "https://api.bseindia.com/BseIndiaAPI/api/" + endpoint,
+                            params={"scripcode": scrip_code}, headers=API_HEADERS, timeout=(8, 25),
+                        )
+                        try:
+                            payload = result.json()
+                            keys = sorted(payload.keys()) if isinstance(payload, dict) else type(payload).__name__
+                            table = payload.get("Table") if isinstance(payload, dict) else None
+                            sample = table[:2] if isinstance(table, list) else str(payload)[:500]
+                        except Exception:
+                            keys, sample = "non-json", result.text[:500]
+                        print("BSE STRUCTURED RESULTS", {
+                            "endpoint": endpoint, "scrip_code": scrip_code, "http_status": result.status_code,
+                            "content_type": result.headers.get("Content-Type", ""), "keys": keys, "sample": sample,
+                        })
+                    except Exception as exc:
+                        print("BSE STRUCTURED RESULTS FAILED", endpoint, scrip_code, type(exc).__name__, str(exc)[:180])
             if targeted.get("sample_rows"):
                 xml_name = targeted["sample_rows"][0].get("xml_name")
                 if xml_name:
