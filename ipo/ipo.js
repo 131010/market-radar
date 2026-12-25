@@ -181,8 +181,8 @@
     const last = coords[coords.length - 1];
     const change = vals[vals.length - 1] - vals[0];
     const tone = change > 0 ? "pos" : change < 0 ? "neg" : "flat";
-    const stroke = change > 0 ? "#25c281" : change < 0 ? "#f06469" : "#8fa6c2";
-    const fill = change > 0 ? "rgba(37,194,129,.16)" : change < 0 ? "rgba(240,100,105,.16)" : "rgba(143,166,194,.12)";
+    const stroke = change > 0 ? "#25c281" : change < 0 ? "#f06469" : "#9c9caa";
+    const fill = change > 0 ? "rgba(37,194,129,.16)" : change < 0 ? "rgba(240,100,105,.16)" : "rgba(161,161,170,.12)";
     return (
       '<div class="ipo-spark is-' + tone + '">' +
         '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="GMP trend">' +
