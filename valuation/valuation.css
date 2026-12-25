@@ -93,3 +93,91 @@
 #page-valuation .val-link{border:0;background:transparent;color:var(--accent-a);font:inherit;font-weight:650;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:2px}
 #page-valuation input[data-peer-symbol]{accent-color:var(--accent-a);width:15px;height:15px;cursor:pointer}
 #page-valuation .val-peer-sub{display:block;color:var(--v-muted);font-size:10px;margin-top:3px}
+
+
+/* Fair Value Labs dashboard presentation */
+#page-valuation{--v-line:rgba(167,139,250,.20);--v-muted:#a6a4b6;--v-card:rgba(5,5,9,.92)}
+#page-valuation .val-wrap{max-width:1680px;padding:22px 18px 54px}
+#page-valuation .val-head{margin-bottom:14px;align-items:center}
+#page-valuation .val-head h1{font-size:clamp(25px,3vw,36px);letter-spacing:-.03em;color:#b78cff}
+#page-valuation .val-sub{font-size:12px;max-width:none}
+#page-valuation .val-layout{display:block}
+#page-valuation .val-directory{position:relative;top:auto;max-height:none;display:grid;grid-template-columns:190px minmax(220px,1fr) auto;gap:8px 12px;align-items:center;margin-bottom:14px;padding:11px 14px}
+#page-valuation .val-dir-title{margin:0}
+#page-valuation .val-dir-title h3{font-size:12px}
+#page-valuation .val-search{margin:0;min-width:0}
+#page-valuation .val-filters{margin:0;justify-content:flex-end}
+#page-valuation .val-list{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-height:112px;min-height:0}
+#page-valuation .val-company{padding:6px 8px;border-color:rgba(255,255,255,.04);background:rgba(255,255,255,.018)}
+#page-valuation .val-company strong{font-size:10px}
+#page-valuation .val-company em{display:none}
+#page-valuation .val-main{gap:10px}
+#page-valuation .val-panel{background:linear-gradient(145deg,rgba(10,9,16,.98),rgba(4,4,8,.98));border-color:rgba(167,139,250,.19);border-radius:9px;padding:13px}
+#page-valuation .val-tabs{display:none}
+#page-valuation #val-tab-content{padding-top:0!important}
+#page-valuation .val-kpis{display:none!important}
+#page-valuation .val-dashboard-top{display:grid;grid-template-columns:2.2fr 1.1fr 1.1fr 1.45fr .8fr;gap:10px;margin-bottom:10px}
+#page-valuation .val-dashboard-kpi,#page-valuation .val-dashboard-summary,#page-valuation .val-dashboard-confidence{min-width:0;min-height:112px;border:1px solid var(--v-line);border-radius:9px;padding:15px;background:rgba(255,255,255,.018);display:flex;flex-direction:column;justify-content:center}
+#page-valuation .val-dashboard-kpi small,#page-valuation .val-dashboard-summary small,#page-valuation .val-dashboard-confidence small{font-size:10px;color:#c7c1d8;text-transform:uppercase;letter-spacing:.08em}
+#page-valuation .val-dashboard-kpi b{font:700 clamp(22px,2.3vw,34px) var(--m);color:#20d58b;margin:5px 0}
+#page-valuation .val-dashboard-kpi.accent b{color:#b77cff}
+#page-valuation .val-dashboard-kpi span,#page-valuation .val-dashboard-summary span,#page-valuation .val-dashboard-confidence span{font-size:10px;color:var(--v-muted)}
+#page-valuation .val-dashboard-kpi .val-positive{color:#20d58b}
+#page-valuation .val-dashboard-kpi .val-negative{color:#ef626d}
+#page-valuation .val-dashboard-summary b{font-size:14px;color:#ffb84d;margin:7px 0}
+#page-valuation .val-summary-track{height:8px;border-radius:10px;background:linear-gradient(90deg,#19bd78 0 33%,#eab344 33% 66%,#e4515e 66%);position:relative;margin:6px 0}
+#page-valuation .val-summary-track i{position:absolute;top:-4px;width:3px;height:16px;background:#fff;left:50%;box-shadow:0 0 5px #fff}
+#page-valuation .val-dashboard-confidence b{font:700 27px var(--m);color:#b77cff;margin:5px 0}
+#page-valuation .val-dashboard-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px;align-items:stretch}
+#page-valuation .val-dash-methods{grid-column:1;grid-row:1}
+#page-valuation .val-dash-consensus{grid-column:2;grid-row:1}
+#page-valuation .val-dash-scenarios{grid-column:1;grid-row:2}
+#page-valuation .val-dash-insights{grid-column:1/-1;grid-row:3}
+#page-valuation .val-dash-related{margin-top:10px}
+#page-valuation .val-section-head{margin-bottom:10px}
+#page-valuation .val-section-head h3{font-size:13px;color:#b78cff}
+#page-valuation .val-section-head p{font-size:10px}
+#page-valuation .val-table-wrap{border:1px solid rgba(255,255,255,.07);border-radius:7px}
+#page-valuation .val-table-wrap table{width:100%;border-collapse:collapse;font-size:11px}
+#page-valuation .val-table-wrap th,#page-valuation .val-table-wrap td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.06);text-align:right;white-space:nowrap}
+#page-valuation .val-table-wrap th:first-child,#page-valuation .val-table-wrap td:first-child{text-align:left;white-space:normal;min-width:160px}
+#page-valuation .val-table-wrap th{font-size:9px;color:#aaa2bd;text-transform:uppercase}
+#page-valuation .val-table-wrap td small{display:block;color:var(--v-muted);font-size:9px;max-width:290px;line-height:1.4;margin-top:3px}
+#page-valuation .val-positive{color:#22d38b!important}
+#page-valuation .val-negative{color:#ef626d!important}
+#page-valuation .val-footnote{font-size:9px;color:var(--v-muted);margin:7px 0 0}
+#page-valuation .val-consensus-empty{border:1px dashed rgba(255,255,255,.17);border-radius:8px;padding:18px;text-align:center;margin:8px 0}
+#page-valuation .val-consensus-empty b{color:#ffbd65;font-size:13px}
+#page-valuation .val-consensus-empty p{color:var(--v-muted);font-size:10px;max-width:560px;margin:6px auto}
+#page-valuation .val-model-distribution h4{font-size:11px;color:#c6a5ff;margin:10px 0 4px}
+#page-valuation .val-range{padding:8px 3px}
+#page-valuation .val-range-label{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:var(--v-muted);margin:5px 0}
+#page-valuation .val-range-label b{color:#e6dcf5;font:600 11px var(--m)}
+#page-valuation .val-range-track{height:10px;background:linear-gradient(90deg,rgba(139,92,246,.2),rgba(139,92,246,.8),rgba(139,92,246,.2));border-radius:12px;position:relative;margin:8px 0}
+#page-valuation .val-range-track em{position:absolute;top:-4px;width:3px;height:18px;background:#fff;transform:translateX(-50%)}
+#page-valuation .val-range small{font-size:9px;color:var(--v-muted)}
+#page-valuation .val-scenario-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#page-valuation .val-scenario-card{border:1px solid var(--v-line);border-radius:8px;padding:12px;min-width:0}
+#page-valuation .val-scenario-card.bear{border-color:rgba(239,98,109,.35);background:rgba(239,98,109,.035)}
+#page-valuation .val-scenario-card.bull{border-color:rgba(34,211,139,.35);background:rgba(34,211,139,.035)}
+#page-valuation .val-scenario-card small{display:block;color:var(--v-muted);font-size:9px;text-transform:uppercase}
+#page-valuation .val-scenario-card b{display:block;font:700 19px var(--m);color:#b77cff;margin:6px 0}
+#page-valuation .val-scenario-card.bear b{color:#ef626d}
+#page-valuation .val-scenario-card.bull b{color:#22d38b}
+#page-valuation .val-scenario-card span,#page-valuation .val-scenario-card em{display:block;font-size:9px;color:var(--v-muted);font-style:normal}
+#page-valuation .val-scenario-card p{font-size:9px;line-height:1.5;margin:8px 0;color:#c8c2d2}
+#page-valuation .val-insight-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#page-valuation .val-insight{padding:10px;border-right:1px solid var(--v-line)}
+#page-valuation .val-insight:last-child{border:0}
+#page-valuation .val-insight b{font-size:9px;color:#b78cff;letter-spacing:.04em}
+#page-valuation .val-insight p{font-size:10px;color:var(--v-muted);line-height:1.55;margin:5px 0}
+#page-valuation .val-related-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#page-valuation .val-related{border:1px solid var(--v-line);border-radius:7px;padding:12px;text-align:center}
+#page-valuation .val-related small{display:block;font-size:9px;color:var(--v-muted)}
+#page-valuation .val-related b{display:block;font:700 18px var(--m);color:#20d58b;margin-top:5px}
+#page-valuation .val-deep-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 2px;color:var(--v-muted)}
+#page-valuation .val-deep-links span{font-size:9px;letter-spacing:.1em;margin-right:5px}
+#page-valuation .val-deep-links button{border:1px solid var(--v-line);background:rgba(255,255,255,.025);color:#c8b6e8;border-radius:6px;padding:7px 10px;font-size:10px}
+#page-valuation .val-deep-links button:hover{border-color:#9e72e8;background:rgba(139,92,246,.12)}
+@media(max-width:1050px){#page-valuation .val-dashboard-top{grid-template-columns:repeat(3,minmax(0,1fr))}#page-valuation .val-dashboard-summary{grid-column:span 2}#page-valuation .val-dashboard-grid{grid-template-columns:1fr}#page-valuation .val-dash-methods,#page-valuation .val-dash-consensus,#page-valuation .val-dash-scenarios,#page-valuation .val-dash-insights{grid-column:1;grid-row:auto}}
+@media(max-width:760px){#page-valuation .val-directory{grid-template-columns:1fr}#page-valuation .val-filters{justify-content:flex-start}#page-valuation .val-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:150px}#page-valuation .val-dashboard-top{grid-template-columns:repeat(2,minmax(0,1fr))}#page-valuation .val-dashboard-summary{grid-column:span 2}#page-valuation .val-scenario-cards{grid-template-columns:1fr}#page-valuation .val-insight-list{grid-template-columns:1fr}#page-valuation .val-insight{border-right:0;border-bottom:1px solid var(--v-line)}#page-valuation .val-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#page-valuation .val-table-wrap{overflow-x:auto}}
