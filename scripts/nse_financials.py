@@ -243,9 +243,16 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
                 last_error = exc
                 # Do not include str(exc): InvalidHeader exceptions can embed
                 # the complete Cookie header and leak the secret into Actions logs.
+                detail = str(exc)
+                for part in cookie.split(";"):
+                    if "=" in part:
+                        _, secret_value = part.split("=", 1)
+                        if secret_value.strip():
+                            detail = detail.replace(secret_value.strip(), "[REDACTED]")
                 logger.warning(
-                    "NSE %s: request attempt %d/2 failed (%s; HTTP %s)",
-                    symbol, attempt, type(exc).__name__, status or "no response"
+                    "NSE %s: request attempt %d/2 failed (%s; HTTP %s; %s)",
+                    symbol, attempt, type(exc).__name__, status or "no response",
+                    detail[:180],
                 )
                 if attempt < 2:
                     import time
@@ -256,6 +263,7 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
         if not _NSE_SESSION_BOOTSTRAPPED:
             logger.info("NSE %s: starting .in session bootstrap", symbol)
             try:
+                session.headers["Referer"] = f"{NSE_BASE}/"
                 home = request("GET", f"{NSE_BASE}/", timeout=(8, 15))
                 _NSE_HOME_FAILURES = 0
                 logger.info("NSE %s: NSE .com homepage established (HTTP %s)", symbol, home.status_code)
@@ -273,6 +281,7 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
                     "NSE %s: homepage bootstrap failed (%s); trying the integrated filing page with the supplied cookie",
                     symbol, type(exc).__name__,
                 )
+            session.headers["Referer"] = INTEGRATED_FILING_URL
             page = request("GET", INTEGRATED_FILING_URL, timeout=(8, 18))
             _NSE_SESSION_BOOTSTRAPPED = True
             logger.info("NSE %s: Integrated Filing page established (HTTP %s)", symbol, page.status_code)
