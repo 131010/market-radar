@@ -4527,6 +4527,8 @@ window.CF={open:open,back:back,close:close,state:S};
   const API = "https://market-radar-groww-portfolio.hanshulrao789.workers.dev";
   let sessionToken = null;
   let sessionExpiresAt = 0;
+  let passkeyEnrolled = false;
+  let passkeyStatusLoaded = false;
   const el = id => document.getElementById(id);
   const money = value => value == null || !Number.isFinite(Number(value))
     ? "—"
@@ -4641,7 +4643,7 @@ window.CF={open:open,back:back,close:close,state:S};
     if(el("mrGrowwRetRatio"))el("mrGrowwRetRatio").textContent="—";
     if(el("mrGrowwMeta"))el("mrGrowwMeta").textContent="";
     const btn = el("mrGrowwAction");
-    if(btn){ btn.textContent="Unlock portfolio"; btn.classList.remove("is-unlocked"); }
+    if(btn){ btn.textContent=passkeyEnrolled?"Unlock with Face ID / Touch ID":"Unlock portfolio"; btn.classList.remove("is-unlocked"); }
     if(el("mrGrowwAsOf"))el("mrGrowwAsOf").textContent="Prices: not loaded";
     renderChart(null, null, null);
   }
@@ -4718,9 +4720,91 @@ window.CF={open:open,back:back,close:close,state:S};
       status("",false);
     }
     const btn = el("mrGrowwAction");
-    if(btn){ btn.textContent="Refresh portfolio"; btn.classList.add("is-unlocked"); }
+    if(btn){ btn.textContent=passkeyEnrolled?"Refresh portfolio":"Set up Face ID / Touch ID"; btn.classList.toggle("is-unlocked",passkeyEnrolled); }
   }
   renderChart(null, null, null);
+
+  function b64ToBytes(value){
+    const s=String(value||"").replace(/-/g,"+").replace(/_/g,"/");
+    const raw=atob(s+"=".repeat((4-s.length%4)%4));
+    return Uint8Array.from(raw,c=>c.charCodeAt(0));
+  }
+  function bytesToB64(buffer){
+    const bytes=new Uint8Array(buffer);let raw="";
+    for(const b of bytes)raw+=String.fromCharCode(b);
+    return btoa(raw).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"");
+  }
+  function serialiseRegistration(c){
+    const r=c.response,pk=r.getPublicKey&&r.getPublicKey();
+    if(!pk||!r.getPublicKeyAlgorithm||!r.getAuthenticatorData)throw new Error("This browser does not expose the required WebAuthn data. Please use an up-to-date Safari or Chrome.");
+    return {type:c.type,id:c.id,rawId:bytesToB64(c.rawId),authenticatorAttachment:c.authenticatorAttachment,
+      clientExtensionResults:c.getClientExtensionResults(),
+      response:{attestationObject:bytesToB64(r.attestationObject),authenticatorData:bytesToB64(r.getAuthenticatorData()),
+        clientDataJSON:bytesToB64(r.clientDataJSON),publicKey:bytesToB64(pk),publicKeyAlgorithm:r.getPublicKeyAlgorithm(),
+        transports:r.getTransports?r.getTransports():[]},
+      user:{name:"portfolio-owner",displayName:"Market Radar Portfolio"}};
+  }
+  function serialiseAuthentication(c){
+    const r=c.response;
+    return {type:c.type,id:c.id,rawId:bytesToB64(c.rawId),authenticatorAttachment:c.authenticatorAttachment,
+      clientExtensionResults:c.getClientExtensionResults(),
+      response:{authenticatorData:bytesToB64(r.authenticatorData),clientDataJSON:bytesToB64(r.clientDataJSON),
+        signature:bytesToB64(r.signature),userHandle:r.userHandle?bytesToB64(r.userHandle):undefined}};
+  }
+  async function postJson(path,body,token){
+    const headers={"Content-Type":"application/json"};if(token)headers.Authorization="Bearer "+token;
+    const r=await fetch(API+path,{method:"POST",headers,body:JSON.stringify(body),cache:"no-store"});
+    const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||("Request failed (HTTP "+r.status+")."));
+    return data;
+  }
+  async function refreshPasskeyStatus(){
+    try{
+      const r=await fetch(API+"/passkey/status",{cache:"no-store"}),data=await r.json();
+      if(!r.ok)throw new Error(data.error||"Passkey status unavailable.");
+      passkeyEnrolled=!!data.enrolled;passkeyStatusLoaded=true;
+      if(!sessionToken){const b=el("mrGrowwAction");if(b)b.textContent=passkeyEnrolled?"Unlock with Face ID / Touch ID":"Unlock portfolio";}
+    }catch(error){passkeyStatusLoaded=false;status("Biometric lock status could not be checked. Portfolio remains locked.",true);}
+  }
+  async function registerPasskey(){
+    const button=el("mrGrowwAction");if(button)button.disabled=true;
+    try{
+      if(!window.PublicKeyCredential||!navigator.credentials)throw new Error("Passkeys are not supported in this browser. Use Safari or Chrome on a device with a secure screen lock.");
+      status("Preparing secure biometric registration…",false);
+      const o=await postJson("/passkey/register/options",{},sessionToken);
+      const c=await navigator.credentials.create({publicKey:{
+        challenge:b64ToBytes(o.challenge),rp:{id:o.rpId,name:"India Market Radar"},
+        user:{id:b64ToBytes(o.userId),name:"portfolio-owner",displayName:"Market Radar Portfolio"},
+        pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
+        timeout:60000,attestation:"none",
+        authenticatorSelection:{authenticatorAttachment:"platform",residentKey:"required",requireResidentKey:true,userVerification:"required"}
+      }});
+      if(!c)throw new Error("Passkey registration was cancelled.");
+      const result=await postJson("/passkey/register/verify",{credential:serialiseRegistration(c)},sessionToken);
+      sessionToken=result.token;sessionExpiresAt=Date.now()+Number(result.expires_in||28800)*1000;passkeyEnrolled=true;
+      status("Biometric lock enabled. Future dashboard loads and refreshes will require Face ID / Touch ID.",false);
+      if(button){button.textContent="Refresh portfolio";button.classList.add("is-unlocked");}
+    }catch(error){status(error&&error.message?error.message:"Could not register a passkey.",true);}
+    finally{if(button)button.disabled=false;}
+  }
+  async function authenticatePasskey(){
+    const button=el("mrGrowwAction");if(button)button.disabled=true;
+    try{
+      if(!window.PublicKeyCredential||!navigator.credentials)throw new Error("Passkeys are not supported in this browser. Use Safari or Chrome.");
+      status("Waiting for Face ID / Touch ID…",false);
+      const o=await postJson("/passkey/auth/options",{});
+      const c=await navigator.credentials.get({publicKey:{
+        challenge:b64ToBytes(o.challenge),rpId:o.rpId,
+        allowCredentials:[{type:"public-key",id:b64ToBytes(o.credentialId)}],
+        userVerification:"required",timeout:60000
+      }});
+      if(!c)throw new Error("Biometric authentication was cancelled.");
+      const result=await postJson("/passkey/auth/verify",{credential:serialiseAuthentication(c)});
+      sessionToken=result.token;sessionExpiresAt=Date.now()+Number(result.expires_in||28800)*1000;
+      status("Loading your Groww holdings and NSE closing prices…",false);await fetchPortfolio();
+    }catch(error){sessionToken=null;sessionExpiresAt=0;resetValues();status(error&&error.message?error.message:"Biometric authentication failed. Portfolio remains locked.",true);}
+    finally{if(button)button.disabled=false;}
+  }
+
   async function fetchPortfolio(){
     const r=await fetch(API+"/portfolio",{method:"GET",headers:{Authorization:"Bearer "+sessionToken},cache:"no-store"});
     const data=await r.json().catch(()=>({}));
