@@ -4305,7 +4305,7 @@ function render(){
  var audited=Object.keys(S.coverage).length;
  if(audited){
   var cv={};Object.keys(S.coverage).forEach(function(k){var st=S.coverage[k].status||"not_available";cv[st]=(cv[st]||0)+1;});
-  g("cf-summary").textContent+=" · Coverage audit "+fmtN(audited)+"/"+fmtN(S.dir.length)+": "+fmtN(cv.covered||0)+" covered, "+fmtN(cv.partial||0)+" partial, "+fmtN(cv.no_data||0)+" no data, "+fmtN(cv.not_attempted||0)+" not attempted";
+  g("cf-summary").textContent+=" · Coverage audit "+fmtN(audited)+"/"+fmtN(S.dir.length)+": "+fmtN(cv.covered||0)+" covered, "+fmtN(cv.partial||0)+" partial, "+fmtN(cv.no_data||0)+" no data, "+fmtN(cv.not_attempted||0)+" refresh errors, "+fmtN(cv.not_attempted||0)+" not attempted, "+fmtN(cv.not_applicable||0)+" not applicable";
  }else{g("cf-summary").textContent+=" · Company coverage ledger not yet available";}
  g("cf-rows").innerHTML=shown.length?shown.map(function(c){
   var s=seg(c),nm=c.company_name||c.symbol;
