@@ -233,7 +233,7 @@ def parse_screener_html(symbol, html, basis="screener_standalone", source_url=No
     return output, found_sections
 
 
-def _get_page(session, symbol, consolidated=False, timeout=18):
+def _get_page(session, symbol, consolidated=False, timeout=10):
     suffix = "consolidated/" if consolidated else ""
     url = BASE_URL.format(symbol=symbol, suffix=suffix)
     response = session.get(url, headers=HEADERS, timeout=(8, timeout))
