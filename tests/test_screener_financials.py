@@ -6,15 +6,30 @@ from scripts.refresh_screener_financials import (
     parse_number,
     parse_period_label,
     rows_from_section,
+    _existing_period_key,
+    _period_identity_key,
 )
 
 
 class ScreenerParsingTests(unittest.TestCase):
+    def test_half_yearly_and_quarterly_rows_share_database_identity(self):
+        half_yearly = {
+            "symbol": "TESTCO", "statement": "income", "period_type": "quarterly",
+            "period_end": "2026-09-30", "normalized_data": {"reporting_frequency": "half_yearly"},
+        }
+        quarterly = {
+            "symbol": "TESTCO", "statement": "income", "period_type": "quarterly",
+            "period_end": "2026-09-30", "normalized_data": {"reporting_frequency": "quarterly"},
+        }
+        self.assertEqual(_period_identity_key(half_yearly), _period_identity_key(quarterly))
+        self.assertNotEqual(_existing_period_key(half_yearly), _existing_period_key(quarterly))
+
     def test_screener_tax_and_ratio_labels_are_disambiguated(self):
         self.assertEqual(normalize_data_label("Tax %"), "Tax Rate for Calculations")
         self.assertEqual(normalize_data_label("Tax"), "Tax Provision")
         self.assertEqual(normalize_data_label("OPM %"), "OPM")
         self.assertEqual(normalize_data_label("CFO/EBITDA Share of operating profit"), "CFO/EBITDA")
+        self.assertEqual(normalize_data_label("Total Liabilities"), "Total Equity and Liabilities")
 
     def test_numeric_parser_handles_percentages_and_parentheses(self):
         self.assertEqual(parse_number("1,234.50"), 1234.5)
@@ -78,6 +93,8 @@ class ScreenerParsingTests(unittest.TestCase):
         self.assertIn("borrowings", sections)
         self.assertIn("other_liabilities", sections)
         self.assertEqual(by_period["2026-03-31"]["normalized_data"]["metrics"]["other_liabilities"], 3.0)
+        self.assertEqual(by_period["2026-03-31"]["normalized_data"]["metrics"]["total_equity_and_liabilities"], 38.0)
+        self.assertNotIn("total_liabilities", by_period["2026-03-31"]["normalized_data"]["metrics"])
 
     def test_cash_flow_labels_map_to_operating_investing_and_financing(self):
         frame = pd.DataFrame([
