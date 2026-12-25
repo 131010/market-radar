@@ -1,9 +1,6 @@
 name: Verify financial normalisation coverage
 
 on:
-  push:
-    paths:
-      - ".github/workflows/financial-normalization-verify.yml"
   workflow_run:
     workflows: ["Backfill financial statement normalisation"]
     types: [completed]
@@ -21,7 +18,7 @@ permissions:
 
 concurrency:
   group: financial-normalization-verify
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   verify:
@@ -85,7 +82,9 @@ jobs:
 
           client = mdlib.supabase_client()
           statement_types = ("income", "balance_sheet", "cash_flow")
-          page_size = 500
+          # Large JSONB payloads can exceed Supabase's per-statement timeout.
+          # Start with smaller keyset pages and shrink further on SQLSTATE 57014.
+          page_size = 100
           failures = []
           diff_samples = []
           failure_count = 0
@@ -107,14 +106,28 @@ jobs:
                   current_page_size = min(page_size, limit - checked) if limit else page_size
                   if current_page_size <= 0:
                       break
-                  query = client.table("company_financial_statements").select(
-                      "id,statement,period_type,basis,period_end,currency,unit,provider,data,normalized_data,normalization_version"
-                  ).eq("statement", statement)
-                  if last_id is not None:
-                      query = query.gt("id", last_id)
-                  rows = query.order("id").range(
-                      0, current_page_size - 1
-                  ).execute().data or []
+                  while True:
+                      query = client.table("company_financial_statements").select(
+                          "id,statement,period_type,basis,period_end,currency,unit,provider,data,normalized_data,normalization_version"
+                      ).eq("statement", statement)
+                      if last_id is not None:
+                          query = query.gt("id", last_id)
+                      try:
+                          rows = query.order("id").range(
+                              0, current_page_size - 1
+                          ).execute().data or []
+                          break
+                      except Exception as exc:
+                          if "57014" not in str(exc) or current_page_size <= 25:
+                              raise
+                          page_size = max(25, current_page_size // 2)
+                          current_page_size = min(
+                              page_size, limit - checked
+                          ) if limit else page_size
+                          print(
+                              f"Supabase statement timeout for {statement}; "
+                              f"retrying this page with {current_page_size} rows."
+                          )
                   if not rows:
                       break
 
