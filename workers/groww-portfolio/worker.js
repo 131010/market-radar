@@ -16,6 +16,7 @@ const BASE = "https://api.groww.in";
 const DATA_URL = "https://131010.github.io/market-radar/data.json";
 const UNIVERSE_URL = "https://raw.githubusercontent.com/131010/market-radar/main/universe.csv";
 const SESSION_SECONDS = 8 * 60 * 60;
+const PASSKEY_RP_ID = "131010.github.io";
 const TOKEN_CACHE_SECONDS = 4 * 60 * 60;
 
 function response(data, status = 200, origin = SITE_ORIGIN) {
@@ -43,15 +44,15 @@ function fromB64url(s) {
 async function hmacKey(secret) {
   return crypto.subtle.importKey("raw", new TextEncoder().encode(secret), {name:"HMAC",hash:"SHA-256"}, false, ["sign","verify"]);
 }
-async function issueSession(secret) {
+async function issueSession(secret, authMethod = "passcode") {
   const now = Math.floor(Date.now()/1000);
   const head = b64url(new TextEncoder().encode(JSON.stringify({alg:"HS256",typ:"JWT"})));
-  const body = b64url(new TextEncoder().encode(JSON.stringify({iat:now,exp:now+SESSION_SECONDS,iss:"market-radar-groww"})));
+  const body = b64url(new TextEncoder().encode(JSON.stringify({iat:now,exp:now+SESSION_SECONDS,iss:"market-radar-groww",amr:authMethod})));
   const input = head + "." + body;
   const sig = await crypto.subtle.sign("HMAC", await hmacKey(secret), new TextEncoder().encode(input));
   return input + "." + b64url(sig);
 }
-async function validSession(token, secret) {
+async function validSession(token, secret, requiredMethod) {
   try {
     const parts = token.split(".");
     if (parts.length !== 3) return false;
@@ -60,7 +61,7 @@ async function validSession(token, secret) {
     const ok = await crypto.subtle.verify("HMAC", key, fromB64url(parts[2]), new TextEncoder().encode(input));
     if (!ok) return false;
     const payload = JSON.parse(new TextDecoder().decode(fromB64url(parts[1])));
-    return payload.iss === "market-radar-groww" && payload.exp > Math.floor(Date.now()/1000);
+    return payload.iss === "market-radar-groww" && payload.exp > Math.floor(Date.now()/1000) && (!requiredMethod || payload.amr === requiredMethod);
   } catch { return false; }
 }
 function safeEqual(a, b) {
@@ -180,6 +181,22 @@ function parseCsvLine(line) {
   fields.push(value.trim());
   return fields;
 }
+async function passkeyStore(env,path,method="GET",body){
+  if(!env.PASSKEY_STORE)throw new Error("Passkey storage is not configured.");
+  const stub=env.PASSKEY_STORE.get(env.PASSKEY_STORE.idFromName("portfolio-owner"));
+  const init={method,headers:{"content-type":"application/json"}};
+  if(body!==undefined)init.body=JSON.stringify(body);
+  const r=await stub.fetch("https://passkey-store.internal"+path,init);
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(data.error||"Passkey storage request failed.");
+  return data;
+}
+async function readPasskey(env){const d=await passkeyStore(env,"/credential");return d.credential||null;}
+async function storeChallenge(env,purpose,challenge){await passkeyStore(env,"/challenge","POST",{purpose,challenge,expiresAt:Date.now()+300000});}
+async function consumeChallenge(env,purpose){const d=await passkeyStore(env,"/consume","POST",{purpose});if(!d.challenge)throw new Error("Passkey challenge expired or already used.");return d.challenge;}
+function bearer(request){return (request.headers.get("Authorization")||"").replace(/^Bearer\\s+/i,"");}
+async function requireSession(request,env,method){return Boolean(env.SESSION_SIGNING_SECRET&&await validSession(bearer(request),env.SESSION_SIGNING_SECRET,method));}
+
 async function buildPortfolio(env) {
   const growwAuth = await growwToken(env);
   const token = growwAuth.access_token;
@@ -252,6 +269,29 @@ async function buildPortfolio(env) {
     rows
   };
 }
+export class PortfolioPasskeyStore {
+  constructor(state){this.state=state;}
+  async fetch(request){
+    const url=new URL(request.url);
+    if(url.pathname==="/credential"&&request.method==="GET")return Response.json({credential:await this.state.storage.get("credential")||null});
+    if(url.pathname==="/credential"&&request.method==="POST"){
+      const b=await request.json();if(!b.credential?.id||!b.credential?.publicKey||!b.credential?.algorithm)return Response.json({error:"Invalid credential record."},{status:400});
+      await this.state.storage.put("credential",b.credential);return Response.json({ok:true});
+    }
+    if(url.pathname==="/credential"&&request.method==="DELETE"){await this.state.storage.delete("credential");await this.state.storage.delete("challenge");return Response.json({ok:true});}
+    if(url.pathname==="/challenge"&&request.method==="POST"){
+      const b=await request.json();if(!["register","authenticate"].includes(b.purpose)||!b.challenge||!Number.isFinite(b.expiresAt))return Response.json({error:"Invalid challenge."},{status:400});
+      await this.state.storage.put("challenge",{purpose:b.purpose,challenge:b.challenge,expiresAt:b.expiresAt});return Response.json({ok:true});
+    }
+    if(url.pathname==="/consume"&&request.method==="POST"){
+      const b=await request.json(),saved=await this.state.storage.get("challenge");await this.state.storage.delete("challenge");
+      if(!saved||saved.purpose!==b.purpose||saved.expiresAt<Date.now())return Response.json({error:"Challenge expired or unavailable."},{status:410});
+      return Response.json({challenge:saved.challenge});
+    }
+    return Response.json({error:"Not found"},{status:404});
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -262,17 +302,59 @@ export default {
       "access-control-allow-headers":"content-type,authorization","access-control-max-age":"86400","vary":"Origin"
     }});
     if (url.pathname === "/health" && request.method === "GET") return response({ok:true,service:"market-radar-groww-portfolio"});
-    if (url.pathname === "/session" && request.method === "POST") {
-      let body={}; try {body=await request.json();} catch {}
-      if (!env.PORTFOLIO_ACCESS_CODE || !env.SESSION_SIGNING_SECRET) return response({error:"Worker secrets are not configured."},503);
-      if (!safeEqual(String(body.passcode||""),env.PORTFOLIO_ACCESS_CODE)) return response({error:"Invalid passcode."},401);
-      return response({token:await issueSession(env.SESSION_SIGNING_SECRET),expires_in:SESSION_SECONDS});
+    if(url.pathname==="/passkey/status"&&request.method==="GET"){
+      try{return response({enrolled:Boolean(await readPasskey(env))});}
+      catch(e){return response({error:String(e.message||e)},503);}
     }
-    if (url.pathname === "/portfolio" && request.method === "GET") {
-      const bearer=(request.headers.get("Authorization")||"").replace(/^Bearer\s+/i,"");
-      if (!env.SESSION_SIGNING_SECRET || !await validSession(bearer,env.SESSION_SIGNING_SECRET)) return response({error:"Authentication required."},401);
-      try { return response(await buildPortfolio(env)); }
-      catch(e) { return response({error:String(e.message||e)},502); }
+    if(url.pathname==="/session"&&request.method==="POST"){
+      let body={};try{body=await request.json();}catch{}
+      if(!env.PORTFOLIO_ACCESS_CODE||!env.SESSION_SIGNING_SECRET)return response({error:"Worker secrets are not configured."},503);
+      if(await readPasskey(env))return response({error:"A passkey is enrolled. Use biometric unlock or recovery."},403);
+      if(!safeEqual(String(body.passcode||""),env.PORTFOLIO_ACCESS_CODE))return response({error:"Invalid passcode."},401);
+      return response({token:await issueSession(env.SESSION_SIGNING_SECRET,"passcode"),expires_in:SESSION_SECONDS,passkey_enrolled:false});
+    }
+    if(url.pathname==="/passkey/register/options"&&request.method==="POST"){
+      if(!await requireSession(request,env,"passcode"))return response({error:"Initial passcode authentication required."},401);
+      if(await readPasskey(env))return response({error:"A passkey is already enrolled."},409);
+      const challenge=server.randomChallenge();await storeChallenge(env,"register",challenge);
+      return response({challenge,rpId:PASSKEY_RP_ID,userId:b64url(new TextEncoder().encode("market-radar-owner"))});
+    }
+    if(url.pathname==="/passkey/register/verify"&&request.method==="POST"){
+      if(!await requireSession(request,env,"passcode"))return response({error:"Initial passcode authentication required."},401);
+      if(await readPasskey(env))return response({error:"A passkey is already enrolled."},409);
+      try{
+        const body=await request.json(),challenge=await consumeChallenge(env,"register");
+        const result=await server.verifyRegistration(body.credential,{challenge,origin:SITE_ORIGIN,domain:PASSKEY_RP_ID,userVerified:true});
+        const credential={id:result.credential.id,publicKey:result.credential.publicKey,algorithm:result.credential.algorithm,transports:result.credential.transports||[],counter:result.authenticator.counter||0};
+        await passkeyStore(env,"/credential","POST",{credential});
+        return response({ok:true,token:await issueSession(env.SESSION_SIGNING_SECRET,"passkey"),expires_in:SESSION_SECONDS});
+      }catch(e){return response({error:"Passkey registration failed: "+String(e.message||e)},400);}
+    }
+    if(url.pathname==="/passkey/auth/options"&&request.method==="POST"){
+      const credential=await readPasskey(env);if(!credential)return response({error:"No passkey is enrolled yet."},404);
+      const challenge=server.randomChallenge();await storeChallenge(env,"authenticate",challenge);
+      return response({challenge,rpId:PASSKEY_RP_ID,credentialId:credential.id});
+    }
+    if(url.pathname==="/passkey/auth/verify"&&request.method==="POST"){
+      try{
+        const body=await request.json(),challenge=await consumeChallenge(env,"authenticate"),credential=await readPasskey(env);
+        if(!credential)return response({error:"No passkey is enrolled."},404);
+        const result=await server.verifyAuthentication(body.credential,credential,{challenge,origin:SITE_ORIGIN,domain:PASSKEY_RP_ID,userVerified:true,counter:credential.counter||0});
+        await passkeyStore(env,"/credential","POST",{credential:{...credential,counter:result.counter}});
+        return response({ok:true,token:await issueSession(env.SESSION_SIGNING_SECRET,"passkey"),expires_in:SESSION_SECONDS});
+      }catch(e){return response({error:"Passkey authentication failed: "+String(e.message||e)},401);}
+    }
+    if(url.pathname==="/passkey/recover"&&request.method==="POST"){
+      let body={};try{body=await request.json();}catch{}
+      if(!env.PORTFOLIO_ACCESS_CODE||!env.SESSION_SIGNING_SECRET)return response({error:"Recovery is not configured."},503);
+      if(!safeEqual(String(body.passcode||""),env.PORTFOLIO_ACCESS_CODE))return response({error:"Invalid recovery code."},401);
+      await passkeyStore(env,"/credential","DELETE");
+      return response({ok:true,token:await issueSession(env.SESSION_SIGNING_SECRET,"passcode"),expires_in:SESSION_SECONDS,passkey_enrolled:false});
+    }
+    if(url.pathname==="/portfolio"&&request.method==="GET"){
+      const credential=await readPasskey(env),requiredMethod=credential?"passkey":"passcode";
+      if(!env.SESSION_SIGNING_SECRET||!await validSession(bearer(request),env.SESSION_SIGNING_SECRET,requiredMethod))return response({error:"Authentication required."},401);
+      try{return response(await buildPortfolio(env));}catch(e){return response({error:String(e.message||e)},502);}
     }
     return response({error:"Not found"},404);
   }
