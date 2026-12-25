@@ -49,6 +49,9 @@ def main():
             })
             for record in announcements["records"][:3]:
                 print("BSE PDF INSPECTION", inspect_pdf_attachment(session, record))
+            from diagnose_bse_financials import inspect_announcements
+            targeted = inspect_announcements(session, scrip_code="545055", limit=5, days=30)
+            print("BSE TARGETED DIAGNOSTIC", targeted)
         except Exception as exc:
             print("BSE ANNOUNCEMENTS FAILED", type(exc).__name__, str(exc)[:240])
 
