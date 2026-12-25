@@ -38,5 +38,5 @@ jobs:
       - name: Run offline tests
         run: python -m unittest discover -s tests -p 'test_bse*.py' -v
       - name: Probe live BSE XBRL and announcement PDF routes
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
         run: python scripts/bse_financials.py --limit "${{ inputs.limit || '5' }}" --days 30
