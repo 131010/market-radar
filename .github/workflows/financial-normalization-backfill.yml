@@ -73,5 +73,5 @@ jobs:
         run: python scripts/backfill_financial_normalization.py --limit "${{ inputs.limit || '0' }}"
 
       - name: Fill remaining missing statement periods from Screener.in
-        if: steps.guard.outputs.skip != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_run' || inputs.limit == '0')
+        if: steps.guard.outputs.skip != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_run' || inputs.limit == '0' || inputs.symbols != '')
         run: python scripts/refresh_screener_financials.py --limit 0 --delay 1 --symbols "${{ inputs.symbols || '' }}"
