@@ -1,0 +1,74 @@
+name: Audit NSE financial statement coverage
+
+on:
+  schedule:
+    - cron: '0 16 * * 1-5'
+  workflow_run:
+    workflows:
+      - Refresh NSE company financial statements
+      - Backfill financial statement normalisation
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: financial-coverage-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Wait until financial data writers are idle
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          REFRESH=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/company-financials.yml/runs?per_page=50")
+          ACTIVE_REFRESH=$(printf '%s' "$REFRESH" | jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress")] | length')
+          BACKFILL=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/financial-normalization-backfill.yml/runs?per_page=50")
+          ACTIVE_BACKFILL=$(printf '%s' "$BACKFILL" | jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress")] | length')
+          echo "Active refreshes: $ACTIVE_REFRESH; active normalisation backfills: $ACTIVE_BACKFILL"
+          if [ "$ACTIVE_REFRESH" -gt 0 ] || [ "$ACTIVE_BACKFILL" -gt 0 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "A financial data writer is still active; the next scheduled audit will retry."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != 'true'
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install dependencies
+        if: steps.guard.outputs.skip != 'true'
+        run: pip install -r requirements.txt
+      - name: Build company-by-company coverage ledger
+        if: steps.guard.outputs.skip != 'true'
+        run: python scripts/audit_financial_coverage.py
+      - name: Publish updated coverage ledger
+        if: steps.guard.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- financial_coverage.json; then
+            echo "Coverage ledger is unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add financial_coverage.json
+          git commit -m "Refresh NSE financial coverage ledger"
+          git push origin HEAD:main
