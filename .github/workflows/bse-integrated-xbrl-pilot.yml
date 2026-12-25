@@ -1,6 +1,12 @@
 name: Pilot BSE Integrated Filing XBRL
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/bse_financials.py'
+      - 'scripts/bse_xbrl_mapping.py'
+      - '.github/workflows/bse-integrated-xbrl-pilot.yml'
   workflow_dispatch:
     inputs:
       limit:
@@ -33,4 +39,4 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_bse*.py' -v
       - name: Probe live BSE XBRL and announcement PDF routes
         if: github.event_name == 'workflow_dispatch'
-        run: python scripts/bse_financials.py --limit "${{ inputs.limit }}" --days 7
+        run: python scripts/bse_financials.py --limit "${{ inputs.limit || '5' }}" --days 30
