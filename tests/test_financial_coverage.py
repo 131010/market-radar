@@ -1,0 +1,41 @@
+import unittest
+
+from scripts.audit_financial_coverage import build_ledger, EXPECTED
+
+
+class FinancialCoverageLedgerTests(unittest.TestCase):
+    def test_every_security_gets_an_explicit_status_and_reason(self):
+        stocks = [
+            {"symbol": "FULL", "company_name": "Full Co", "security_type": "equity"},
+            {"symbol": "PART", "company_name": "Partial Co", "security_type": "sme"},
+            {"symbol": "NONE", "company_name": "No Data Co", "security_type": "equity"},
+            {"symbol": "WAIT", "company_name": "Waiting Co", "security_type": "equity"},
+            {"symbol": "ETF", "company_name": "Fund", "security_type": "etf"},
+        ]
+        states = [
+            {"symbol": "FULL", "status": "success", "last_success_at": "2026-12-25T10:00:00Z"},
+            {"symbol": "PART", "status": "partial", "error": "quarterly_cashflow: provider timeout"},
+            {"symbol": "NONE", "status": "no_data", "error": "NSE returned no financial filings"},
+        ]
+        statement_rows = [
+            {"symbol": "FULL", "statement": s, "period_type": p, "period_end": "2026-03-31"}
+            for s, p in EXPECTED
+        ] + [
+            {"symbol": "PART", "statement": "income", "period_type": "annual", "period_end": "2026-03-31"},
+        ]
+        ledger = build_ledger(stocks, states, statement_rows)
+        by_symbol = {item["symbol"]: item for item in ledger["companies"]}
+        self.assertEqual(by_symbol["FULL"]["status"], "covered")
+        self.assertEqual(by_symbol["FULL"]["categories_available"], 6)
+        self.assertEqual(by_symbol["PART"]["status"], "partial")
+        self.assertIn("provider timeout", by_symbol["PART"]["reason"])
+        self.assertEqual(by_symbol["NONE"]["status"], "no_data")
+        self.assertIn("NSE returned no financial filings", by_symbol["NONE"]["reason"])
+        self.assertEqual(by_symbol["WAIT"]["status"], "not_attempted")
+        self.assertIn("unprocessed coverage queue", by_symbol["WAIT"]["reason"])
+        self.assertEqual(by_symbol["ETF"]["status"], "not_applicable")
+        self.assertEqual(ledger["universe_count"], 5)
+
+
+if __name__ == "__main__":
+    unittest.main()
