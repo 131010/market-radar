@@ -100,4 +100,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add financial_coverage.json
           git commit -m "Refresh NSE financial coverage ledger"
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push raced with another main-branch update; retrying (attempt $attempt)."
+          done
+          echo "Could not publish coverage ledger after three fast-forward retries."
+          exit 1
