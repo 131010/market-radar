@@ -358,5 +358,33 @@ class FinancialNormalisationTests(unittest.TestCase):
         self.assertEqual(set(result["metrics"]), expected_metrics)
         self.assertEqual(sorted(result["metrics"].values()), sorted(distinct.values()))
 
+    def test_screener_labels_and_crore_unit_normalize_without_double_conversion(self):
+        row = {
+            "statement": "income",
+            "currency": "INR",
+            "unit": "INR crore",
+            "data": {
+                "Sales": 100.0,
+                "Expenses": 80.0,
+                "Operating Profit": 20.0,
+                "OPM %": 20.0,
+                "Other Income": 2.0,
+                "Interest": 1.0,
+                "Depreciation": 1.0,
+                "Profit before tax": 20.0,
+                "Tax Rate for Calculations": 25.0,
+                "Net Profit": 15.0,
+                "EPS in Rs": 3.0,
+            },
+        }
+        result = normalize_statement_row(row)
+        self.assertEqual(result["value_unit"], "INR_CRORE")
+        self.assertEqual(result["metrics"]["revenue"], 100.0)
+        self.assertEqual(result["metrics"]["total_expenses"], 80.0)
+        self.assertEqual(result["metrics"]["operating_profit_margin"], 20.0)
+        self.assertEqual(result["metrics"]["basic_eps"], 3.0)
+        self.assertEqual(result["sections"]["profitability"][1]["value_type"], "ratio")
+        self.assertEqual(result["sections"]["per_share"][0]["value_type"], "per_share")
+
 if __name__ == "__main__":
     unittest.main()
