@@ -91,6 +91,8 @@ def build_ledger(stocks, states, statement_rows):
                 reason += " Latest provider diagnostic: " + error[:700]
             elif last_status == "no_data":
                 reason += " The latest provider attempt returned no additional rows for those categories."
+            else:
+                reason += " The configured NSE XBRL and Yahoo fallback ingestion did not store usable rows for these categories. This is an unresolved source-coverage gap, not proof that the company has not filed accounts."
         elif not state:
             status = "not_attempted"
             reason = "No refresh attempt is recorded yet; this company remains in the unprocessed coverage queue."
