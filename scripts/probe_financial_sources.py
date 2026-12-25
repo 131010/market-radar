@@ -42,6 +42,26 @@ try:
                 if any(token in key_lower for token in ("file", "xbrl", "pdf", "attach", "date", "period", "subject", "result", "url", "broadcast")):
                     safe_fields[str(key)] = str(value)[:240]
             add("NSE", "financial result sample fields", True, safe_fields)
+            xbrl_url = sample.get("xbrl")
+            if xbrl_url:
+                try:
+                    x = requests.get(xbrl_url, headers={**UA, "Referer": "https://www.nseindia.com/"}, timeout=25)
+                    add("NSE XBRL archive", "download sample", x.ok, f"HTTP {x.status_code}, {len(x.content)} bytes, {x.headers.get(chr(67)+chr(111)+chr(110)+chr(116)+chr(101)+chr(110)+chr(116)+chr(45)+chr(84)+chr(121)+chr(112)+chr(101), chr(117)+chr(110)+chr(107)+chr(110)+chr(111)+chr(119)+chr(110))}")
+                    if x.ok and x.content:
+                        from nse_xbrl import FilingResult
+                        from scripts.nse_financials import filing_rows_from_filings
+                        filing = FilingResult.from_xbrl(
+                            x.content.decode("utf-8-sig", errors="replace"),
+                            symbol="RELIANCE", company_name="Reliance Industries Limited",
+                            seq_id=str(sample.get("seq_Id") or ""),
+                            is_audited=str(sample.get("audited") or "").lower() == "audited",
+                            is_consolidated=str(sample.get("consolidated") or "").lower() == "consolidated",
+                            xbrl_url=xbrl_url,
+                        )
+                        rows = filing_rows_from_filings("RELIANCE", [filing])
+                        add("NSE XBRL archive", "parse sample", bool(rows), f"period_end={getattr(filing, chr(112)+chr(101)+chr(114)+chr(105)+chr(111)+chr(100)+chr(95)+chr(101)+chr(110)+chr(100), None)}, ytd_end={getattr(filing, chr(121)+chr(116)+chr(100)+chr(95)+chr(101)+chr(110)+chr(100), None)}, rows={len(rows)}, statements={sorted({row[chr(115)+chr(116)+chr(97)+chr(116)+chr(101)+chr(109)+chr(101)+chr(110)+chr(116)] for row in rows})}")
+                except Exception as e:
+                    add("NSE XBRL archive", "download/parse sample", False, f"{type(e).__name__}: {e}")
 except Exception as e:
     add("NSE", "request", False, e)
 
