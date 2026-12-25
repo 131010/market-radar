@@ -1,5 +1,10 @@
 name: Probe financial sources
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/probe-financials.yml'
+      - 'scripts/probe_financial_sources.py'
   workflow_dispatch:
 permissions:
   contents: read
