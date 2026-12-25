@@ -276,6 +276,28 @@ def gmp_freshness(value, now=None):
     age=max(0.0,(now-stamp).total_seconds()/3600)
     return ("fresh" if age<=6 else "delayed" if age<=24 else "stale"),round(age,2)
 
+def extract_latest_gmp_quote(payload):
+    """Unwrap EJI nested response shapes and choose the newest dated quote."""
+    if not isinstance(payload, dict):
+        return None
+    if number(payload.get("gmp")) is not None:
+        return payload
+    for key in ("latest", "quote", "current", "data"):
+        child=payload.get(key)
+        if isinstance(child, dict):
+            found=extract_latest_gmp_quote(child)
+            if found is not None:
+                return found
+    history=payload.get("history")
+    if isinstance(history, list):
+        candidates=[point for point in history if isinstance(point,dict) and number(point.get("gmp")) is not None]
+        if candidates:
+            def stamp(point):
+                return parse_gmp_timestamp(point.get("asOf") or point.get("as_of") or point.get("updatedAt") or point.get("updated_at"))
+            dated=[point for point in candidates if stamp(point)]
+            return max(dated,key=stamp) if dated else candidates[-1]
+    return None
+
 def should_fetch_ipoguru_gmp(now=None, event=None):
     """Allow only the eight scheduled IPO Guru calls per UTC day.
 
@@ -487,21 +509,15 @@ def fetch_gmp(s, open_rows=None):
         if not isinstance(row, dict):
             continue
         symbol = str(row.get("symbol") or "").strip().upper()
-        latest = row.get("latest") if isinstance(row.get("latest"), dict) else row
-        if not isinstance(latest, dict):
-            continue
-        # EJI's bulk endpoint normally returns flat gmp/asOf fields, while
-        # issue-level responses use a nested latest object. Accept both shapes.
+        latest = extract_latest_gmp_quote(row) or row
         gmp = number(latest.get("gmp"))
-        if gmp is None:
-            gmp = number(row.get("gmp"))
         if gmp is None:
             continue
         item = {
             "gmp": round(gmp, 2),
-            "gmp_pct": number(latest.get("gmpPct") if latest.get("gmpPct") is not None else row.get("gmpPct")),
-            "implied_price": number(latest.get("impliedPrice") if latest.get("impliedPrice") is not None else row.get("impliedPrice")),
-            "as_of": latest.get("asOf") or row.get("asOf"),
+            "gmp_pct": number(latest.get("gmpPct") if latest.get("gmpPct") is not None else latest.get("gmp_pct") if latest.get("gmp_pct") is not None else row.get("gmpPct")),
+            "implied_price": number(latest.get("impliedPrice") if latest.get("impliedPrice") is not None else latest.get("implied_price") if latest.get("implied_price") is not None else row.get("impliedPrice")),
+            "as_of": latest.get("asOf") or latest.get("as_of") or latest.get("updatedAt") or latest.get("updated_at") or row.get("asOf"),
             "source": latest.get("source") or row.get("source") or "EJI API (unofficial)"
         }
         # The bulk response can contain more than one row for an issuer.
@@ -560,9 +576,10 @@ def fetch_gmp_for_open(s, rows):
             data = body.get("data")
             if not isinstance(data, dict):
                 continue
-            latest = data.get("latest")
-            if not isinstance(latest, dict):
-                latest = data
+            latest = extract_latest_gmp_quote(data)
+            if latest is None:
+                print(f"EJI_EXACT symbol={symbol} returned no usable current/history GMP quote.")
+                continue
             gmp = number(latest.get("gmp"))
             if gmp is None:
                 continue
@@ -570,7 +587,7 @@ def fetch_gmp_for_open(s, rows):
                 "gmp": round(gmp, 2),
                 "gmp_pct": number(latest.get("gmpPct")),
                 "implied_price": number(latest.get("impliedPrice")),
-                "as_of": latest.get("asOf"),
+                "as_of": latest.get("asOf") or latest.get("as_of") or latest.get("updatedAt") or latest.get("updated_at"),
                 "source": latest.get("source") or body.get("source") or "EJI API (unofficial)",
             }
         except Exception as exc:
