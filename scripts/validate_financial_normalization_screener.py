@@ -99,15 +99,14 @@ def screener_tables(symbol, basis, screener_period):
                 continue
             columns = list(df.columns)
             flattened_columns = [str(col).lower() for col in columns]
-            # Screener pages also contain quarterly tables with a Mar 2026
-            # column. Require a long annual history (Mar 2015 + Mar 2026) so
-            # quarterly March values can never be compared with annual rows.
-            target_year_match = re.search(r"\\b(\\d{4})\\b", screener_period)
+            # Screener pages also contain quarterly tables with March columns. Require
+            # a multi-year March history so quarterly data is not mistaken for annual.
+            target_year_match = re.search(r"\b(\d{4})\b", screener_period)
             target_year = int(target_year_match.group(1)) if target_year_match else None
             annual_years = {
                 int(match.group(1))
                 for col in flattened_columns
-                for match in [re.search(r"\\bmar\\s+(\\d{4})\\b", col)]
+                for match in [re.search(r"\bmar\s+(\d{4})\b", col)]
                 if match and (target_year is None or int(match.group(1)) <= target_year)
             }
             # Require a multi-year annual history and the exact selected NSE
@@ -146,7 +145,7 @@ def select_latest_annual_rows(rows):
     for row in rows:
         basis = row.get("basis")
         period_end = str(row.get("period_end") or "")[:10]
-        if basis not in priority or not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", period_end):
+        if basis not in priority or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", period_end):
             continue
         by_basis.setdefault(basis, {}).setdefault(period_end, {})[row.get("statement")] = row
 
