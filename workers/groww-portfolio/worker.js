@@ -195,7 +195,7 @@ async function passkeyStore(env,path,method="GET",body){
 async function readPasskey(env){const d=await passkeyStore(env,"/credential");return d.credential||null;}
 async function storeChallenge(env,purpose,challenge){await passkeyStore(env,"/challenge","POST",{purpose,challenge,expiresAt:Date.now()+300000});}
 async function consumeChallenge(env,purpose){const d=await passkeyStore(env,"/consume","POST",{purpose});if(!d.challenge)throw new Error("Passkey challenge expired or already used.");return d.challenge;}
-function bearer(request){return (request.headers.get("Authorization")||"").replace(/^Bearer\\s+/i,"");}
+function bearer(request){return (request.headers.get("Authorization")||"").replace(/^Bearer\s+/i,"");}
 async function requireSession(request,env,method){return Boolean(env.SESSION_SIGNING_SECRET&&await validSession(bearer(request),env.SESSION_SIGNING_SECRET,method));}
 
 async function buildPortfolio(env) {
