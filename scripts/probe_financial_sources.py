@@ -104,6 +104,21 @@ if annual_symbol:
                     f"HTTP {annual_xbrl.status_code}, bytes={len(annual_xbrl.content)}, rows={len(annual_rows)}, statements={sorted({row['statement'] for row in annual_rows})}, period={annual_sample.get('toDate')}")
     except Exception as e:
         add("NSE", "annual filing probe", False, f"{type(e).__name__}: {e}")
+try:
+    announcements = se.get("https://www.nseindia.com/api/corporate-announcements",
+        params={"index": "equities", "symbol": "RELIANCE"},
+        headers={"Referer": "https://www.nseindia.com/market-data/corporate-actions-equity"}, timeout=25)
+    announcement_payload = announcements.json() if announcements.ok else None
+    announcement_count = len(announcement_payload) if isinstance(announcement_payload, list) else "-"
+    add("NSE", "RELIANCE corporate announcements", announcements.ok and announcement_count != "-",
+        f"HTTP {announcements.status_code}, {announcement_count} records")
+    if isinstance(announcement_payload, list) and announcement_payload:
+        sample_announcement = announcement_payload[0]
+        fields = {key: str(value)[:240] for key, value in sample_announcement.items()
+                  if any(token in str(key).lower() for token in ("attach", "date", "desc", "symbol", "subject", "file", "xbrl"))}
+        add("NSE", "corporate announcement sample", True, fields)
+except Exception as e:
+    add("NSE", "corporate announcements", False, f"{type(e).__name__}: {e}")
 for name, url in (("homepage", "https://www.bseindia.com/"), ("api host", "https://api.bseindia.com/BseIndiaAPI/api/")):
     try:
         r = requests.get(url, headers=UA, timeout=20)
