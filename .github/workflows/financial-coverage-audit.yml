@@ -7,6 +7,11 @@ on:
       - 'index.html'
       - 'scripts/audit_financial_coverage.py'
       - 'scripts/nse_financials.py'
+      - 'scripts/refresh_company_financials.py'
+      - 'scripts/screener_financials.py'
+      - 'scripts/financial_normalization.py'
+      - 'tests/test_screener_financials.py'
+      - 'tests/test_refresh_company_financials.py'
       - 'tests/test_financial_coverage.py'
       - 'tests/test_nse_financials.py'
       - '.github/workflows/financial-coverage-audit.yml'
@@ -14,7 +19,12 @@ on:
     paths:
       - 'index.html'
       - 'scripts/audit_financial_coverage.py'
+      - 'scripts/refresh_company_financials.py'
+      - 'scripts/screener_financials.py'
+      - 'scripts/financial_normalization.py'
       - 'tests/test_financial_coverage.py'
+      - 'tests/test_screener_financials.py'
+      - 'tests/test_refresh_company_financials.py'
       - '.github/workflows/financial-coverage-audit.yml'
   schedule:
     - cron: '0 16 * * 1-5'
@@ -46,7 +56,7 @@ jobs:
       - name: Install project dependencies
         run: pip install -r requirements.txt
       - name: Run focused financial module tests
-        run: python -m unittest tests.test_financial_coverage tests.test_financial_normalization tests.test_nse_financials
+        run: python -m unittest tests.test_financial_coverage tests.test_financial_normalization tests.test_nse_financials tests.test_screener_financials tests.test_refresh_company_financials
 
   audit:
     if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
