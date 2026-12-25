@@ -301,32 +301,16 @@ def extract_latest_gmp_quote(payload):
             return max(dated,key=stamp) if dated else candidates[-1]
     return None
 
-def should_fetch_eji_gmp(event=None, now=None, path=HISTORY_OUT):
-    """Fetch EJI on schedule/manual runs, with one quota-header probe at 10/day.
+def should_fetch_eji_gmp(event=None):
+    """Reserve EJI requests for scheduled or explicitly manual data refreshes.
 
-    Push deployments never spend the normal daily allowance. If exactly ten
-    requests have already been reserved today, one push-triggered probe is
-    allowed to read the API's actual quota headers; a local cap prevents more.
+    Push-triggered code deployments do not spend the conservative local daily
+    GMP allowance; the next scheduled refresh fetches current quotes.
     """
     event = event if event is not None else os.environ.get("GITHUB_EVENT_NAME", "")
-    if event in {"schedule", "workflow_dispatch"}:
-        return True
-    if event != "push":
-        return True
-    now=now or datetime.now(timezone.utc)
-    try:
-        saved=json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    except (OSError,ValueError):
-        saved={}
-    usage=saved.get("provider_usage",{}) if isinstance(saved,dict) else {}
-    if not isinstance(usage,dict) or usage.get("date") != now.date().isoformat():
-        return False
-    counts=usage.get("counts",{}) if isinstance(usage,dict) else {}
-    try:
-        used=max(0,int(counts.get("EJI",0) or 0))
-    except (TypeError,ValueError):
-        used=0
-    return used == 10
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        return event in {"schedule", "workflow_dispatch"}
+    return event != "push"
 
 
 def merge_gmp_feeds(primary, secondary):
@@ -499,7 +483,7 @@ def fetch_gmp(s, open_rows=None):
     api_key = os.environ.get("EJI_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("EJI_API_KEY secret is not configured")
-    if not reserve_provider_request("EJI",11):
+    if not reserve_provider_request("EJI",10):
         return {}
     response = requests.get("https://fin.ejiapi.com/api/ipo/gmp",
         params={"days": 90}, headers={"x-api-key": api_key, "Accept": "application/json"},
@@ -518,6 +502,12 @@ def fetch_gmp(s, open_rows=None):
     if not isinstance(rows, list):
         raise RuntimeError("EJI GMP API response did not contain a data list")
     print(f"EJI bulk response: rows={len(rows)}, top_level_keys={sorted(str(k) for k in body.keys())}.")
+    print("EJI_BULK_SAMPLE " + json.dumps([
+        {"name":row.get("name") or row.get("company"),"symbol":row.get("symbol"),
+         "status":row.get("status"),"openDate":row.get("openDate"),
+         "gmp":row.get("gmp"),"gmpPct":row.get("gmpPct"),"asOf":row.get("asOf")}
+        for row in rows if isinstance(row,dict)
+    ],ensure_ascii=False,default=str))
     open_symbols = {str(x.get("symbol") or "").strip().upper() for x in (open_rows or [])}
     open_names = {company_key(x.get("company_name")) for x in (open_rows or [])}
     for raw in rows:
@@ -562,12 +552,10 @@ def fetch_gmp(s, open_rows=None):
     return result
 
 def fetch_gmp_for_open(s, rows, known_quotes=None, max_requests=1):
-    """Fetch exact-issue GMP only when the bulk feed has no matching quote.
+    """Fetch at most one exact issue only when the bulk feed has no quote.
 
-    EJI's free tier allows only ten requests per day. The bulk endpoint is
-    refreshed on each scheduled run; avoid spending another request per IPO
-    when that snapshot already contains a usable symbol- or issuer-matched
-    quote. Exact lookups are reserved for issues missing from the bulk feed.
+    The bulk endpoint is the primary request. Skip redundant exact lookups
+    when a symbol- or issuer-matched quote already exists in that snapshot.
     """
     api_key = os.environ.get("EJI_API_KEY", "").strip()
     if not api_key:
@@ -592,11 +580,7 @@ def fetch_gmp_for_open(s, rows, known_quotes=None, max_requests=1):
         try:
             if not reserve_provider_request("EJI",10):
                 break
-            # EJI's free plan is limited to one request per minute. The bulk
-            # snapshot has just been requested by main(), so wait before the
-            # single exact-issue fallback allowed in this run.
-            if os.environ.get("IPO_GMP_TEST_MODE") != "1":
-                time.sleep(60)
+            # One exact lookup per run keeps the local daily request budget bounded.
             requests_made += 1
             response = requests.get(
                 "https://fin.ejiapi.com/api/ipo/" + requests.utils.quote(symbol, safe="") + "/gmp",
