@@ -57,6 +57,21 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run focused financial module tests
         run: python -m unittest tests.test_financial_coverage tests.test_financial_normalization tests.test_nse_financials tests.test_screener_financials tests.test_refresh_company_financials
+      - name: Smoke-test live Screener financial tables
+        run: |
+          python - <<'PY'
+          import time
+          from scripts.screener_financials import fetch_screener_statements
+          expected = {('income', 'annual'), ('income', 'quarterly'), ('balance_sheet', 'annual'), ('cash_flow', 'annual')}
+          for symbol in ('AARADHYA', 'AARNAV'):
+              rows = fetch_screener_statements(symbol)
+              available = {(row['statement'], row['period_type']) for row in rows}
+              missing = expected - available
+              print(f'{symbol}: {len(rows)} rows; core categories={sorted(available & expected)}')
+              if missing:
+                  raise SystemExit(f'{symbol}: live Screener page is missing core categories: {sorted(missing)}')
+              time.sleep(1)
+          PY
 
   audit:
     if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
