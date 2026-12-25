@@ -4465,11 +4465,15 @@ function renderTable(p){
    });
   }
   var raw=r.data||{};
-  Object.keys(raw).forEach(function(key){
-   if(used[key])return;
-   var label=key.replace(/_/g," ").replace(/\b\w/g,function(c){return c.toUpperCase();});
-   addDisplayRow("raw:"+key,label,displayGroup("",label),"currency",ri,raw[key]);
-  });
+  /* Canonical rows already represent mapped raw provider fields. Only fall back
+     to the raw payload when no canonical sections exist; otherwise this would
+     duplicate every recognised metric in the table. */
+  if(!Object.keys(sections).length){
+   Object.keys(raw).forEach(function(key){
+    var label=key.replace(/_/g," ").replace(/\b\w/g,function(c){return c.toUpperCase();});
+    addDisplayRow("raw:"+key,label,displayGroup("",label),"currency",ri,raw[key]);
+   });
+  }
   var unmapped=nd.unmapped||{};
   Object.keys(unmapped).forEach(function(key){
    var label=key.replace(/_/g," ").replace(/\b\w/g,function(c){return c.toUpperCase();});
