@@ -295,11 +295,13 @@ def main():
                 # categories only. Do not request it for optional quarterly
                 # balance-sheet/cash-flow categories it does not reliably publish.
                 screener_errors = []
+                screener_attempted = False
                 core_missing = CORE_CATEGORIES - {
                     (row["statement"], row["period_type"]) for row in rows
                 }
                 if core_missing:
                     print(f"  {symbol}: {len(core_missing)}/4 core categories still missing; checking Screener.in", flush=True)
+                    screener_attempted = True
                     try:
                         screener_rows = fetch_screener_statements(symbol)
                         fallback_rows = [
@@ -338,7 +340,10 @@ def main():
                 state_update = {
                     "symbol": symbol,
                     "last_attempt_at": attempted,
-                    "provider": ", ".join(sorted({row.get("provider", PROVIDER) for row in rows})) or PROVIDER,
+                    "provider": ", ".join(sorted(
+                        {row.get("provider", PROVIDER) for row in rows}
+                        | ({"Screener.in"} if screener_attempted else set())
+                    )) or PROVIDER,
                     "status": status,
                     "statements_written": written,
                     "error": error_text,
