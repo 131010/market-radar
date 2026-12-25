@@ -1,13 +1,6 @@
 name: Audit NSE financial statement coverage
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'index.html'
-      - 'scripts/audit_financial_coverage.py'
-      - 'tests/test_financial_coverage.py'
-      - '.github/workflows/financial-coverage-audit.yml'
   pull_request:
     paths:
       - 'index.html'
