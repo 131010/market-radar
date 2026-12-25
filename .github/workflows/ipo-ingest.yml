@@ -70,7 +70,7 @@ jobs:
       - name: Report GMP coverage and freshness
         run: |
           python - <<'PY'
-          import json
+          import json, os
           from pathlib import Path
           data = json.loads(Path("ipo/data.json").read_text(encoding="utf-8"))
           rows = data.get("open", [])
@@ -81,7 +81,7 @@ jobs:
           stale = sum(1 for row in rows if row.get("gmp") is not None and row.get("gmp_freshness") == "stale")
           missing = len(rows) - matched
           print(f"Open IPO GMP coverage: {matched}/{len(rows)}; {fresh} fresh, {delayed} delayed, {stale} stale, {missing} missing.")
-          with open("$GITHUB_STEP_SUMMARY", "a", encoding="utf-8") as report:
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as report:
               report.write("## IPO GMP coverage\\n")
               report.write(f"- Matched: **{matched}/{len(rows)}**\\n")
               report.write(f"- Fresh / delayed / stale: **{fresh} / {delayed} / {stale}**\\n")
