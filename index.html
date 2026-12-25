@@ -915,7 +915,7 @@ input,select,textarea{background:#09090b;color:var(--ink);border:1px solid #2626
 @media(max-width:600px){#page-homehub{padding-top:20px}.dash-index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-news-list,.dash-events-grid,.dash-explore-grid{grid-template-columns:1fr}.dash-movers{grid-template-columns:1fr}.dash-meta{text-align:left}.dash-pulse-wrap{gap:12px}.dash-donut{width:100px;height:100px;flex-basis:100px}}
 
 
-.dash-heat-tile{background:#07140f;cursor:default;border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.035);transition:transform .18s,border-color .18s,filter .18s}.dash-heat-tile:hover{filter:brightness(1.18);transform:translateY(-2px)}.dash-event{display:block;color:inherit;text-decoration:none}.dash-event:hover{border-color:rgba(255,255,255,.28);transform:translateY(-2px)}.dash-event-date{font:700 13px var(--m);color:var(--cyan);margin:7px 0}.dash-event small{color:var(--mut);font:600 10px var(--m)}
+.dash-heat-tile{background:rgba(37,194,129,.34);cursor:default;border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:transform .18s,border-color .18s,filter .18s}.dash-heat-tile:hover{filter:brightness(1.14);transform:translateY(-2px)}.dash-event{display:block;color:inherit;text-decoration:none}.dash-event:hover{border-color:rgba(255,255,255,.28);transform:translateY(-2px)}.dash-event-date{font:700 13px var(--m);color:var(--cyan);margin:7px 0}.dash-event small{color:var(--mut);font:600 10px var(--m)}
 .nse-universe{max-width:1500px;margin:0 auto;padding:24px 28px 50px}.nse-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:20px}.nse-head h1{margin:4px 0 8px}.nse-meta{font:10px var(--m);color:var(--mut);text-align:right}.nse-toolbar{display:flex;gap:10px;align-items:center;margin:18px 0 12px}.nse-toolbar input{flex:1;min-width:160px;padding:11px 13px}.nse-filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.nse-filters button{border:1px solid #26262b;background:#0c0c0e;color:#b8b8c5;border-radius:7px;padding:8px 12px;font:600 11px var(--b)}.nse-filters button.on{background:#2c1e52;color:#fff;border-color:#7c5cff}.nse-summary{font:10px var(--m);color:var(--mut);margin:14px 0}.nse-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#09090b}.nse-table{width:100%;border-collapse:collapse;min-width:900px;font-size:11px}.nse-table th{position:sticky;top:0;background:#141417;color:#aaaab8;text-align:left;font:700 9px var(--m);letter-spacing:.06em;text-transform:uppercase;padding:12px 10px}.nse-table td{padding:11px 10px;border-top:1px solid var(--line);color:#d2d2db}.nse-table td:first-child{font-weight:650;color:#f3f3f7;min-width:220px}.nse-table .mono{font:10px var(--m)}.nse-table a{color:#b8a3ff;font-weight:650}.nse-pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:13px 0;font:10px var(--m);color:var(--mut)}.nse-pager>div{display:flex;gap:7px}.nse-foot{font-size:10px;color:var(--mut);line-height:1.6;margin-top:16px}@media(max-width:650px){.nse-universe{padding:18px 13px 40px}.nse-toolbar{align-items:stretch;flex-direction:column}.nse-head .nse-meta{text-align:left}.nse-pager{align-items:flex-start;flex-direction:column}}
 /* ===== Company Financials (merged Financial Statements + NSE Universe) ===== */
 .cf-search{display:flex;gap:10px;align-items:center;margin:18px 0 12px}
@@ -3970,19 +3970,19 @@ function renderDashboard(){
   const heatMeta=$("dashHeatmapMeta");
   if(heatMeta)heatMeta.textContent=heatStocks.length+" stocks · "+allocations[0].slots+" advances · "+allocations[1].slots+" declines · "+allocations[2].slots+" unchanged · proportional to market breadth.";
   heat.innerHTML=heatStocks.map(x=>{
-   const change=Number(x.change_pct)||0,ratio=Math.min(1,Math.abs(change)/heatMax),alpha=(.46+ratio*.38).toFixed(2);
-   const bg=change>.05?"linear-gradient(135deg,rgba(6,68,43,"+alpha+"),rgba(3,24,17,.98))":change<-.05?"linear-gradient(135deg,rgba(96,15,30,"+alpha+"),rgba(32,7,13,.98))":"linear-gradient(135deg,rgba(58,58,68,.7),rgba(22,22,28,.98))";
-   return '<div class="dash-heat-tile" style="background:'+bg+';border-color:'+(change>.05?"rgba(45,220,142,.28)":change<-.05?"rgba(255,82,105,.3)":"rgba(180,180,192,.28)")+'" title="'+escNews(x.name)+' · '+(change>=0?"+":"")+dashFmt(change)+'% · '+x.as_of+' · NSE bhavcopy"><b>'+escNews(x.symbol)+'</b><span>'+(change>=0?"+":"")+dashFmt(change)+'%</span></div>';
+   const change=Number(x.change_pct)||0,ratio=Math.min(1,Math.abs(change)/heatMax),alpha=(.36+ratio*.44).toFixed(2),alpha2=(Number(alpha)*.68).toFixed(2);
+   const bg=change>.05?"linear-gradient(135deg,rgba(37,194,129,"+alpha+"),rgba(37,194,129,"+alpha2+"))":change<-.05?"linear-gradient(135deg,rgba(240,100,105,"+alpha+"),rgba(240,100,105,"+alpha2+"))":"linear-gradient(135deg,rgba(90,90,104,.5),rgba(48,48,56,.85))";
+   return '<div class="dash-heat-tile" style="background:'+bg+';border-color:'+(change>.05?"rgba(37,194,129,.65)":change<-.05?"rgba(240,100,105,.65)":"rgba(180,180,192,.36)")+'" title="'+escNews(x.name)+' · '+(change>=0?"+":"")+dashFmt(change)+'% · '+x.as_of+' · NSE bhavcopy"><b>'+escNews(x.symbol)+'</b><span>'+(change>=0?"+":"")+dashFmt(change)+'%</span></div>';
   }).join("");
   const total=positive+negative+unchanged,pct=total?positive/total*100:50,declinePct=total?(positive+negative)/total*100:100;
-  $("dashPulse").innerHTML='<div class="dash-pulse-wrap"><div class="dash-donut" style="background:conic-gradient(#168b5a 0 '+pct+'%,#8d263b '+pct+'% '+(pct+(negative/Math.max(1,total)*100))+'%,#60606c '+(pct+(negative/Math.max(1,total)*100))+'% 100%)"><div class="dash-donut-label">'+Math.round(pct)+'%<small>advancing</small></div></div><div class="dash-pulse-legend"><div><span class="dash-dot" style="background:#168b5a"></span>Advances<b>'+positive.toLocaleString("en-IN")+'</b></div><div><span class="dash-dot" style="background:#8d263b"></span>Declines<b>'+negative.toLocaleString("en-IN")+'</b></div><div><span class="dash-dot" style="background:#60606c"></span>Unchanged<b>'+unchanged.toLocaleString("en-IN")+'</b></div></div></div><div class="dash-panel-sub" style="margin:4px 0 0">Based on '+coverage.toLocaleString("en-IN")+' stocks with valid daily prices out of '+totalUniverse.toLocaleString("en-IN")+' scanned NSE companies. Daily close-to-close change; ±0.05% is treated as unchanged.</div>';
+  $("dashPulse").innerHTML='<div class="dash-pulse-wrap"><div class="dash-donut" style="background:conic-gradient(#25c281 0 '+pct+'%,#f06469 '+pct+'% '+(pct+(negative/Math.max(1,total)*100))+'%,#60606c '+(pct+(negative/Math.max(1,total)*100))+'% 100%)"><div class="dash-donut-label">'+Math.round(pct)+'%<small>advancing</small></div></div><div class="dash-pulse-legend"><div><span class="dash-dot" style="background:#25c281"></span>Advances<b>'+positive.toLocaleString("en-IN")+'</b></div><div><span class="dash-dot" style="background:#f06469"></span>Declines<b>'+negative.toLocaleString("en-IN")+'</b></div><div><span class="dash-dot" style="background:#60606c"></span>Unchanged<b>'+unchanged.toLocaleString("en-IN")+'</b></div></div></div><div class="dash-panel-sub" style="margin:4px 0 0">Based on '+coverage.toLocaleString("en-IN")+' stocks with valid daily prices out of '+totalUniverse.toLocaleString("en-IN")+' scanned NSE companies. Daily close-to-close change; ±0.05% is treated as unchanged.</div>';
   const winners=sorted.slice(0,5),losers=[...allStocks].sort((a,b)=>Number(a.change_pct)-Number(b.change_pct)).slice(0,5);
   const rows=list=>list.map(x=>'<div class="dash-mover-row"><span><b>'+escNews(x.symbol)+'</b><small>'+escNews(x.name)+'</small></span><strong style="color:'+(Number(x.change_pct)>=0?"#25c281":"#f06469")+'">'+(Number(x.change_pct)>=0?"+":"")+dashFmt(x.change_pct)+'%</strong></div>').join("");
   $("dashMovers").innerHTML='<div class="dash-mover-col"><h3 style="color:#25c281">TOP GAINERS · TODAY</h3>'+rows(winners)+'</div><div class="dash-mover-col"><h3 style="color:#f06469">TOP LOSERS · TODAY</h3>'+rows(losers)+'</div>';
   const sectors={};allStocks.forEach(x=>{const k=x.sector||"Other / unclassified";(sectors[k]||(sectors[k]=[])).push(Number(x.change_pct)||0);});
   const sec=Object.entries(sectors).map(([name,vals])=>({name,avg:vals.reduce((a,b)=>a+b,0)/vals.length,count:vals.length})).sort((a,b)=>b.avg-a.avg).slice(0,8);
   const max=Math.max(1,...sec.map(x=>Math.abs(x.avg)));
-  $("dashSectors").innerHTML=sec.map(x=>'<div class="dash-sector-row"><span>'+escNews(x.name)+' <small style="color:var(--mut)">('+x.count+')</small></span><div class="dash-sector-track"><i style="width:'+Math.max(3,Math.abs(x.avg)/max*100)+'%;background:'+(x.avg>=0?"#168b5a":"#8d263b")+'"></i></div><strong style="color:'+(x.avg>=0?"#25c281":"#f06469")+'">'+(x.avg>=0?"+":"")+dashFmt(x.avg)+'%</strong></div>').join("")||'<div class="dash-empty">Sector classification is not available for the priced universe.</div>';
+  $("dashSectors").innerHTML=sec.map(x=>'<div class="dash-sector-row"><span>'+escNews(x.name)+' <small style="color:var(--mut)">('+x.count+')</small></span><div class="dash-sector-track"><i style="width:'+Math.max(3,Math.abs(x.avg)/max*100)+'%;background:'+(x.avg>=0?"#25c281":"#f06469")+'"></i></div><strong style="color:'+(x.avg>=0?"#25c281":"#f06469")+'">'+(x.avg>=0?"+":"")+dashFmt(x.avg)+'%</strong></div>').join("")||'<div class="dash-empty">Sector classification is not available for the priced universe.</div>';
  }
  const events=Array.isArray(market.events)?market.events:[];
  const eventBox=document.querySelector(".dash-events-grid");
@@ -4520,11 +4520,13 @@ function renderSectorHeatmap(list){
   const maxAbs = Math.max(1.2, ...list.map(s => Math.abs(s.avg)));
   return `<div class="sa-map">${list.map(s => {
     const t = Math.min(1, Math.abs(s.avg) / maxAbs);
-    const a = (0.14 + t * 0.34).toFixed(2);
-    const bg = s.avg > 0.05 ? `rgba(37,194,129,${a})` : s.avg < -0.05 ? `rgba(240,100,105,${a})` : `rgba(90,90,104,0.22)`;
+    const a = (0.34 + t * 0.44).toFixed(2);
+    const a2 = (Number(a) * 0.68).toFixed(2);
+    const bg = s.avg > 0.05 ? `linear-gradient(135deg,rgba(37,194,129,${a}),rgba(37,194,129,${a2}))` : s.avg < -0.05 ? `linear-gradient(135deg,rgba(240,100,105,${a}),rgba(240,100,105,${a2}))` : `rgba(90,90,104,0.34)`;
+    const bd = s.avg > 0.05 ? `rgba(37,194,129,0.62)` : s.avg < -0.05 ? `rgba(240,100,105,0.62)` : `rgba(180,180,192,0.3)`;
     const grow = Math.max(1, Math.round(Math.sqrt(s.count)));
     const basis = Math.min(285, Math.max(165, 145 + Math.round(Math.sqrt(s.count) * 18)));
-    return `<button type="button" class="sa-tile ${s.sector===selectedSector?'on':''}" data-sec="${esc(s.sector)}" style="background:${bg};flex:${grow} 1 ${basis}px">
+    return `<button type="button" class="sa-tile ${s.sector===selectedSector?'on':''}" data-sec="${esc(s.sector)}" style="background:${bg};border-color:${bd};flex:${grow} 1 ${basis}px">
       <div class="sa-tile-name">${esc(s.sector)}</div>
       <div class="sa-tile-bot">
         <span class="sa-tile-val" style="color:${s.avg>=0?'#e6fff3':'#ffe7ea'}">${saFmt(s.avg,1)}</span>
@@ -5239,7 +5241,7 @@ document.querySelectorAll("[data-next]").forEach(e=>e.textContent=nextTxt)}
 
 /* Per-page guide card + live strip */
 function buildGuides(){const off=lsJSON("imr_guides_off","{}");
-Object.entries(PAGE_GUIDE).forEach(([id,g])=>{const pg=$("page-"+id);if(!pg)return;const ws=pg.querySelectorAll(":scope > .wrap"),w=id==="home"?ws[ws.length-1]:ws[0],el=document.createElement("section");
+Object.entries(PAGE_GUIDE).forEach(([id,g])=>{const pg=$("page-"+id);if(!pg)return;const ws=pg.querySelectorAll(":scope > .wrap"),w=id==="home"?ws[ws.length-1]:ws[0];if(!w)return;const el=document.createElement("section");
 el.className="guide"+(off[id]?" collapsed":"");el.id="guide-"+id;el.setAttribute("aria-label","About this page");
 if(id==="sectors"){
   el.innerHTML=`<div class="g-head"><span class="g-ico" aria-hidden="true">${g.ico}</span><div><h1 class="g-title">${g.title}</h1></div></div><div class="g-strip" id="strip-${id}"></div>`;
@@ -5248,7 +5250,7 @@ if(id==="sectors"){
 <div class="g-body"><p class="g-what">${g.what}</p><ol class="g-steps">${g.steps.map(s=>`<li>${s}</li>`).join("")}</ol><div class="g-terms"><span>Words you may see:</span>${g.terms.map(t=>`<button class="term" onclick="openHelp('${t}')">${t}</button>`).join("")}</div></div><div class="g-strip" id="strip-${id}"></div>`;
 }
 w.insertBefore(el,w.firstChild)})}
-function toggleGuide(id){const el=$("guide-"+id),c=el.classList.toggle("collapsed"),off=lsJSON("imr_guides_off","{}");off[id]=c;LS.set("imr_guides_off",JSON.stringify(off));const b=el.querySelector(".g-tog");b.textContent=c?"Show tips":"Hide tips";b.setAttribute("aria-expanded",!c)}
+function toggleGuide(id){const el=$("guide-"+id);if(!el)return;const c=el.classList.toggle("collapsed"),off=lsJSON("imr_guides_off","{}");off[id]=c;LS.set("imr_guides_off",JSON.stringify(off));const b=el.querySelector(".g-tog");if(b){b.textContent=c?"Show tips":"Hide tips";b.setAttribute("aria-expanded",!c)}}
 function updateStrip(id){const g=PAGE_GUIDE[id],el=$("strip-"+id);if(!g||!el)return;
 const badge = LIVE_MODE
   ? `<span class="gs live" style="margin-left:auto" data-tip="Live data fetched automatically from public RSS feeds, NSE lists and Yahoo Finance."><b>Live · ${esc(LIVE_META.scan_ist || "IST")}</b></span>`
