@@ -73,12 +73,13 @@ def build_ledger(stocks, states, statement_rows):
         available = coverage[symbol]
         present = [key for key in EXPECTED if available.get(key)]
         missing = [key for key in EXPECTED if not available.get(key)]
+        optional_missing = [key for key in OPTIONAL if not available.get(key)]
         periods = {
             key[0] + "_" + key[1]: {
                 "count": len(available.get(key, [])),
                 "latest_period_end": max((x for x in available.get(key, []) if x), default=None),
             }
-            for key in EXPECTED
+            for key in ALL_CATEGORIES
         }
         last_status = str(state.get("status") or "").lower()
         error = (state.get("error") or "").strip()
@@ -87,13 +88,15 @@ def build_ledger(stocks, states, statement_rows):
             reason = "This is an ETF/fund/index, not an operating company; company financial statements are not applicable."
         elif len(present) == len(EXPECTED):
             status = "covered"
-            reason = "All six annual/quarterly statement categories have stored data."
+            reason = "All 4 core statement categories have stored data: annual income, quarterly income, annual balance sheet and annual cash flow."
+            if optional_missing:
+                reason += " Quarterly balance sheet/cash-flow statements are not consistently supplied as separate quarterly filings; missing optional categories: " + ", ".join(LABELS[k] for k in optional_missing) + "."
             if last_status in {"partial", "error"} and error:
                 reason += " The latest refresh had an error, but previously stored statements remain available."
         elif present:
             status = "partial"
             missing_labels = [LABELS[k] for k in missing]
-            reason = "Stored data exists for " + str(len(present)) + " of 6 categories. No rows are currently stored for: " + ", ".join(missing_labels) + "."
+            reason = "Stored data exists for " + str(len(present)) + " of 4 core categories. No rows are currently stored for: " + ", ".join(missing_labels) + "."
             if error:
                 reason += " Latest provider diagnostic: " + error[:700]
             elif last_status == "no_data":
@@ -121,7 +124,10 @@ def build_ledger(stocks, states, statement_rows):
             "reason": reason,
             "categories_available": len(present),
             "categories_expected": len(EXPECTED),
+            "optional_categories_available": len(OPTIONAL) - len(optional_missing),
+            "optional_categories_expected": len(OPTIONAL),
             "missing_categories": [k[0] + "_" + k[1] for k in missing],
+            "missing_optional_categories": [k[0] + "_" + k[1] for k in optional_missing],
             "periods": periods,
             "last_attempt_at": state.get("last_attempt_at"),
             "last_success_at": state.get("last_success_at"),
@@ -136,6 +142,7 @@ def build_ledger(stocks, states, statement_rows):
         "universe_count": len(companies),
         "summary": dict(counts),
         "expected_categories": [k[0] + "_" + k[1] for k in EXPECTED],
+        "optional_categories": [k[0] + "_" + k[1] for k in OPTIONAL],
         "companies": companies,
     }
 
