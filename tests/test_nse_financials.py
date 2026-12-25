@@ -125,15 +125,20 @@ class NSEFinancialMappingTests(unittest.TestCase):
                 rows, error = nse_module.fetch_nse_annual_statements(
                     "TESTCO", "Test Company Limited", "session-cookie=secret"
                 )
+                rows_again, error_again = nse_module.fetch_nse_annual_statements(
+                    "TESTCO2", "Test Company Two Limited", "session-cookie=secret"
+                )
 
         self.assertIsNone(error)
+        self.assertIsNone(error_again)
+        self.assertTrue(rows_again)
         self.assertTrue(rows)
         self.assertEqual(session.headers["Cookie"], "session-cookie=secret")
         page_calls = [call for call in session.calls if "corporate-integrated-filing" in call[1]]
         self.assertEqual(len(page_calls), 1)
         self.assertEqual(page_calls[0][1], "https://www.nseindia.in/companies-listing/corporate-integrated-filing")
         api_calls = [call for call in session.calls if call[1].endswith("/api/integrated-filing-results")]
-        self.assertEqual(len(api_calls), 1)
+        self.assertEqual(len(api_calls), 2)
         self.assertEqual(api_calls[0][1], "https://www.nseindia.in/api/integrated-filing-results")
         self.assertEqual(api_calls[0][2]["type"], "Integrated Filing- Financials")
         self.assertEqual(api_calls[0][2]["symbol"], "TESTCO")
@@ -184,23 +189,34 @@ class NSEFinancialMappingTests(unittest.TestCase):
 
         old_failures = nse_module._NSE_HOME_FAILURES
         old_open = nse_module._NSE_CIRCUIT_OPEN
+        old_session = nse_module._NSE_SESSION
+        old_cookie = nse_module._NSE_SESSION_COOKIE
+        old_bootstrapped = nse_module._NSE_SESSION_BOOTSTRAPPED
         try:
             nse_module._NSE_HOME_FAILURES = 0
             nse_module._NSE_CIRCUIT_OPEN = False
+            nse_module._NSE_SESSION = None
+            nse_module._NSE_SESSION_COOKIE = None
+            nse_module._NSE_SESSION_BOOTSTRAPPED = False
             with patch("requests.Session", side_effect=make_session):
                 _, first_error = nse_module.fetch_nse_annual_statements("ONE", "One Ltd", "cookie=x")
                 _, second_error = nse_module.fetch_nse_annual_statements("TWO", "Two Ltd", "cookie=x")
                 _, third_error = nse_module.fetch_nse_annual_statements("THREE", "Three Ltd", "cookie=x")
+                _, fourth_error = nse_module.fetch_nse_annual_statements("FOUR", "Four Ltd", "cookie=x")
+                _, fifth_error = nse_module.fetch_nse_annual_statements("FIVE", "Five Ltd", "cookie=x")
             self.assertIn("Integrated Filing failed", first_error)
             self.assertIn("Integrated Filing failed", second_error)
-            self.assertIn("circuit breaker open", third_error)
-            self.assertEqual(len(sessions), 2)
-            self.assertEqual(sessions[0].calls, 2)
-            self.assertEqual(sessions[1].calls, 2)
+            self.assertIn("Integrated Filing failed", third_error)
+            self.assertIn("Integrated Filing failed", fourth_error)
+            self.assertIn("circuit breaker open", fifth_error)
+            self.assertEqual(len(sessions), 1)
+            self.assertEqual(sessions[0].calls, 14)
         finally:
             nse_module._NSE_HOME_FAILURES = old_failures
             nse_module._NSE_CIRCUIT_OPEN = old_open
-
+            nse_module._NSE_SESSION = old_session
+            nse_module._NSE_SESSION_COOKIE = old_cookie
+            nse_module._NSE_SESSION_BOOTSTRAPPED = old_bootstrapped
     def test_nse_missing_cookie_is_reported_without_network(self):
         import scripts.nse_financials as nse_module
         rows, error = nse_module.fetch_nse_annual_statements("TESTCO", "Test Company", "")
