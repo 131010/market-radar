@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 import requests
 
-from bse_financials import RSS_URL, HEADERS, parse_feed, xbrl_instance_url, inspect_xbrl_instance
+from bse_financials import RSS_URL, HEADERS, parse_feed, xbrl_instance_url, inspect_xbrl_instance, discover_announcements
 from bse_xbrl_mapping import parse_xbrl_rows
 
 def main():
@@ -32,12 +32,23 @@ def main():
                     "contexts": inventory["context_count"],
                     "fact_names": inventory["fact_names_sample"][:25],
                     "candidate_rows": len(mapped.get("rows", [])),
+                    "mapped_row_samples": [{"statement": row["statement"], "period_type": row["period_type"], "period_end": row["period_end"], "basis": row["basis"], "metric_count": len(row["data"])} for row in mapped.get("rows", [])[:4]],
                     "mapping_reason": mapped.get("reason"),
                     "periods": mapped.get("periods", []),
                 })
                 break
             except Exception as exc:
                 print("XBRL FAILED", type(exc).__name__, str(exc)[:180])
+        try:
+            announcements = discover_announcements(session, limit=10, days=30)
+            print("BSE ANNOUNCEMENTS", {
+                "rows_checked": announcements["rows_checked"],
+                "reported_total_rows": announcements["reported_total_rows"],
+                "pages_requested": announcements["pages_requested"],
+                "records": announcements["records"][:5],
+            })
+        except Exception as exc:
+            print("BSE ANNOUNCEMENTS FAILED", type(exc).__name__, str(exc)[:240])
 
 if __name__ == "__main__":
     main()
