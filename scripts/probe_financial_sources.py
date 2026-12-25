@@ -65,6 +65,30 @@ try:
 except Exception as e:
     add("NSE", "request", False, e)
 
+if s == "RELIANCE":
+    try:
+        annual_response = requests.get("https://www.nseindia.com/api/corporates-financial-results",
+            params={"index": "equities", "symbol": s, "period": "Annual"}, headers={**UA, "Referer": "https://www.nseindia.com/companies-listing/corporate-filings-financial-results"}, timeout=25)
+        annual_payload = annual_response.json() if annual_response.ok else None
+        annual_count = len(annual_payload) if isinstance(annual_payload, list) else "-"
+        add("NSE", "RELIANCE annual financial results", annual_response.ok and annual_count != "-", f"HTTP {annual_response.status_code}, {annual_count} filings")
+        if isinstance(annual_payload, list) and annual_payload:
+            annual_sample = annual_payload[0]
+            annual_url = annual_sample.get("xbrl")
+            if annual_url:
+                annual_xbrl = requests.get(annual_url, headers={**UA, "Referer": "https://www.nseindia.com/"}, timeout=25)
+                from nse_xbrl import FilingResult
+                from nse_financials import filing_rows_from_filings
+                annual_filing = FilingResult.from_xbrl(annual_xbrl.content.decode("utf-8-sig", errors="replace"),
+                    symbol="RELIANCE", company_name="Reliance Industries Limited",
+                    seq_id=str(annual_sample.get("seq_Id") or ""),
+                    is_audited=str(annual_sample.get("audited") or "").lower() == "audited",
+                    is_consolidated=str(annual_sample.get("consolidated") or "").lower() == "consolidated", xbrl_url=annual_url)
+                annual_rows = filing_rows_from_filings("RELIANCE", [annual_filing]) if annual_xbrl.ok else []
+                add("NSE XBRL archive", "annual parse", annual_xbrl.ok and bool(annual_rows),
+                    f"HTTP {annual_xbrl.status_code}, bytes={len(annual_xbrl.content)}, rows={len(annual_rows)}, statements={sorted({row[chr(115)+chr(116)+chr(97)+chr(116)+chr(101)+chr(109)+chr(101)+chr(110)+chr(116)] for row in annual_rows})}")
+    except Exception as e:
+        add("NSE", "annual filing probe", False, f"{type(e).__name__}: {e}")
 for name, url in (("homepage", "https://www.bseindia.com/"), ("api host", "https://api.bseindia.com/BseIndiaAPI/api/")):
     try:
         r = requests.get(url, headers=UA, timeout=20)
