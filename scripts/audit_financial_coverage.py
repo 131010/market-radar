@@ -34,17 +34,18 @@ LABELS = {
 
 
 def read_all(client, table, columns, order_column):
-    rows, offset = [], 0
+    rows, last_value = [], None
     while True:
+        query = client.table(table).select(columns)
+        if last_value is not None:
+            query = query.gt(order_column, last_value)
         page = (
-            client.table(table).select(columns).order(order_column)
-            .range(offset, offset + PAGE_SIZE - 1).execute().data or []
+            query.order(order_column).range(0, PAGE_SIZE - 1).execute().data or []
         )
         rows.extend(page)
         if len(page) < PAGE_SIZE:
             return rows
-        offset += PAGE_SIZE
-
+        last_value = page[-1][order_column]
 
 def build_ledger(stocks, states, statement_rows):
     state_by_symbol = {r["symbol"]: r for r in states if r.get("symbol")}
