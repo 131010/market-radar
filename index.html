@@ -1316,7 +1316,7 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
       <button type="button" class="mr-groww-modal-close" onclick="mrGrowwCloseModal()" aria-label="Close">×</button>
       <div class="mr-groww-modal-icon" aria-hidden="true">⌑</div>
       <h2 id="mrGrowwModalTitle">Unlock your portfolio</h2>
-      <p>Enter your Portfolio Access Code to securely load your Groww holdings.</p>
+      <p>Use your device passkey (Face ID / Touch ID) to unlock your portfolio. First-time setup uses your Portfolio Access Code.</p>
       <form id="mrGrowwPassForm" onsubmit="event.preventDefault();mrGrowwSubmitPasscode()">
         <label class="mr-groww-pass-label" for="mrGrowwPasscode">Portfolio access code</label>
         <div class="mr-groww-pass-wrap">
@@ -4842,23 +4842,18 @@ window.CF={open:open,back:back,close:close,state:S};
     toggle.setAttribute("aria-label",showing?"Show passcode":"Hide passcode");
   };
   window.mrGrowwUnlock=async function(){
-    const button=el("mrGrowwAction");
-    if(!button||button.disabled)return;
+    const button=el("mrGrowwAction");if(!button||button.disabled)return;
+    if(!passkeyStatusLoaded)await refreshPasskeyStatus();
     if(!sessionToken||Date.now()>=sessionExpiresAt){
       sessionToken=null;sessionExpiresAt=0;resetValues();
-      openPasscodeModal();
-      return;
+      if(passkeyEnrolled){await authenticatePasskey();return;}
+      openPasscodeModal();return;
     }
+    if(!passkeyEnrolled){await registerPasskey();return;}
     button.disabled=true;
-    try{
-      status("Loading your Groww holdings and NSE closing prices…",false);
-      await fetchPortfolio();
-    }catch(error){
-      status(error&&error.message?error.message:"Could not load the portfolio.",true);
-    }finally{
-      button.disabled=false;
-      button.textContent=sessionToken?"Refresh portfolio":"Unlock portfolio";
-    }
+    try{status("Refreshing your Groww holdings and NSE closing prices…",false);await fetchPortfolio();}
+    catch(error){status(error&&error.message?error.message:"Could not load the portfolio.",true);}
+    finally{button.disabled=false;button.textContent=sessionToken?"Refresh portfolio":"Unlock with Face ID / Touch ID";}
   };
   window.mrGrowwSubmitPasscode=async function(){
     const input=el("mrGrowwPasscode"),submit=el("mrGrowwSubmit"),errorBox=el("mrGrowwModalError");
@@ -4878,12 +4873,13 @@ window.CF={open:open,back:back,close:close,state:S};
       if(!authData.token)throw new Error("The Worker did not return a session token.");
       sessionToken=authData.token;
       sessionExpiresAt=Date.now()+Number(authData.expires_in||28800)*1000;
+      passkeyEnrolled=false;passkeyStatusLoaded=true;
       if(input)input.value="";
       window.mrGrowwCloseModal();
       const button=el("mrGrowwAction");if(button)button.disabled=true;
       status("Loading your Groww holdings and NSE closing prices…",false);
       try{await fetchPortfolio();}
-      finally{if(button){button.disabled=false;button.textContent=sessionToken?"Refresh portfolio":"Unlock portfolio";}}
+      finally{if(button){button.disabled=false;button.textContent=sessionToken?"Set up Face ID / Touch ID":"Unlock portfolio";}}
     }catch(err){
       if(errorBox)errorBox.textContent=err&&err.message?err.message:"Could not authenticate. Please try again.";
       if(input){input.value="";input.focus();}
@@ -4891,6 +4887,7 @@ window.CF={open:open,back:back,close:close,state:S};
       if(submit)submit.disabled=false;
     }
   };
+  refreshPasskeyStatus();
   document.addEventListener("keydown",function(event){
     const modal=el("mrGrowwModal");
     if(event.key==="Escape"&&modal&&!modal.hidden)window.mrGrowwCloseModal();
