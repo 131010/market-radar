@@ -12,6 +12,14 @@ def main():
         response.raise_for_status()
         records = parse_feed(response.content, limit=8)
         print("RSS records", len(records))
+        for params in ({"ScripCode": "545055"}, {"scripcode": "545055"}, {"ScripCode": "500325"}):
+            try:
+                filtered = session.get(RSS_URL, headers=HEADERS, params=params, timeout=(8, 20))
+                filtered_records = parse_feed(filtered.content, limit=20) if filtered.ok else []
+                print("BSE RSS FILTER", params, f"HTTP {filtered.status_code}; records={len(filtered_records)}",
+                      [item.get("title") for item in filtered_records[:5]])
+            except Exception as exc:
+                print("BSE RSS FILTER FAILED", params, type(exc).__name__)
         for index, record in enumerate(records, 1):
             instance = xbrl_instance_url(record.get("link"))
             print(f"ITEM {index}", record.get("published"), record.get("title"), "instance=", bool(instance))
