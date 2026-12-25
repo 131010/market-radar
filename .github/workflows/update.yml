@@ -6,10 +6,8 @@ on:
     branches:
       - main
     paths:
-      - '.github/workflows/update.yml'
       - 'index.html'
       - 'radar_data.py'
-      - 'requirements.txt'
       - 'ipo/**'
       - 'docs/EXTERNAL_SCHEDULER.md'
   schedule:
