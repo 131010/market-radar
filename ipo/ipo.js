@@ -771,8 +771,13 @@
       Array.from(sortSelect.options).forEach(option => {
         option.hidden = !isOpen && !["closed_date_desc", "gmp_pct_desc"].includes(option.value);
       });
-      if (!isOpen && !["closed_date_desc", "gmp_pct_desc"].includes(sortSelect.value)) sortSelect.value = "closed_date_desc";
-      if (isOpen && sortSelect.value === "closed_date_desc") sortSelect.value = "gmp_pct_desc";
+      // Recently Closed must always open sorted by the most recent closing date.
+      // Do not preserve the Open tab GMP sort when switching tabs.
+      if (!isOpen) {
+        sortSelect.value = "closed_date_desc";
+      } else if (sortSelect.value === "closed_date_desc") {
+        sortSelect.value = "gmp_pct_desc";
+      }
     }
     window.ipoRender();
   };
