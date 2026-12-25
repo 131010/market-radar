@@ -8,10 +8,10 @@ ETFs and indices are excluded: funds do not publish company financial
 statements, so including them only produced permanent false "error" rows.
 
 Refresh status reflects the data actually obtained, not NSE availability:
-  success  - rows written and no Yahoo errors
-  partial  - rows written but some Yahoo statement requests failed
+  success  - rows written and no fallback provider errors
+  partial  - rows written but at least one fallback provider failed
   error    - nothing written and a provider failed (including an NSE outage
-             when the Yahoo fallback also returned no usable rows)
+             when all available fallbacks returned no usable rows)
   no_data  - nothing written and provider checks completed without an error
 An NSE outage never downgrades a symbol when Yahoo supplied usable rows.
 """
