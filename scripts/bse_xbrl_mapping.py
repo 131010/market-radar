@@ -122,9 +122,14 @@ def _period_type(period):
         return None
     if 75 <= days <= 110:
         return "quarterly"
+    if 150 <= days <= 220:
+        # BSE's integrated filing feed includes half-yearly SME results.
+        # Preserve their actual cadence instead of dropping them or calling
+        # them quarterly; the coverage ledger accepts half-yearly income.
+        return "half_yearly"
     if 330 <= days <= 400 and end[5:] == "03-31":
         return "annual"
-    # Half-year/YTD values are intentionally not mislabeled as quarterly.
+    # Nine-month/YTD periods are not silently reclassified as quarters.
     return None
 
 
