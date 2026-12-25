@@ -4,6 +4,7 @@ import time
 import io
 import pandas as pd
 import requests
+from bs4 import BeautifulSoup
 from curl_cffi import requests as browser_requests
 
 SYMBOLS = ["AARADHYA", "AARNAV", "AJPACK", "ABH", "MEHTAHITEC", "RELIANCE"]
@@ -28,6 +29,13 @@ def main():
                 parse_error = f"{type(exc).__name__}: {str(exc)[:160]}"
             else:
                 parse_error = None
+            soup = BeautifulSoup(response.text, "html.parser")
+            section_summary = []
+            for section in soup.select("section"):
+                heading = section.find(["h2", "h3"])
+                table = section.find("table")
+                if heading and table:
+                    section_summary.append({"id": section.get("id"), "heading": heading.get_text(" ", strip=True)})
             summary = []
             for table in tables[:15]:
                 if table.empty or len(table.columns) < 2:
@@ -46,7 +54,7 @@ def main():
             print("SCREENER PROBE", {
                 "symbol": symbol, "status": response.status_code, "url": response.url,
                 "bytes": len(response.content), "title": title.group(1)[:140] if title else None,
-                "tables": len(tables), "table_summary": summary, "parse_error": parse_error,
+                "tables": len(tables), "sections": section_summary, "table_summary": summary, "parse_error": parse_error,
             }, flush=True)
         except Exception as exc:
             print("SCREENER PROBE FAILED", symbol, type(exc).__name__, str(exc)[:200], flush=True)
