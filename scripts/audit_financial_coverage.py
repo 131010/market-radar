@@ -143,16 +143,25 @@ def build_ledger(stocks, states, statement_rows):
             elif last_status == "no_data":
                 reason += " The latest provider attempt returned no additional rows for those categories."
             else:
-                reason += " The configured NSE XBRL and Yahoo fallback ingestion did not store usable rows for these categories. This is an unresolved source-coverage gap, not proof that the company has not filed accounts."
+                reason += " The configured NSE XBRL and Yahoo fallback ingestion did not store usable rows for these categories."
+            if "screener.in" not in str(state.get("provider") or "").lower() and "screener" not in error.lower():
+                reason += " The Screener.in last-resort fallback has not yet been attempted for this company."
+            reason += " This is an unresolved source-coverage gap, not proof that the company has not filed accounts."
         elif not state:
             status = "not_attempted"
             reason = "No refresh attempt is recorded yet; this company remains in the unprocessed coverage queue."
         elif last_status == "no_data" and "skipped for this run after repeated outages" in error.lower():
             status = "error"
             reason = "The NSE Integrated Filing source was unavailable from the refresh runner, so NSE was skipped for this run; the Yahoo Finance fallback returned no statement rows. This is an unresolved provider-access gap, not evidence that the company has not filed accounts. Diagnostic: " + error[:600]
+            if "screener.in" not in str(state.get("provider") or "").lower() and "screener" not in error.lower():
+                reason += " The Screener.in last-resort fallback has not yet been attempted."
+        elif last_status == "no_data" and "screener.in" not in str(state.get("provider") or "").lower() and "screener" not in error.lower():
+            status = "not_available"
+            reason = error[:700] if error else "The previous NSE XBRL and Yahoo Finance attempt returned no statement rows."
+            reason += " The Screener.in last-resort fallback has not yet been attempted, so the absence of financial data is not confirmed."
         elif last_status == "no_data":
             status = "no_data"
-            reason = error[:900] if error else "The latest NSE XBRL and Yahoo Finance fallback attempt returned no reportable statement rows. This does not prove that the company has never filed accounts."
+            reason = error[:900] if error else "The latest NSE XBRL, Yahoo Finance and Screener.in checks returned no reportable statement rows. This does not prove that the company has never filed accounts."
         elif last_status in {"error", "partial"}:
             status = last_status
             reason = error[:900] if error else "The latest provider refresh failed before any usable statement rows were stored."
