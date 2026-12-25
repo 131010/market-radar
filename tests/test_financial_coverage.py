@@ -41,6 +41,25 @@ class FinancialCoverageLedgerTests(unittest.TestCase):
 
 
 class FinancialCoverageSourceReasonTests(unittest.TestCase):
+    def test_no_data_remains_unverified_until_screener_fallback_runs(self):
+        stock = [{"symbol": "UNVERIFIED", "company_name": "Unverified Co", "security_type": "equity"}]
+        state = [{"symbol": "UNVERIFIED", "status": "no_data", "provider": "Yahoo Finance via yfinance"}]
+        ledger = build_ledger(stock, state, [])
+        company = ledger["companies"][0]
+        self.assertEqual(company["status"], "not_available")
+        self.assertIn("Screener.in last-resort fallback has not yet been attempted", company["reason"])
+
+    def test_partial_company_explains_if_screener_fallback_has_not_run(self):
+        stock = [{"symbol": "PART", "company_name": "Partial Co", "security_type": "equity"}]
+        state = [{"symbol": "PART", "status": "partial", "provider": "Yahoo Finance via yfinance",
+                  "error": "NSE note: NSE skipped for this run after repeated outages; Yahoo used"}]
+        statement_rows = [{"symbol": "PART", "statement": "income", "period_type": "annual", "period_end": "2026-03-31"}]
+        ledger = build_ledger(stock, state, statement_rows)
+        company = ledger["companies"][0]
+        self.assertEqual(company["status"], "partial")
+        self.assertIn("Screener.in last-resort fallback has not yet been attempted", company["reason"])
+        self.assertIn("not proof", company["reason"])
+
     def test_nse_outage_is_not_mislabelled_as_company_no_data(self):
         stock = [{"symbol": "MISSING", "company_name": "Missing Co", "security_type": "equity"}]
         state = [{
