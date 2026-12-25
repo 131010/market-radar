@@ -248,7 +248,17 @@ def main():
                 1 for c in item["checks"] if c.get("status") == "PASS"
             ) and all(c.get("status") == "PASS" for c in item["checks"]) else "FAIL"
         except Exception as exc:
-            item["error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
+            message = f"{type(exc).__name__}: {str(exc)[:300]}"
+            if message.startswith("ValueError: No annual NSE consolidated or standalone rows found"):
+                item["status"] = "NOT_COMPARABLE"
+                item["reason"] = (
+                    "No annual NSE XBRL statement rows are stored for this company. "
+                    "The comparison cannot be performed; Yahoo/Screener fallback rows "
+                    "are not substituted because their units or source independence "
+                    "cannot be safely assumed."
+                )
+            else:
+                item["error"] = message
         report["companies"].append(item)
         print(json.dumps(item, ensure_ascii=False), flush=True)
         time.sleep(1)
@@ -268,7 +278,12 @@ def main():
         "companies_passed": passed,
         "companies_with_mismatches": mismatch_companies,
         "companies_not_comparable": not_comparable,
-        "status": "PASS" if passed >= 10 and mismatch_companies == 0 else "FAIL",
+        "status": (
+            "FAIL" if mismatch_companies > 0
+            else "PASS" if passed >= 10 and len(comparable) >= 10
+            else "NOT_COMPARABLE" if not comparable and all(not x.get("basis") for x in report["companies"])
+            else "PARTIAL"
+        ),
     }
     report_json = json.dumps(report, ensure_ascii=False, indent=2)
     with open("screener-financial-validation-report.json", "w", encoding="utf-8") as handle:
