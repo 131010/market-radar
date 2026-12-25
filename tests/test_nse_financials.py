@@ -126,7 +126,7 @@ class NSEFinancialMappingTests(unittest.TestCase):
             is_consolidated=True,
             q_revenue=1234.0,
         )
-        with patch.object(requests, "Session", return_value=session):
+        with patch.object(nse_module, "_new_nse_session", return_value=session):
             with patch.object(nse_xbrl.FilingResult, "from_xbrl", return_value=fake_filing):
                 rows, error = nse_module.fetch_nse_annual_statements(
                     "TESTCO", "Test Company Limited", "session-cookie=secret"
@@ -206,7 +206,7 @@ class NSEFinancialMappingTests(unittest.TestCase):
             nse_module._NSE_SESSION = None
             nse_module._NSE_SESSION_COOKIE = None
             nse_module._NSE_SESSION_BOOTSTRAPPED = False
-            with patch("requests.Session", side_effect=make_session):
+            with patch.object(nse_module, "_new_nse_session", side_effect=make_session):
                 _, first_error = nse_module.fetch_nse_annual_statements("ONE", "One Ltd", "cookie=x")
                 _, second_error = nse_module.fetch_nse_annual_statements("TWO", "Two Ltd", "cookie=x")
                 _, third_error = nse_module.fetch_nse_annual_statements("THREE", "Three Ltd", "cookie=x")
