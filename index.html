@@ -953,8 +953,8 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 .cf-msg.err{background:#2a0f12;border-color:#7a2a30;color:#ffb3b7}
 .cf-msg button{margin-left:10px}
 .cf-fin-wrap{border:1px solid var(--line);border-radius:10px;background:#0d1726}
-.cf-fin{width:100%;border-collapse:collapse;font-size:12px}
-.cf-fin th,.cf-fin td{padding:9px 12px;text-align:right;border-top:1px solid var(--line);white-space:nowrap;color:#c8d5e5}
+.cf-fin{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5}
+.cf-fin th,.cf-fin td{padding:10px 14px;text-align:right;border-top:1px solid var(--line);white-space:nowrap;color:#c8d5e5}
 .cf-fin th:first-child,.cf-fin td:first-child{text-align:left;position:sticky;left:0;background:#0d1726;z-index:1;min-width:230px;font-weight:600;color:#e6eef9}
 .cf-fin thead th{background:#142237;color:#d8e4f2;font:700 11px var(--m);border-top:0;position:sticky;top:0;z-index:2}
 .cf-fin thead th:first-child{background:#142237;z-index:3}
@@ -969,6 +969,12 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
 .cf-fin tr.cf-line-row:hover td{background-color:#122137}
 .cf-fin tr.cf-line-row:hover td:first-child{background:#142944}
 .cf-fin td{font-variant-numeric:tabular-nums}
+.cf-fin tr.cf-total-row td{font-weight:800;color:#f3f7ff;border-top-color:#38516f;background:#101e30}
+.cf-fin tr.cf-total-row td:first-child{color:#fff}
+.cf-fin tr.cf-total-row td.cf-neg{color:#ff9da4}
+.cf-coverage-cell{min-width:135px}
+.cf-coverage-cell .cf-badge{white-space:normal;line-height:1.35}
+.cf-fin tr.cf-section-row th{box-shadow:inset 0 -1px 0 rgba(255,255,255,.06)}
 @media(max-width:650px){.cf-fin tr.cf-section-row th{position:static}.cf-fin tr.cf-section-row th span{float:none;margin-left:8px}}
 .cf-notes{font-size:10px;color:var(--mut);line-height:1.7;margin:14px 0 6px}
 .cf-notes a{color:#82baff}
