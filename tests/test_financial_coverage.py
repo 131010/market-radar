@@ -26,7 +26,10 @@ class FinancialCoverageLedgerTests(unittest.TestCase):
         ledger = build_ledger(stocks, states, statement_rows)
         by_symbol = {item["symbol"]: item for item in ledger["companies"]}
         self.assertEqual(by_symbol["FULL"]["status"], "covered")
-        self.assertEqual(by_symbol["FULL"]["categories_available"], 6)
+        self.assertEqual(by_symbol["FULL"]["categories_available"], 4)
+        self.assertEqual(by_symbol["FULL"]["categories_expected"], 4)
+        self.assertEqual(by_symbol["FULL"]["optional_categories_expected"], 2)
+        self.assertIn("quarterly cash flow", by_symbol["FULL"]["reason"].lower())
         self.assertEqual(by_symbol["PART"]["status"], "partial")
         self.assertIn("provider timeout", by_symbol["PART"]["reason"])
         self.assertEqual(by_symbol["NONE"]["status"], "no_data")
