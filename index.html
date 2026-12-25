@@ -4556,8 +4556,13 @@ function renderTable(p){
 }
 function renderEmpty(co,nm){
  clearBody();
- var etf=seg(co)==="ETF";
- showMsg('<b>'+esc(STMT_LABEL[S.stmt])+' ('+esc(VIEW_LABEL[S.view].toLowerCase())+') is not available for '+esc(nm)+'.</b> No such statement is stored for this company. This is a data-coverage gap, not a zero or a loss: the company may not have been ingested yet, or the data source may not publish this statement for it.'+(etf?' This security is an ETF; company-style financial statements generally do not apply to funds.':'')+' Other statements and periods may still be available — check the tabs above.','warn');
+ var item=S.coverage[S.sym],category=S.stmt+"_"+S.view;
+ var notApplicable=item&&item.status==="not_applicable";
+ var reason=item&&item.reason?item.reason:"The company-by-company coverage audit has not yet been published, so the reason for this missing statement is not verified."; 
+ var categoryMissing=item&&Array.isArray(item.missing_categories)&&item.missing_categories.indexOf(category)>=0;
+ var lead=notApplicable?"Company-style financial statements do not apply to this security.":(categoryMissing?"No rows are currently stored for this statement and period.":"The financial data service returned no rows for this statement and period.");
+ var status=item?("Coverage status: "+String(item.status||"unverified").replace(/_/g," ")+". "):"Coverage status: not yet verified. ";
+ showMsg("<b>"+esc(STMT_LABEL[S.stmt])+" ("+esc(VIEW_LABEL[S.view].toLowerCase())+") is unavailable for "+esc(nm)+".</b> "+esc(lead)+" "+esc(status+reason)+" A missing value is not treated as zero. Other statements or reporting periods may still be available.",notApplicable?"": "warn");
 }
 
 /* ---------------- Wiring ---------------- */
