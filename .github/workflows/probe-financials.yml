@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/probe-financials.yml'
       - 'scripts/probe_financial_sources.py'
+      - 'scripts/probe_nse_integrated_curl.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,10 +13,14 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      NSE_COOKIE: ${{ secrets.NSE_COOKIE }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install yfinance requests pandas nse-xbrl
+      - run: pip install yfinance requests pandas nse-xbrl curl_cffi
       - run: python scripts/probe_financial_sources.py
+      - name: Probe Integrated Filing with Chrome TLS impersonation
+        run: python scripts/probe_nse_integrated_curl.py
