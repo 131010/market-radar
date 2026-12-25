@@ -4243,7 +4243,7 @@ async function loadDirectory(){
   if(S.loaded){g("cf-meta").textContent="Refresh failed ("+msg+") — showing the previously loaded directory";}
   else{
    g("cf-meta").textContent="Directory unavailable";
-   g("cf-rows").innerHTML='<tr><td colspan="7">Could not load the complete directory: '+esc(msg)+'. <button class="cf-open" type="button" id="cf-retry-dir">Retry</button></td></tr>';
+   g("cf-rows").innerHTML='<tr><td colspan="8">Could not load the complete directory: '+esc(msg)+'. <button class="cf-open" type="button" id="cf-retry-dir">Retry</button></td></tr>';
    g("cf-summary").textContent="No partial directory is being presented as complete.";
   }
  }finally{S.loading=false;}
@@ -4302,6 +4302,11 @@ function render(){
  S.page=Math.min(S.page,pages-1);
  var start=S.page*PAGE_SIZE,shown=a.slice(start,start+PAGE_SIZE);
  g("cf-summary").textContent=fmtN(a.length)+" matching · "+fmtN(S.dir.length)+" active NSE securities loaded ("+fmtN(S.counts.main)+" Main Board · "+fmtN(S.counts.sme)+" SME · "+fmtN(S.counts.etf)+" ETFs)";
+ var audited=Object.keys(S.coverage).length;
+ if(audited){
+  var cv={};Object.keys(S.coverage).forEach(function(k){var st=S.coverage[k].status||"not_available";cv[st]=(cv[st]||0)+1;});
+  g("cf-summary").textContent+=" · Coverage audit "+fmtN(audited)+"/"+fmtN(S.dir.length)+": "+fmtN(cv.covered||0)+" covered, "+fmtN(cv.partial||0)+" partial, "+fmtN(cv.no_data||0)+" no data, "+fmtN(cv.not_attempted||0)+" not attempted";
+ }else{g("cf-summary").textContent+=" · Company coverage ledger not yet available";}
  g("cf-rows").innerHTML=shown.length?shown.map(function(c){
   var s=seg(c),nm=c.company_name||c.symbol;
   return '<tr data-symbol="'+esc(encodeURIComponent(c.symbol))+'"><td>'+esc(nm)+'</td><td class="mono">'+esc(c.symbol)+'</td><td class="mono">'+esc(c.isin||"—")+'</td><td><span class="cf-badge '+segCls(s)+'">'+esc(s)+'</span></td><td class="mono">'+esc(c.series||"—")+'</td><td>'+esc(c.industry||"—")+'</td><td>'+coverageCell(c)+'</td><td><button class="cf-open" type="button" aria-label="View financial statements for '+esc(nm)+'">View financials →</button></td></tr>';
