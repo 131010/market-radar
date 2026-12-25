@@ -1,6 +1,12 @@
 name: Audit NSE financial statement coverage
 
 on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'scripts/audit_financial_coverage.py'
+      - 'tests/test_financial_coverage.py'
+      - '.github/workflows/financial-coverage-audit.yml'
   schedule:
     - cron: '0 16 * * 1-5'
   workflow_run:
@@ -19,8 +25,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install project dependencies
+        run: pip install -r requirements.txt
+      - name: Run full Python test suite
+        run: python -m unittest discover -s tests
+
   audit:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
