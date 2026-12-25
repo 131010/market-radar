@@ -229,24 +229,29 @@ def fetch_nse_annual_statements(symbol, company_name, cookie):
         raise last_error
 
     try:
-        logger.info("NSE %s: starting .in session bootstrap", symbol)
-        try:
-            home = request("GET", f"{NSE_BASE}/", timeout=(8, 15))
-            _NSE_HOME_FAILURES = 0
-        except Exception:
-            _NSE_HOME_FAILURES += 1
-            if _NSE_HOME_FAILURES >= _NSE_HOME_FAILURE_LIMIT:
-                _NSE_CIRCUIT_OPEN = True
-                logger.error(
-                    "NSE homepage circuit breaker opened after %d consecutive issuer failures; "
-                    "remaining issuers will use Yahoo fallback without repeating the timeout",
-                    _NSE_HOME_FAILURES,
+        if not _NSE_SESSION_BOOTSTRAPPED:
+            logger.info("NSE %s: starting .in session bootstrap", symbol)
+            try:
+                home = request("GET", f"{NSE_BASE}/", timeout=(8, 15))
+                _NSE_HOME_FAILURES = 0
+                logger.info("NSE %s: NSE .in homepage established (HTTP %s)", symbol, home.status_code)
+            except Exception as exc:
+                _NSE_HOME_FAILURES += 1
+                auth_rejected = "HTTP 401" in str(exc) or "HTTP 403" in str(exc)
+                if auth_rejected or _NSE_HOME_FAILURES >= _NSE_HOME_FAILURE_LIMIT:
+                    _NSE_CIRCUIT_OPEN = True
+                    logger.error(
+                        "NSE homepage circuit breaker opened after %d failures; remaining issuers will use Yahoo fallback",
+                        _NSE_HOME_FAILURES,
+                    )
+                    raise
+                logger.warning(
+                    "NSE %s: homepage bootstrap failed (%s); trying the integrated filing page with the supplied cookie",
+                    symbol, type(exc).__name__,
                 )
-            raise
-        logger.info("NSE %s: NSE .in homepage established (HTTP %s)", symbol, home.status_code)
-
-        page = request("GET", INTEGRATED_FILING_URL, timeout=(8, 18))
-        logger.info("NSE %s: Integrated Filing page established (HTTP %s)", symbol, page.status_code)
+            page = request("GET", INTEGRATED_FILING_URL, timeout=(8, 18))
+            _NSE_SESSION_BOOTSTRAPPED = True
+            logger.info("NSE %s: Integrated Filing page established (HTTP %s)", symbol, page.status_code)
 
         params = {
             "type": "Integrated Filing- Financials",
