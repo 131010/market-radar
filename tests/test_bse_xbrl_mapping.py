@@ -41,11 +41,13 @@ class BSEXBRLMappingTests(unittest.TestCase):
         self.assertEqual(income_q["basis"], "bse_standalone")
         self.assertEqual(income_q["currency"], "INR")
 
-    def test_does_not_mislabel_half_year_ytd_as_quarterly(self):
+    def test_preserves_half_year_income_separately_from_quarterly_income(self):
         result = parse_xbrl_rows(XML, "ABC", "Standalone", "https://example.test/a.xml")
         revenue_rows = [r for r in result["rows"] if r["statement"] == "income" and r["period_end"] == "2026-09-30"]
-        self.assertEqual(len(revenue_rows), 1)
-        self.assertEqual(revenue_rows[0]["data"]["revenue"], 120.0)
+        by_period = {row["period_type"]: row for row in revenue_rows}
+        self.assertEqual(set(by_period), {"quarterly", "half_yearly"})
+        self.assertEqual(by_period["quarterly"]["data"]["revenue"], 120.0)
+        self.assertEqual(by_period["half_yearly"]["data"]["revenue"], 220.0)
 
     def test_requires_explicit_basis(self):
         result = parse_xbrl_rows(XML, "ABC", "Financial Results", "https://example.test/a.xml")
