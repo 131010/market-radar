@@ -181,6 +181,7 @@ class NSEFinancialMappingTests(unittest.TestCase):
         class BrokenSession:
             def __init__(self):
                 self.headers = {}
+                self.cookies = requests.cookies.RequestsCookieJar()
                 self.calls = 0
             def request(self, *args, **kwargs):
                 self.calls += 1
