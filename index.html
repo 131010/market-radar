@@ -2335,7 +2335,6 @@ function initSubviewBars(){
 function go(page, param, opts){
   opts=opts||{};
   if(page === "home") page = "homehub";
-  if(page === "homehub" && curPage !== "homehub" && window.mrGrowwLockForPageOpen) window.mrGrowwLockForPageOpen();
   if(!opts.ctx&&reportCtx){reportCtx=null;setReportChrome(false)}
   const pageEl = $("page-" + page);
   if(!pageEl){ page = "homehub"; }
@@ -4527,12 +4526,27 @@ window.CF={open:open,back:back,close:close,state:S};
 /* ===== Private Groww portfolio widget: Dashboard only ===== */
 (function(){
   const API = "https://market-radar-groww-portfolio.hanshulrao789.workers.dev";
+  const SESSION_STORAGE_KEY = "mrGrowwPortfolioSession";
   let sessionToken = null;
   let sessionExpiresAt = 0;
+  try{
+    const saved=JSON.parse(sessionStorage.getItem(SESSION_STORAGE_KEY)||"null");
+    if(saved&&typeof saved.token==="string"&&Number(saved.expiresAt)>Date.now()){
+      sessionToken=saved.token;sessionExpiresAt=Number(saved.expiresAt);
+    }else sessionStorage.removeItem(SESSION_STORAGE_KEY);
+  }catch(_){sessionToken=null;sessionExpiresAt=0;}
   let passkeyEnrolled = false;
   let passkeyStatusLoaded = false;
   let recoveryMode = false;
   const el = id => document.getElementById(id);
+  function saveSession(){
+    if(!sessionToken||!sessionExpiresAt)return;
+    try{sessionStorage.setItem(SESSION_STORAGE_KEY,JSON.stringify({token:sessionToken,expiresAt:sessionExpiresAt}));}catch(_){}
+  }
+  function clearSession(){
+    sessionToken=null;sessionExpiresAt=0;
+    try{sessionStorage.removeItem(SESSION_STORAGE_KEY);}catch(_){}
+  }
   const money = value => value == null || !Number.isFinite(Number(value))
     ? "—"
     : Number(value).toLocaleString("en-IN",{style:"currency",currency:"INR",minimumFractionDigits:2,maximumFractionDigits:2});
@@ -4783,7 +4797,7 @@ window.CF={open:open,back:back,close:close,state:S};
       }});
       if(!c)throw new Error("Passkey registration was cancelled.");
       const result=await postJson("/passkey/register/verify",{credential:serialiseRegistration(c)},sessionToken);
-      sessionToken=result.token;sessionExpiresAt=Date.now()+Number(result.expires_in||28800)*1000;passkeyEnrolled=true;
+      sessionToken=result.token;sessionExpiresAt=Date.now()+Number(result.expires_in||28800)*1000;saveSession();passkeyEnrolled=true;
       status("Biometric lock enabled. Future dashboard loads and refreshes will require Face ID / Touch ID.",false);
       if(button){button.textContent="Refresh portfolio";button.classList.add("is-unlocked");}
     }catch(error){status(error&&error.message?error.message:"Could not register a passkey.",true);}
@@ -4802,9 +4816,9 @@ window.CF={open:open,back:back,close:close,state:S};
       }});
       if(!c)throw new Error("Biometric authentication was cancelled.");
       const result=await postJson("/passkey/auth/verify",{credential:serialiseAuthentication(c)});
-      sessionToken=result.token;sessionExpiresAt=Date.now()+Number(result.expires_in||28800)*1000;
+      sessionToken=result.token;sessionExpiresAt=Date.now()+Number(result.expires_in||28800)*1000;saveSession();
       status("Loading your Groww holdings and NSE closing prices…",false);await fetchPortfolio();
-    }catch(error){sessionToken=null;sessionExpiresAt=0;resetValues();status(error&&error.message?error.message:"Biometric authentication failed. Portfolio remains locked.",true);}
+    }catch(error){clearSession();resetValues();status(error&&error.message?error.message:"Biometric authentication failed. Portfolio remains locked.",true);}
     finally{if(button)button.disabled=false;}
   }
 
@@ -4812,7 +4826,7 @@ window.CF={open:open,back:back,close:close,state:S};
     const r=await fetch(API+"/portfolio",{method:"GET",headers:{Authorization:"Bearer "+sessionToken},cache:"no-store"});
     const data=await r.json().catch(()=>({}));
     if(r.status===401){
-      sessionToken=null;sessionExpiresAt=0;resetValues();
+      clearSession();resetValues();
       throw new Error("Your session has expired. Unlock your portfolio again.");
     }
     if(!r.ok)throw new Error(data.error||("Portfolio request failed (HTTP "+r.status+")."));
@@ -4850,12 +4864,11 @@ window.CF={open:open,back:back,close:close,state:S};
     toggle.textContent=showing?"Show":"Hide";
     toggle.setAttribute("aria-label",showing?"Show passcode":"Hide passcode");
   };
-  window.mrGrowwLockForPageOpen=function(){sessionToken=null;sessionExpiresAt=0;resetValues();};
   window.mrGrowwUnlock=async function(){
     const button=el("mrGrowwAction");if(!button||button.disabled)return;
     if(!passkeyStatusLoaded)await refreshPasskeyStatus();
     if(!sessionToken||Date.now()>=sessionExpiresAt){
-      sessionToken=null;sessionExpiresAt=0;resetValues();
+      clearSession();resetValues();
       if(passkeyEnrolled){await authenticatePasskey();return;}
       openPasscodeModal();return;
     }
@@ -4883,7 +4896,7 @@ window.CF={open:open,back:back,close:close,state:S};
       if(!auth.ok)throw new Error(authData.error||("Authentication failed (HTTP "+auth.status+")."));
       if(!authData.token)throw new Error("The Worker did not return a session token.");
       sessionToken=authData.token;
-      sessionExpiresAt=Date.now()+Number(authData.expires_in||28800)*1000;
+      sessionExpiresAt=Date.now()+Number(authData.expires_in||28800)*1000;saveSession();
       passkeyEnrolled=false;passkeyStatusLoaded=true;recoveryMode=false;const rb=el("mrGrowwRecoverBtn");if(rb)rb.hidden=true;
       if(input)input.value="";
       window.mrGrowwCloseModal();
@@ -4898,7 +4911,13 @@ window.CF={open:open,back:back,close:close,state:S};
       if(submit)submit.disabled=false;
     }
   };
-  refreshPasskeyStatus();
+  refreshPasskeyStatus().then(async()=>{
+    if(!sessionToken||Date.now()>=sessionExpiresAt){clearSession();return;}
+    const button=el("mrGrowwAction");if(button){button.textContent="Refresh portfolio";button.classList.add("is-unlocked");}
+    status("Restoring your active browser session…",false);
+    try{await fetchPortfolio();}
+    catch(error){status(error&&error.message?error.message:"Could not restore the portfolio session.",true);}
+  });
   document.addEventListener("keydown",function(event){
     const modal=el("mrGrowwModal");
     if(event.key==="Escape"&&modal&&!modal.hidden)window.mrGrowwCloseModal();
