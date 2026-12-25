@@ -96,6 +96,7 @@ class NSEFinancialMappingTests(unittest.TestCase):
         class Session:
             def __init__(self):
                 self.headers = {}
+                self.cookies = requests.cookies.RequestsCookieJar()
                 self.calls = []
 
             def request(self, method, url, params=None, timeout=None, allow_redirects=True):
@@ -138,13 +139,14 @@ class NSEFinancialMappingTests(unittest.TestCase):
         self.assertIsNone(error_again)
         self.assertTrue(rows_again)
         self.assertTrue(rows)
-        self.assertEqual(session.headers["Cookie"], "session-cookie=secret")
+        self.assertEqual(session.cookies.get("session-cookie", domain=".nseindia.com"), "secret")
+        self.assertNotIn("Cookie", session.headers)
         page_calls = [call for call in session.calls if "corporate-integrated-filing" in call[1]]
         self.assertEqual(len(page_calls), 1)
-        self.assertEqual(page_calls[0][1], "https://www.nseindia.in/companies-listing/corporate-integrated-filing")
+        self.assertEqual(page_calls[0][1], "https://www.nseindia.com/companies-listing/corporate-integrated-filing")
         api_calls = [call for call in session.calls if call[1].endswith("/api/integrated-filing-results")]
         self.assertEqual(len(api_calls), 2)
-        self.assertEqual(api_calls[0][1], "https://www.nseindia.in/api/integrated-filing-results")
+        self.assertEqual(api_calls[0][1], "https://www.nseindia.com/api/integrated-filing-results")
         self.assertEqual(api_calls[0][2]["type"], "Integrated Filing- Financials")
         self.assertEqual(api_calls[0][2]["symbol"], "TESTCO")
         self.assertEqual(api_calls[0][2]["index"], "equities")
