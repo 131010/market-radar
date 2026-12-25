@@ -1,0 +1,43 @@
+"""Read-only probe of BSE's independent financial-results RSS/XBRL route."""
+from datetime import datetime, timezone
+import requests
+
+from bse_financials import RSS_URL, HEADERS, parse_feed, xbrl_instance_url, inspect_xbrl_instance
+from bse_xbrl_mapping import parse_xbrl_rows
+
+def main():
+    with requests.Session() as session:
+        response = session.get(RSS_URL, headers=HEADERS, timeout=(8, 25))
+        print("BSE RSS", f"HTTP {response.status_code}; bytes={len(response.content)}; type={response.headers.get('Content-Type','')}")
+        response.raise_for_status()
+        records = parse_feed(response.content, limit=8)
+        print("RSS records", len(records))
+        for index, record in enumerate(records, 1):
+            instance = xbrl_instance_url(record.get("link"))
+            print(f"ITEM {index}", record.get("published"), record.get("title"), "instance=", bool(instance))
+            if not instance:
+                continue
+            try:
+                xml = session.get(instance, headers=HEADERS, timeout=(8, 25))
+                print("XBRL", f"HTTP {xml.status_code}; bytes={len(xml.content)}")
+                xml.raise_for_status()
+                inventory = inspect_xbrl_instance(xml.content)
+                mapped = parse_xbrl_rows(
+                    xml.content, symbol="BSE_PROBE",
+                    basis_text=(record.get("description", "") + " " + record.get("title", "")),
+                    source_url=instance,
+                )
+                print("XBRL INVENTORY", {
+                    "facts": inventory["fact_count"],
+                    "contexts": inventory["context_count"],
+                    "fact_names": inventory["fact_names_sample"][:25],
+                    "candidate_rows": len(mapped.get("rows", [])),
+                    "mapping_reason": mapped.get("reason"),
+                    "periods": mapped.get("periods", []),
+                })
+                break
+            except Exception as exc:
+                print("XBRL FAILED", type(exc).__name__, str(exc)[:180])
+
+if __name__ == "__main__":
+    main()
