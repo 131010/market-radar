@@ -52,7 +52,7 @@ try:
                         from nse_financials import filing_rows_from_filings
                         filing = FilingResult.from_xbrl(
                             x.content.decode("utf-8-sig", errors="replace"),
-                            symbol="RELIANCE", company_name="Reliance Industries Limited",
+                            symbol=annual_symbol, company_name="Reliance Industries Limited",
                             seq_id=str(sample.get("seq_Id") or ""),
                             is_audited=str(sample.get("audited") or "").lower() == "audited",
                             is_consolidated=str(sample.get("consolidated") or "").lower() == "consolidated",
@@ -65,7 +65,8 @@ try:
 except Exception as e:
     add("NSE", "request", False, e)
 
-if s == "RELIANCE":
+annual_symbol = "RELIANCE"
+if annual_symbol:
     try:
         annual_response = requests.get("https://www.nseindia.com/api/corporates-financial-results",
             params={"index": "equities", "symbol": s, "period": "Annual"}, headers={**UA, "Referer": "https://www.nseindia.com/companies-listing/corporate-filings-financial-results"}, timeout=25)
@@ -84,7 +85,7 @@ if s == "RELIANCE":
                     seq_id=str(annual_sample.get("seq_Id") or ""),
                     is_audited=str(annual_sample.get("audited") or "").lower() == "audited",
                     is_consolidated=str(annual_sample.get("consolidated") or "").lower() == "consolidated", xbrl_url=annual_url)
-                annual_rows = filing_rows_from_filings("RELIANCE", [annual_filing]) if annual_xbrl.ok else []
+                annual_rows = filing_rows_from_filings(annual_symbol, [annual_filing]) if annual_xbrl.ok else []
                 add("NSE XBRL archive", "annual parse", annual_xbrl.ok and bool(annual_rows),
                     f"HTTP {annual_xbrl.status_code}, bytes={len(annual_xbrl.content)}, rows={len(annual_rows)}, statements={sorted({row[chr(115)+chr(116)+chr(97)+chr(116)+chr(101)+chr(109)+chr(101)+chr(110)+chr(116)] for row in annual_rows})}")
     except Exception as e:
