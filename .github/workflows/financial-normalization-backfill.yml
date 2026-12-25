@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/financial_normalization.py'
       - 'scripts/backfill_financial_normalization.py'
+      - 'scripts/refresh_screener_financials.py'
       - '.github/workflows/financial-normalization-backfill.yml'
   workflow_run:
     workflows: ["Refresh NSE company financial statements"]
@@ -16,6 +17,11 @@ on:
         description: 'Maximum rows to backfill (10 for pilot; 0 for all rows)'
         required: true
         default: '10'
+        type: string
+      symbols:
+        description: 'Optional comma-separated NSE symbols for a targeted Screener fallback'
+        required: false
+        default: ''
         type: string
 
 permissions:
@@ -29,7 +35,7 @@ concurrency:
 jobs:
   backfill:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 350
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
@@ -65,3 +71,7 @@ jobs:
       - name: Backfill existing financial statement rows
         if: steps.guard.outputs.skip != 'true'
         run: python scripts/backfill_financial_normalization.py --limit "${{ inputs.limit || '0' }}"
+
+      - name: Fill remaining missing statement periods from Screener.in
+        if: steps.guard.outputs.skip != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_run' || inputs.limit == '0' || inputs.symbols != '')
+        run: python scripts/refresh_screener_financials.py --limit 0 --delay 1 --symbols "${{ inputs.symbols || '' }}"

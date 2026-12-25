@@ -7,6 +7,12 @@ on:
       - 'index.html'
       - 'scripts/audit_financial_coverage.py'
       - 'scripts/nse_financials.py'
+      - 'scripts/refresh_screener_financials.py'
+      - 'scripts/financial_normalization.py'
+      - 'tests/test_screener_financials.py'
+      - 'tests/test_financial_normalization.py'
+      - '.github/workflows/company-financials.yml'
+      - '.github/workflows/financial-normalization-backfill.yml'
       - 'tests/test_financial_coverage.py'
       - 'tests/test_nse_financials.py'
       - '.github/workflows/financial-coverage-audit.yml'
@@ -14,7 +20,12 @@ on:
     paths:
       - 'index.html'
       - 'scripts/audit_financial_coverage.py'
+      - 'scripts/refresh_screener_financials.py'
+      - 'scripts/financial_normalization.py'
       - 'tests/test_financial_coverage.py'
+      - 'tests/test_screener_financials.py'
+      - 'tests/test_financial_normalization.py'
+      - '.github/workflows/company-financials.yml'
       - '.github/workflows/financial-coverage-audit.yml'
   schedule:
     - cron: '0 16 * * 1-5'
@@ -46,7 +57,46 @@ jobs:
       - name: Install project dependencies
         run: pip install -r requirements.txt
       - name: Run focused financial module tests
-        run: python -m unittest tests.test_financial_coverage tests.test_financial_normalization tests.test_nse_financials
+        run: python -m unittest tests.test_financial_coverage tests.test_financial_normalization tests.test_nse_financials tests.test_screener_financials
+      - name: Validate the existing financial page JavaScript
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from bs4 import BeautifulSoup
+          soup = BeautifulSoup(Path('index.html').read_text(encoding='utf-8'), 'html.parser')
+          scripts = []
+          for node in soup.find_all('script'):
+              if node.get('src'):
+                  continue
+              kind = (node.get('type') or 'text/javascript').split(';')[0].strip().lower()
+              if kind not in {'text/javascript', 'application/javascript'}:
+                  continue
+              scripts.append(node.string or node.get_text())
+          Path('/tmp/market-radar-inline.js').write_text('\n'.join(scripts), encoding='utf-8')
+          if not scripts:
+              raise SystemExit('No inline JavaScript found to validate')
+          PY
+          node --check /tmp/market-radar-inline.js
+      - name: Smoke-test live Screener statement extraction
+        run: |
+          python - <<'PY'
+          import time
+          import requests
+          from scripts.refresh_screener_financials import _get_page, parse_screener_html
+          expected = {('income', 'annual'), ('income', 'quarterly'), ('balance_sheet', 'annual'), ('cash_flow', 'annual')}
+          session = requests.Session()
+          for symbol in ('AARADHYA', 'AARNAV'):
+              response, url = _get_page(session, symbol, consolidated=False)
+              if not response.ok:
+                  raise SystemExit(f'{symbol}: Screener HTTP {response.status_code}')
+              rows, sections = parse_screener_html(symbol, response.text, basis='screener_standalone', source_url=url)
+              available = {(row['statement'], row['period_type']) for row in rows}
+              missing = expected - available
+              print(f'{symbol}: sections={sections}; rows={len(rows)}; core={sorted(available & expected)}')
+              if missing:
+                  raise SystemExit(f'{symbol}: missing core statement categories: {sorted(missing)}')
+              time.sleep(1)
+          PY
 
   audit:
     if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')

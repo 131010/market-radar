@@ -2,7 +2,7 @@
 import re
 from collections import defaultdict
 
-SCHEMA_VERSION = "1.9"
+SCHEMA_VERSION = "2.0"
 
 # metric: (statement, section, display label, value kind)
 METRICS = {
@@ -23,6 +23,7 @@ METRICS = {
 "current_liabilities":("balance_sheet","other_liabilities","Current Liabilities","currency"),
 "non_current_liabilities":("balance_sheet","other_liabilities","Non-current Liabilities","currency"),
 "total_liabilities":("balance_sheet","other_liabilities","Total Liabilities","currency"),
+"total_equity_and_liabilities":("balance_sheet","other_liabilities","Total Equity and Liabilities","currency"),
 "cash_and_cash_equivalents":("balance_sheet","cash_and_bank","Cash and Cash Equivalents","currency"),
 "cash_equivalents":("balance_sheet","cash_and_bank","Cash Equivalents","currency"),
 "cash_financial":("balance_sheet","cash_and_bank","Cash Financial","currency"),
@@ -358,6 +359,7 @@ ALIASES = {
 "current_liabilities":["current liabilities"],
 "non_current_liabilities":["noncurrent liabilities","non current liabilities"],
 "total_liabilities":["total liabilities","liabilities"],
+"total_equity_and_liabilities":["total equity and liabilities"],
 "cash_and_cash_equivalents":["cash and cash equivalents","cash cash equivalents","cashandcashequivalents"],
 "cash_equivalents":["cash equivalents"],"cash_financial":["cash financial"],
 "cash_and_short_term_investments":["cash cash equivalents and short term investments","cash and cash equivalents and short term investments","cash and short term investments"],

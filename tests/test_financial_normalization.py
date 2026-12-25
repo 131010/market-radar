@@ -2,6 +2,18 @@ import unittest
 from scripts.financial_normalization import normalize_statement_row, ALIAS_TO_METRIC
 
 class FinancialNormalisationTests(unittest.TestCase):
+    def test_total_equity_and_liabilities_has_a_distinct_canonical_metric(self):
+        row = {
+            "statement": "balance_sheet",
+            "currency": "INR",
+            "unit": "INR crore",
+            "data": {"Total Equity and Liabilities": 450.0},
+        }
+        result = normalize_statement_row(row)
+        self.assertEqual(result["metrics"]["total_equity_and_liabilities"], 450.0)
+        self.assertNotIn("total_liabilities", result["metrics"])
+        self.assertEqual(result["sections"]["other_liabilities"][0]["label"], "Total Equity and Liabilities")
+
     def test_balance_sheet_mapping_preserves_raw_values_and_units(self):
         raw = {"Accounts Payable":2686700000000,"Accounts Receivable":595640000000,
                "Cash And Cash Equivalents":1817230000000,
