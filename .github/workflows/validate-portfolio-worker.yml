@@ -27,8 +27,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: workers/groww-portfolio/package-lock.json
       - name: Install Worker dependencies
         run: npm install --ignore-scripts
       - name: Check Worker syntax
