@@ -31,8 +31,17 @@ try:
         r = se.get("https://www.nseindia.com/api/corporates-financial-results",
                    params={"index": "equities", "symbol": s, "period": "Quarterly"},
                    headers={"Referer": "https://www.nseindia.com/companies-listing/corporate-filings-financial-results"}, timeout=25)
-        n = len(r.json()) if r.ok and r.text.strip().startswith("[") else "-"
+        payload = r.json() if r.ok else None
+        n = len(payload) if isinstance(payload, list) else "-"
         add("NSE", f"{s} financial results", r.ok and n != "-", f"HTTP {r.status_code}, {n} filings")
+        if s == "RELIANCE" and isinstance(payload, list) and payload:
+            sample = payload[0]
+            safe_fields = {}
+            for key, value in sample.items():
+                key_lower = str(key).lower()
+                if any(token in key_lower for token in ("file", "xbrl", "pdf", "attach", "date", "period", "subject", "result", "url", "broadcast")):
+                    safe_fields[str(key)] = str(value)[:240]
+            add("NSE", "financial result sample fields", True, safe_fields)
 except Exception as e:
     add("NSE", "request", False, e)
 
