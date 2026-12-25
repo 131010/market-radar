@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install yfinance requests pandas nse-xbrl curl_cffi pypdf
+      - run: pip install yfinance requests pandas nse-xbrl curl_cffi pypdf beautifulsoup4
       - run: python scripts/probe_financial_sources.py
       - name: Probe Integrated Filing with Chrome TLS impersonation
         run: python scripts/probe_nse_integrated_curl.py
