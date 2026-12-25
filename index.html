@@ -1396,10 +1396,11 @@ input,select,textarea{background:#0c1726;color:var(--ink);border:1px solid #293a
   <th scope="col" data-sort="board"><button class="cf-sort" type="button">Board <i>↕</i></button></th>
   <th scope="col" data-sort="series"><button class="cf-sort" type="button">Series <i>↕</i></button></th>
   <th scope="col" data-sort="industry"><button class="cf-sort" type="button">Industry <i>↕</i></button></th>
+  <th scope="col">Statement coverage</th>
   <th scope="col">Financials</th>
-</tr></thead><tbody id="cf-rows"><tr><td colspan="7">Loading the complete NSE universe…</td></tr></tbody></table></div>
+</tr></thead><tbody id="cf-rows"><tr><td colspan="8">Loading the complete NSE universe…</td></tr></tbody></table></div>
 <div class="nse-pager"><span id="cf-page-info">—</span><div><button class="btn ghost sm" id="cf-prev" type="button" disabled>Previous</button><button class="btn ghost sm" id="cf-next" type="button" disabled>Next</button></div></div>
-<p class="nse-foot">Directory fields come from the active NSE security master (main board, SME and ETF lists). Being listed here does not mean financial statements have been ingested for a company; availability is shown when you open it.</p>
+<p class="nse-foot">Directory fields come from the active NSE security master. Statement coverage is audited company by company; missing, partial, not-yet-attempted and not-applicable records are distinguished.</p>
 </div>
 
 <!-- ============ VIEW 2: COMPANY DETAIL (FINANCIAL STATEMENTS) ============ -->
@@ -4206,7 +4207,7 @@ async function getJSON(url,opts){
 async function loadDirectory(){
  if(S.loading)return;S.loading=true;
  g("cf-meta").textContent="Loading all active NSE securities…";
- if(!S.loaded)g("cf-rows").innerHTML='<tr><td colspan="7">Loading directory pages…</td></tr>';
+ if(!S.loaded)g("cf-rows").innerHTML='<tr><td colspan="8">Loading directory pages…</td></tr>';
  try{
   var all=[],limit=1000,offset=0,total=null;
   while(total===null||offset<total){
@@ -4281,6 +4282,15 @@ function filtered(){
  }
  return rows;
 }
+function coverageCell(c){
+ var item=S.coverage[c.symbol];
+ if(!item)return '<span class="cf-badge warn" title="The coverage audit has not been published yet.">Audit pending</span>';
+ var labels={covered:"Covered",partial:"Partial",no_data:"No data",error:"Refresh error",not_attempted:"Not attempted",not_applicable:"Not applicable",not_available:"Unverified"};
+ var cls=item.status==="covered"?"ok":(item.status==="not_applicable"?"": "warn");
+ var label=labels[item.status]||"Unverified";
+ var count=item.status==="not_applicable"?"":(" · "+Number(item.categories_available||0)+"/6");
+ return '<span class="cf-badge '+cls+'" title="'+esc(item.reason||"")+'">'+label+count+'</span>';
+}
 function render(){
  var a=filtered(),pages=Math.max(1,Math.ceil(a.length/PAGE_SIZE));
  S.page=Math.min(S.page,pages-1);
@@ -4288,8 +4298,8 @@ function render(){
  g("cf-summary").textContent=fmtN(a.length)+" matching · "+fmtN(S.dir.length)+" active NSE securities loaded ("+fmtN(S.counts.main)+" Main Board · "+fmtN(S.counts.sme)+" SME · "+fmtN(S.counts.etf)+" ETFs)";
  g("cf-rows").innerHTML=shown.length?shown.map(function(c){
   var s=seg(c),nm=c.company_name||c.symbol;
-  return '<tr data-symbol="'+esc(encodeURIComponent(c.symbol))+'"><td>'+esc(nm)+'</td><td class="mono">'+esc(c.symbol)+'</td><td class="mono">'+esc(c.isin||"—")+'</td><td><span class="cf-badge '+segCls(s)+'">'+esc(s)+'</span></td><td class="mono">'+esc(c.series||"—")+'</td><td>'+esc(c.industry||"—")+'</td><td><button class="cf-open" type="button" aria-label="View financial statements for '+esc(nm)+'">View financials →</button></td></tr>';
- }).join(""):'<tr><td colspan="7">No securities match. Try a different name, symbol or ISIN, or reset the filters.</td></tr>';
+  return '<tr data-symbol="'+esc(encodeURIComponent(c.symbol))+'"><td>'+esc(nm)+'</td><td class="mono">'+esc(c.symbol)+'</td><td class="mono">'+esc(c.isin||"—")+'</td><td><span class="cf-badge '+segCls(s)+'">'+esc(s)+'</span></td><td class="mono">'+esc(c.series||"—")+'</td><td>'+esc(c.industry||"—")+'</td><td>'+coverageCell(c)+'</td><td><button class="cf-open" type="button" aria-label="View financial statements for '+esc(nm)+'">View financials →</button></td></tr>';
+ }).join(""):'<tr><td colspan="8">No securities match. Try a different name, symbol or ISIN, or reset the filters.</td></tr>';
  g("cf-page-info").textContent="Showing "+(a.length?fmtN(start+1):0)+"–"+fmtN(Math.min(start+PAGE_SIZE,a.length))+" of "+fmtN(a.length)+" · Page "+(S.page+1)+" / "+pages;
  g("cf-prev").disabled=S.page===0;g("cf-next").disabled=S.page>=pages-1;
  document.querySelectorAll("#cf-dir th[data-sort]").forEach(function(th){
