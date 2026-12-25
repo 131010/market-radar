@@ -111,6 +111,16 @@ def _basis(value):
         return "bse_standalone"
     return None
 
+def _reported_symbol(root):
+    """Read the issuer's exchange symbol from the XBRL facts, if supplied."""
+    for node in root.iter():
+        if _local(node.tag).lower() == "symbol":
+            value = (node.text or "").strip().upper()
+            if value and value not in {"NOTLISTED", "NA", "N/A", "NONE"}:
+                return value
+    return None
+
+
 
 def _period_type(period):
     start, end = period.get("startDate"), period.get("endDate")
@@ -150,6 +160,9 @@ def parse_xbrl_rows(content, symbol, basis_text, source_url, fetched_at=None):
     basis = _basis(basis_text)
     if not basis:
         return {"rows": [], "reason": "filing basis not identified as standalone/consolidated"}
+    # The RSS title carries a numeric BSE scrip code, not the NSE trading
+    # symbol. Prefer the issuer symbol embedded in the official XBRL instance.
+    symbol = _reported_symbol(root) or str(symbol).upper()
     contexts = _context_map(root)
     units = _units(root)
     fetched_at = fetched_at or datetime.now(timezone.utc).isoformat()
