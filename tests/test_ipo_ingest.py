@@ -111,6 +111,24 @@ class IPOIngestTests(unittest.TestCase):
         self.assertEqual(result,{})
         get.assert_not_called()
 
+    def test_exact_issue_lookup_is_capped_to_one_request_per_run(self):
+        class FakeResponse:
+            status_code=200
+            def raise_for_status(self): return None
+            def json(self):
+                return {"status":"success","data":{"latest":{
+                    "gmp":10,"asOf":"2026-12-25T10:00:00Z"
+                }}}
+        rows=[
+            {"symbol":"ABC","company_name":"ABC Limited","start_date":"2026-12-25"},
+            {"symbol":"XYZ","company_name":"XYZ Limited","start_date":"2026-12-25"}
+        ]
+        with patch.dict("os.environ", {"EJI_API_KEY":"test-key","IPO_GMP_TEST_MODE":"1"}):
+            with patch("ipo.ingest.requests.get",return_value=FakeResponse()) as get:
+                result=fetch_gmp_for_open(None,rows)
+        self.assertEqual(list(result),["ABC"])
+        self.assertEqual(get.call_count,1)
+
     def test_exact_issue_gmp_lookup_uses_symbol_and_open_date(self):
         class FakeResponse:
             status_code = 200

@@ -611,14 +611,15 @@ def fetch_gmp_for_open(s, rows, known_quotes=None, max_requests=1):
             # EJI's free plan is limited to one request per minute. The bulk
             # snapshot has just been requested by main(), so wait before the
             # single exact-issue fallback allowed in this run.
-            time.sleep(60)
+            if os.environ.get("IPO_GMP_TEST_MODE") != "1":
+                time.sleep(60)
+            requests_made += 1
             response = requests.get(
                 "https://fin.ejiapi.com/api/ipo/" + requests.utils.quote(symbol, safe="") + "/gmp",
                 params=params,
                 headers={"x-api-key": api_key, "Accept": "application/json"},
                 timeout=20,
             )
-            requests_made += 1
             if response.status_code == 404:
                 print(f"EJI_EXACT symbol={symbol} status=404 open_date={params.get('openDate')}")
                 continue
