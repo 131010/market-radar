@@ -1,13 +1,14 @@
 name: Stock valuation tests
 on:
   push:
-    branches: [feature/stock-valuation]
+    branches: [main, feature/stock-valuation]
     paths:
       - 'valuation/**'
       - 'tests/test_valuation_engine.js'
       - 'tests/test_valuation_ui.js'
       - 'tests/test_valuation_worker.js'
       - 'tests/test_valuation_pipeline.js'
+      - 'tests/test_analyst_consensus_schema.js'
       - 'scripts/log_valuation_signals.js'
       - 'scripts/update_valuation_signal_outcomes.js'
       - 'supabase/migrations/**'
@@ -48,3 +49,5 @@ jobs:
         run: node tests/test_valuation_worker.js
       - name: Test full-universe logging and adjusted-price backtest contracts
         run: node tests/test_valuation_pipeline.js
+      - name: Test analyst consensus storage and provider safety contracts
+        run: node tests/test_analyst_consensus_schema.js
