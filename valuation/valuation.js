@@ -92,10 +92,10 @@ function renderAnalystPanel(distribution){
  const donutSvg=(()=>{
   if(!total)return "";
   const R=38,C=2*Math.PI*R;
-  const segs=[{k:"buy",label:"Buy",v:buys},{k:"hold",label:"Hold",v:holds},{k:"sell",label:"Sell",v:sells}].filter(s=>s.v>0);
+  const segs=[{k:"buy",label:"Buy + Strong buy",v:buys},{k:"hold",label:"Hold",v:holds},{k:"sell",label:"Sell",v:sells}].filter(s=>s.v>0);
   let offset=0;
   const circles=segs.map(s=>{const len=C*(s.v/total),el='<circle class="val-donut-seg is-'+s.k+'" cx="50" cy="50" r="'+R+'" stroke-dasharray="'+len.toFixed(2)+' '+(C-len).toFixed(2)+'" stroke-dashoffset="'+(-offset).toFixed(2)+'"></circle>';offset+=len;return el;}).join("");
-  const legend=[{k:"buy",label:"Buy",v:buys},{k:"hold",label:"Hold",v:holds},{k:"sell",label:"Sell",v:sells}].map(s=>'<div class="val-donut-leg"><i class="is-'+s.k+'"></i><span class="lbl">'+s.label+'</span><b>'+Math.round(s.v/total*100)+'%</b><em>('+fmt(s.v,0)+')</em></div>').join("");
+  const legend=[{k:"buy",label:"Buy + Strong buy",v:buys},{k:"hold",label:"Hold",v:holds},{k:"sell",label:"Sell",v:sells}].map(s=>'<div class="val-donut-leg"><i class="is-'+s.k+'"></i><span class="lbl">'+s.label+'</span><b>'+Math.round(s.v/total*100)+'%</b><em>('+fmt(s.v,0)+')</em></div>').join("");
   return '<div class="val-consensus-donut-box"><div class="val-donut-title">Rating distribution</div><div class="val-donut-row"><div class="val-donut-wrap"><svg viewBox="0 0 100 100" class="val-donut" aria-label="Analyst rating distribution">'+circles+'</svg><div class="val-donut-center"><b>'+fmt(total,0)+'</b><small>analysts</small></div></div><div class="val-donut-legend">'+legend+'</div></div></div>';
  })();
  const headline=total?'<div class="val-consensus-headline"><span class="val-cons-pct">'+Math.round(buys/total*100)+'%</span><span class="val-cons-text">rate it <b>Buy</b> or <b>Strong buy</b> <em>('+fmt(buys,0)+' of '+fmt(total,0)+(isPartialFallback?' shown':'')+')</em></span></div>':'';
@@ -121,9 +121,10 @@ function renderAnalystPanel(distribution){
  '<div class="val-consensus-foot">Source: IndianAPI · Retrieved '+retrieved+(a&&a.note?' · '+esc(a.note):'')+'</div></section>';
 }
 function renderOverview(el){
- const calc=state.calc,fin=state.financials,price=valuationPrice(),all=calc.models.filter(m=>m.value!==null&&Number.isFinite(m.value)),sorted=all.slice().sort((a,b)=>a.value-b.value),median=sorted.length?sorted[Math.floor(sorted.length/2)].value:null;
+ const calc=state.calc,fin=state.financials,price=valuationPrice(),all=calc.models.filter(m=>m.value!==null&&Number.isFinite(m.value)),sorted=all.slice().sort((a,b)=>a.value-b.value),median=medianNumber(sorted.map(m=>m.value));
  const upside=median!==null&&price?median/price-1:null,spread=sorted.length>1?(sorted[sorted.length-1].value-sorted[0].value):null;
- const cls=upside===null?"Unavailable":upside>.15?"Potentially undervalued":upside<-.15?"Potentially overvalued":"Near model value";
+ const agree=sorted.length>=2&&sorted[0].value>0&&sorted[sorted.length-1].value/sorted[0].value<=2;
+ const cls=upside===null?"Unavailable":!agree?"Inconclusive":upside>.15?"Potentially undervalued":upside<-.15?"Potentially overvalued":"Near model value";
  const coverage=[fin.revenue.value,fin.netIncome.value,fin.epsValue,fin.equity,fin.fcfValue,fin.shares].filter(x=>x!==null&&Number.isFinite(x)).length;
  const confidenceData=E.confidence(state.detail,fin,calc,state.detail.priceHistory,peerContext());
  const confidence=confidenceData.score,confidenceLabel=confidenceData.label;
@@ -164,13 +165,13 @@ function renderOverview(el){
    '<small class="val-range-note">Range across '+sorted.length+' available model outputs'+(priceFresh()&&price?' · dashed line marks latest NSE close':'')+'. This is not an analyst target-price distribution.</small></div>';
  })();
  const insights=[
-  [upside===null?"INSUFFICIENT DATA":upside>.15?"BELOW MODEL VALUE":upside<-.15?"ABOVE MODEL VALUE":"NEAR MODEL VALUE",upside===null?"A fair-value comparison cannot be made until a recent market price and at least one valid model output are available.":"The median of available independent models is "+pct(upside)+" versus the latest eligible NSE close."],
+  [upside===null?"INSUFFICIENT DATA":!agree?"INCONCLUSIVE: TOO FEW MODELS OR WIDE SPREAD":upside>.15?"BELOW MODEL VALUE":upside<-.15?"ABOVE MODEL VALUE":"NEAR MODEL VALUE",upside===null?"A fair-value comparison cannot be made until a recent market price and at least one valid model output are available.":"The median of available independent models is "+pct(upside)+" versus the latest eligible NSE close."],
   ["MODEL DISPERSION",spread===null?"Only one valuation model is currently available.":"The spread between the lowest and highest available model values is "+money(spread)+". Review model suitability before relying on the median."],
   ["DATA QUALITY",coverage+"/6 core financial inputs are populated; "+(fin.unitsVerified?"INR statement units verified.":"INR statement units are not verified.")+" "+(priceFresh()?"Price is within the seven-day freshness window.":"Price is missing or outside the seven-day freshness window.")]
  ];
  el.innerHTML=
  E.scorecardHtml(E.scorecard(state.detail,state.financials,state.calc,state.detail.priceHistory,peerContext()))+
- '<div class="val-dashboard-top"><div class="val-dashboard-kpi"><small>Current NSE price</small><b>'+money(currentPrice())+'</b><span>'+(state.detail.price&&state.detail.price.trading_date?esc(state.detail.price.trading_date):"No EOD price")+'</span></div><div class="val-dashboard-kpi accent"><small>Model median fair value</small><b>'+money(median)+'</b><span>'+all.length+' of '+models.length+' models available · unweighted</span></div><div class="val-dashboard-kpi"><small>Upside / downside</small><b class="'+(upside===null?'':upside>=0?'val-positive':'val-negative')+'">'+pct(upside)+'</b><span>'+(upside===null?'Not calculable':money(median-price)+' per share vs last close')+'</span></div><div class="val-dashboard-summary"><small>VALUATION SUMMARY</small><b>'+esc(cls)+'</b><div class="val-summary-track"><i style="left:50%"></i></div><span>Based on model median, not a recommendation</span></div><div class="val-dashboard-confidence"><small>INPUT COVERAGE</small><b>'+confidence+'%</b><span>'+confidenceLabel+'</span></div></div>'+
+ '<div class="val-dashboard-top"><div class="val-dashboard-kpi"><small>Current NSE price</small><b>'+money(currentPrice())+'</b><span>'+(state.detail.price&&state.detail.price.trading_date?esc(state.detail.price.trading_date):"No EOD price")+'</span></div><div class="val-dashboard-kpi accent"><small>Model median fair value</small><b>'+money(median)+'</b><span>'+all.length+' of '+models.length+' models available · unweighted</span></div><div class="val-dashboard-kpi"><small>Upside / downside</small><b class="'+(upside===null?'':upside>=0?'val-positive':'val-negative')+'">'+pct(upside)+'</b><span>'+(upside===null?'Not calculable':money(median-price)+' per share vs last close')+'</span></div><div class="val-dashboard-summary"><small>VALUATION SUMMARY</small><b>'+esc(cls)+'</b><div class="val-summary-track">'+(upside===null||!agree?'':'<i style="left:'+(upside>.15?17:upside<-.15?83:50)+'%"></i>')+'</div><span>Based on model median, not a recommendation</span></div><div class="val-dashboard-confidence"><small>DATA RELIABILITY</small><b>'+confidence+'/100</b><span>'+confidenceLabel+'</span></div></div>'+
  '<div class="val-dashboard-grid"><section class="val-panel val-dash-methods"><div class="val-section-head"><div><h3>Valuation methods</h3><p>Independent model outputs using reported financials and editable assumptions.</p></div><button class="btn ghost sm" id="val-open-models">Edit assumptions</button></div><div class="val-table-wrap"><table><thead><tr><th>Metric / method</th><th>Fair value</th><th>Implied price</th><th>Upside / downside</th></tr></thead><tbody>'+methodRows+'</tbody></table></div><p class="val-footnote"><b>Reverse DCF:</b> '+(state.calc&&state.calc.impliedGrowth!==null?'today’s price assumes free cash flow grows '+(state.calc.impliedGrowth*100).toFixed(1)+'% a year for '+state.calc.years+' years.':'not available for this company.')+'</p><p class="val-footnote">The same per-share model value is shown as fair value and implied price. Unavailable models remain blank; target multiples are assumptions unless peer comparison is explicitly selected.</p></section>'+
  renderAnalystPanel(distribution)+
  '<section class="val-panel val-dash-scenarios"><div class="val-section-head"><div><h3>Scenario analysis</h3><p>Illustrative bear / base / bull assumption shocks. Edit the inputs in Valuation models.</p></div></div><div class="val-scenario-cards">'+scenarioData.map((s,i)=>'<div class="val-scenario-card '+(i===0?'bear':i===2?'bull':'base')+'"><small>'+esc(s.name)+'</small><b>'+money(s.value)+'</b><span>'+(s.value!==null&&price?pct(s.value/price-1)+' vs current price':'Unavailable')+'</span><p>'+esc(s.desc)+'</p><em>'+s.count+'/9 models available</em></div>').join('')+'</div></section>'+
@@ -194,7 +195,7 @@ function scenarioMarkup(fin,price){
   const result=E.calculate(fin,price,Object.assign({},a,sc,{terminalGrowth:terminal}));
   const get=id=>{const m=result.models.find(x=>x.id===id);return m?m.value:null;};
   const vals=result.models.filter(m=>m.value!==null).map(m=>m.value).sort((x,y)=>x-y);
-  const median=vals.length?vals[Math.floor(vals.length/2)]:null;
+  const median=medianNumber(vals);
   return '<tr><td>'+sc.name+'</td><td>'+money(median)+'</td><td>'+money(get("fcfe"))+'</td><td>'+money(get("pe"))+'</td><td>'+money(get("pb"))+'</td><td>'+money(get("residual-income"))+'</td><td>'+result.eligibleCount+'/9</td></tr>';
  }).join("")+'</tbody></table></div><p style="font-size:10px;color:var(--v-muted);margin-top:7px">*Unweighted median of eligible model outputs, shown only as a scenario reference. Bear/base/bull changes are illustrative assumption shocks, not forecasts.</p>';
 }
