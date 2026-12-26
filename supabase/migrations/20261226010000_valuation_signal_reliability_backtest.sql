@@ -30,7 +30,9 @@ begin
   with candidates as (
     select s.signal_date, s.symbol, s.forward_21d, s.forward_63d, s.forward_126d
     from public.valuation_signals s
-    where s.forward_21d is null or s.forward_63d is null or s.forward_126d is null
+    where (s.forward_21d is null and s.signal_date <= current_date - interval '35 days')
+       or (s.forward_63d is null and s.signal_date <= current_date - interval '100 days')
+       or (s.forward_126d is null and s.signal_date <= current_date - interval '190 days')
   ),
   calculated as (
     select c.signal_date, c.symbol, c.forward_21d, c.forward_63d, c.forward_126d,
@@ -51,6 +53,7 @@ begin
       from public.price_bars pb
       where pb.symbol = c.symbol and pb.provider = 'nse_bhavcopy'
         and pb.trading_date > c.signal_date and pb.adjusted_close > 0 and c.forward_21d is null
+        and c.signal_date <= current_date - interval '35 days'
       order by pb.trading_date asc offset 20 limit 1
     ) p21 on true
     left join lateral (
@@ -58,6 +61,7 @@ begin
       from public.price_bars pb
       where pb.symbol = c.symbol and pb.provider = 'nse_bhavcopy'
         and pb.trading_date > c.signal_date and pb.adjusted_close > 0 and c.forward_63d is null
+        and c.signal_date <= current_date - interval '100 days'
       order by pb.trading_date asc offset 62 limit 1
     ) p63 on true
     left join lateral (
@@ -65,6 +69,7 @@ begin
       from public.price_bars pb
       where pb.symbol = c.symbol and pb.provider = 'nse_bhavcopy'
         and pb.trading_date > c.signal_date and pb.adjusted_close > 0 and c.forward_126d is null
+        and c.signal_date <= current_date - interval '190 days'
       order by pb.trading_date asc offset 125 limit 1
     ) p126 on true
   )
