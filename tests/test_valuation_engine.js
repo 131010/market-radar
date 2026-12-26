@@ -39,3 +39,10 @@ const authoritative=E.buildFinancials({company:payload.company,statements:[...ns
 assert.equal(authoritative.basis,basis);assert.equal(authoritative.unitsVerified,true);assert.equal(authoritative.cashFlowUnitsVerified,false);
 assert.equal(E.uniquePeriods([{period_end:"2025-03-31"},{period_end:"2025-03-31"},{period_end:"2024-03-31"}]).length,2);
 console.log("Valuation engine tests passed");
+// Terminal value must use terminal growth (4%), not forecast growth (8%).
+const dcf=E.calculate(f,150,{growth:.08,terminalGrowth:.04,costOfEquity:.12,projectionYears:5}).models.find(x=>x.id==="fcfe").value;
+let cash=80000000,pv=0;for(let y=1;y<=5;y++){cash*=1.08;pv+=cash/1.12**y;}
+assert.ok(Math.abs(dcf-(pv+cash*1.04/.08/1.12**5)/10000000)<1e-9);
+// An annual row sharing a year-end date must not hide that quarter from TTM.
+const q4=["2025-03-31","2024-12-31","2024-09-30","2024-06-30"].map(d=>({statement:"income",period_type:"quarterly",basis,period_end:d,unit:"INR",currency:"INR",normalized_data:{metrics:{revenue:10}}}));
+assert.equal(E.buildFinancials({company:payload.company,statements:[...payload.statements,...q4]}).revenue.value,40);
