@@ -35,6 +35,7 @@ SERIES_RANK = {"EQ": 0, "BE": 1, "BZ": 2, "SM": 3, "ST": 4, "SZ": 5}
 MIN_ROWS, MAX_BAD_SHARE, EPS = 1200, 0.05, 1e-6
 
 class FormatError(Exception): pass
+class DateMismatchError(FormatError): pass
 class ValidationError(Exception): pass
 class FetchError(Exception): pass
 
@@ -64,7 +65,7 @@ def parse_bhavcopy(text, expected_day):
     other_date = data["trade_date"].ne(expected_day)
     stats["wrong_date_rows"] = int(other_date.sum())
     if other_date.mean() > 0.5:
-        raise FormatError(f"file is not for {expected_day}: dates found {sorted({str(d) for d in data['trade_date'].dropna().unique()})[:3]}")
+        raise DateMismatchError(f"file is not for {expected_day}: dates found {sorted({str(d) for d in data['trade_date'].dropna().unique()})[:3]}")
     data = data[~other_date & data["series"].isin(SERIES_RANK)]
     data = data.assign(_rank=data["series"].map(SERIES_RANK)).sort_values(["_rank", "symbol"]).drop_duplicates("symbol")
     stats["kept_rows"] = len(data)
@@ -95,8 +96,31 @@ def prime_nse_session(session):
     return established
 
 
+def _validate_archive_date(csv_text, expected_day):
+    """Reject an archive response for another session before selecting that source."""
+    try:
+        header = pd.read_csv(io.StringIO(csv_text), dtype=str, nrows=0)
+        columns = {str(c).strip().upper(): c for c in header.columns}
+        date_column = next((columns[n] for n in COLUMNS["date"] if n in columns), None)
+        if date_column is None:
+            raise FormatError(f"unrecognised bhavcopy format; missing date column; headers: {list(header.columns)[:25]}")
+        dates_frame = pd.read_csv(io.StringIO(csv_text), dtype=str, usecols=[date_column])
+    except FormatError:
+        raise
+    except Exception as exc:
+        raise FormatError(f"could not read bhavcopy date column: {exc}") from exc
+    dates = dates_frame.iloc[:, 0].map(_parse_date).dropna()
+    if dates.empty:
+        raise FormatError("bhavcopy contains no recognisable trading dates")
+    found = sorted(set(dates))
+    if expected_day not in found:
+        raise DateMismatchError(
+            f"requested {expected_day}, archive contains {', '.join(d.isoformat() for d in found[:3])}"
+        )
+
+
 def fetch_bhavcopy(session, day):
-    errors, saw_404 = [], 0
+    errors, mismatches, saw_404 = [], [], 0
     for name, template in SOURCES:
         url = template.format(ymd=day.strftime("%Y%m%d"), dmy=day.strftime("%d%m%Y"))
         for attempt in (1, 2):
@@ -105,7 +129,6 @@ def fetch_bhavcopy(session, day):
             except requests.RequestException as exc:
                 errors.append(f"{name}: {type(exc).__name__}"); time.sleep(1); continue
             if response.status_code == 403 and attempt == 1:
-                # NSE's archive host may require a fresh website session/cookie.
                 prime_nse_session(session)
                 continue
             if response.status_code == 404: saw_404 += 1; break
@@ -113,18 +136,39 @@ def fetch_bhavcopy(session, day):
             if response.status_code != 200:
                 suffix = " after NSE session refresh" if response.status_code == 403 else ""
                 errors.append(f"{name}: HTTP {response.status_code}{suffix}"); break
+
             content = response.content
             if name == "udiff" or content[:2] == b"PK":
                 try:
                     archive = zipfile.ZipFile(io.BytesIO(content))
                     member = next(n for n in archive.namelist() if n.lower().endswith(".csv"))
-                    return name, archive.read(member).decode("utf-8-sig")
-                except Exception: errors.append(f"{name}: not a valid zip"); break
-            text = content.decode("utf-8-sig", errors="replace")
-            if text.lstrip().startswith("<"): errors.append(f"{name}: HTML instead of CSV (blocked?)"); break
-            return name, text
-    if saw_404 == len(SOURCES): return None, None
-    raise FetchError("; ".join(errors) or "no usable response")
+                    csv_text = archive.read(member).decode("utf-8-sig")
+                except Exception:
+                    errors.append(f"{name}: not a valid zip"); break
+            else:
+                csv_text = content.decode("utf-8-sig", errors="replace")
+                if csv_text.lstrip().startswith("<"):
+                    errors.append(f"{name}: HTML instead of CSV (blocked?)"); break
+
+            try:
+                _validate_archive_date(csv_text, day)
+            except DateMismatchError as exc:
+                mismatches.append((name, str(exc)))
+                break
+            except FormatError as exc:
+                errors.append(f"{name}: {exc}")
+                break
+            return name, csv_text
+
+    if mismatches and not errors:
+        mismatch_dates = {message.split("archive contains ", 1)[-1] for _, message in mismatches}
+        if len(mismatches) == len(SOURCES) and len(mismatch_dates) > 1:
+            raise FetchError("NSE archive sources disagree on returned dates: " + "; ".join(
+                f"{name}: {message}" for name, message in mismatches
+            ))
+        return None, None
+    if saw_404 == len(SOURCES) and not errors: return None, None
+    raise FetchError("; ".join(errors + [f"{name}: {message}" for name, message in mismatches]) or "no usable response")
 
 def target_days(today, count):
     return [d for d in (today - timedelta(days=i) for i in range(count)) if d.weekday() < 5]
