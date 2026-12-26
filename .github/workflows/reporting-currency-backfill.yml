@@ -1,0 +1,36 @@
+name: Verify statement reporting currency
+
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/backfill_reporting_currency.py']
+  schedule:
+    - cron: '30 19 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      symbols:
+        description: 'Optional comma-separated NSE symbols'
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reporting-currency-backfill
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      SYMBOLS: ${{ inputs.symbols }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python scripts/backfill_reporting_currency.py --symbols "$SYMBOLS"

@@ -41,6 +41,7 @@ STATEMENTS = (
 )
 PROVIDER = "Yahoo Finance via yfinance"
 PAGE_SIZE = 500
+VERIFIED_INR_UNIT = "absolute INR (Yahoo financialCurrency)"
 YAHOO_REQUEST_TIMEOUT_SECONDS = 25
 NSE_REQUEST_TIMEOUT_SECONDS = 60
 # After this many consecutive NSE outages in one run, skip NSE for the rest of
@@ -98,7 +99,18 @@ def clean_value(value):
         return None
 
 
-def statement_rows(symbol, frame, statement, period_type, fetched_at):
+def reporting_currency(ticker):
+    """Currency of Yahoo's statements (some NSE issuers report in USD), or None."""
+    try:
+        with request_deadline(YAHOO_REQUEST_TIMEOUT_SECONDS):
+            code = ticker.info.get("financialCurrency")
+        return str(code).upper() if code else None
+    except Exception as exc:
+        print(f"  currency lookup failed: {type(exc).__name__}: {str(exc)[:120]}", flush=True)
+        return None
+
+
+def statement_rows(symbol, frame, statement, period_type, fetched_at, currency=None):
     if frame is None or getattr(frame, "empty", True):
         return []
     rows = []
@@ -119,8 +131,8 @@ def statement_rows(symbol, frame, statement, period_type, fetched_at):
             "period_type": period_type,
             "basis": "provider_default",
             "period_end": stamp.date().isoformat(),
-            "currency": "INR",
-            "unit": "provider_native",
+            "currency": currency or "INR",
+            "unit": VERIFIED_INR_UNIT if currency == "INR" else "provider_native",
             "data": values,
             "provider": PROVIDER,
             "source_url": f"https://finance.yahoo.com/quote/{symbol}.NS/financials/",
@@ -148,12 +160,13 @@ def fetch_symbol(symbol):
     fetched_at = datetime.now(timezone.utc).isoformat()
     output = []
     errors = []
+    currency = reporting_currency(ticker)
     for statement, period_type, attribute in STATEMENTS:
         print(f"  {symbol}: fetching {attribute} (timeout {YAHOO_REQUEST_TIMEOUT_SECONDS}s)", flush=True)
         try:
             with request_deadline(YAHOO_REQUEST_TIMEOUT_SECONDS):
                 frame = getattr(ticker, attribute)
-            rows = statement_rows(symbol, frame, statement, period_type, fetched_at)
+            rows = statement_rows(symbol, frame, statement, period_type, fetched_at, currency)
             output.extend(rows)
             print(f"  {symbol}: {attribute} returned {len(rows)} periods", flush=True)
         except Exception as exc:  # provider failures/timeouts are isolated per statement
