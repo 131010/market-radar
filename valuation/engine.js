@@ -59,7 +59,7 @@ function calculate(fin,price,assumptions){
   const at=x=>{const p=pvGrowing(fcf,x,coE,years,g);return (p.pv+p.pvTerminal)/shares;};let lo=-0.5,hi=1;
   if(at(lo)<=price&&at(hi)>=price){for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(at(mid)<price)lo=mid;else hi=mid;}impliedGrowth=lo;}
  }
- const eligible=models.filter(m=>m.value!==null),sorted=eligible.map(m=>m.value).sort((x,y)=>x-y);return {models,eligibleCount:eligible.length,average:eligible.length?eligible.reduce((s,m)=>s+m.value,0)/eligible.length:null,median:sorted.length?sorted[Math.floor(sorted.length/2)]:null,price,assumptions:a,impliedGrowth,years};
+ const eligible=models.filter(m=>m.value!==null),sorted=eligible.map(m=>m.value).sort((x,y)=>x-y);return {models,eligibleCount:eligible.length,average:eligible.length?eligible.reduce((s,m)=>s+m.value,0)/eligible.length:null,median:sorted.length?(sorted[Math.floor((sorted.length-1)/2)]+sorted[Math.floor(sorted.length/2)])/2:null,price,assumptions:a,impliedGrowth,years};
 }
 function confidence(payload,fin,calc,prices,peerData){
  const rows=(payload&&payload.statements)||[],annual=rows.filter(r=>r.period_type==="annual"&&r.basis===fin.basis&&verifiedInr(r));
