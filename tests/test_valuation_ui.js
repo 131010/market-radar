@@ -13,7 +13,8 @@ for (const id of ["val-refresh-company", "val-reset", "val-export", "val-sensiti
 }
 assert.ok(ui.includes('addEventListener("change"'), "Assumption inputs must trigger recalculation");
 assert.ok(ui.includes("Math.min(x[3],Math.max(x[2],parsed))"), "Assumption values must be bounded");
-assert.ok(ui.includes("Analyst data unavailable"), "Do not fabricate external analyst consensus");
+assert.ok(ui.includes("renderAnalystPanel"), "External analyst data must use the live analyst-consensus renderer");
+assert.ok(ui.includes("External analyst data unavailable"), "Do not fabricate external analyst consensus");
 assert.ok(ui.includes("priceFreshFor"), "Peer multiples must enforce price freshness");
 assert.ok(ui.includes("function peerContext()"), "Selected peer medians must feed the valuation engine");
 assert.ok(ui.includes("loadBacktestSummary"), "Historical signal performance must render in the overview");

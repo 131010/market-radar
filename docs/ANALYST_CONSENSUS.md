@@ -2,7 +2,7 @@
 
 ## Decision under the ₹0 constraint
 
-Do not connect a production analyst-consensus feed yet. As of 26 December 2026, the provider review found no source that is simultaneously:
+Use the existing IndianAPI Free/Hobby core stock endpoint for on-demand analyst recommendations where present. Do not claim that this supplies price-target consensus: the dedicated target-price endpoint requires the Analyst/Growth Analyst host. As of 26 December 2026, the provider review found no source that is simultaneously:
 - free on an ongoing basis,
 - documented for automated backend use,
 - explicit about permission to store historical snapshots and display the data in a private website,
@@ -17,7 +17,7 @@ This is a deliberate reliability decision, not an incomplete implementation to d
 - The Free plan is documented as 500 credits and provides the core stock endpoint, including analyst-view / recommendation-bar fields.
 - The dedicated `/stock_target_price` and `/stock_forecasts` endpoints are documented on the Analyst/Growth Analyst host, not the Free host. The provider's own plan guidance says the Growth Analyst host requires that tier.
 - Its terms permit free use but provide no warranty and reserve the right to change or discontinue APIs without notice.
-- Conclusion: not a durable ₹0 source for full target-price consensus. A free sentiment-only pilot would still inherit provider continuity and coverage risks, so it is not enabled.
+- Conclusion: the core `/stock` endpoint can support a limited, on-demand recommendations-only view. Dedicated target-price and forecast fields remain plan-gated. The website requests target prices first and falls back transparently to the Free/Hobby stock endpoint when the Analyst host is not permitted.
 
 ### ORTEX
 - Public documentation exposes a test key with a small sample response, not a production free entitlement.
@@ -60,10 +60,11 @@ The provider adapter contract should map NSE symbols to provider instrument IDs,
 
 ## Current operational state
 
-- Database migration authored; it must be applied in the Supabase SQL editor before the tables exist in production.
-- No provider key is required or configured.
-- No paid service, new recurring cost, scraping job or frontend data feed has been introduced.
-- The Analyst Consensus UI should continue to say that external data is not connected until a source passes the above gates.
+- The Stock Valuation page requests analyst data for the selected company through the Cloudflare Worker; the browser never receives the API key.
+- The Worker attempts the dedicated target-price endpoint and falls back to the core `/stock` endpoint for recommendations-only coverage.
+- Responses are cached at the edge for six hours to limit API-credit usage. There is no universe-wide polling or scheduled analyst ingestion.
+- The Supabase historical-snapshot migration remains optional and is not required for this live read-only view. It must be applied before historical snapshot storage is enabled.
+- A Free/Hobby API key does not unlock target-price forecasts; the UI labels recommendations-only data clearly and never substitutes internal valuation estimates.
 
 ## Reconsideration criteria
 

@@ -8,9 +8,14 @@ assert.ok(html.includes('href="valuation/valuation.css"'));
 assert.ok(html.includes('<script src="valuation/engine.js"></script>'));
 assert.ok(html.includes('<script src="valuation/valuation.js"></script>'));
 assert.ok(html.includes('if(page === "valuation" && window.valuationOnShow)'));
-const originalFetch=globalThis.fetch,seen=[];
+const originalFetch=globalThis.fetch,seen=[];let analystPlanAllowed=true;
 globalThis.fetch=async(url)=>{
  const u=new URL(url);seen.push(u);let rows=[];
+ if(u.hostname==="analyst.indianapi.in"){
+  if(!analystPlanAllowed)return new Response(JSON.stringify({error:"Endpoint not allowed"}),{status:403});
+  return new Response(JSON.stringify({priceTarget:{CurrencyCode:"INR",Mean:150,Median:148,High:180,Low:120,NumberOfEstimates:12},recommendation:{Mean:2.1,NumberOfRecommendations:10,Statistics:{Statistic:[{Recommendation:1,NumberOfAnalysts:3},{Recommendation:2,NumberOfAnalysts:4},{Recommendation:3,NumberOfAnalysts:2},{Recommendation:4,NumberOfAnalysts:1}]}}}),{status:200,headers:{"Content-Type":"application/json"}});
+ }
+ if(u.hostname==="stock.indianapi.in")return new Response(JSON.stringify({companyName:"ABC Limited",analystView:{buy:2,hold:1,sell:0},recosBar:{Buy:2,Hold:1,Sell:0}}),{status:200,headers:{"Content-Type":"application/json"}});
  if(u.pathname.endsWith("/stocks")){
   if(u.searchParams.get("symbol")==="eq.ABC")rows=[{symbol:"ABC",company_name:"ABC Limited",series:"EQ",industry:"Industrial Manufacturing",isin:"INE000000001"}];
   else if(u.searchParams.get("industry")==="eq.Industrial Manufacturing")rows=[{symbol:"XYZ",company_name:"XYZ Limited",series:"EQ",industry:"Industrial Manufacturing",isin:"INE000000002"}];
@@ -32,7 +37,7 @@ globalThis.fetch=async(url)=>{
  return new Response(JSON.stringify(rows),{status:200,headers:responseHeaders});
 };
 try{
- const env={SUPABASE_URL:"https://supabase.test",SUPABASE_SERVICE_ROLE_KEY:"test-secret"};
+ const env={SUPABASE_URL:"https://supabase.test",SUPABASE_SERVICE_ROLE_KEY:"test-secret",INDIANAPI_KEY:"test-indianapi-key"};
  const response=await worker.fetch(new Request("https://worker.test/valuation-company?symbol=ABC"),env);
  assert.equal(response.status,200);
  const body=await response.json();
@@ -62,6 +67,23 @@ try{
  assert.equal(backtest.performance[0]["21d"].averageReturn,0.12);
  assert.equal(backtest.performance[0]["21d"].positiveRate,1);
  assert.ok(seen.some(u=>u.pathname.endsWith("/valuation_signals")));
+ seen.length=0;
+ const consensusResponse=await worker.fetch(new Request("https://worker.test/analyst-consensus?symbol=ABC"),env);
+ assert.equal(consensusResponse.status,200);
+ const consensus=await consensusResponse.json();
+ assert.equal(consensus.ok,true);assert.equal(consensus.status,"target_and_recommendations");
+ assert.equal(consensus.target.mean,150);assert.equal(consensus.target.estimate_count,12);
+ assert.equal(consensus.recommendation.distribution.length,4);
+ assert.ok(seen.some(u=>u.hostname==="analyst.indianapi.in"&&u.pathname==="/stock_target_price"));
+ seen.length=0;analystPlanAllowed=false;
+ const freeResponse=await worker.fetch(new Request("https://worker.test/analyst-consensus?symbol=FREE"),env);
+ assert.equal(freeResponse.status,200);
+ const freeData=await freeResponse.json();
+ assert.equal(freeData.status,"recommendations_only");assert.ok(freeData.recommendation.details.length>0);
+ assert.ok(seen.some(u=>u.hostname==="stock.indianapi.in"&&u.pathname==="/stock"));
+ analystPlanAllowed=true;
+ const missingKey=await worker.fetch(new Request("https://worker.test/analyst-consensus?symbol=ABC"),{SUPABASE_URL:"https://supabase.test",SUPABASE_SERVICE_ROLE_KEY:"test-secret"});
+ assert.equal(missingKey.status,503);
  const unauthorized=await worker.fetch(new Request("https://worker.test/valuation-company?symbol=ABC"),{SUPABASE_URL:"https://supabase.test"});
  assert.equal(unauthorized.status,503);
  const invalid=await worker.fetch(new Request("https://worker.test/valuation-company?symbol=%2A%2A%2A"),env);
