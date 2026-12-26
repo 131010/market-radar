@@ -3,15 +3,25 @@ on:
   schedule:
     - cron: '30 15 * * 1-5'
   workflow_dispatch:
+    inputs:
+      scope:
+        description: "Universe to process"
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - watchlist
 permissions:
   contents: read
 jobs:
   log:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      SCOPE: ${{ inputs.scope || 'all' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
