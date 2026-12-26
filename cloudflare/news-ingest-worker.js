@@ -457,6 +457,83 @@ export default {
       }, { headers: cors });
     }
 
+    // On-demand analyst consensus. Try target prices first, then fall back to the core
+    // stock endpoint for recommendations-only coverage. Edge cache TTL: six hours.
+    if (url.pathname === "/analyst-consensus" && request.method === "GET") {
+      const symbol = (url.searchParams.get("symbol") || "").trim().toUpperCase().replace(/[^A-Z0-9&.-]/g, "").slice(0, 30);
+      if (!symbol) return Response.json({ ok: false, error: "A valid NSE symbol is required" }, { status: 400, headers: cors });
+      if (!env.INDIANAPI_KEY) return Response.json({ ok: false, error: "Analyst data is not configured" }, { status: 503, headers: cors });
+      const cacheKey = new Request("https://analyst-cache.internal/v1/" + encodeURIComponent(symbol));
+      const edgeCache = typeof caches !== "undefined" ? caches.default : null;
+      if (edgeCache) {
+        const cached = await edgeCache.match(cacheKey);
+        if (cached) return new Response(cached.body, { status: cached.status, headers: cached.headers });
+      }
+      const apiHeaders = { "X-API-Key": env.INDIANAPI_KEY, "Accept": "application/json" };
+      let payload = null, mode = "target_price";
+      try {
+        const targetResponse = await fetch("https://analyst.indianapi.in/stock_target_price?stock_id=" + encodeURIComponent(symbol), { headers: apiHeaders });
+        if (targetResponse.ok) {
+          payload = await targetResponse.json();
+        } else if ([403, 404, 405, 422].includes(targetResponse.status)) {
+          mode = "recommendations_only";
+          const stockResponse = await fetch("https://stock.indianapi.in/stock?symbol=" + encodeURIComponent(symbol), { headers: apiHeaders });
+          if (!stockResponse.ok) {
+            if (stockResponse.status === 404) { payload = {}; mode = "no_coverage"; }
+            else return Response.json({ ok: false, error: "IndianAPI analyst data is temporarily unavailable", provider_status: stockResponse.status }, { status: stockResponse.status === 429 ? 429 : 502, headers: cors });
+          } else payload = await stockResponse.json();
+        } else {
+          return Response.json({ ok: false, error: "IndianAPI target-price service is temporarily unavailable", provider_status: targetResponse.status }, { status: targetResponse.status === 429 ? 429 : 502, headers: cors });
+        }
+      } catch (error) {
+        console.error("analyst_consensus_fetch_failed", symbol, String(error));
+        return Response.json({ ok: false, error: "IndianAPI analyst data could not be reached" }, { status: 502, headers: cors });
+      }
+      const finite = (value) => value === null || value === undefined || value === "" || !Number.isFinite(Number(value)) ? null : Number(value);
+      const priceTarget = payload && payload.priceTarget || {};
+      const recommendation = payload && payload.recommendation || {};
+      const stats = recommendation.Statistics && recommendation.Statistics.Statistic || [];
+      const ratingLabels = { 1: "Strong buy", 2: "Buy", 3: "Hold", 4: "Sell", 5: "Strong sell" };
+      const distribution = Array.isArray(stats) ? stats.map((item) => ({
+        rating: finite(item.Recommendation), label: ratingLabels[Number(item.Recommendation)] || "Other",
+        analysts: finite(item.NumberOfAnalysts)
+      })).filter((item) => item.rating !== null && item.analysts !== null) : [];
+      const flatten = (value, prefix, output, depth) => {
+        if (depth > 3 || value === null || value === undefined) return;
+        if (Array.isArray(value)) value.slice(0, 12).forEach((item, index) => flatten(item, prefix + " " + (index + 1), output, depth + 1));
+        else if (typeof value === "object") Object.entries(value).slice(0, 30).forEach(([key, item]) => flatten(item, prefix ? prefix + " · " + key : key, output, depth + 1));
+        else if (typeof value === "number" || typeof value === "string" || typeof value === "boolean") output.push({ label: prefix || "Value", value: String(value).slice(0, 100) });
+      };
+      const details = [];
+      if (mode === "recommendations_only") {
+        flatten(payload && payload.analystView, "Analyst view", details, 0);
+        flatten(payload && payload.recosBar, "Recommendation mix", details, 0);
+      }
+      const hasTarget = finite(priceTarget.Mean) !== null || finite(priceTarget.Median) !== null;
+      const hasRecommendation = distribution.length > 0 || details.length > 0 || finite(recommendation.Mean) !== null;
+      const status = hasTarget ? "target_and_recommendations" : hasRecommendation ? "recommendations_only" : "no_coverage";
+      const result = {
+        ok: true, symbol, provider: "IndianAPI", status, mode, retrieved_at: new Date().toISOString(),
+        target: hasTarget ? {
+          currency: String(priceTarget.CurrencyCode || "INR").toUpperCase(),
+          mean: finite(priceTarget.Mean), median: finite(priceTarget.Median), high: finite(priceTarget.High),
+          low: finite(priceTarget.Low), estimate_count: finite(priceTarget.NumberOfEstimates),
+          standard_deviation: finite(priceTarget.StandardDeviation)
+        } : null,
+        recommendation: {
+          mean_rating: finite(recommendation.Mean), analyst_count: finite(recommendation.NumberOfRecommendations),
+          distribution, details: details.slice(0, 24)
+        },
+        snapshots: Array.isArray(payload && payload.priceTargetSnapshots) ? payload.priceTargetSnapshots.slice(0, 4) : [],
+        note: hasTarget ? "External analyst consensus target prices; not Market Radar's internal valuation." :
+          hasRecommendation ? "External analyst recommendation data only. Target-price consensus is not available on the connected API tier." :
+          "IndianAPI returned no analyst coverage for this symbol."
+      };
+      const response = Response.json(result, { headers: { ...cors, "Cache-Control": "public, max-age=21600, s-maxage=21600" } });
+      if (edgeCache) await edgeCache.put(cacheKey, response.clone());
+      return response;
+    }
+
     // Paginated, public-field-only directory for the complete active NSE universe.
     if (url.pathname === "/companies" && request.method === "GET") {
       if (!env.SUPABASE_SERVICE_ROLE_KEY) return Response.json({ ok: false, error: "Company search is not configured" }, { status: 503, headers: cors });
