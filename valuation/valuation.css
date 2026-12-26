@@ -195,6 +195,10 @@
 .val-consensus-rating{background:rgba(255,255,255,.035);border-radius:8px;padding:9px;display:flex;flex-direction:column;gap:5px}
 .val-consensus-rating span{font-size:10px;color:var(--v-muted)}
 .val-consensus-rating b{font-size:16px}
+.val-consensus-rating small{font-size:10px;color:var(--v-muted)}
+.val-consensus-headline{font-size:13px;margin-bottom:10px}
+.val-consensus-headline b{font-size:20px}
+@media (max-width:640px){.val-consensus-distribution{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .val-consensus-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .val-consensus-details>div{background:rgba(255,255,255,.035);border-radius:8px;padding:8px;min-width:0}
 .val-consensus-details b{display:block;font-size:12px;overflow-wrap:anywhere}
