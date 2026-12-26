@@ -603,6 +603,47 @@ export default {
       }
     }
 
+    // Read-only summary of matured, adjusted-price forward returns for logged valuation signals.
+    if (url.pathname === "/valuation-backtest" && request.method === "GET") {
+      if (!env.SUPABASE_SERVICE_ROLE_KEY) return Response.json({ ok: false, error: "Backtest data is not configured" }, { status: 503, headers: cors });
+      try {
+        const rows = [];
+        for (let offset = 0; offset < 100000; offset += 1000) {
+          const params = new URLSearchParams({ select: "signal_date,symbol,verdict,forward_21d,forward_63d,forward_126d",
+            order: "signal_date.desc", limit: "1000", offset: String(offset) });
+          const response = await fetch(getSupabaseUrl(env) + "/rest/v1/valuation_signals?" + params.toString(), {
+            headers: { "apikey": env.SUPABASE_SERVICE_ROLE_KEY, "Authorization": "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY }
+          });
+          if (!response.ok) throw new Error("Valuation signal history query failed");
+          const page = await response.json();
+          rows.push(...page);
+          if (page.length < 1000) break;
+        }
+        const verdicts = ["Buy candidate", "Watch", "Avoid", "Inconclusive"];
+        const horizons = [21, 63, 126];
+        const performance = verdicts.map(verdict => {
+          const result = { verdict };
+          for (const days of horizons) {
+            const values = rows.filter(row => row.verdict === verdict && Number.isFinite(Number(row["forward_" + days + "d"])))
+              .map(row => Number(row["forward_" + days + "d"]));
+            result[days + "d"] = { observations: values.length,
+              averageReturn: values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null,
+              positiveRate: values.length ? values.filter(value => value > 0).length / values.length : null };
+          }
+          return result;
+        });
+        const dates = rows.map(row => row.signal_date).filter(Boolean).sort();
+        return Response.json({ ok: true, totalSignals: rows.length, maturedObservations: rows.reduce((n, row) => n + horizons.filter(days => Number.isFinite(Number(row["forward_" + days + "d"]))).length, 0),
+          firstSignalDate: dates[0] || null, latestSignalDate: dates[dates.length - 1] || null,
+          returnBasis: "NSE adjusted_close; raw stock returns, not benchmark-adjusted", performance }, {
+          headers: { ...cors, "Cache-Control": "public, max-age=300, s-maxage=300" }
+        });
+      } catch (error) {
+        console.error("valuation_backtest_read_failed", String(error));
+        return Response.json({ ok: false, error: "Valuation backtest history is temporarily unavailable" }, { status: 502, headers: cors });
+      }
+    }
+
     if (url.pathname === "/news" && request.method === "GET") {
       const missingBindings = [];
       if (!env.SUPABASE_SERVICE_ROLE_KEY) missingBindings.push("SUPABASE_SERVICE_ROLE_KEY");
