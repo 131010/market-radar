@@ -57,6 +57,11 @@ check("UDiFF 404 falls back to legacy",fmt=="legacy" and "SYMBOL" in text)
 fmt,text=c.fetch_bhavcopy(S(lambda u,n:R(200,content=zipped(syn()))),D)
 check("UDiFF zip unpacked",fmt=="udiff" and "TckrSymb" in text)
 check("both 404 means no file",c.fetch_bhavcopy(S(lambda u,n:R(404)),D)==(None,None))
+
+fmt,text=c.fetch_bhavcopy(S(lambda u,n:R(200,content=zipped(syn(day=date(2026,12,7)))) if "cm/Bhav" in u else R(200,text=syn(fmt="legacy"))),D)
+check("wrong-date UDiFF falls back to matching legacy file",fmt=="legacy" and "SYMBOL" in text)
+check("both sources returning another session is treated as no file",c.fetch_bhavcopy(S(lambda u,n:R(200,content=zipped(syn(day=date(2026,12,7)))) if "cm/Bhav" in u else R(200,text=syn(fmt="legacy",day=date(2026,12,7)))),D)==(None,None))
+
 for label,resp in (("403",R(403)),("HTML",R(200,text="<html>Access Denied</html>")),("connection",requests.ConnectionError())):
     try: c.fetch_bhavcopy(S(lambda u,n,r=resp:r),D); check(label+" raises",False)
     except c.FetchError: check(label+" raises",True)
