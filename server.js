@@ -22,6 +22,12 @@ const ALLOWED_STATIC_FILES = new Set([
 ]);
 
 const ALLOWED_IPO_FILES = new Set(["ipo.js", "data.json"]);
+const ALLOWED_VALUATION_FILES = new Set([
+  "valuation.css",
+  "engine.js",
+  "valuation.js",
+  "watchlist.txt",
+]);
 
 app.disable("x-powered-by");
 
@@ -43,6 +49,21 @@ app.get("/ipo/:file", (req, res, next) => {
     return res.status(404).end();
   }
   if (name === "data.json") {
+    res.setHeader("Cache-Control", "no-store");
+  }
+  return res.sendFile(fullPath);
+});
+
+app.get("/valuation/:file", (req, res, next) => {
+  const name = req.params.file;
+  if (!ALLOWED_VALUATION_FILES.has(name)) {
+    return next();
+  }
+  const fullPath = path.join(__dirname, "valuation", name);
+  if (!fs.existsSync(fullPath)) {
+    return res.status(404).end();
+  }
+  if (name === "watchlist.txt") {
     res.setHeader("Cache-Control", "no-store");
   }
   return res.sendFile(fullPath);

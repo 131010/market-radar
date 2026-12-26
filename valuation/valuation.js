@@ -45,22 +45,54 @@ async function loadBacktestSummary(){
 function renderAnalystPanel(distribution){
  const a=state.analystConsensus,rec=a&&a.recommendation||{},target=a&&a.target,price=currentPrice();
  const status=a&&a.status==="target_and_recommendations"?"Targets + ratings":a&&a.status==="recommendations_only"?"Ratings only":"Unavailable";
+ const statusCls=target?"ok":(a&&(rec.distribution||[]).length?"info":"warn");
  let targetMarkup='<div class="val-consensus-empty"><b>Target-price consensus unavailable</b><p>No target price is inferred from Market Radar models. Recommendation data, if available, is shown separately.</p></div>';
  if(target){
   const upside=target.mean!==null&&price?target.mean/price-1:null;
-  targetMarkup='<div class="val-consensus-targets">'+[["Mean target",target.mean],["Median target",target.median],["High target",target.high],["Low target",target.low]].map(x=>'<div class="val-consensus-metric"><small>'+x[0]+'</small><b>'+(x[1]===null?'—':(target.currency==="INR"?'₹':'')+fmt(x[1]))+'</b></div>').join("")+'</div><div class="val-consensus-foot">'+(target.estimate_count===null?"Estimate count unavailable":fmt(target.estimate_count,0)+" price-target estimates")+(upside===null?"":" · "+(upside>=0?"+":"")+pct(upside)+" vs latest NSE close")+'</div>';
+  const cur=target.currency==="INR"?"₹":"";
+  const metrics=[
+   ["Mean target",target.mean,"mean",upside===null?"":(upside>=0?"+":"")+pct(upside)+" vs close"],
+   ["Median target",target.median,"median","Broker midpoint"],
+   ["High target",target.high,"high","Street high"],
+   ["Low target",target.low,"low","Street low"]
+  ];
+  targetMarkup='<div class="val-consensus-targets">'+metrics.map(x=>'<div class="val-consensus-metric is-'+x[2]+'"><small>'+x[0]+'</small><b>'+(x[1]===null?'—':cur+fmt(x[1]))+'</b>'+(x[3]?'<em>'+esc(x[3])+'</em>':'')+'</div>').join("")+'</div>'+(target.estimate_count===null&&upside===null?'':'<div class="val-consensus-meta">'+(target.estimate_count===null?"Estimate count unavailable":fmt(target.estimate_count,0)+" price-target estimates")+(upside===null?"":" · <span class=\""+(upside>=0?"val-positive":"val-negative")+"\">"+(upside>=0?"+":"")+pct(upside)+" vs latest NSE close</span>")+'</div>');
  }
  const rows=rec.distribution||[];
- const total=rows.reduce((n,x)=>n+x.analysts,0),buys=rows.filter(x=>x.rating<=2).reduce((n,x)=>n+x.analysts,0);
- const headline=total?'<div class="val-consensus-headline"><b>'+Math.round(buys/total*100)+'%</b> rate it Buy or Strong buy ('+fmt(buys,0)+' of '+fmt(total,0)+')</div>':'';
- const change=x=>x.three_months_ago===null||x.three_months_ago===undefined?'':'<small>'+(x.analysts===x.three_months_ago?'No change':(x.analysts>x.three_months_ago?'+':'−')+fmt(Math.abs(x.analysts-x.three_months_ago),0))+' vs 3 months ago</small>';
- const ratings=rows.length?headline+'<div class="val-consensus-distribution">'+rows.map(x=>'<div class="val-consensus-rating"><span>'+esc(x.label)+'</span><b>'+fmt(x.analysts,0)+'</b>'+change(x)+'</div>').join("")+'</div>':(rec.details||[]).length?'<div class="val-consensus-details">'+rec.details.map(x=>'<div><small>'+esc(x.label)+'</small><b>'+esc(x.value)+'</b></div>').join("")+'</div>':'<div class="val-consensus-empty">No recommendation breakdown was returned.</div>';
- const retrieved=a&&a.retrieved_at?esc(a.retrieved_at):"Not available";
- return '<section class="val-panel val-dash-consensus"><div class="val-section-head"><div><h3>Analyst consensus</h3><p>External broker estimates · IndianAPI · cached for six hours</p></div><span class="val-status '+(target?'ok':'warn')+'">'+status+'</span></div>'+
+ const total=rows.reduce((n,x)=>n+(Number(x.analysts)||0),0);
+ const buys=rows.filter(x=>x.rating<=2).reduce((n,x)=>n+(Number(x.analysts)||0),0);
+ const holds=rows.filter(x=>x.rating===3).reduce((n,x)=>n+(Number(x.analysts)||0),0);
+ const sells=rows.filter(x=>x.rating>=4).reduce((n,x)=>n+(Number(x.analysts)||0),0);
+ const maxRow=Math.max(1,...rows.map(x=>Number(x.analysts)||0));
+ const tierCls=r=>r===1?"sbuy":r===2?"buy":r===3?"hold":r===4?"sell":"ssell";
+ const donutSvg=(()=>{
+  if(!total)return "";
+  const R=38,C=2*Math.PI*R;
+  const segs=[{k:"buy",label:"Buy",v:buys},{k:"hold",label:"Hold",v:holds},{k:"sell",label:"Sell",v:sells}].filter(s=>s.v>0);
+  let offset=0;
+  const circles=segs.map(s=>{const len=C*(s.v/total),el='<circle class="val-donut-seg is-'+s.k+'" cx="50" cy="50" r="'+R+'" stroke-dasharray="'+len.toFixed(2)+' '+(C-len).toFixed(2)+'" stroke-dashoffset="'+(-offset).toFixed(2)+'"></circle>';offset+=len;return el;}).join("");
+  const legend=[{k:"buy",label:"Buy",v:buys},{k:"hold",label:"Hold",v:holds},{k:"sell",label:"Sell",v:sells}].map(s=>'<div class="val-donut-leg"><i class="is-'+s.k+'"></i><span class="lbl">'+s.label+'</span><b>'+Math.round(s.v/total*100)+'%</b><em>('+fmt(s.v,0)+')</em></div>').join("");
+  return '<div class="val-consensus-donut-box"><div class="val-donut-title">Rating distribution</div><div class="val-donut-row"><div class="val-donut-wrap"><svg viewBox="0 0 100 100" class="val-donut" aria-label="Analyst rating distribution">'+circles+'</svg><div class="val-donut-center"><b>'+fmt(total,0)+'</b><small>analysts</small></div></div><div class="val-donut-legend">'+legend+'</div></div></div>';
+ })();
+ const headline=total?'<div class="val-consensus-headline"><span class="val-cons-pct">'+Math.round(buys/total*100)+'%</span><span class="val-cons-text">rate it <b>Buy</b> or <b>Strong buy</b> <em>('+fmt(buys,0)+' of '+fmt(total,0)+')</em></span></div>':'';
+ const deltaTag=x=>{
+  if(x.three_months_ago===null||x.three_months_ago===undefined)return '<em class="val-delta flat">—</em>';
+  const diff=(Number(x.analysts)||0)-(Number(x.three_months_ago)||0);
+  if(diff===0)return '<em class="val-delta flat">= 3m</em>';
+  const dir=(x.rating<=2&&diff>0)||(x.rating>=4&&diff<0)?"up":(x.rating===3?"flat":"down");
+  return '<em class="val-delta '+dir+'">'+(diff>0?"+":"−")+fmt(Math.abs(diff),0)+' vs 3m</em>';
+ };
+ const bars=rows.length?'<div class="val-consensus-bars-box"><div class="val-donut-title">Breakdown · vs 3 months ago</div><div class="val-consensus-distribution">'+rows.map(x=>{
+  const count=Number(x.analysts)||0,w=Math.max(count>0?4:0,Math.round(count/maxRow*100)),t=tierCls(x.rating);
+  return '<div class="val-consensus-rating is-'+t+'"><span class="val-rate-lbl"><i></i>'+esc(x.label)+'</span><span class="val-rate-track"><u style="width:'+w+'%"></u></span><b>'+fmt(count,0)+'</b>'+deltaTag(x)+'</div>';
+ }).join("")+'</div></div>':'';
+ const ratings=rows.length?headline+'<div class="val-consensus-split">'+donutSvg+bars+'</div>':(rec.details||[]).length?'<div class="val-consensus-details">'+rec.details.map(x=>'<div><small>'+esc(x.label)+'</small><b>'+esc(x.value)+'</b></div>').join("")+'</div>':'<div class="val-consensus-empty">No recommendation breakdown was returned.</div>';
+ const retrieved=a&&a.retrieved_at?(() =>{const d=new Date(a.retrieved_at);return Number.isNaN(d.getTime())?esc(a.retrieved_at):esc(d.toLocaleString("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}));})():"Not available";
+ return '<section class="val-panel val-dash-consensus"><div class="val-section-head"><div><h3>Analyst consensus</h3><p>External broker estimates · IndianAPI · cached for six hours</p></div><span class="val-status '+statusCls+'">'+status+'</span></div>'+
  (a?targetMarkup:'<div class="val-consensus-empty"><b>External analyst data unavailable</b><p>Provider data could not be retrieved for this company. Missing data is not treated as zero analyst coverage.</p></div>')+
  '<div class="val-consensus-recos"><div class="val-consensus-subhead"><b>Analyst recommendations</b><span>'+(rec.analyst_count===null||rec.analyst_count===undefined?'':fmt(rec.analyst_count,0)+' analysts')+'</span></div>'+ratings+'</div>'+
- '<div class="val-consensus-foot">Source: IndianAPI · Retrieved '+retrieved+'. '+(a?esc(a.note||""):"")+'</div>'+
- '<div class="val-model-distribution"><h4>Internal model value range</h4>'+distribution+'</div></section>';
+ '<div class="val-model-distribution"><h4>Internal model value range</h4>'+distribution+'</div>'+
+ '<div class="val-consensus-foot">Source: IndianAPI · Retrieved '+retrieved+(a&&a.note?' · '+esc(a.note):'')+'</div></section>';
 }
 function renderOverview(el){
  const calc=state.calc,fin=state.financials,price=valuationPrice(),all=calc.models.filter(m=>m.value!==null&&Number.isFinite(m.value)),sorted=all.slice().sort((a,b)=>a.value-b.value),median=sorted.length?sorted[Math.floor(sorted.length/2)].value:null;
@@ -84,7 +116,27 @@ function renderOverview(el){
  const fcfMargin=fin.fcfValue!==null&&fin.revenue.value>0?fin.fcfValue/fin.revenue.value:null;
  const related=[["Revenue growth (YoY)",pct(revGrowth)],["EPS growth (YoY)",pct(epsGrowth)],["ROIC (proxy)",pct(roic)],["Debt / equity",debtEquity===null?"—":fmt(debtEquity,2)],["FCF margin",pct(fcfMargin)]];
  const min=sorted.length?sorted[0].value:null,max=sorted.length?sorted[sorted.length-1].value:null;
- const distribution=sorted.length?'<div class="val-range"><div class="val-range-label"><span>Lowest model</span><b>'+money(min)+'</b></div><div class="val-range-track"><i style="left:0;width:100%"></i><em style="left:'+((median-min)/(max-min||1)*100)+'%"></em></div><div class="val-range-label"><span>Model median</span><b>'+money(median)+'</b></div><div class="val-range-label"><span>Highest model</span><b>'+money(max)+'</b></div><small>Range across '+sorted.length+' available model outputs. This is not an analyst target-price distribution.</small></div>':'<div class="val-notice">No model outputs are currently supported by verified inputs.</div>';
+ const distribution=(()=>{
+  if(!sorted.length)return '<div class="val-notice">No model outputs are currently supported by verified inputs.</div>';
+  const span=(max-min)||1;
+  const xFor=v=>Math.max(18,Math.min(382,28+(v-min)/span*344));
+  const medX=xFor(median);
+  const curX=priceFresh()&&price?Math.max(10,Math.min(390,28+(price-min)/span*344)):null;
+  const dots=sorted.map(m=>{const x=xFor(m.value);return '<circle cx="'+x.toFixed(1)+'" cy="76" r="4" class="val-dist-dot"><title>'+esc(m.name)+': '+money(m.value)+'</title></circle>';}).join("");
+  const priceMark=curX!==null?'<line x1="'+curX.toFixed(1)+'" y1="20" x2="'+curX.toFixed(1)+'" y2="78" class="val-dist-price"></line><circle cx="'+curX.toFixed(1)+'" cy="76" r="3.6" class="val-dist-price-dot"><title>Last NSE close: '+money(price)+'</title></circle>':'';
+  const curveD='M 28 76 C '+(28+(medX-28)*0.55).toFixed(1)+' 76, '+(medX-(medX-28)*0.32).toFixed(1)+' 16, '+medX.toFixed(1)+' 16 C '+(medX+(372-medX)*0.32).toFixed(1)+' 16, '+(372-(372-medX)*0.55).toFixed(1)+' 76, 372 76';
+  return '<div class="val-range"><div class="val-range-top"><span>Median: <b>'+money(median)+'</b></span>'+(priceFresh()&&price?'<span class="val-range-cmp">Close: <b>'+money(price)+'</b></span>':'')+'</div>'+
+   '<svg viewBox="0 0 400 90" class="val-dist-svg" aria-label="Internal model value range">'+
+   '<defs><linearGradient id="valDistFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" class="val-dist-stop-a"/><stop offset="100%" class="val-dist-stop-b"/></linearGradient></defs>'+
+   '<line x1="16" y1="76" x2="384" y2="76" class="val-dist-base"></line>'+
+   '<path d="'+curveD+' Z" fill="url(#valDistFill)"></path>'+
+   '<path d="'+curveD+'" class="val-dist-curve"></path>'+
+   '<line x1="'+medX.toFixed(1)+'" y1="12" x2="'+medX.toFixed(1)+'" y2="76" class="val-dist-med"></line>'+
+   priceMark+dots+
+   '</svg>'+
+   '<div class="val-range-axis"><span><small>Low</small><b>'+money(min)+'</b></span><span class="mid"><small>Median</small><b>'+money(median)+'</b></span><span class="end"><small>High</small><b>'+money(max)+'</b></span></div>'+
+   '<small class="val-range-note">Range across '+sorted.length+' available model outputs'+(priceFresh()&&price?' · dashed line marks latest NSE close':'')+'. This is not an analyst target-price distribution.</small></div>';
+ })();
  const insights=[
   [upside===null?"INSUFFICIENT DATA":upside>.15?"BELOW MODEL VALUE":upside<-.15?"ABOVE MODEL VALUE":"NEAR MODEL VALUE",upside===null?"A fair-value comparison cannot be made until a recent market price and at least one valid model output are available.":"The median of available independent models is "+pct(upside)+" versus the latest eligible NSE close."],
   ["MODEL DISPERSION",spread===null?"Only one valuation model is currently available.":"The spread between the lowest and highest available model values is "+money(spread)+". Review model suitability before relying on the median."],
