@@ -7,6 +7,10 @@ on:
       - 'tests/test_valuation_engine.js'
       - 'tests/test_valuation_ui.js'
       - 'tests/test_valuation_worker.js'
+      - 'tests/test_valuation_pipeline.js'
+      - 'scripts/log_valuation_signals.js'
+      - 'scripts/update_valuation_signal_outcomes.js'
+      - 'supabase/migrations/**'
       - 'cloudflare/news-ingest-worker.js'
       - 'index.html'
       - '.github/workflows/valuation-tests.yml'
@@ -36,3 +40,5 @@ jobs:
         run: node tests/test_valuation_ui.js
       - name: Test read-only valuation API route
         run: node tests/test_valuation_worker.js
+      - name: Test full-universe logging and adjusted-price backtest contracts
+        run: node tests/test_valuation_pipeline.js
