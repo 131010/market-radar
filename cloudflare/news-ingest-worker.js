@@ -633,7 +633,7 @@ export default {
           return result;
         });
         const dates = rows.map(row => row.signal_date).filter(Boolean).sort();
-        return Response.json({ ok: true, totalSignals: rows.length, maturedObservations: rows.reduce((n, row) => n + horizons.filter(days => Number.isFinite(Number(row["forward_" + days + "d"]))).length, 0),
+        return Response.json({ ok: true, totalSignals: rows.length, maturedObservations: rows.reduce((n, row) => n + horizons.filter(days => row["forward_" + days + "d"] !== null && row["forward_" + days + "d"] !== undefined && Number.isFinite(Number(row["forward_" + days + "d"]))).length, 0),
           firstSignalDate: dates[0] || null, latestSignalDate: dates[dates.length - 1] || null,
           returnBasis: "NSE adjusted_close; raw stock returns, not benchmark-adjusted", performance }, {
           headers: { ...cors, "Cache-Control": "public, max-age=300, s-maxage=300" }
