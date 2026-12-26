@@ -50,21 +50,21 @@ begin
       select pb.adjusted_close
       from public.price_bars pb
       where pb.symbol = c.symbol and pb.provider = 'nse_bhavcopy'
-        and pb.trading_date > c.signal_date and pb.adjusted_close > 0
+        and pb.trading_date > c.signal_date and pb.adjusted_close > 0 and c.forward_21d is null
       order by pb.trading_date asc offset 20 limit 1
     ) p21 on true
     left join lateral (
       select pb.adjusted_close
       from public.price_bars pb
       where pb.symbol = c.symbol and pb.provider = 'nse_bhavcopy'
-        and pb.trading_date > c.signal_date and pb.adjusted_close > 0
+        and pb.trading_date > c.signal_date and pb.adjusted_close > 0 and c.forward_63d is null
       order by pb.trading_date asc offset 62 limit 1
     ) p63 on true
     left join lateral (
       select pb.adjusted_close
       from public.price_bars pb
       where pb.symbol = c.symbol and pb.provider = 'nse_bhavcopy'
-        and pb.trading_date > c.signal_date and pb.adjusted_close > 0
+        and pb.trading_date > c.signal_date and pb.adjusted_close > 0 and c.forward_126d is null
       order by pb.trading_date asc offset 125 limit 1
     ) p126 on true
   )
@@ -83,4 +83,5 @@ begin
 end;
 $$;
 
+revoke all on function public.refresh_valuation_signal_outcomes() from public, anon, authenticated;
 grant execute on function public.refresh_valuation_signal_outcomes() to service_role;
