@@ -13,10 +13,13 @@ The valuation workspace is an independent page in the Market Radar frontend. It 
 
 ## Relative valuation and forecasts
 
-- Peer comparison calculates observed P/E, P/B, P/S and EV/EBITDA for same-industry NSE companies using verified INR statements and EOD prices no older than seven calendar days. Financial institutions are excluded from P/S and EV/EBITDA. Users can include or exclude individual peers; target implied values use the selected peer median.
+- Peer comparison calculates observed P/E, P/B, P/S and EV/EBITDA for same-industry NSE companies using verified INR statements and EOD prices no older than seven calendar days. Financial institutions are excluded from P/S and EV/EBITDA. Users can include or exclude individual peers; the selected peer median automatically replaces the target multiple only when at least three valid peer observations exist. Otherwise the editable user assumption is retained.
 - Peer coverage is limited to the first 12 same-industry active NSE equities returned by the security master. If industry classification, financial statements, shares, or a fresh price is missing, the relevant peer multiple is omitted.
 - The DCF actuals-versus-forecasts schedule shows the reported FCF base, year-by-year forecast FCF, discount factors, present values and terminal value. It uses the same FCF proxy and assumptions as the FCFE-style DCF output.
-- Historical P/E and P/B are calculated only from adjusted_close prices matched to annual financial periods. If adjusted_close is not populated, the chart remains unavailable; unadjusted closes are never substituted.
+- Historical P/E and P/B are calculated only from adjusted_close prices matched to annual financial periods. The page shows up to ten fiscal-year observations plus low/median/high summaries. If adjusted_close is not populated, the chart remains unavailable; unadjusted closes are never substituted. This is descriptive historical analysis, not a point-in-time strategy backtest, because statement publication timestamps and split-adjusted historical share counts are not consistently available.
+- Reliability is a 0–100 data-support score composed of core-input coverage (30%), annual financial history (15%), eligible model coverage (20%), price freshness (15%), peer coverage (10%) and model agreement (10%). It is not a statistical probability of a correct valuation. A score below 60 prevents the scorecard from displaying a Buy candidate.
+- The signal logger records the full active NSE equity universe by default, including selected-peer median inputs, reliability and scorecard values. Watchlist-only logging is an explicit manual option.
+- A separate daily process fills 21-, 63- and 126-trading-day forward returns using adjusted_close only. The backtest summary groups average raw stock return and positive-return rate by original signal verdict. It is not benchmark-adjusted, and results remain blank until enough future adjusted prices have accrued.
 
 ## Model methods
 
