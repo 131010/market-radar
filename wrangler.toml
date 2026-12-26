@@ -4,7 +4,7 @@ compatibility_date = "2026-12-01"
 keep_vars = true
 
 [secrets]
-required = ["SUPABASE_SERVICE_ROLE_KEY"]
+required = ["SUPABASE_SERVICE_ROLE_KEY", "INDIANAPI_KEY"]
 
 [triggers]
 crons = ["*/5 * * * *"]
