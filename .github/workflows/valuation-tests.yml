@@ -22,6 +22,7 @@ on:
       - 'tests/test_valuation_ui.js'
       - 'tests/test_valuation_worker.js'
       - 'tests/test_valuation_pipeline.js'
+      - 'tests/test_analyst_consensus_schema.js'
       - 'scripts/log_valuation_signals.js'
       - 'scripts/update_valuation_signal_outcomes.js'
       - 'supabase/migrations/**'
