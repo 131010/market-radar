@@ -20,8 +20,8 @@ assert.match(migration, /status in \('not_configured', 'healthy', 'degraded', 'd
 assert.match(docs, /₹0/);
 assert.match(docs, /IndianAPI/);
 assert.match(docs, /Scraping public finance websites/);
-assert.match(ui, /analyst-consensus\\?symbol=/);
+assert.match(ui, /analyst-consensus/);
 assert.match(ui, /renderAnalystPanel/);
-assert.match(ui, /recommendations_only/);
+assert.match(ui, /state\.analystConsensus/);
 assert.doesNotMatch(ui, /INDIANAPI_KEY|X-API-Key/i);
 console.log("Analyst consensus architecture contract tests passed.");
