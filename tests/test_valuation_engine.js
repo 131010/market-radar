@@ -46,3 +46,9 @@ assert.ok(Math.abs(dcf-(pv+cash*1.04/.08/1.12**5)/10000000)<1e-9);
 // An annual row sharing a year-end date must not hide that quarter from TTM.
 const q4=["2025-03-31","2024-12-31","2024-09-30","2024-06-30"].map(d=>({statement:"income",period_type:"quarterly",basis,period_end:d,unit:"INR",currency:"INR",normalized_data:{metrics:{revenue:10}}}));
 assert.equal(E.buildFinancials({company:payload.company,statements:[...payload.statements,...q4]}).revenue.value,40);
+// Scorecard stays inconclusive without price history.
+const card=E.scorecard(payload,f,E.calculate(f,150,{}),[]);
+assert.equal(card.verdict,"Inconclusive");assert.equal(card.timing.score,null);
+const up=Array.from({length:252},(_,i)=>({trading_date:new Date(Date.UTC(2026,0,1)-i*864e5).toISOString(),close:300-i*.5}));
+assert.equal(E.scorecard(payload,f,E.calculate(f,150,{}),up).timing.score,10);
+
