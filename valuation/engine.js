@@ -59,5 +59,30 @@ function calculate(fin,price,assumptions){
  }
  const eligible=models.filter(m=>m.value!==null),sorted=eligible.map(m=>m.value).sort((x,y)=>x-y);return {models,eligibleCount:eligible.length,average:eligible.length?eligible.reduce((s,m)=>s+m.value,0)/eligible.length:null,median:sorted.length?sorted[Math.floor(sorted.length/2)]:null,price,assumptions:a,impliedGrowth,years};
 }
-return {number:n,metrics,buildFinancials,calculate,periodRows,uniquePeriods};
+function scorecard(payload,fin,calc,prices){
+ const rows=(payload&&payload.statements||[]).filter(r=>r.period_type==="annual"&&r.basis===fin.basis&&verifiedInr(r));
+ const series=(st,key)=>pick(rows.filter(r=>r.statement===st),null).map(r=>value(r,key)).filter(v=>v!==null);
+ const rev=series("income","revenue"),ni=series("income","net_income"),eq=series("balance_sheet","equity"),debt=series("balance_sheet","debt"),cfo=series("cash_flow","cfo");
+ const mark=(list,name,ok)=>list.push({name,ok:!!ok});
+ const q=[];
+ if(rev.length>2&&rev[rev.length-1]>0)mark(q,"Revenue grew 10%+ a year",Math.pow(rev[0]/rev[rev.length-1],1/(rev.length-1))>=1.1);
+ if(ni.length>2){mark(q,"Profit in every year",ni.every(v=>v>0));mark(q,"Latest profit above its own average",ni[0]>ni.reduce((a,b)=>a+b,0)/ni.length);}
+ if(ni.length&&eq[0]>0)mark(q,"Return on equity 15%+",ni[0]/eq[0]>=0.15);
+ if(!fin.financialInstitution){if(debt.length&&eq[0]>0)mark(q,"Debt below half of equity",debt[0]/eq[0]<=0.5);if(cfo.length&&ni[0]>0)mark(q,"Cash flow backs profit",cfo[0]/ni[0]>=0.8);}
+ const quality={score:q.length>=4?Math.round(q.filter(c=>c.ok).length/q.length*10):null,checks:q};
+ const vals=calc.models.map(m=>m.value).filter(v=>v!==null),price=calc.price;
+ const agree=vals.length>=2&&Math.min(...vals)>0&&Math.max(...vals)/Math.min(...vals)<=2&&valid(price);
+ const valuation={score:agree?Math.round(Math.max(0,Math.min(10,5+(calc.median/price-1)*10))):null,checks:[{name:agree?"Median fair value vs price: "+((calc.median/price-1)*100).toFixed(0)+"%":"Too few models, or they differ by more than 2x",ok:agree&&calc.median>price}]};
+ const c=(prices||[]).slice().sort((a,b)=>String(b.trading_date).localeCompare(String(a.trading_date))).slice(0,252).map(r=>n(r.adjusted_close)??n(r.close)).filter(valid);
+ const jump=c.some((v,i)=>i&&Math.abs(c[i-1]/v-1)>0.35),t=[],avg=k=>c.slice(0,k).reduce((a,b)=>a+b,0)/k;
+ if(c.length>=200&&!jump){mark(t,"Above 50-day average",c[0]>avg(50));mark(t,"Above 200-day average",c[0]>avg(200));mark(t,"50-day above 200-day",avg(50)>avg(200));mark(t,"Within 15% of 52-week high",c[0]>=Math.max(...c)*0.85);mark(t,"Up over 3 months",c[0]>c[63]);}
+ else mark(t,jump?"Large price jump: possible split or bonus":"Under 200 days of price history",false);
+ const timing={score:t.length===5?t.filter(x=>x.ok).length*2:null,checks:t};
+ const s=[quality.score,valuation.score,timing.score];
+ const verdict=s.some(v=>v===null)?"Inconclusive":s.every(v=>v>=8)?"Buy candidate":quality.score<5?"Avoid":"Watch";
+ return {quality,valuation,timing,verdict};
+}
+function scorecardHtml(card){const part=(title,p)=>'<div class="val-dashboard-kpi"><small>'+title+'</small><b>'+(p.score===null?"—":p.score+"/10")+'</b>'+p.checks.map(c=>'<span style="display:block">'+(c.ok?"✓ ":"✗ ")+c.name+'</span>').join("")+'</div>';
+ return '<section class="val-panel" style="margin-bottom:12px"><h3>Scorecard: '+card.verdict+'</h3><p class="val-footnote">A buy candidate needs 8+ on all three. These rules are not backtested, and peers are not compared yet.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">'+part("Quality (vs own past)",card.quality)+part("Valuation",card.valuation)+part("Timing",card.timing)+'</div></section>';}
+return {scorecard,scorecardHtml,number:n,metrics,buildFinancials,calculate,periodRows,uniquePeriods};
 });
