@@ -1,0 +1,21 @@
+name: Update valuation backtest outcomes
+on:
+  schedule:
+    - cron: '0 16 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  outcomes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Update matured forward returns and publish backtest summary
+        run: node scripts/update_valuation_signal_outcomes.js
