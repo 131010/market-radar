@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T18:37:25.868139+00:00",
+  "generated_at": "2026-12-26T18:48:38.878968+00:00",
   "universe_count": 3268,
   "market": {
     "regime": "calm",
@@ -10,7 +10,7 @@
       "previous_as_of": "2026-12-23",
       "price_source": "NSE official bhavcopy",
       "provider_detail": "Supabase public.price_bars (provider=nse_bhavcopy)",
-      "data_status": "stale_cached",
+      "data_status": "current",
       "change_method": "NSE official close versus previous NSE bhavcopy close; common trading sessions",
       "universe_count": 3268,
       "valid_count": 3044,
@@ -30459,8 +30459,7 @@
           "as_of": "2026-12-24",
           "previous_as_of": "2026-12-23"
         }
-      ],
-      "refresh_error": "APIError: {'message': 'canceling statement due to statement timeout', 'code': '57014', 'hint': None, 'details': None}"
+      ]
     },
     "indices": {
       "nifty_50": {
@@ -30651,41 +30650,41 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 23,
-      "latency_ms": 217,
+      "latency_ms": 112,
       "detail": "23 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 459,
+      "latency_ms": 327,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
-      "count": 97,
-      "latency_ms": 346,
-      "detail": "97 headlines"
+      "count": 99,
+      "latency_ms": 333,
+      "detail": "99 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 35,
-      "latency_ms": 241,
+      "latency_ms": 247,
       "detail": "35 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 171,
+      "latency_ms": 124,
       "detail": "35 headlines"
     }
   ],
   "scorecard": {
     "status": "ready",
-    "total_tracked": 709,
+    "total_tracked": 710,
     "matured_count": 560,
     "early_avg_5d": 0.46,
     "early_avg_15d": 0.41,
@@ -38753,6 +38752,301 @@
       ]
     },
     {
+      "symbol": "AMBUJACEM",
+      "name": "Ambuja Cements Limited",
+      "sector": "Construction Materials",
+      "event": "Order win",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 1,
+      "heat": 5,
+      "news_age_days": 0,
+      "usual_move": 2.2,
+      "priced_in": 0,
+      "price": 327.9,
+      "rsi": 28.2,
+      "d50": -10.8,
+      "d200": -19.9,
+      "high_gap": 42.6,
+      "volume_x": 1.6,
+      "vol_persist": true,
+      "close_str": 0.47,
+      "move_since_news": 0.0,
+      "nifty_move": 0.0,
+      "alpha_since_news": 0.0,
+      "pre_news_move": -4.9,
+      "pre_news_vol_x": 1.66,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 5.5,
+      "quality_score": 5.0,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 4.6,
+          "own": 9.86,
+          "own_years": 3,
+          "peer": 5.47,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 0.01,
+          "own": 0.02,
+          "own_years": 3,
+          "peer": 0.27,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": 1.13,
+          "own": 0.56,
+          "own_years": 3,
+          "peer": -0.64,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 7.74,
+          "own": 11.33,
+          "own_years": 3,
+          "peer": 8.5,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 2,
+        "to": 4,
+        "bp": 2,
+        "tp": 4
+      },
+      "metrics": {
+        "roce": [
+          4.6,
+          5.5
+        ],
+        "margin": [
+          7.7,
+          8.5
+        ],
+        "debt": [
+          100,
+          91
+        ],
+        "cf": [
+          90,
+          10
+        ],
+        "val": [
+          95,
+          68
+        ]
+      },
+      "peers": [
+        "ACC",
+        "DALBHARAT",
+        "GRASIM",
+        "INDIACEM"
+      ],
+      "pe": 34.3,
+      "pe_peer": 50.2,
+      "series": [
+        100.0,
+        98.17,
+        97.93,
+        99.61,
+        97.88,
+        97.05,
+        97.68,
+        97.35,
+        95.64,
+        93.64,
+        92.0,
+        90.97,
+        86.5,
+        86.35,
+        88.04,
+        87.47
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-11-27",
+          "o": 391.0,
+          "h": 395.35,
+          "l": 384.0,
+          "c": 385.3,
+          "v": 1189875
+        },
+        {
+          "d": "2026-11-30",
+          "o": 388.95,
+          "h": 393.65,
+          "l": 387.25,
+          "c": 393.0,
+          "v": 3544896
+        },
+        {
+          "d": "2026-12-01",
+          "o": 392.0,
+          "h": 392.35,
+          "l": 385.0,
+          "c": 386.6,
+          "v": 1428830
+        },
+        {
+          "d": "2026-12-02",
+          "o": 384.05,
+          "h": 384.45,
+          "l": 375.15,
+          "c": 378.9,
+          "v": 1512381
+        },
+        {
+          "d": "2026-12-03",
+          "o": 379.95,
+          "h": 380.95,
+          "l": 369.0,
+          "c": 374.85,
+          "v": 1651882
+        },
+        {
+          "d": "2026-12-04",
+          "o": 373.4,
+          "h": 374.05,
+          "l": 365.05,
+          "c": 368.0,
+          "v": 1578867
+        },
+        {
+          "d": "2026-12-07",
+          "o": 367.9,
+          "h": 367.9,
+          "l": 364.1,
+          "c": 367.1,
+          "v": 1376522
+        },
+        {
+          "d": "2026-12-08",
+          "o": 368.0,
+          "h": 375.0,
+          "l": 366.0,
+          "c": 373.4,
+          "v": 2553587
+        },
+        {
+          "d": "2026-12-09",
+          "o": 373.25,
+          "h": 373.35,
+          "l": 363.8,
+          "c": 366.9,
+          "v": 1985220
+        },
+        {
+          "d": "2026-12-10",
+          "o": 366.5,
+          "h": 368.6,
+          "l": 362.5,
+          "c": 363.8,
+          "v": 1423775
+        },
+        {
+          "d": "2026-12-11",
+          "o": 362.1,
+          "h": 366.45,
+          "l": 360.6,
+          "c": 366.15,
+          "v": 1234351
+        },
+        {
+          "d": "2026-12-14",
+          "o": 367.1,
+          "h": 369.3,
+          "l": 361.0,
+          "c": 364.9,
+          "v": 1256293
+        },
+        {
+          "d": "2026-12-15",
+          "o": 366.9,
+          "h": 366.9,
+          "l": 357.6,
+          "c": 358.5,
+          "v": 2010941
+        },
+        {
+          "d": "2026-12-16",
+          "o": 359.95,
+          "h": 359.95,
+          "l": 347.0,
+          "c": 351.0,
+          "v": 3836302
+        },
+        {
+          "d": "2026-12-17",
+          "o": 350.05,
+          "h": 352.6,
+          "l": 343.0,
+          "c": 344.85,
+          "v": 2283717
+        },
+        {
+          "d": "2026-12-18",
+          "o": 347.5,
+          "h": 347.5,
+          "l": 339.1,
+          "c": 341.0,
+          "v": 4196812
+        },
+        {
+          "d": "2026-12-21",
+          "o": 342.0,
+          "h": 342.35,
+          "l": 324.25,
+          "c": 324.25,
+          "v": 4927328
+        },
+        {
+          "d": "2026-12-22",
+          "o": 326.0,
+          "h": 326.25,
+          "l": 315.5,
+          "c": 323.7,
+          "v": 4255655
+        },
+        {
+          "d": "2026-12-23",
+          "o": 322.35,
+          "h": 334.45,
+          "l": 322.05,
+          "c": 330.0,
+          "v": 7975876
+        },
+        {
+          "d": "2026-12-24",
+          "o": 332.2,
+          "h": 333.7,
+          "l": 322.85,
+          "c": 327.9,
+          "v": 4075579
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Ambuja Cements gets GST orders involving ₹102 crore in tax & penalty; plans to file appeal",
+          "source": "Zerodha Pulse",
+          "link": "https://www.thehindu.com/business/Industry/ambuja-cements-gets-gst-orders-involving-102-crore-in-tax-penalty-plans-to-file-appeal/article71860117.ece",
+          "published": "2026-12-26T17:42:18+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
       "symbol": "KOKUYOCMLN",
       "name": "Kokuyo Camlin Limited",
       "sector": "Industrials",
@@ -39913,7 +40207,7 @@
       "mentions": 1,
       "sources": 1,
       "heat": 5,
-      "news_age_days": 1,
+      "news_age_days": 2,
       "usual_move": 1.6,
       "priced_in": 212,
       "price": 86.0,
@@ -40190,296 +40484,6 @@
           "source": "Zerodha Pulse",
           "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/carlyle-backed-quest-global-files-for-1-2-billion-india-ipo/articleshow/137025838.cms",
           "published": "2026-12-24T18:44:27+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
-      "symbol": "TIRUPATIFL",
-      "name": "Tirupati Forge Limited",
-      "sector": "Industrials",
-      "event": "Other",
-      "mode": "heat",
-      "mentions": 1,
-      "sources": 1,
-      "heat": 5,
-      "news_age_days": 1,
-      "usual_move": null,
-      "priced_in": null,
-      "price": 63.09,
-      "rsi": 36.8,
-      "d50": -8.2,
-      "d200": 5.5,
-      "high_gap": 22.6,
-      "volume_x": 0.3,
-      "vol_persist": false,
-      "close_str": 0.18,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
-      "pre_news_move": -3.5,
-      "pre_news_vol_x": 0.63,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 3.5,
-      "quality_score": 2.5,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 6.93,
-          "own": 20.99,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 0.31,
-          "own": 0.26,
-          "own_years": 3,
-          "peer": null,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": 2.56,
-          "own": 0.93,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 5.01,
-          "own": 11.23,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 1,
-        "to": 4,
-        "bp": 0,
-        "tp": 0
-      },
-      "metrics": {
-        "roce": [
-          6.9,
-          15.0
-        ],
-        "margin": [
-          5.0,
-          14.0
-        ],
-        "debt": [
-          89,
-          75
-        ],
-        "cf": [
-          100,
-          70
-        ],
-        "val": [
-          44,
-          65
-        ]
-      },
-      "peers": [],
-      "pe": 92.8,
-      "pe_peer": null,
-      "series": [
-        100.0,
-        97.68,
-        101.45,
-        99.82,
-        98.33,
-        98.24,
-        101.81,
-        95.88,
-        93.39,
-        90.15,
-        90.42,
-        92.67,
-        90.09,
-        89.53,
-        89.81,
-        87.24
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-11-27",
-          "o": 73.25,
-          "h": 77.6,
-          "l": 73.25,
-          "c": 76.07,
-          "v": 746303
-        },
-        {
-          "d": "2026-11-30",
-          "o": 77.61,
-          "h": 79.4,
-          "l": 73.9,
-          "c": 74.22,
-          "v": 549465
-        },
-        {
-          "d": "2026-12-01",
-          "o": 74.2,
-          "h": 75.4,
-          "l": 73.0,
-          "c": 73.74,
-          "v": 299764
-        },
-        {
-          "d": "2026-12-02",
-          "o": 74.0,
-          "h": 74.94,
-          "l": 71.8,
-          "c": 72.09,
-          "v": 336910
-        },
-        {
-          "d": "2026-12-03",
-          "o": 72.1,
-          "h": 74.81,
-          "l": 72.0,
-          "c": 72.32,
-          "v": 308239
-        },
-        {
-          "d": "2026-12-04",
-          "o": 72.3,
-          "h": 72.8,
-          "l": 70.12,
-          "c": 70.64,
-          "v": 293861
-        },
-        {
-          "d": "2026-12-07",
-          "o": 71.49,
-          "h": 74.8,
-          "l": 70.79,
-          "c": 73.37,
-          "v": 497796
-        },
-        {
-          "d": "2026-12-08",
-          "o": 73.37,
-          "h": 76.99,
-          "l": 71.5,
-          "c": 72.19,
-          "v": 624747
-        },
-        {
-          "d": "2026-12-09",
-          "o": 73.45,
-          "h": 73.51,
-          "l": 70.25,
-          "c": 71.11,
-          "v": 421382
-        },
-        {
-          "d": "2026-12-10",
-          "o": 71.2,
-          "h": 72.31,
-          "l": 70.5,
-          "c": 71.05,
-          "v": 214542
-        },
-        {
-          "d": "2026-12-11",
-          "o": 71.06,
-          "h": 77.79,
-          "l": 71.05,
-          "c": 73.63,
-          "v": 1728881
-        },
-        {
-          "d": "2026-12-14",
-          "o": 74.89,
-          "h": 74.9,
-          "l": 65.05,
-          "c": 69.34,
-          "v": 1566510
-        },
-        {
-          "d": "2026-12-15",
-          "o": 69.34,
-          "h": 70.41,
-          "l": 66.62,
-          "c": 67.54,
-          "v": 456791
-        },
-        {
-          "d": "2026-12-16",
-          "o": 68.29,
-          "h": 68.29,
-          "l": 64.5,
-          "c": 65.2,
-          "v": 427874
-        },
-        {
-          "d": "2026-12-17",
-          "o": 65.84,
-          "h": 66.78,
-          "l": 64.76,
-          "c": 65.39,
-          "v": 342102
-        },
-        {
-          "d": "2026-12-18",
-          "o": 66.49,
-          "h": 67.6,
-          "l": 65.51,
-          "c": 67.02,
-          "v": 238907
-        },
-        {
-          "d": "2026-12-21",
-          "o": 67.2,
-          "h": 67.47,
-          "l": 65.0,
-          "c": 65.15,
-          "v": 244125
-        },
-        {
-          "d": "2026-12-22",
-          "o": 66.0,
-          "h": 66.3,
-          "l": 60.0,
-          "c": 64.75,
-          "v": 336399
-        },
-        {
-          "d": "2026-12-23",
-          "o": 64.03,
-          "h": 67.3,
-          "l": 64.03,
-          "c": 64.95,
-          "v": 204979
-        },
-        {
-          "d": "2026-12-24",
-          "o": 65.3,
-          "h": 65.3,
-          "l": 62.62,
-          "c": 63.09,
-          "v": 139146
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Skyroot to build ₹400 crore Tirupati campus to scale up rocket production",
-          "source": "Zerodha Pulse",
-          "link": "https://www.business-standard.com/companies/news/skyroot-to-build-400-crore-tirupati-campus-to-scale-up-rocket-production-126122500560_1.html",
-          "published": "2026-12-25T17:56:57+00:00",
           "roundup": false
         }
       ]
