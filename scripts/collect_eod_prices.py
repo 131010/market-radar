@@ -85,12 +85,14 @@ def prime_nse_session(session):
     if headers is not None:
         headers.update(SESSION_HEADERS)
     established = False
+    # Visit both pages: NSE may issue archive cookies from the reports page
+    # even when the home page responds successfully.
     for url in (NSE_HOME, NSE_REPORTS):
         try:
             response = session.get(url, headers=SESSION_HEADERS, timeout=20)
             if response.status_code == 200:
                 established = True
-                break
+            time.sleep(0.5)
         except requests.RequestException:
             continue
     return established
@@ -123,19 +125,30 @@ def fetch_bhavcopy(session, day):
     errors, mismatches, saw_404 = [], [], 0
     for name, template in SOURCES:
         url = template.format(ymd=day.strftime("%Y%m%d"), dmy=day.strftime("%d%m%Y"))
-        for attempt in (1, 2):
+        # NSE intermittently returns 403 during archive backfills. A single
+        # immediate retry is insufficient: refresh both cookie pages and back
+        # off before retrying, while keeping the requested date unchanged.
+        for attempt in range(1, 4):
             try:
                 response = session.get(url, headers=ARCHIVE_HEADERS, timeout=45)
             except requests.RequestException as exc:
-                errors.append(f"{name}: {type(exc).__name__}"); time.sleep(1); continue
-            if response.status_code == 403 and attempt == 1:
+                errors.append(f"{name}: {type(exc).__name__}")
+                if attempt < 3:
+                    time.sleep(2 * attempt)
+                    continue
+                break
+            if response.status_code == 403 and attempt < 3:
                 prime_nse_session(session)
+                time.sleep(2 * attempt)
                 continue
             if response.status_code == 404: saw_404 += 1; break
-            if response.status_code >= 500 and attempt == 1: time.sleep(1); continue
+            if response.status_code >= 500 and attempt < 3:
+                time.sleep(2 * attempt)
+                continue
             if response.status_code != 200:
-                suffix = " after NSE session refresh" if response.status_code == 403 else ""
-                errors.append(f"{name}: HTTP {response.status_code}{suffix}"); break
+                suffix = " after 3 attempts and NSE session refresh" if response.status_code == 403 else ""
+                errors.append(f"{name}: HTTP {response.status_code}{suffix}")
+                break
 
             content = response.content
             if name == "udiff" or content[:2] == b"PK":
