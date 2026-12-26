@@ -81,6 +81,13 @@ try{
  const freeData=await freeResponse.json();
  assert.equal(freeData.status,"recommendations_only");assert.ok(freeData.recommendation.details.length>0);
  assert.ok(seen.some(u=>u.hostname==="stock.indianapi.in"&&u.pathname==="/stock"));
+ const rows=[[3,13,12],[1,9,8],[2,12,14],[4,2,2],[5,1,0]].map(([ratingValue,now,old])=>({ratingValue,numberOfAnalystsLatest:now,numberOfAnalysts3MonthAgo:old}));
+ const mockFetch=globalThis.fetch;
+ globalThis.fetch=async(url)=>new URL(url).hostname==="stock.indianapi.in"?new Response(JSON.stringify({analystView:rows}),{status:200}):mockFetch(url);
+ const shaped=await (await worker.fetch(new Request("https://worker.test/analyst-consensus?symbol=ROWS"),env)).json();
+ assert.deepEqual(shaped.recommendation.distribution.map(x=>x.rating),[1,2,3,4,5]);
+ assert.equal(shaped.recommendation.analyst_count,37);assert.equal(shaped.recommendation.details.length,0);
+ globalThis.fetch=mockFetch;
  analystPlanAllowed=true;
  const missingKey=await worker.fetch(new Request("https://worker.test/analyst-consensus?symbol=ABC"),{SUPABASE_URL:"https://supabase.test",SUPABASE_SERVICE_ROLE_KEY:"test-secret"});
  assert.equal(missingKey.status,503);
