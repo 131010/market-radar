@@ -47,3 +47,13 @@ The valuation workspace is an independent page in the Market Radar frontend. It 
 ## Open-source inspiration
 
 The trader-skill project is used as a design reference for transparent reported-versus-derived metrics, explicit caveats, and rule-based screening. Its US-specific SEC/13F workflows are not used as Indian financial data sources. This implementation is independently written against Market Radar's NSE/Supabase data contract.
+
+
+## Deployment order
+
+1. Apply the additive migration `20261226010000_valuation_signal_reliability_backtest.sql` in Supabase after the original `valuation_signals` table migration is present. The original migration is intentionally left immutable.
+2. Merge/deploy the Worker change so `GET /valuation-backtest` is available.
+3. Run **Log valuation signals** with scope `all` once to seed the active NSE universe. The scheduled workflow then continues across all active NSE equities on weekdays.
+4. Run **Update valuation backtest outcomes** once; it calls the database-side RPC. The scheduled workflow refreshes matured horizons each weekday.
+
+The signal logger and backtest updater will fail if the additive migration has not been applied. A successful CI run validates code contracts, not the production migration or live Supabase data.
