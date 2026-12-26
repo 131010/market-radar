@@ -23,6 +23,10 @@ globalThis.fetch=async(url)=>{
   const symbol=u.searchParams.get("symbol")==="in.(XYZ)"?"XYZ":"ABC";
   rows=[{symbol,trading_date:"2026-12-24",provider:"nse_bhavcopy",close:symbol==="XYZ"?50:125,adjusted_close:null,volume:1000,retrieved_at:"2026-12-24T12:00:00Z"}];
  }else if(u.pathname.endsWith("/data_freshness"))rows=[{dataset:"eod_prices_nse",provider:"nse_bhavcopy",status:"ok",last_success_at:"2026-12-24T12:00:00Z",last_data_at:"2026-12-24",notes:"mock"}];
+ else if(u.pathname.endsWith("/valuation_signals"))rows=[
+  {signal_date:"2026-01-01",symbol:"ABC",verdict:"Buy candidate",forward_21d:0.12,forward_63d:null,forward_126d:null},
+  {signal_date:"2026-01-02",symbol:"XYZ",verdict:"Watch",forward_21d:null,forward_63d:null,forward_126d:null}
+ ];
  return new Response(JSON.stringify(rows),{status:200,headers:{"Content-Type":"application/json"}});
 };
 try{
@@ -46,6 +50,16 @@ try{
  assert.equal(seen.length,4);
  assert.ok(seen.some(u=>u.pathname.endsWith("/company_financial_statements")&&u.searchParams.get("symbol")==="in.(XYZ)"));
  assert.ok(seen.some(u=>u.pathname.endsWith("/price_bars")&&u.searchParams.get("symbol")==="in.(XYZ)"));
+ seen.length=0;
+ const backtestResponse=await worker.fetch(new Request("https://worker.test/valuation-backtest"),env);
+ assert.equal(backtestResponse.status,200);
+ const backtest=await backtestResponse.json();
+ assert.equal(backtest.ok,true);assert.equal(backtest.totalSignals,2);
+ assert.equal(backtest.maturedObservations,1);
+ assert.equal(backtest.performance[0]["21d"].observations,1);
+ assert.equal(backtest.performance[0]["21d"].averageReturn,0.12);
+ assert.equal(backtest.performance[0]["21d"].positiveRate,1);
+ assert.ok(seen.some(u=>u.pathname.endsWith("/valuation_signals")));
  const unauthorized=await worker.fetch(new Request("https://worker.test/valuation-company?symbol=ABC"),{SUPABASE_URL:"https://supabase.test"});
  assert.equal(unauthorized.status,503);
  const invalid=await worker.fetch(new Request("https://worker.test/valuation-company?symbol=%2A%2A%2A"),env);
