@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26T09:59:05.431824+00:00",
+  "generated_at_utc": "2026-12-26T17:41:29.803495+00:00",
   "as_of_date": "2026-12-26",
   "source": "NSE/BSE public issue endpoints; EJI and Today GMP (InvestorGain) GMP feeds (unofficial)",
   "open": [
@@ -29,11 +29,11 @@
       "gmp": 50.0,
       "gmp_pct": 61.73,
       "gmp_implied_price": 131.0,
-      "gmp_as_of": "2026-12-26T09:59:00+00:00",
+      "gmp_as_of": "2026-12-26T17:41:00+00:00",
       "gmp_source": "Today GMP (InvestorGain)",
       "gmp_source_url": "https://todaygmp.online/active-ipo-gmp-today",
       "gmp_freshness": "fresh",
-      "gmp_age_hours": 0.0,
+      "gmp_age_hours": 0.01,
       "gmp_history": [
         {
           "as_of": "2026-12-25T10:07:00+00:00",
@@ -66,6 +66,13 @@
         {
           "as_of": "2026-12-26T09:59:00+00:00",
           "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "gmp": 50.0,
+          "gmp_pct": 61.73,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-26T17:41:00+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 50.0,
           "gmp_pct": 61.73,
           "source": "Today GMP (InvestorGain)"
@@ -99,11 +106,11 @@
       "gmp": 8.0,
       "gmp_pct": 7.55,
       "gmp_implied_price": 114.0,
-      "gmp_as_of": "2026-12-26T09:59:00+00:00",
+      "gmp_as_of": "2026-12-26T17:41:00+00:00",
       "gmp_source": "Today GMP (InvestorGain)",
       "gmp_source_url": "https://todaygmp.online/active-ipo-gmp-today",
       "gmp_freshness": "fresh",
-      "gmp_age_hours": 0.0,
+      "gmp_age_hours": 0.01,
       "gmp_history": [
         {
           "as_of": "2026-12-25T10:07:00+00:00",
@@ -136,6 +143,13 @@
         {
           "as_of": "2026-12-26T09:59:00+00:00",
           "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "gmp": 8.0,
+          "gmp_pct": 7.55,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-26T17:41:00+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 8.0,
           "gmp_pct": 7.55,
           "source": "Today GMP (InvestorGain)"
@@ -203,11 +217,11 @@
       "gmp": 11.0,
       "gmp_pct": 4.15,
       "gmp_implied_price": 276.0,
-      "gmp_as_of": "2026-12-26T09:59:00+00:00",
+      "gmp_as_of": "2026-12-26T17:41:00+00:00",
       "gmp_source": "Today GMP (InvestorGain)",
       "gmp_source_url": "https://todaygmp.online/active-ipo-gmp-today",
       "gmp_freshness": "fresh",
-      "gmp_age_hours": 0.0,
+      "gmp_age_hours": 0.01,
       "gmp_history": [
         {
           "as_of": "2026-12-25T10:07:00+00:00",
@@ -243,6 +257,13 @@
           "gmp": 11.0,
           "gmp_pct": 4.15,
           "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-26T17:41:00+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
+          "gmp": 11.0,
+          "gmp_pct": 4.15,
+          "source": "Today GMP (InvestorGain)"
         }
       ]
     }
@@ -271,7 +292,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 109.08,
+      "gmp_age_hours": 116.79,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:09+00:00",
@@ -282,7 +303,7 @@
         },
         {
           "as_of": "2026-12-21T20:54:08+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 7.0,
           "gmp_pct": 5.15,
           "source": "IPO Guru"
@@ -312,7 +333,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 114.37,
+      "gmp_age_hours": 122.08,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:11+00:00",
@@ -323,7 +344,7 @@
         },
         {
           "as_of": "2026-12-21T15:36:47+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 13.0,
           "gmp_pct": 9.2,
           "source": "IPO Guru"
@@ -353,7 +374,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 109.08,
+      "gmp_age_hours": 116.79,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:10+00:00",
@@ -371,7 +392,7 @@
         },
         {
           "as_of": "2026-12-21T20:54:08+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 3.0,
           "gmp_pct": 3.06,
           "source": "IPO Guru"
@@ -401,7 +422,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 109.08,
+      "gmp_age_hours": 116.79,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:16+00:00",
@@ -412,7 +433,7 @@
         },
         {
           "as_of": "2026-12-21T20:54:10+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 23.0,
           "gmp_pct": 21.3,
           "source": "IPO Guru"
@@ -442,7 +463,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 112.37,
+      "gmp_age_hours": 120.08,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:08+00:00",
@@ -460,7 +481,7 @@
         },
         {
           "as_of": "2026-12-21T17:36:54+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 279.0,
           "gmp_pct": 51.8,
           "source": "IPO Guru"
@@ -490,7 +511,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 109.08,
+      "gmp_age_hours": 116.79,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:05+00:00",
@@ -508,7 +529,7 @@
         },
         {
           "as_of": "2026-12-21T20:54:07+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 25.0,
           "gmp_pct": 3.05,
           "source": "IPO Guru"
@@ -538,7 +559,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 112.37,
+      "gmp_age_hours": 120.08,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:07+00:00",
@@ -556,7 +577,7 @@
         },
         {
           "as_of": "2026-12-21T17:36:56+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 110.0,
           "gmp_pct": 25.9,
           "source": "IPO Guru"
@@ -586,7 +607,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 109.08,
+      "gmp_age_hours": 116.79,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:07+00:00",
@@ -604,7 +625,7 @@
         },
         {
           "as_of": "2026-12-21T20:54:07+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 7.0,
           "gmp_pct": 4.58,
           "source": "IPO Guru"
@@ -634,7 +655,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 109.08,
+      "gmp_age_hours": 116.79,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:06+00:00",
@@ -645,7 +666,7 @@
         },
         {
           "as_of": "2026-12-21T20:54:07+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 0.0,
           "gmp_pct": 0.0,
           "source": "IPO Guru"
@@ -675,7 +696,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 109.08,
+      "gmp_age_hours": 116.79,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:14+00:00",
@@ -686,7 +707,7 @@
         },
         {
           "as_of": "2026-12-21T20:54:10+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 0.0,
           "gmp_pct": 0.0,
           "source": "IPO Guru"
@@ -716,7 +737,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 113.37,
+      "gmp_age_hours": 121.08,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:04+00:00",
@@ -727,7 +748,7 @@
         },
         {
           "as_of": "2026-12-21T16:36:54+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 2.5,
           "gmp_pct": 3.5,
           "source": "IPO Guru"
@@ -757,7 +778,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 109.08,
+      "gmp_age_hours": 116.79,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:03+00:00",
@@ -768,7 +789,7 @@
         },
         {
           "as_of": "2026-12-21T20:54:06+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 1.5,
           "gmp_pct": 1.36,
           "source": "IPO Guru"
@@ -798,7 +819,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 109.08,
+      "gmp_age_hours": 116.79,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:13+00:00",
@@ -809,7 +830,7 @@
         },
         {
           "as_of": "2026-12-21T20:54:09+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 2.0,
           "gmp_pct": 1.69,
           "source": "IPO Guru"
@@ -839,7 +860,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 109.08,
+      "gmp_age_hours": 116.79,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:13+00:00",
@@ -850,7 +871,7 @@
         },
         {
           "as_of": "2026-12-21T20:54:10+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 2.0,
           "gmp_pct": 1.03,
           "source": "IPO Guru"
@@ -906,11 +927,11 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 222.48,
+      "gmp_age_hours": 230.19,
       "gmp_history": [
         {
           "as_of": "2026-12-17T03:30:13+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 49.0,
           "gmp_pct": 38.58,
           "source": "IPO Guru"
@@ -940,11 +961,11 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 223.08,
+      "gmp_age_hours": 230.79,
       "gmp_history": [
         {
           "as_of": "2026-12-17T02:54:04+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 3.0,
           "gmp_pct": 1.68,
           "source": "IPO Guru"
@@ -974,11 +995,11 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 223.08,
+      "gmp_age_hours": 230.79,
       "gmp_history": [
         {
           "as_of": "2026-12-17T02:54:04+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 114.0,
           "gmp_pct": 27.01,
           "source": "IPO Guru"
@@ -1008,11 +1029,11 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 247.08,
+      "gmp_age_hours": 254.79,
       "gmp_history": [
         {
           "as_of": "2026-12-16T02:54:03+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": -3.0,
           "gmp_pct": -2.31,
           "source": "IPO Guru"
@@ -1042,11 +1063,11 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 247.08,
+      "gmp_age_hours": 254.79,
       "gmp_history": [
         {
           "as_of": "2026-12-16T02:54:03+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 0.0,
           "gmp_pct": 0.0,
           "source": "IPO Guru"
@@ -1076,11 +1097,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 245.87,
+      "gmp_age_hours": 253.57,
       "gmp_history": [
         {
           "as_of": "2026-12-16T09:37:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 0.5,
           "gmp_pct": 0.47,
           "source": "investorgain.com"
@@ -1110,11 +1131,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 269.87,
+      "gmp_age_hours": 277.57,
       "gmp_history": [
         {
           "as_of": "2026-12-15T09:37:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 26.0,
           "gmp_pct": 10.83,
           "source": "investorgain.com"
@@ -1144,11 +1165,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 269.87,
+      "gmp_age_hours": 277.57,
       "gmp_history": [
         {
           "as_of": "2026-12-15T09:37:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 6.0,
           "gmp_pct": 2.7,
           "source": "investorgain.com"
@@ -1178,11 +1199,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 293.87,
+      "gmp_age_hours": 301.57,
       "gmp_history": [
         {
           "as_of": "2026-12-14T09:37:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 0.5,
           "gmp_pct": 0.33,
           "source": "investorgain.com"
@@ -1212,11 +1233,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 293.87,
+      "gmp_age_hours": 301.57,
       "gmp_history": [
         {
           "as_of": "2026-12-14T09:37:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 1.0,
           "gmp_pct": 1.23,
           "source": "investorgain.com"
@@ -1246,11 +1267,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 293.87,
+      "gmp_age_hours": 301.57,
       "gmp_history": [
         {
           "as_of": "2026-12-14T09:37:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 3.0,
           "gmp_pct": 4.29,
           "source": "investorgain.com"
@@ -1280,11 +1301,11 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 367.08,
+      "gmp_age_hours": 374.79,
       "gmp_history": [
         {
           "as_of": "2026-12-11T02:54:04+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 0.0,
           "gmp_pct": 0.0,
           "source": "IPO Guru"
@@ -1314,11 +1335,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 365.87,
+      "gmp_age_hours": 373.57,
       "gmp_history": [
         {
           "as_of": "2026-12-11T09:37:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 12.0,
           "gmp_pct": 2.54,
           "source": "investorgain.com"
@@ -1348,11 +1369,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 365.87,
+      "gmp_age_hours": 373.57,
       "gmp_history": [
         {
           "as_of": "2026-12-11T09:37:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 14.0,
           "gmp_pct": 2.18,
           "source": "investorgain.com"
@@ -1408,11 +1429,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 389.87,
+      "gmp_age_hours": 397.57,
       "gmp_history": [
         {
           "as_of": "2026-12-10T09:37:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 213.0,
           "gmp_pct": 32.42,
           "source": "investorgain.com"
@@ -1442,11 +1463,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 413.87,
+      "gmp_age_hours": 421.57,
       "gmp_history": [
         {
           "as_of": "2026-12-09T09:37:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 1.3,
           "gmp_pct": 1.17,
           "source": "investorgain.com"
@@ -1476,11 +1497,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 413.87,
+      "gmp_age_hours": 421.57,
       "gmp_history": [
         {
           "as_of": "2026-12-09T09:37:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 12.75,
           "gmp_pct": 19.62,
           "source": "investorgain.com"
@@ -1510,11 +1531,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 437.8,
+      "gmp_age_hours": 445.51,
       "gmp_history": [
         {
           "as_of": "2026-12-08T09:41:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 13.0,
           "gmp_pct": 7.56,
           "source": "investorgain.com"
@@ -1544,11 +1565,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 437.8,
+      "gmp_age_hours": 445.51,
       "gmp_history": [
         {
           "as_of": "2026-12-08T09:41:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 13.0,
           "gmp_pct": 7.22,
           "source": "investorgain.com"
@@ -1578,11 +1599,11 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 535.08,
+      "gmp_age_hours": 542.79,
       "gmp_history": [
         {
           "as_of": "2026-12-04T02:54:05+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 0.0,
           "gmp_pct": 0.0,
           "source": "IPO Guru"
@@ -1612,11 +1633,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 557.87,
+      "gmp_age_hours": 565.57,
       "gmp_history": [
         {
           "as_of": "2026-12-03T09:37:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 1.5,
           "gmp_pct": 0.79,
           "source": "investorgain.com"
@@ -1646,11 +1667,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 581.87,
+      "gmp_age_hours": 589.57,
       "gmp_history": [
         {
           "as_of": "2026-12-02T09:37:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
           "gmp": 1.0,
           "gmp_pct": 0.7,
           "source": "investorgain.com"
