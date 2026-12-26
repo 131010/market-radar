@@ -27,7 +27,9 @@ globalThis.fetch=async(url)=>{
   {signal_date:"2026-01-01",symbol:"ABC",verdict:"Buy candidate",forward_21d:0.12,forward_63d:null,forward_126d:null},
   {signal_date:"2026-01-02",symbol:"XYZ",verdict:"Watch",forward_21d:null,forward_63d:null,forward_126d:null}
  ];
- return new Response(JSON.stringify(rows),{status:200,headers:{"Content-Type":"application/json"}});
+ const responseHeaders={"Content-Type":"application/json"};
+ if(u.pathname.endsWith("/valuation_signals"))responseHeaders["Content-Range"]="0-1/2";
+ return new Response(JSON.stringify(rows),{status:200,headers:responseHeaders});
 };
 try{
  const env={SUPABASE_URL:"https://supabase.test",SUPABASE_SERVICE_ROLE_KEY:"test-secret"};
@@ -54,7 +56,7 @@ try{
  const backtestResponse=await worker.fetch(new Request("https://worker.test/valuation-backtest"),env);
  assert.equal(backtestResponse.status,200);
  const backtest=await backtestResponse.json();
- assert.equal(backtest.ok,true);assert.equal(backtest.totalSignals,2);
+ assert.equal(backtest.ok,true);assert.equal(backtest.totalSignals,2);assert.equal(backtest.signalsSampled,2);
  assert.equal(backtest.maturedObservations,1);
  assert.equal(backtest.performance[0]["21d"].observations,1);
  assert.equal(backtest.performance[0]["21d"].averageReturn,0.12);
