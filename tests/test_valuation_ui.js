@@ -18,6 +18,10 @@ assert.ok(ui.includes("priceFreshFor"), "Peer multiples must enforce price fresh
 assert.ok(ui.includes("function peerContext()"), "Selected peer medians must feed the valuation engine");
 assert.ok(ui.includes("loadBacktestSummary"), "Historical signal performance must render in the overview");
 assert.ok(ui.includes('API+"/valuation-backtest"'), "Backtest UI must use the read-only Worker endpoint");
+const overview = ui.slice(ui.indexOf("function renderOverview("), ui.indexOf("function scenarioMarkup("));
+const valuation = ui.slice(ui.indexOf("function renderValuation("), ui.indexOf("function sensitivityTable("));
+assert.ok(overview.includes('id="val-backtest-summary"'), "Backtest summary must render in the Overview tab");
+assert.ok(!valuation.includes('id="val-backtest-summary"'), "Backtest summary must not be stranded in the Valuation models tab");
 assert.ok(ui.includes("E.confidence"), "Displayed reliability must use the engine's multi-factor score");
 assert.ok(ui.includes("adjusted_close"), "Historical multiples must use adjusted prices only");
 assert.ok(css.includes("#page-valuation .val-company-head"), "Valuation styles must remain page-scoped");
