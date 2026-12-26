@@ -131,10 +131,10 @@ function renderOverview(el){
  const models=calc.models;
  const methodRows=models.map(m=>'<tr><td><b>'+esc(m.name)+'</b><small>'+esc(m.detail)+'</small>'+(m.value===null?'':'<details><summary>Show calculation</summary>'+m.steps.map(x=>'<small>'+esc(x)+'</small>').join('')+'</details>')+'</td><td>'+(m.value===null?'—':money(m.value))+'</td><td>'+(m.value===null?'—':money(m.value))+'</td><td class="'+(m.upside===null?'':m.upside>=0?'val-positive':'val-negative')+'">'+(m.upside===null?'—':pct(m.upside))+'</td></tr>').join('');
  const scenarioData=[
-  {name:"Bear case",growth:Math.max(-.5,state.assumptions.growth-.03),costOfEquity:Math.min(.4,state.assumptions.costOfEquity+.02),wacc:Math.min(.4,state.assumptions.wacc+.02),peMultiple:state.assumptions.peMultiple*.8,pbMultiple:state.assumptions.pbMultiple*.8,evEbitdaMultiple:state.assumptions.evEbitdaMultiple*.8,desc:"Lower growth · higher discount rates · multiple compression"},
+  {name:"Bear case",growth:Math.max(-.5,state.assumptions.growth-.03),costOfEquity:Math.min(.4,state.assumptions.costOfEquity+.02),wacc:Math.min(.4,state.assumptions.wacc+.02),peMultiple:state.assumptions.peMultiple*.8,pbMultiple:state.assumptions.pbMultiple*.8,evEbitdaMultiple:state.assumptions.evEbitdaMultiple*.8,psMultiple:state.assumptions.psMultiple*.8,multipleScale:.8,desc:"Lower growth · higher discount rates · multiple compression"},
   {name:"Base case",growth:state.assumptions.growth,costOfEquity:state.assumptions.costOfEquity,wacc:state.assumptions.wacc,peMultiple:state.assumptions.peMultiple,pbMultiple:state.assumptions.pbMultiple,evEbitdaMultiple:state.assumptions.evEbitdaMultiple,desc:"Current editable assumptions"},
-  {name:"Bull case",growth:Math.min(.3,state.assumptions.growth+.03),costOfEquity:Math.max(.04,state.assumptions.costOfEquity-.01),wacc:Math.max(.04,state.assumptions.wacc-.01),peMultiple:state.assumptions.peMultiple*1.2,pbMultiple:state.assumptions.pbMultiple*1.2,evEbitdaMultiple:state.assumptions.evEbitdaMultiple*1.2,desc:"Higher growth · lower discount rates · multiple expansion"}
- ].map(s=>{const x=E.calculate(fin,price,Object.assign({},state.assumptions,s));const v=x.models.filter(m=>m.value!==null).map(m=>m.value).sort((a,b)=>a-b);return {name:s.name,desc:s.desc,value:v.length?v[Math.floor(v.length/2)]:null,count:x.eligibleCount};});
+  {name:"Bull case",growth:Math.min(.3,state.assumptions.growth+.03),costOfEquity:Math.max(.04,state.assumptions.costOfEquity-.01),wacc:Math.max(.04,state.assumptions.wacc-.01),peMultiple:state.assumptions.peMultiple*1.2,pbMultiple:state.assumptions.pbMultiple*1.2,evEbitdaMultiple:state.assumptions.evEbitdaMultiple*1.2,psMultiple:state.assumptions.psMultiple*1.2,multipleScale:1.2,desc:"Higher growth · lower discount rates · multiple expansion"}
+ ].map(s=>{const x=E.calculate(fin,price,Object.assign({},state.assumptions,s,{peerMultiples:scenarioPeers(s.multipleScale)}));const v=x.models.filter(m=>m.value!==null).map(m=>m.value).sort((a,b)=>a-b);return {name:s.name,desc:s.desc,value:medianNumber(v),count:x.eligibleCount};});
  const annual=(state.detail.statements||[]).filter(r=>r.statement==="income"&&r.period_type==="annual"&&(r.basis||"provider_default")===fin.basis).sort((a,b)=>String(a.period_end).localeCompare(String(b.period_end)));
  function growthFor(keys){if(annual.length<2)return null;const a=metricValue(annual[annual.length-2],keys),b=metricValue(annual[annual.length-1],keys);return a!==null&&b!==null&&a!==0?b/a-1:null;}
  const revGrowth=growthFor(["revenue","total_revenue","operating_revenue","revenue_from_operations"]),epsGrowth=growthFor(["eps","basic_eps","diluted_eps"]);
@@ -185,14 +185,14 @@ function renderOverview(el){
 function scenarioMarkup(fin,price){
  const a=state.assumptions,baseCoE=a.costOfEquity,baseWacc=a.wacc;
  const scenarios=[
-  {name:"Bear",growth:Math.max(-.5,a.growth-.03),costOfEquity:Math.min(.4,baseCoE+.02),wacc:Math.min(.4,baseWacc+.02),peMultiple:a.peMultiple*.8,pbMultiple:a.pbMultiple*.8,evEbitdaMultiple:a.evEbitdaMultiple*.8},
+  {name:"Bear",growth:Math.max(-.5,a.growth-.03),costOfEquity:Math.min(.4,baseCoE+.02),wacc:Math.min(.4,baseWacc+.02),peMultiple:a.peMultiple*.8,pbMultiple:a.pbMultiple*.8,evEbitdaMultiple:a.evEbitdaMultiple*.8,psMultiple:a.psMultiple*.8,multipleScale:.8},
   {name:"Base",growth:a.growth,costOfEquity:baseCoE,wacc:baseWacc,peMultiple:a.peMultiple,pbMultiple:a.pbMultiple,evEbitdaMultiple:a.evEbitdaMultiple},
-  {name:"Bull",growth:Math.min(.3,a.growth+.03),costOfEquity:Math.max(.04,baseCoE-.01),wacc:Math.max(.04,baseWacc-.01),peMultiple:a.peMultiple*1.2,pbMultiple:a.pbMultiple*1.2,evEbitdaMultiple:a.evEbitdaMultiple*1.2}
+  {name:"Bull",growth:Math.min(.3,a.growth+.03),costOfEquity:Math.max(.04,baseCoE-.01),wacc:Math.max(.04,baseWacc-.01),peMultiple:a.peMultiple*1.2,pbMultiple:a.pbMultiple*1.2,evEbitdaMultiple:a.evEbitdaMultiple*1.2,psMultiple:a.psMultiple*1.2,multipleScale:1.2}
  ];
  return '<div class="val-table-wrap"><table><thead><tr><th>Scenario</th><th>Model median*</th><th>FCFE DCF</th><th>P/E</th><th>P/B</th><th>Residual income</th><th>Models available</th></tr></thead><tbody>'+scenarios.map(sc=>{
   const discount=Math.min(sc.costOfEquity-.01,sc.wacc-.01);
   const terminal=Math.max(-.05,Math.min(a.terminalGrowth+(sc.name==="Bear"?-.01:sc.name==="Bull"?.01:0),discount));
-  const result=E.calculate(fin,price,Object.assign({},a,sc,{terminalGrowth:terminal}));
+  const result=E.calculate(fin,price,Object.assign({},a,sc,{terminalGrowth:terminal,peerMultiples:scenarioPeers(sc.multipleScale)}));
   const get=id=>{const m=result.models.find(x=>x.id===id);return m?m.value:null;};
   const vals=result.models.filter(m=>m.value!==null).map(m=>m.value).sort((x,y)=>x-y);
   const median=medianNumber(vals);
@@ -200,6 +200,7 @@ function scenarioMarkup(fin,price){
  }).join("")+'</tbody></table></div><p style="font-size:10px;color:var(--v-muted);margin-top:7px">*Unweighted median of eligible model outputs, shown only as a scenario reference. Bear/base/bull changes are illustrative assumption shocks, not forecasts.</p>';
 }
 function metricValue(row,keys){const m=E.metrics(row);for(const k of keys){const v=E.number(m[k]);if(v!==null)return v;}return null;}
+function scenarioPeers(scale=1){return Object.fromEntries(Object.entries(peerContext().multiples||{}).map(([k,p])=>[k,p&&Number.isFinite(p.value)?Object.assign({},p,{value:p.value*scale}):p]));}
 function medianNumber(values){const a=values.filter(Number.isFinite).sort((x,y)=>x-y);if(!a.length)return null;const m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2;}
 function priceFreshFor(p){if(!p||!p.trading_date)return false;const t=Date.parse(p.trading_date+"T00:00:00Z"),now=Date.now();return Number.isFinite(t)&&t<=now+86400000&&now-t<=7*86400000;}
 function peerResults(){
