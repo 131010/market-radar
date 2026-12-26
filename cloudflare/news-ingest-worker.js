@@ -624,7 +624,7 @@ export default {
         const performance = verdicts.map(verdict => {
           const result = { verdict };
           for (const days of horizons) {
-            const values = rows.filter(row => row.verdict === verdict && Number.isFinite(Number(row["forward_" + days + "d"])))
+            const values = rows.filter(row => row.verdict === verdict && row["forward_" + days + "d"] !== null && row["forward_" + days + "d"] !== undefined && Number.isFinite(Number(row["forward_" + days + "d"])))
               .map(row => Number(row["forward_" + days + "d"]));
             result[days + "d"] = { observations: values.length,
               averageReturn: values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null,
