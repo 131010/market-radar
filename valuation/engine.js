@@ -82,6 +82,9 @@ function scorecard(payload,fin,calc,prices,peerData){
  if(ni.length>2){mark(q,"Profit in every year",ni.every(v=>v>0));mark(q,"Latest profit above its own average",ni[0]>ni.reduce((a,b)=>a+b,0)/ni.length);}
  if(ni.length&&eq[0]>0)mark(q,"Return on equity 15%+",ni[0]/eq[0]>=0.15);
  if(!fin.financialInstitution){if(debt.length&&eq[0]>0)mark(q,"Debt below half of equity",debt[0]/eq[0]<=0.5);if(cfo.length&&ni[0]>0)mark(q,"Cash flow backs profit",cfo[0]/ni[0]>=0.8);}
+ const ratios=f=>({roe:f.equity>0&&f.netIncome.value!==null?f.netIncome.value/f.equity:null,margin:f.revenue.value>0&&f.netIncome.value!==null?f.netIncome.value/f.revenue.value:null});
+ const own=ratios(fin),peers=(peerData&&peerData.peers||[]).map(p=>buildFinancials({company:p,statements:(peerData.statements||[]).filter(r=>r.symbol===p.symbol)})).filter(f=>f.unitsVerified).map(ratios);
+ for(const [key,label] of [["roe","Return on equity"],["margin","Profit margin"]]){const vals=peers.map(p=>p[key]).filter(x=>x!==null).sort((a,b)=>a-b),mid=Math.floor(vals.length/2);if(vals.length>=3&&own[key]!==null)mark(q,label+" above peer median ("+vals.length+" peers)",own[key]>(vals.length%2?vals[mid]:(vals[mid-1]+vals[mid])/2));}
  const quality={score:q.length>=4?Math.round(q.filter(c=>c.ok).length/q.length*10):null,checks:q};
  const vals=calc.models.map(m=>m.value).filter(v=>v!==null),price=calc.price;
  const agree=vals.length>=2&&Math.min(...vals)>0&&Math.max(...vals)/Math.min(...vals)<=2&&valid(price);
@@ -101,7 +104,7 @@ function scorecard(payload,fin,calc,prices,peerData){
 function scorecardHtml(card){
  const part=(title,p)=>'<div class="val-dashboard-kpi"><small>'+title+'</small><b>'+(p.score===null?"—":p.score+"/10")+'</b>'+p.checks.map(c=>'<span style="display:block">'+(c.ok?"✓ ":"✗ ")+c.name+'</span>').join("")+'</div>';
  const r=card.reliability||{score:0,label:"Not calculated",components:{}};
- return '<section class="val-panel" style="margin-bottom:12px"><h3>Scorecard: '+card.verdict+'</h3><p class="val-footnote">A buy candidate needs 8+ on all three dimensions and at least 60/100 reliability. Rules remain prospective until sufficient forward-return observations mature.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">'+part("Quality (vs own past)",card.quality)+part("Valuation",card.valuation)+part("Timing",card.timing)+'</div><p class="val-footnote"><b>Reliability support: </b>'+r.score+'/100 · '+r.label+' · input coverage '+(r.components.inputCoverage??0)+'% · financial history '+(r.components.financialHistory??0)+'% · price freshness '+(r.components.priceFreshness??0)+'% · model agreement '+(r.components.modelAgreement??0)+'%.</p></section>';
+ return '<section class="val-panel" style="margin-bottom:12px"><h3>Scorecard: '+card.verdict+'</h3><p class="val-footnote">A buy candidate needs 8+ on all three dimensions and at least 60/100 reliability. Rules remain prospective until sufficient forward-return observations mature.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">'+part("Quality (vs own past and peers)",card.quality)+part("Valuation",card.valuation)+part("Timing",card.timing)+'</div><p class="val-footnote"><b>Reliability support: </b>'+r.score+'/100 · '+r.label+' · input coverage '+(r.components.inputCoverage??0)+'% · financial history '+(r.components.financialHistory??0)+'% · price freshness '+(r.components.priceFreshness??0)+'% · model agreement '+(r.components.modelAgreement??0)+'%.</p></section>';
 }
 
 return {scorecard,scorecardHtml,confidence,number:n,metrics,buildFinancials,calculate,periodRows,uniquePeriods};
