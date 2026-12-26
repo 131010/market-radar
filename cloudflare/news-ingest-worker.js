@@ -619,7 +619,8 @@ export default {
           if (!response.ok) throw new Error("Valuation signal history query failed");
           if (offset === 0) {
             const range = response.headers.get("Content-Range") || "";
-            const total = Number(range.split("/").pop());
+            const totalText = range.split("/").pop();
+            const total = totalText && totalText !== "*" ? Number(totalText) : null;
             totalSignals = Number.isFinite(total) ? total : null;
           }
           const page = await response.json();
