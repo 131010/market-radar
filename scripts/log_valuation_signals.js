@@ -30,7 +30,7 @@ async function readAll(table, params) {
 
 async function main() {
   const stocks = (await readAll("stocks", { select: "symbol,company_name,series,industry", exchange: "eq.NSE", active: "eq.true",
-    or: "(security_type.is.null,security_type.in.(equity,sme))", order: "company_name.asc,symbol.asc" }))
+    order: "company_name.asc,symbol.asc" }))
     .filter(s => !/ETF|MUTUAL FUND/i.test(s.company_name || "") && !/^ETF|^BEES/i.test(s.series || ""));
   const watch = new Set(fs.readFileSync("valuation/watchlist.txt", "utf8").split(/\s+/).filter(Boolean));
   const targets = SCOPE === "watchlist" ? stocks.filter(s => watch.has(s.symbol)) : stocks;
