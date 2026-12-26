@@ -608,13 +608,20 @@ export default {
       if (!env.SUPABASE_SERVICE_ROLE_KEY) return Response.json({ ok: false, error: "Backtest data is not configured" }, { status: 503, headers: cors });
       try {
         const rows = [];
+        let totalSignals = null;
         for (let offset = 0; offset < 100000; offset += 1000) {
           const params = new URLSearchParams({ select: "signal_date,symbol,verdict,forward_21d,forward_63d,forward_126d",
             order: "signal_date.desc", limit: "1000", offset: String(offset) });
           const response = await fetch(getSupabaseUrl(env) + "/rest/v1/valuation_signals?" + params.toString(), {
-            headers: { "apikey": env.SUPABASE_SERVICE_ROLE_KEY, "Authorization": "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY }
+            headers: { "apikey": env.SUPABASE_SERVICE_ROLE_KEY, "Authorization": "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY,
+              "Prefer": "count=exact" }
           });
           if (!response.ok) throw new Error("Valuation signal history query failed");
+          if (offset === 0) {
+            const range = response.headers.get("Content-Range") || "";
+            const total = Number(range.split("/").pop());
+            totalSignals = Number.isFinite(total) ? total : null;
+          }
           const page = await response.json();
           rows.push(...page);
           if (page.length < 1000) break;
@@ -633,7 +640,7 @@ export default {
           return result;
         });
         const dates = rows.map(row => row.signal_date).filter(Boolean).sort();
-        return Response.json({ ok: true, totalSignals: rows.length, maturedObservations: rows.reduce((n, row) => n + horizons.filter(days => row["forward_" + days + "d"] !== null && row["forward_" + days + "d"] !== undefined && Number.isFinite(Number(row["forward_" + days + "d"]))).length, 0),
+        return Response.json({ ok: true, totalSignals, signalsSampled: rows.length, maturedObservations: rows.reduce((n, row) => n + horizons.filter(days => row["forward_" + days + "d"] !== null && row["forward_" + days + "d"] !== undefined && Number.isFinite(Number(row["forward_" + days + "d"]))).length, 0),
           firstSignalDate: dates[0] || null, latestSignalDate: dates[dates.length - 1] || null,
           returnBasis: "NSE adjusted_close; raw stock returns, not benchmark-adjusted", performance }, {
           headers: { ...cors, "Cache-Control": "public, max-age=300, s-maxage=300" }
