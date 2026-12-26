@@ -58,7 +58,7 @@ async function main() {
   for(const verdict of ["Buy candidate","Watch","Avoid","Inconclusive"]) {
     const row={verdict};
     for(const days of horizons) {
-      const vals=completed.filter(x=>x.verdict===verdict&&Number.isFinite(Number(x["forward_"+days+"d"]))).map(x=>Number(x["forward_"+days+"d"]));
+      const vals=completed.filter(x=>x.verdict===verdict&&x["forward_"+days+"d"]!==null&&x["forward_"+days+"d"]!==undefined&&Number.isFinite(Number(x["forward_"+days+"d"]))).map(x=>Number(x["forward_"+days+"d"]));
       row[days+"d"]={n:vals.length,average:vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null,winRate:vals.length?vals.filter(x=>x>0).length/vals.length:null};
     }
     summary.push(row);
