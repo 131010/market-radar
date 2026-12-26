@@ -463,7 +463,7 @@ export default {
       const symbol = (url.searchParams.get("symbol") || "").trim().toUpperCase().replace(/[^A-Z0-9&.-]/g, "").slice(0, 30);
       if (!symbol) return Response.json({ ok: false, error: "A valid NSE symbol is required" }, { status: 400, headers: cors });
       if (!env.INDIANAPI_KEY) return Response.json({ ok: false, error: "Analyst data is not configured" }, { status: 503, headers: cors });
-      const cacheKey = new Request("https://analyst-cache.internal/v1/" + encodeURIComponent(symbol));
+      const cacheKey = new Request("https://analyst-cache.internal/v2/" + encodeURIComponent(symbol));
       const edgeCache = typeof caches !== "undefined" ? caches.default : null;
       if (edgeCache) {
         const cached = await edgeCache.match(cacheKey);
@@ -498,6 +498,16 @@ export default {
         rating: finite(item.Recommendation), label: ratingLabels[Number(item.Recommendation)] || "Other",
         analysts: finite(item.NumberOfAnalysts)
       })).filter((item) => item.rating !== null && item.analysts !== null) : [];
+      // Core stock endpoint: analystView is one row per rating (1 = Strong buy ... 5 = Strong sell).
+      if (!distribution.length && Array.isArray(payload && payload.analystView)) {
+        for (const item of payload.analystView) {
+          const rating = finite(item && item.ratingValue);
+          const analysts = finite(item && item.numberOfAnalystsLatest);
+          if (!ratingLabels[rating] || analysts === null) continue;
+          distribution.push({ rating, label: ratingLabels[rating], analysts, three_months_ago: finite(item.numberOfAnalysts3MonthAgo) });
+        }
+        distribution.sort((a, b) => a.rating - b.rating);
+      }
       const flatten = (value, prefix, output, depth) => {
         if (depth > 3 || value === null || value === undefined) return;
         if (Array.isArray(value)) value.slice(0, 12).forEach((item, index) => flatten(item, prefix + " " + (index + 1), output, depth + 1));
@@ -505,7 +515,7 @@ export default {
         else if (typeof value === "number" || typeof value === "string" || typeof value === "boolean") output.push({ label: prefix || "Value", value: String(value).slice(0, 100) });
       };
       const details = [];
-      if (mode === "recommendations_only") {
+      if (mode === "recommendations_only" && !distribution.length) {
         flatten(payload && payload.analystView, "Analyst view", details, 0);
         flatten(payload && payload.recosBar, "Recommendation mix", details, 0);
       }
@@ -521,7 +531,7 @@ export default {
           standard_deviation: finite(priceTarget.StandardDeviation)
         } : null,
         recommendation: {
-          mean_rating: finite(recommendation.Mean), analyst_count: finite(recommendation.NumberOfRecommendations),
+          mean_rating: finite(recommendation.Mean), analyst_count: finite(recommendation.NumberOfRecommendations) ?? (distribution.length ? distribution.reduce((sum, x) => sum + x.analysts, 0) : null),
           distribution, details: details.slice(0, 24)
         },
         snapshots: Array.isArray(payload && payload.priceTargetSnapshots) ? payload.priceTargetSnapshots.slice(0, 4) : [],
