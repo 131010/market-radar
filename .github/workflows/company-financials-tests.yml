@@ -6,7 +6,6 @@ on:
       - 'scripts/nse_financials.py'
       - 'scripts/refresh_company_financials.py'
       - 'tests/test_company_financials_universe.py'
-      - 'tests/test_company_financials_universe.py'
       - 'scripts/financial_normalization.py'
       - 'scripts/backfill_financial_normalization.py'
       - 'scripts/validate_financial_normalization_screener.py'
@@ -25,6 +24,7 @@ on:
     paths:
       - 'scripts/nse_financials.py'
       - 'scripts/refresh_company_financials.py'
+      - 'tests/test_company_financials_universe.py'
       - 'scripts/financial_normalization.py'
       - 'tests/test_financial_normalization.py'
       - 'scripts/diagnose_nse_connectivity.py'
