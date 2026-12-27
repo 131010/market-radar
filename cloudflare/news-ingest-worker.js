@@ -463,7 +463,7 @@ export default {
       const symbol = (url.searchParams.get("symbol") || "").trim().toUpperCase().replace(/[^A-Z0-9&.-]/g, "").slice(0, 30);
       if (!symbol) return Response.json({ ok: false, error: "A valid NSE symbol is required" }, { status: 400, headers: cors });
       if (!env.INDIANAPI_KEY) return Response.json({ ok: false, error: "Analyst data is not configured" }, { status: 503, headers: cors });
-      const cacheKey = new Request("https://analyst-cache.internal/v3/" + encodeURIComponent(symbol));
+      const cacheKey = new Request("https://analyst-cache.internal/v4/" + encodeURIComponent(symbol));
       const edgeCache = typeof caches !== "undefined" ? caches.default : null;
       if (edgeCache) {
         const cached = await edgeCache.match(cacheKey);
