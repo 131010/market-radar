@@ -1,0 +1,44 @@
+name: Refresh missing analyst target prices only
+
+on:
+  workflow_dispatch:
+    inputs:
+      retry_errors:
+        description: 'Retry symbols that failed due to request/processing errors'
+        type: boolean
+        required: false
+        default: false
+      sleep_seconds:
+        description: 'Pause between Yahoo requests (seconds)'
+        required: false
+        default: '1.0'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: analyst-targets-only
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Refresh missing target-price consensus only
+        run: |
+          ARGS=()
+          if [ "${{ inputs.retry_errors }}" = "true" ]; then
+            ARGS+=(--retry-errors)
+          fi
+          python scripts/refresh_analyst_targets_only.py --sleep "${{ inputs.sleep_seconds || '1.0' }}" "${ARGS[@]}"
