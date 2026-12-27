@@ -132,7 +132,21 @@ function renderOverview(el){
  const confidenceData=E.confidence(state.detail,fin,calc,state.detail.priceHistory,peerContext());
  const confidence=confidenceData.score,confidenceLabel=confidenceData.label;
  const models=calc.models.filter(m=>!m.excluded);
- const methodRows=models.map(m=>'<tr><td><b>'+esc(m.name)+'</b><small>'+esc(m.detail)+'</small>'+(m.value===null?'':'<details><summary>Show calculation</summary>'+m.steps.map(x=>'<small>'+esc(x)+'</small>').join('')+'</details>')+'</td><td>'+(m.value===null?'—':money(m.value))+'</td><td>'+(m.value===null?'—':money(m.value))+'</td><td class="'+(m.upside===null?'':m.upside>=0?'val-positive':'val-negative')+'">'+(m.upside===null?'—':pct(m.upside))+'</td></tr>').join('');
+ const calcBreakdownHtml=m=>{
+  const b=m.breakdown;
+  if(!b)return '<div class="val-calc-panel">'+m.steps.map(x=>'<small>'+esc(x)+'</small>').join("")+'</div>';
+  const inputsHtml=b.inputs.length?'<div class="val-calc-block"><div class="val-calc-lbl">Inputs used</div><div class="val-calc-inputs">'+b.inputs.map(x=>'<div><span>'+esc(x.label)+'</span><b>'+esc(x.value)+'</b></div>').join("")+'</div></div>':'';
+  const eqHtml=b.equations.length?'<div class="val-calc-block"><div class="val-calc-lbl">Step-by-step calculation</div><ol class="val-calc-eqs">'+b.equations.map((x,i)=>'<li><span class="num">'+(i+1)+'</span><div class="body"><em>'+esc(x.label)+'</em><code>'+esc(x.expr)+'</code></div><b class="res">'+esc(x.result)+'</b></li>').join("")+'</ol></div>':'';
+  const schedHtml=b.schedule&&b.schedule.length?'<div class="val-calc-block"><div class="val-calc-lbl">Year-by-year discounted cash flows</div><div class="val-calc-sched"><table><thead><tr><th>Period</th><th>Cash flow</th><th>Growth</th><th>Discount factor</th><th>Present value</th></tr></thead><tbody>'+b.schedule.map(r=>'<tr class="'+(r.terminal?"is-term":"")+'"><td>'+esc(r.label)+'</td><td>'+esc(r.cash)+'</td><td>'+esc(r.growth)+'</td><td>'+esc(r.factor)+'</td><td>'+esc(r.pv)+'</td></tr>').join("")+'</tbody></table></div></div>':'';
+  const vsHtml=b.vsPrice?'<span class="val-calc-vs '+(b.vsPrice.positive?"val-positive":"val-negative")+'">'+esc(b.vsPrice.pct)+' · '+esc(b.vsPrice.diff)+' '+esc(b.vsPrice.verdict)+'</span>':'';
+  return '<div class="val-calc-panel"><div class="val-calc-formula"><span>Formula</span><code>'+esc(b.formula)+'</code></div>'+inputsHtml+eqHtml+schedHtml+'<div class="val-calc-result"><div><span>Calculated value</span><b>'+esc(b.result)+'</b></div>'+vsHtml+'</div></div>';
+ };
+ const methodRows=models.map((m,i)=>{
+  const canShow=m.value!==null;
+  const mainRow='<tr class="val-method-row"><td><b>'+esc(m.name)+'</b><small>'+esc(m.detail)+'</small>'+(canShow?'<details class="val-calc-drop" data-calc-idx="'+i+'"><summary><span class="lbl-open">Show calculation</span><span class="lbl-close">Hide calculation</span></summary></details>':'')+'</td><td>'+(canShow?money(m.value):'—')+'</td><td>'+(canShow?money(m.value):'—')+'</td><td class="'+(m.upside===null?'':m.upside>=0?'val-positive':'val-negative')+'">'+(m.upside===null?'—':pct(m.upside))+'</td></tr>';
+  const detailRow=canShow?'<tr class="val-calc-row" data-calc-row="'+i+'" hidden><td colspan="4">'+calcBreakdownHtml(m)+'</td></tr>':'';
+  return mainRow+detailRow;
+ }).join('');
  const scenarioData=[
   {name:"Bear case",growth:Math.max(-.5,state.assumptions.growth-.03),costOfEquity:Math.min(.4,state.assumptions.costOfEquity+.02),wacc:Math.min(.4,state.assumptions.wacc+.02),peMultiple:state.assumptions.peMultiple*.8,pbMultiple:state.assumptions.pbMultiple*.8,evEbitdaMultiple:state.assumptions.evEbitdaMultiple*.8,psMultiple:state.assumptions.psMultiple*.8,multipleScale:.8,desc:"Lower growth · higher discount rates · multiple compression"},
   {name:"Base case",growth:state.assumptions.growth,costOfEquity:state.assumptions.costOfEquity,wacc:state.assumptions.wacc,peMultiple:state.assumptions.peMultiple,pbMultiple:state.assumptions.pbMultiple,evEbitdaMultiple:state.assumptions.evEbitdaMultiple,desc:"Current editable assumptions"},
@@ -181,6 +195,14 @@ function renderOverview(el){
  '<section class="val-panel val-dash-insights"><div class="val-section-head"><div><h3>Key insights</h3><p>Generated from the available company data and valuation outputs.</p></div></div><div class="val-insight-list">'+insights.map(x=>'<div class="val-insight"><b>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p></div>').join('')+'</div></section></div>'+
  '<section class="val-panel val-dash-related"><div class="val-section-head"><div><h3>Related metrics</h3><p>Calculated only where the underlying periods and units are available.</p></div></div><div class="val-related-grid">'+related.map(x=>'<div class="val-related"><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b></div>').join('')+'</div></section>'+
  '<div class="val-deep-links"><span>DEEP-DIVE WORKSPACES</span><button data-deep-tab="valuation">Valuation assumptions & DCF</button><button data-deep-tab="peers">Peer comparison</button><button data-deep-tab="financials">Financial statements & trends</button><button data-deep-tab="quality">Data quality & sources</button></div><section class="val-panel" id="val-backtest-summary" style="margin-top:14px"><div class="val-loading">Loading historical signal performance…</div></section>';
+ el.querySelectorAll("details.val-calc-drop").forEach(det=>{
+  det.addEventListener("toggle",()=>{
+   const row=el.querySelector('[data-calc-row="'+det.getAttribute("data-calc-idx")+'"]');
+   if(row)row.hidden=!det.open;
+   const tr=det.closest("tr");
+   if(tr)tr.classList.toggle("is-calc-open",det.open);
+  });
+ });
  const open=$( "val-open-models");if(open)open.onclick=()=>{state.tab="valuation";renderWorkspace();};
  el.querySelectorAll("[data-deep-tab]").forEach(b=>b.addEventListener("click",()=>{state.tab=b.dataset.deepTab;renderWorkspace();}));
  loadBacktestSummary();

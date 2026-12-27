@@ -51,11 +51,76 @@ function calculate(fin,price,assumptions){
  const nav=!fin.financialInstitution&&fin.unitsVerified&&fin.assets!==null&&fin.liabilities!==null&&valid(shares)?(fin.assets-fin.liabilities)/shares:null;add("asset","Net Asset Value",nav,fin.financialInstitution?"Not applied to banks / financial institutions: total assets less liabilities is not a useful equity NAV measure for deposit-taking balance sheets.":"Reported assets less liabilities per share; not a substitute for liquidation valuation.","(Total assets − total liabilities) ÷ shares",{assets:fin.assets,liabilities:fin.liabilities,shares});
  const s=String(fin.industry||"").toLowerCase();
  const [sector,use]=loss?["loss-making companies",["ps","pb"]]:fin.financialInstitution?["banks and financials",["pe","pb","residual-income","ddm"]]:/realty|real estate/.test(s)?["real estate",["fcfe","pe","pb"]]:/information technology|consumer/.test(s)?["IT and consumer companies",["fcfe","pe","ev-ebitda","ddm"]]:["this sector",["fcfe","pe","pb","ev-ebitda","residual-income"]];
- const money=v=>"₹"+v.toLocaleString("en-IN",{maximumFractionDigits:2});
- const show=(k,v)=>typeof v!=="number"?"not available":/growth|cost|wacc|rate|^roe$/i.test(k)?(v*100).toFixed(1)+"%":/multiple/i.test(k)?v+"x":/pershare|dps|^eps$/i.test(k)?money(v):/^shares$/.test(k)?(v/1e7).toFixed(2)+" crore":money(v/1e7)+" crore";
+ const money=v=>"₹"+v.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+ const cr=v=>"₹"+(v/1e7).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})+" Cr";
+ const crN=v=>(v/1e7).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})+" Cr";
+ const pctF=v=>(v*100).toFixed(1)+"%";
+ const multF=v=>Number(v).toLocaleString("en-IN",{minimumFractionDigits:1,maximumFractionDigits:2})+"×";
+ const srcLbl=b=>b?"Selected peer median (≥3 peers)":"Editable assumption";
+ const LABELS={baseFCF:"Base FCF (TTM)",pvForecast:"PV of forecast FCF",pvTerminal:"PV of terminal value",equityValue:"Implied equity value",costOfEquity:"Cost of equity",shares:"Shares outstanding",fcf:"Free cash flow",unitsVerified:"INR units verified",ebit:"EBIT (TTM)",taxRate:"Tax rate",nopat:"NOPAT (after-tax EBIT)",wacc:"WACC",netDebt:"Net debt",eps:"EPS (TTM)",targetMultiple:"Target multiple",peerMedianApplied:"Multiple source",bookValuePerShare:"Book value / share",revenuePerShare:"Revenue / share",ebitda:"EBITDA (TTM)",roe:"Steady-state ROE",growth:"Terminal growth",latestDPS:"Latest annual DPS",nextYearDPS:"Next-year DPS (D₁)",dividendGrowth:"Dividend growth",assets:"Total assets",liabilities:"Total liabilities"};
+ const show=(k,v)=>typeof v==="boolean"?(k==="peerMedianApplied"?srcLbl(v):(v?"Yes":"No")):typeof v!=="number"?"not available":/growth|cost|wacc|rate|^roe$/i.test(k)?pctF(v):/multiple/i.test(k)?multF(v):/pershare|dps|^eps$/i.test(k)?money(v):/^shares$/.test(k)?crN(v)+" shares":cr(v);
+ function buildBreakdown(m){
+  const ins=m.inputs||{};
+  const inputsList=Object.entries(ins).filter(([k])=>!(m.excluded&&k==="peerMedianApplied")).map(([k,v])=>({label:LABELS[k]||k.replace(/([A-Z])/g," $1").replace(/^./,c=>c.toUpperCase()),value:show(k,v)}));
+  const equations=[];
+  let schedule=null;
+  if(m.value!==null){
+   if(m.id==="fcfe"&&valid(fcf)&&valid(shares)&&valid(coE)&&coE>g){
+    let cash=fcf,pvSum=0;
+    schedule=[];
+    for(let t=1;t<=years;t++){
+     cash*=1+a.growth;
+     const factor=1/Math.pow(1+coE,t),pv=cash*factor;
+     pvSum+=pv;
+     schedule.push({label:"Year "+t,cash:cr(cash),growth:pctF(a.growth),factor:factor.toFixed(4),pv:cr(pv)});
+    }
+    const term=cash*(1+g)/(coE-g),termFactor=1/Math.pow(1+coE,years),termPv=term*termFactor,eq=pvSum+termPv;
+    schedule.push({label:"Terminal (Yr "+years+")",cash:cr(term),growth:pctF(g),factor:termFactor.toFixed(4),pv:cr(termPv),terminal:true});
+    inputsList.unshift({label:"Forecast growth (Yr 1–"+years+")",value:pctF(a.growth)},{label:"Terminal growth",value:pctF(g)},{label:"Projection horizon",value:years+" years"});
+    equations.push({label:"PV of forecast cash flows",expr:"Sum of Year 1–"+years+" discounted FCFs",result:cr(pvSum)});
+    equations.push({label:"Terminal value (end of Yr "+years+")",expr:cr(cash)+" × (1 + "+pctF(g)+") ÷ ("+pctF(coE)+" − "+pctF(g)+")",result:cr(term)});
+    equations.push({label:"PV of terminal value",expr:cr(term)+" ÷ (1 + "+pctF(coE)+")^"+years,result:cr(termPv)});
+    equations.push({label:"Total equity value",expr:cr(pvSum)+" + "+cr(termPv),result:cr(eq)});
+    equations.push({label:"Fair value per share",expr:cr(eq)+" ÷ "+crN(shares)+" shares",result:money(m.value)+" / share"});
+   }else if(m.id==="epv"&&valid(fin.ebit.value)&&valid(shares)&&valid(wacc)&&netDebt!==null){
+    const nopat=fin.ebit.value*(1-a.taxRate),evVal=nopat/wacc,eq=evVal-netDebt;
+    equations.push({label:"After-tax EBIT (NOPAT)",expr:cr(fin.ebit.value)+" × (1 − "+pctF(a.taxRate)+")",result:cr(nopat)});
+    equations.push({label:"Enterprise value",expr:cr(nopat)+" ÷ "+pctF(wacc),result:cr(evVal)});
+    equations.push({label:"Equity value",expr:cr(evVal)+" − "+cr(netDebt)+" net debt",result:cr(eq)});
+    equations.push({label:"Fair value per share",expr:cr(eq)+" ÷ "+crN(shares)+" shares",result:money(m.value)+" / share"});
+   }else if(m.id==="pe"&&valid(fin.epsValue)&&valid(peTarget)){
+    equations.push({label:"Fair value per share",expr:money(fin.epsValue)+" EPS × "+multF(peTarget)+" P/E",result:money(m.value)+" / share"});
+   }else if(m.id==="pb"&&valid(fin.bookValuePerShare)&&valid(pbTarget)){
+    equations.push({label:"Fair value per share",expr:money(fin.bookValuePerShare)+" BVPS × "+multF(pbTarget)+" P/B",result:money(m.value)+" / share"});
+   }else if(m.id==="ps"&&valid(fin.revenuePerShare)&&valid(psTarget)){
+    equations.push({label:"Fair value per share",expr:money(fin.revenuePerShare)+" revenue/share × "+multF(psTarget)+" P/S",result:money(m.value)+" / share"});
+   }else if(m.id==="ev-ebitda"&&valid(fin.ebitda.value)&&valid(evTarget)&&netDebt!==null&&valid(shares)){
+    const evVal=fin.ebitda.value*evTarget,eq=evVal-netDebt;
+    equations.push({label:"Implied enterprise value",expr:cr(fin.ebitda.value)+" × "+multF(evTarget),result:cr(evVal)});
+    equations.push({label:"Implied equity value",expr:cr(evVal)+" − "+cr(netDebt)+" net debt",result:cr(eq)});
+    equations.push({label:"Fair value per share",expr:cr(eq)+" ÷ "+crN(shares)+" shares",result:money(m.value)+" / share"});
+   }else if(m.id==="residual-income"&&valid(bv)&&Number.isFinite(roe)&&coE>g){
+    const excess=(roe-coE)*bv,pvExcess=excess/(coE-g);
+    equations.push({label:"Annual excess return / share",expr:"("+pctF(roe)+" − "+pctF(coE)+") × "+money(bv),result:money(excess)});
+    equations.push({label:"PV of excess returns",expr:money(excess)+" ÷ ("+pctF(coE)+" − "+pctF(g)+")",result:money(pvExcess)});
+    equations.push({label:"Fair value per share",expr:money(bv)+" BVPS + "+money(pvExcess),result:money(m.value)+" / share"});
+   }else if(m.id==="ddm"&&valid(dps)&&coE>a.dividendGrowth){
+    const d1=dps*(1+a.dividendGrowth);
+    equations.push({label:"Next-year dividend (D₁)",expr:money(dps)+" × (1 + "+pctF(a.dividendGrowth)+")",result:money(d1)});
+    equations.push({label:"Fair value per share",expr:money(d1)+" ÷ ("+pctF(coE)+" − "+pctF(a.dividendGrowth)+")",result:money(m.value)+" / share"});
+   }else if(m.id==="asset"&&fin.assets!==null&&fin.liabilities!==null&&valid(shares)){
+    const net=fin.assets-fin.liabilities;
+    equations.push({label:"Net assets (equity)",expr:cr(fin.assets)+" − "+cr(fin.liabilities),result:cr(net)});
+    equations.push({label:"Fair value per share",expr:cr(net)+" ÷ "+crN(shares)+" shares",result:money(m.value)+" / share"});
+   }
+  }
+  const vsPrice=m.value!==null&&valid(price)?{price:money(price),diff:money(Math.abs(m.value-price)),pct:(m.upside>=0?"+":"")+(m.upside*100).toFixed(1)+"%",positive:m.upside>=0,verdict:m.upside>=0?"above current price (undervalued on this model)":"below current price (overvalued on this model)"}:null;
+  return {formula:m.formula,inputs:inputsList,equations,schedule,result:m.value!==null?money(m.value)+" / share":"Unavailable",vsPrice};
+ }
  for(const m of models){
   if(!use.includes(m.id)){m.excluded=true;m.value=null;m.upside=null;m.detail="Left out: not a preferred method for "+sector+".";}
-  m.steps=["Formula: "+m.formula,...Object.entries(m.inputs).map(([k,v])=>k.replace(/([A-Z])/g," $1").toLowerCase()+" = "+show(k,v))];
+  m.breakdown=buildBreakdown(m);
+  m.steps=["Formula: "+m.formula,...m.breakdown.inputs.map(x=>x.label+" = "+x.value),...m.breakdown.equations.map(x=>x.label+": "+x.expr+" = "+x.result)];
   if(m.value!==null){m.steps.push("Result: "+money(m.value)+" per share");if(valid(price))m.steps.push("Against price "+money(price)+": "+Math.abs(m.upside*100).toFixed(1)+"% "+(m.upside>=0?"higher, so undervalued":"lower, so overvalued")+" on this model");}
  }
  let impliedGrowth=null;
