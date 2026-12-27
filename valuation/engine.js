@@ -54,7 +54,7 @@ function calculate(fin,price,assumptions){
  const money=v=>"₹"+v.toLocaleString("en-IN",{maximumFractionDigits:2});
  const show=(k,v)=>typeof v!=="number"?"not available":/growth|cost|wacc|rate|^roe$/i.test(k)?(v*100).toFixed(1)+"%":/multiple/i.test(k)?v+"x":/pershare|dps|^eps$/i.test(k)?money(v):/^shares$/.test(k)?(v/1e7).toFixed(2)+" crore":money(v/1e7)+" crore";
  for(const m of models){
-  if(!use.includes(m.id)){m.value=null;m.upside=null;m.detail="Left out: not a preferred method for "+sector+".";}
+  if(!use.includes(m.id)){m.excluded=true;m.value=null;m.upside=null;m.detail="Left out: not a preferred method for "+sector+".";}
   m.steps=["Formula: "+m.formula,...Object.entries(m.inputs).map(([k,v])=>k.replace(/([A-Z])/g," $1").toLowerCase()+" = "+show(k,v))];
   if(m.value!==null){m.steps.push("Result: "+money(m.value)+" per share");if(valid(price))m.steps.push("Against price "+money(price)+": "+Math.abs(m.upside*100).toFixed(1)+"% "+(m.upside>=0?"higher, so undervalued":"lower, so overvalued")+" on this model");}
  }
