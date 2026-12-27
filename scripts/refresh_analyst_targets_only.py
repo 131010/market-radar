@@ -12,6 +12,32 @@ from audit_analyst_target_coverage import fetch_all, is_company_security
 from refresh_company_financials import analyst_target_row, request_deadline, YAHOO_REQUEST_TIMEOUT_SECONDS
 
 PAGE_SIZE = 500
+STATE_WRITE_ATTEMPTS = 5
+
+
+def upsert_refresh_state(client, payload):
+    """Persist progress with retries so one transient PostgREST failure cannot waste a long run."""
+    last_error = None
+    for attempt in range(1, STATE_WRITE_ATTEMPTS + 1):
+        try:
+            client.table("analyst_target_refresh_state").upsert(
+                payload, on_conflict="symbol"
+            ).execute()
+            return
+        except Exception as exc:
+            last_error = exc
+            if attempt < STATE_WRITE_ATTEMPTS:
+                delay = min(2 ** attempt, 30)
+                print(
+                    f"  State write retry {attempt}/{STATE_WRITE_ATTEMPTS - 1} "
+                    f"after {type(exc).__name__}: {str(exc)[:250]}; waiting {delay}s",
+                    flush=True,
+                )
+                time.sleep(delay)
+    raise RuntimeError(
+        f"Could not persist refresh state for {payload.get('symbol')} after "
+        f"{STATE_WRITE_ATTEMPTS} attempts: {type(last_error).__name__}: {last_error}"
+    ) from last_error
 
 
 def latest_valid_symbols(client, eligible_symbols):
@@ -111,14 +137,14 @@ def main():
             errors += 1
             print(f"  {symbol}: ERROR {error}", flush=True)
 
-        client.table("analyst_target_refresh_state").upsert({
+        upsert_refresh_state(client, {
             "symbol": symbol,
             "status": status,
             "attempts": attempts,
             "last_attempt_at": now.isoformat(),
             "last_error": error,
             "updated_at": datetime.now(timezone.utc).isoformat(),
-        }, on_conflict="symbol").execute()
+        })
         if args.sleep > 0:
             time.sleep(args.sleep)
 
