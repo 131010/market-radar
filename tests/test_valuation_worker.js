@@ -88,6 +88,11 @@ try{
  assert.deepEqual(shaped.recommendation.distribution.map(x=>x.rating),[1,2,3,4,5]);
  assert.equal(shaped.recommendation.analyst_count,37);assert.equal(shaped.recommendation.details.length,0);
  globalThis.fetch=mockFetch;
+ const realFetch=globalThis.fetch;
+ globalThis.fetch=async(url,init)=>String(url).includes("/analyst_consensus_snapshots?")?new Response(JSON.stringify([{target_mean:"300",target_median:"290",target_high:"400",target_low:"200",target_estimate_count:12,snapshot_date:"2026-12-26"}]),{status:200}):realFetch(url,init);
+ const stored=await (await worker.fetch(new Request("https://worker.test/analyst-consensus?symbol=STORED"),{...env,SUPABASE_SERVICE_ROLE_KEY:"test"})).json();
+ assert.equal(stored.target.mean,300);assert.equal(stored.target.source,"Yahoo Finance (unofficial)");
+ globalThis.fetch=realFetch;
  analystPlanAllowed=true;
  const missingKey=await worker.fetch(new Request("https://worker.test/analyst-consensus?symbol=ABC"),{SUPABASE_URL:"https://supabase.test",SUPABASE_SERVICE_ROLE_KEY:"test-secret"});
  assert.equal(missingKey.status,503);
