@@ -80,7 +80,7 @@ function renderAnalystPanel(distribution){
    ["High target",target.high,"high","Street high"],
    ["Low target",target.low,"low","Street low"]
   ];
-  targetMarkup='<div class="val-consensus-targets">'+metrics.map(x=>'<div class="val-consensus-metric is-'+x[2]+'"><small>'+x[0]+'</small><b>'+(x[1]===null?'—':cur+fmt(x[1]))+'</b>'+(x[3]?'<em>'+esc(x[3])+'</em>':'')+'</div>').join("")+'</div>'+(target.estimate_count===null&&upside===null?'':'<div class="val-consensus-meta">'+(target.estimate_count===null?"Estimate count unavailable":fmt(target.estimate_count,0)+" price-target estimates")+(upside===null?"":" · <span class=\""+(upside>=0?"val-positive":"val-negative")+"\">"+(upside>=0?"+":"")+pct(upside)+" vs latest NSE close</span>")+'</div>');
+  targetMarkup='<div class="val-consensus-targets">'+metrics.map(x=>'<div class="val-consensus-metric is-'+x[2]+'"><small>'+x[0]+'</small><b>'+(x[1]===null?'—':cur+fmt(x[1]))+'</b>'+(x[3]?'<em>'+esc(x[3])+'</em>':'')+'</div>').join("")+'</div>'+(target.estimate_count===null&&upside===null?'':'<div class="val-consensus-meta">'+(target.estimate_count===null?"Estimate count unavailable":fmt(target.estimate_count,0)+" price-target estimates")+(target.source?" · "+esc(target.source)+", as of "+esc(target.as_of):"")+(upside===null?"":" · <span class=\""+(upside>=0?"val-positive":"val-negative")+"\">"+(upside>=0?"+":"")+pct(upside)+" vs latest NSE close</span>")+'</div>');
  }
  const total=rows.reduce((n,x)=>n+(Number(x.analysts)||0),0);
  const analystCount=rec.analyst_count!==null&&rec.analyst_count!==undefined?Number(rec.analyst_count):(total||null);
@@ -99,6 +99,9 @@ function renderAnalystPanel(distribution){
   return '<div class="val-consensus-donut-box"><div class="val-donut-title">Rating distribution</div><div class="val-donut-row"><div class="val-donut-wrap"><svg viewBox="0 0 100 100" class="val-donut" aria-label="Analyst rating distribution">'+circles+'</svg><div class="val-donut-center"><b>'+fmt(total,0)+'</b><small>analysts</small></div></div><div class="val-donut-legend">'+legend+'</div></div></div>';
  })();
  const headline=total?'<div class="val-consensus-headline"><span class="val-cons-pct">'+Math.round(buys/total*100)+'%</span><span class="val-cons-text">rate it <b>Buy</b> or <b>Strong buy</b> <em>('+fmt(buys,0)+' of '+fmt(total,0)+(isPartialFallback?' shown':'')+')</em></span></div>':'';
+ // Meter: analyst-weighted average rating, 1 = Strong buy (right) to 5 = Strong sell (left).
+ const score=total?rows.reduce((n,x)=>n+x.rating*x.analysts,0)/total:null;
+ const meter=score===null?'':'<div class="val-consensus-meter"><div class="val-meter-track"><i style="left:'+((5-score)/4*100).toFixed(1)+'%"></i></div><div class="val-meter-scale"><span>Strong sell</span><span>Sell</span><span>Hold</span><span>Buy</span><span>Strong buy</span></div></div>';
  const deltaTag=x=>{
   if(x.three_months_ago===null||x.three_months_ago===undefined)return '<em class="val-delta flat">—</em>';
   const diff=(Number(x.analysts)||0)-(Number(x.three_months_ago)||0);
@@ -112,13 +115,13 @@ function renderAnalystPanel(distribution){
  }).join("")+'</div></div>':'';
  const cleanDetails=(rec.details||[]).filter(x=>!/colorcode/i.test(String(x&&x.label||"")));
  const fallbackNote=isPartialFallback?'<div class="val-consensus-foot" style="margin-top:8px">Showing '+rows.length+' cached rating tiers; full Sell / Strong sell breakdown updates on the next cache refresh.</div>':'';
- const ratings=rows.length?headline+'<div class="val-consensus-split">'+donutSvg+bars+'</div>'+fallbackNote:cleanDetails.length?'<div class="val-consensus-details">'+cleanDetails.map(x=>'<div><small>'+esc(x.label)+'</small><b>'+esc(x.value)+'</b></div>').join("")+'</div>':'<div class="val-consensus-empty">No recommendation breakdown was returned.</div>';
+ const ratings=rows.length?headline+meter+'<div class="val-consensus-split">'+donutSvg+bars+'</div>'+fallbackNote:cleanDetails.length?'<div class="val-consensus-details">'+cleanDetails.map(x=>'<div><small>'+esc(x.label)+'</small><b>'+esc(x.value)+'</b></div>').join("")+'</div>':'<div class="val-consensus-empty">No recommendation breakdown was returned.</div>';
  const retrieved=a&&a.retrieved_at?(() =>{const d=new Date(a.retrieved_at);return Number.isNaN(d.getTime())?esc(a.retrieved_at):esc(d.toLocaleString("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}));})():"Not available";
- return '<section class="val-panel val-dash-consensus"><div class="val-section-head"><div><h3>Analyst consensus</h3><p>External broker estimates · IndianAPI · cached for six hours</p></div><span class="val-status '+statusCls+'">'+status+'</span></div>'+
+ return '<section class="val-panel val-dash-consensus"><div class="val-section-head"><div><h3>Analyst consensus</h3><p>External broker estimates · cached for six hours</p></div><span class="val-status '+statusCls+'">'+status+'</span></div>'+
  (a?targetMarkup:'<div class="val-consensus-empty"><b>External analyst data unavailable</b><p>Provider data could not be retrieved for this company. Missing data is not treated as zero analyst coverage.</p></div>')+
  '<div class="val-consensus-recos"><div class="val-consensus-subhead"><b>Analyst recommendations</b>'+(analystCount?'<span>'+fmt(analystCount,0)+(isPartialFallback?' shown':' analysts')+'</span>':'')+'</div>'+ratings+'</div>'+
  '<div class="val-model-distribution"><h4>Internal model value range</h4>'+distribution+'</div>'+
- '<div class="val-consensus-foot">Source: IndianAPI · Retrieved '+retrieved+(a&&a.note?' · '+esc(a.note):'')+'</div></section>';
+ '<div class="val-consensus-foot">Source: IndianAPI'+(target&&target.source?' and '+esc(target.source):'')+' · Retrieved '+retrieved+(a&&a.note?' · '+esc(a.note):'')+'</div></section>';
 }
 function renderOverview(el){
  const calc=state.calc,fin=state.financials,price=valuationPrice(),all=calc.models.filter(m=>m.value!==null&&Number.isFinite(m.value)),sorted=all.slice().sort((a,b)=>a.value-b.value),median=medianNumber(sorted.map(m=>m.value));
