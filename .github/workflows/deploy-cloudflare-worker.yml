@@ -59,7 +59,7 @@ jobs:
           directory="$(curl --fail --silent --show-error --max-time 30 "$BASE_URL/companies?limit=1000&offset=0&all=true")"
           echo "$directory" | python -c 'import json,sys; d=json.load(sys.stdin); rows=d.get("companies") or []; assert d.get("ok") is True, d; assert (d.get("total") or 0) >= 3000, d; assert len(rows) == 1000, len(rows); assert all(x.get("master_source") for x in rows), "master_source missing"; print("Full NSE directory page 1: OK; total active records:", d["total"])'
           analyst="$(curl --fail --silent --show-error --max-time 30 "$BASE_URL/analyst-consensus?symbol=TCS")"
-          echo "$analyst" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True, d; assert d.get("status") in ("target_and_recommendations","recommendations_only","no_coverage"), d; print("Analyst consensus endpoint: OK; status:", d["status"])'
+          echo "$analyst" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True, d; assert d.get("status") in ("target_and_recommendations","recommendations_only","no_coverage"), d; target=d.get("target") or {}; assert d.get("status") != "target_and_recommendations" or (target.get("mean") is not None and target.get("mean") > 0), d; print("Analyst consensus endpoint: OK; status:", d["status"], "; target mean:", target.get("mean"), "; source:", target.get("source"))'
 
           directory2="$(curl --fail --silent --show-error --max-time 30 "$BASE_URL/companies?limit=1000&offset=1000&all=true")"
           echo "$directory2" | python -c 'import json,sys; d=json.load(sys.stdin); rows=d.get("companies") or []; assert d.get("ok") is True, d; assert len(rows) == 1000, len(rows); print("Full NSE directory page 2: OK")'
