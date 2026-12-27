@@ -684,9 +684,23 @@ export default {
         if (!companies.length) return Response.json({ ok: false, error: "Company not found in active NSE universe" }, { status: 404, headers: cors });
         const industry = companies[0].industry;
         if (!industry) return Response.json({ ok: true, company: companies[0], peers: [], statements: [], prices: [], reason: "No industry classification is recorded for this company; reliable same-industry peers cannot be selected." }, { headers: { ...cors, "Cache-Control": "public, max-age=300, s-maxage=300" } });
-        const peerParams = new URLSearchParams({ select: "symbol,company_name,series,industry,isin", exchange: "eq.NSE", active: "eq.true", industry: "eq." + industry, symbol: "neq." + symbol, order: "company_name.asc", limit: "60" });
+        const peerParams = new URLSearchParams({ select: "symbol,company_name,series,industry,isin", exchange: "eq.NSE", active: "eq.true", industry: "eq." + industry, symbol: "neq." + symbol, order: "company_name.asc", limit: "500" });
         const candidates = await readTable("stocks", peerParams);
-        const peers = candidates.filter(x => !/ETF|MUTUAL FUND/i.test(x.company_name || "") && !/^ETF|^BEES/i.test(x.series || "")).slice(0, 12);
+        const eligible = candidates.filter(x => !/ETF|MUTUAL FUND/i.test(x.company_name || "") && !/^ETF|^BEES/i.test(x.series || ""));
+        // Rank by closeness of latest annual INR revenue, so peers are of comparable size.
+        const revenue = new Map(), names = [symbol, ...eligible.map(x => x.symbol)];
+        // Ranking only matters when there are more candidates than peer slots.
+        for (let i = 0; eligible.length > 12 && i < names.length; i += 40) {
+          const rows = await readTable("company_financial_statements", new URLSearchParams({
+            select: "symbol,period_end,revenue:normalized_data->metrics->>revenue",
+            symbol: "in.(" + names.slice(i, i + 40).map(n => JSON.stringify(n)).join(",") + ")",
+            statement: "eq.income", period_type: "eq.annual", currency: "eq.INR", order: "period_end.desc", limit: "1000"
+          }));
+          for (const row of rows) if (!revenue.has(row.symbol) && Number(row.revenue) > 0) revenue.set(row.symbol, Number(row.revenue));
+        }
+        const own = revenue.get(symbol);
+        const gap = x => own && revenue.get(x.symbol) ? Math.abs(Math.log(revenue.get(x.symbol) / own)) : Infinity;
+        const peers = eligible.sort((a, b) => gap(a) === gap(b) ? 0 : gap(a) - gap(b)).slice(0, 12);
         if (!peers.length) return Response.json({ ok: true, company: companies[0], peers: [], statements: [], prices: [], reason: "No other active NSE equities share this industry classification." }, { headers: { ...cors, "Cache-Control": "public, max-age=300, s-maxage=300" } });
         const symbols = peers.map(x => x.symbol).join(",");
         const statementParams = new URLSearchParams({
