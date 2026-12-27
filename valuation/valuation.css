@@ -332,3 +332,9 @@ html[data-ui-theme="blue"] #page-valuation .val-deep-links button{background:rgb
 html[data-ui-theme="blue"] #page-valuation .val-deep-links button:hover{border-color:#3e95ff;background:rgba(59,130,255,.16)}
 
 
+
+
+.val-consensus-meter{margin:12px 0}
+.val-meter-track{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#e05252,#e5a94b,#d8c94f,#7fc97f,#35b46b)}
+.val-meter-track i{position:absolute;top:-4px;width:4px;height:18px;margin-left:-2px;background:#fff;border-radius:2px;box-shadow:0 0 4px #000}
+.val-meter-scale{display:flex;justify-content:space-between;font-size:10px;margin-top:6px;opacity:.75}
