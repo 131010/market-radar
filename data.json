@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T14:16:39.240987+00:00",
+  "generated_at": "2026-12-27T14:32:14.417414+00:00",
   "universe_count": 3254,
   "market": {
     "regime": "calm",
@@ -10,11 +10,11 @@
       "previous_as_of": "2026-12-23",
       "price_source": "NSE official bhavcopy",
       "provider_detail": "Supabase public.price_bars (provider=nse_bhavcopy)",
-      "data_status": "stale_cached",
+      "data_status": "current",
       "change_method": "NSE official close versus previous NSE bhavcopy close; common trading sessions",
-      "universe_count": 3268,
+      "universe_count": 3254,
       "valid_count": 3044,
-      "coverage_pct": 93.1,
+      "coverage_pct": 93.5,
       "advances": 1107,
       "declines": 1819,
       "unchanged": 118,
@@ -30459,8 +30459,7 @@
           "as_of": "2026-12-24",
           "previous_as_of": "2026-12-23"
         }
-      ],
-      "refresh_error": "BreadthUnavailable: Supabase has no NSE bhavcopy EOD dates."
+      ]
     },
     "indices": {
       "nifty_50": {
@@ -30651,35 +30650,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 17,
-      "latency_ms": 193,
+      "latency_ms": 91,
       "detail": "17 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 345,
+      "latency_ms": 334,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
-      "count": 77,
-      "latency_ms": 321,
-      "detail": "77 headlines"
+      "count": 76,
+      "latency_ms": 360,
+      "detail": "76 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 10,
-      "latency_ms": 226,
+      "latency_ms": 373,
       "detail": "10 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 124,
+      "latency_ms": 83,
       "detail": "35 headlines"
     }
   ],
