@@ -17,7 +17,7 @@ const no=E.calculate({...f,shares:null,bookValuePerShare:null},150,{});assert.eq
 const unverified=E.buildFinancials({company:payload.company,statements:payload.statements.map(x=>({...x,unit:"provider_native"}))});
 assert.equal(unverified.unitsVerified,false);assert.equal(unverified.cashFlowUnitsVerified,false);
 assert.equal(E.calculate(unverified,150,{}).models.find(x=>x.id==="pe").value,null);
-const quarters=[1,2,3,4].map(v=>({statement:"income",period_type:"quarterly",basis,period_end:"2025-0"+v+"-30",unit:"INR",currency:"INR",normalized_data:{metrics:{revenue:v*10}}}));
+const quarters=["2025-06-30","2025-09-30","2025-12-31","2026-03-31"].map((end,i)=>({v:i+1,end})).map(({v,end})=>({statement:"income",period_type:"quarterly",basis,period_end:end,unit:"INR",currency:"INR",normalized_data:{metrics:{revenue:v*10}}}));
 const standalone={statement:"income",period_type:"annual",basis:"nse_standalone",period_end:"2025-03-31",unit:"INR",currency:"INR",normalized_data:{metrics:{revenue:999}}};
 const mixed=E.buildFinancials({company:payload.company,statements:[...payload.statements,...quarters,standalone]});
 assert.equal(mixed.basis,basis);assert.equal(mixed.revenue.value,100);
