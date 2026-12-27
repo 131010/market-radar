@@ -557,7 +557,7 @@ export default {
           hasRecommendation ? "External analyst recommendation data only. Target-price consensus is not available on the connected API tier." :
           "IndianAPI returned no analyst coverage for this symbol."
       };
-      const response = Response.json(result, { headers: { ...cors, "Cache-Control": "public, max-age=21600, s-maxage=21600" } });
+      const response = Response.json(result, { headers: { ...cors, "Cache-Control": "no-store" } });
       if (edgeCache) await edgeCache.put(cacheKey, response.clone());
       return response;
     }
