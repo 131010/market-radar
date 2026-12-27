@@ -174,6 +174,44 @@ def fetch_symbol(symbol):
             print(f"  {symbol}: {attribute} skipped: {type(exc).__name__}: {str(exc)[:120]}", flush=True)
     return output, errors
 
+ 
+def analyst_target_row(symbol, info, now):
+    """Map Yahoo's analyst target fields to a consensus snapshot; None without real coverage."""
+    def positive(key):
+        try:
+            number = float((info or {}).get(key))
+        except (TypeError, ValueError):
+            return None
+        return number if 0 < number < float("inf") else None
+
+    mean, count = positive("targetMeanPrice"), positive("numberOfAnalystOpinions")
+    if mean is None or count is None or str(info.get("currency") or "").upper() != "INR":
+        return None
+    low, high = positive("targetLowPrice"), positive("targetHighPrice")
+    if low is not None and high is not None and low > high:
+        return None
+    today = now.date().isoformat()
+    return {
+        "symbol": symbol, "provider": "yahoo", "provider_record_key": today, "snapshot_date": today,
+        "captured_at": now.isoformat(), "currency": "INR", "target_mean": mean,
+        "target_median": positive("targetMedianPrice"), "target_high": high, "target_low": low,
+        "target_estimate_count": int(count), "quality_status": "partial",
+        "quality_notes": "Unofficial Yahoo Finance data via yfinance; not independently verified",
+    }
+
+
+def save_analyst_target(client, symbol):
+    """Best effort: a target-price failure never fails the financial refresh."""
+    try:
+        with request_deadline(YAHOO_REQUEST_TIMEOUT_SECONDS):
+            info = yf.Ticker(symbol + ".NS").info
+        row = analyst_target_row(symbol, info, datetime.now(timezone.utc))
+        if row:
+            client.table("analyst_consensus_snapshots").upsert(row, on_conflict="provider,symbol,provider_record_key").execute()
+        print(f"  {symbol}: analyst target {'saved' if row else 'not covered'}", flush=True)
+    except Exception as exc:
+        print(f"  {symbol}: analyst target skipped: {type(exc).__name__}: {str(exc)[:120]}", flush=True)
+
 
 def main():
     import logging
@@ -254,6 +292,7 @@ def main():
             attempted = datetime.now(timezone.utc).isoformat()
             try:
                 print(f"[{index}/{len(selected)}] Starting {symbol}", flush=True)
+                save_analyst_target(client, symbol)
                 rows = []
                 yahoo_errors = []
                 nse_note = None
