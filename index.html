@@ -1081,79 +1081,212 @@ input,select,textarea{background:#09090b;color:var(--ink);border:1px solid #2626
 
 /* Readable Single-Column Card List (Default: 1 IPO per row) */
 .ipo-card-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:stretch}
-.ipo-card{display:flex;flex-direction:column;gap:16px;padding:20px 24px;border-radius:14px;border:1px solid #1e1e22;background:#09090b;min-width:0;transition:border-color .18s ease,transform .18s ease,background .18s ease}
-.ipo-card:hover{border-color:#3c3c4b;background:#0d0d10;transform:translateY(-1px)}
-.ipo-card.is-gmp-pos{border-color:rgba(37,194,129,.28)}
-.ipo-card.is-gmp-pos:hover{border-color:rgba(37,194,129,.52)}
-.ipo-card.is-gmp-neg{border-color:rgba(240,100,105,.28)}
-.ipo-card.is-highlighted{border-color:#9b7bff;box-shadow:0 0 0 2px rgba(155,123,255,.35)}
+.ipo-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  padding:20px 24px;
+  border-radius:14px;
+  border:1px solid transparent;
+  background:
+    radial-gradient(520px circle at 12% 0%,rgba(255,255,255,.04),transparent 58%),
+    linear-gradient(145deg,#13131a 0%,#0b0b10 100%) padding-box,
+    linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.08) 52%,rgba(255,255,255,.06) 100%) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 32px -20px rgba(0,0,0,.95);
+  min-width:0;
+  transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s cubic-bezier(.16,1,.3,1),background .2s ease;
+}
+.ipo-card.is-gmp-pos{
+  background:
+    radial-gradient(540px circle at 14% 0%,rgba(52,211,153,.068),transparent 60%),
+    radial-gradient(420px circle at 90% 100%,rgba(52,211,153,.038),transparent 60%),
+    linear-gradient(145deg,#111517 0%,#0c0d12 58%,#0b1011 100%) padding-box,
+    linear-gradient(135deg,rgba(52,211,153,.30) 0%,rgba(255,255,255,.09) 50%,rgba(52,211,153,.15) 100%) border-box;
+}
+.ipo-card.is-gmp-neg{
+  background:
+    radial-gradient(540px circle at 14% 0%,rgba(248,113,113,.072),transparent 60%),
+    radial-gradient(420px circle at 90% 100%,rgba(248,113,113,.038),transparent 60%),
+    linear-gradient(145deg,#161114 0%,#0c0c12 58%,#110c0f 100%) padding-box,
+    linear-gradient(135deg,rgba(248,113,113,.32) 0%,rgba(255,255,255,.09) 50%,rgba(248,113,113,.15) 100%) border-box;
+}
+.ipo-card.is-closed.is-gmp-na,.ipo-card.is-closed.is-gmp-flat{
+  background:
+    radial-gradient(500px circle at 10% 0%,rgba(255,255,255,.035),transparent 58%),
+    linear-gradient(145deg,#121218 0%,#0a0a0f 100%) padding-box,
+    linear-gradient(135deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.08) 52%,rgba(255,255,255,.05) 100%) border-box;
+}
+.ipo-card:hover{
+  background:
+    radial-gradient(560px circle at 14% 0%,rgba(255,255,255,.065),transparent 60%),
+    linear-gradient(145deg,#16161f 0%,#0d0d13 100%) padding-box,
+    linear-gradient(135deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.12) 52%,rgba(255,255,255,.09) 100%) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 20px 40px -22px rgba(0,0,0,.95);
+  transform:translateY(-2px);
+}
+.ipo-card.is-gmp-pos:hover{
+  background:
+    radial-gradient(580px circle at 14% 0%,rgba(52,211,153,.11),transparent 62%),
+    radial-gradient(460px circle at 90% 100%,rgba(52,211,153,.06),transparent 60%),
+    linear-gradient(145deg,#121a1c 0%,#0d0f14 58%,#0c1414 100%) padding-box,
+    linear-gradient(135deg,rgba(110,231,183,.50) 0%,rgba(255,255,255,.14) 50%,rgba(52,211,153,.28) 100%) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 20px 40px -22px rgba(16,185,129,.26),0 14px 28px -18px rgba(0,0,0,.95);
+}
+.ipo-card.is-gmp-neg:hover{
+  background:
+    radial-gradient(580px circle at 14% 0%,rgba(248,113,113,.115),transparent 62%),
+    radial-gradient(460px circle at 90% 100%,rgba(248,113,113,.06),transparent 60%),
+    linear-gradient(145deg,#1b1316 0%,#0e0d13 58%,#160e12 100%) padding-box,
+    linear-gradient(135deg,rgba(252,165,165,.50) 0%,rgba(255,255,255,.14) 50%,rgba(248,113,113,.28) 100%) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 20px 40px -22px rgba(240,100,105,.26),0 14px 28px -18px rgba(0,0,0,.95);
+}
+.ipo-card.is-highlighted{box-shadow:0 0 0 2px rgba(155,123,255,.45),0 20px 42px -20px rgba(139,92,246,.32)}
 @media(min-width:981px){
-  .ipo-card{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,.9fr);grid-template-areas:"head gmp" "facts gmp" "sub gmp" "foot foot";column-gap:26px;row-gap:14px;align-items:start}
+  .ipo-card{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,.9fr);grid-template-areas:"head gmp" "facts gmp" "sub gmp" "foot foot";column-gap:24px;row-gap:12px;align-items:start}
   .ipo-card-head{grid-area:head}
   .ipo-facts{grid-area:facts}
   .ipo-sub-block{grid-area:sub}
   .ipo-gmp-band{grid-area:gmp;align-self:stretch;justify-content:center}
-  .ipo-card-foot{grid-area:foot;margin-top:0;padding-top:12px;border-top:1px solid rgba(255,255,255,.06)}
-  .ipo-card .ipo-facts{border-bottom:0;padding-bottom:2px}
+  .ipo-card-foot{grid-area:foot;margin-top:0;padding-top:8px;border-top:1px solid rgba(255,255,255,.075)}
+  .ipo-card .ipo-facts:not(.is-3){grid-template-columns:minmax(0,.9fr) minmax(0,1.02fr) minmax(0,1.32fr) minmax(0,.78fr);gap:8px}
+  .ipo-card .ipo-facts.is-3{gap:8px}
   .ipo-card .ipo-gmp-rs{font-size:30px}
 }
 
 .ipo-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
 .ipo-card-id{min-width:0}
-.ipo-card-name{font:700 18px/1.3 var(--b);letter-spacing:-.02em;color:#f5f5f8;margin:0;word-break:break-word}
-.ipo-card-sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px;font:500 12.5px/1.35 var(--b);color:#a7a7b5}
-.ipo-card-status{text-align:right;flex-shrink:0}
-.ipo-card-status strong{display:block;font:600 12.5px/1.3 var(--b);color:#c4b5fd}
-.ipo-card-status.is-open strong{color:#5be2ab}
-.ipo-card-status.is-upcoming strong{color:#f2cb7a}
-.ipo-card-status.is-closed strong{color:#ccccd7}
-.ipo-card-status span{display:block;margin-top:2px;font:500 12px/1.3 var(--m);color:#9c9caa;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ipo-card-name{font:700 18.5px/1.26 var(--b);letter-spacing:-.022em;color:#fbfbff;margin:0;word-break:break-word;transition:color .16s ease}
+.ipo-card:hover .ipo-card-name{color:#fff}
+.ipo-card-sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px;font:500 12px/1.3 var(--b);color:#a0a3b8}
+.ipo-card-sub span:first-child{
+  display:inline-flex;
+  align-items:center;
+  padding:1px 6px;
+  border-radius:5px;
+  background:rgba(139,92,246,.15);
+  border:1px solid rgba(167,139,250,.32);
+  color:#ddd6fe;
+  font:600 10.5px/1.35 var(--m);
+  letter-spacing:.04em;
+}
+.ipo-card-status{
+  text-align:right;
+  flex-shrink:0;
+  padding:5px 10px;
+  border-radius:9px;
+  background:rgba(167,139,250,.09);
+  border:1px solid rgba(167,139,250,.26);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+}
+.ipo-card-status.is-open{background:rgba(37,194,129,.10);border-color:rgba(52,211,153,.32)}
+.ipo-card-status.is-upcoming{background:rgba(244,206,124,.09);border-color:rgba(244,206,124,.30)}
+.ipo-card-status.is-closed{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14)}
+.ipo-card-status strong{display:block;font:600 11.5px/1.2 var(--b);color:#c4b5fd;letter-spacing:.015em}
+.ipo-card-status.is-open strong{color:#6ee7b7}
+.ipo-card-status.is-upcoming strong{color:#f7d689}
+.ipo-card-status.is-closed strong{color:#d8d8e4}
+.ipo-card-status span{display:block;margin-top:2px;font:500 11px/1.2 var(--m);color:#b2b4c6;font-variant-numeric:tabular-nums;white-space:nowrap}
 
-/* Highlighted GMP Band inside Card */
-.ipo-gmp-band{display:flex;flex-direction:column;gap:12px;padding:15px 16px;border-radius:10px;background:#040405}
-.ipo-gmp-band.is-pos{background:linear-gradient(135deg,rgba(37,194,129,.12) 0%,rgba(5,5,7,.92) 78%)}
-.ipo-gmp-band.is-neg{background:linear-gradient(135deg,rgba(240,100,105,.12) 0%,rgba(5,5,7,.92) 78%)}
-.ipo-gmp-band.is-na{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:13px 16px;background:rgba(255,255,255,.025)}
+/* Sculpted GMP Cockpit Panel inside Card */
+.ipo-gmp-band{
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+  padding:14px 16px;
+  border-radius:11px;
+  border:1px solid transparent;
+  background:
+    linear-gradient(155deg,#171824 0%,#0c0d14 100%) padding-box,
+    linear-gradient(145deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.06) 100%) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px -16px rgba(0,0,0,.9);
+  transition:box-shadow .2s ease,background .2s ease;
+}
+.ipo-gmp-band.is-pos{
+  background:
+    radial-gradient(260px circle at 14% 16%,rgba(52,211,153,.13),transparent 66%),
+    linear-gradient(155deg,#13191b 0%,#0c0f13 70%,#0b0d12 100%) padding-box,
+    linear-gradient(145deg,rgba(52,211,153,.32) 0%,rgba(255,255,255,.08) 60%,rgba(255,255,255,.05) 100%) border-box;
+}
+.ipo-gmp-band.is-neg{
+  background:
+    radial-gradient(260px circle at 14% 16%,rgba(248,113,113,.14),transparent 66%),
+    linear-gradient(155deg,#1b1316 0%,#0e0d12 70%,#0b0c11 100%) padding-box,
+    linear-gradient(145deg,rgba(248,113,113,.32) 0%,rgba(255,255,255,.08) 60%,rgba(255,255,255,.05) 100%) border-box;
+}
+.ipo-card:hover .ipo-gmp-band{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 12px 28px -16px rgba(0,0,0,.95)}
+.ipo-gmp-band.is-na{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:13px 16px;background:rgba(255,255,255,.03) padding-box,rgba(255,255,255,.1) border-box}
 .ipo-gmp-top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
-.ipo-gmp-kicker{display:block;font:600 11.5px/1.2 var(--b);color:#9c9caa;margin-bottom:5px}
-.ipo-gmp-figures{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.ipo-gmp-rs{font:700 26px/1.08 var(--m);letter-spacing:-.03em;color:#f5f5f8;font-variant-numeric:tabular-nums}
-.ipo-gmp-band.is-pos .ipo-gmp-rs{color:#5be2ab}
-.ipo-gmp-band.is-neg .ipo-gmp-rs{color:#f79296}
-.ipo-gmp-pct{font:600 14.5px/1.1 var(--m);color:#e3e3ea;font-variant-numeric:tabular-nums}
-.ipo-gmp-band.is-pos .ipo-gmp-pct{color:#7ef0c0}
-.ipo-gmp-band.is-neg .ipo-gmp-pct{color:#ffadb1}
+.ipo-gmp-kicker{display:block;font:600 11.5px/1.2 var(--b);color:#a5a8bd;margin-bottom:5px;letter-spacing:.01em}
+.ipo-gmp-figures{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.ipo-gmp-rs{font:700 26px/1.06 var(--m);letter-spacing:-.03em;color:#f5f5f8;font-variant-numeric:tabular-nums}
+.ipo-gmp-band.is-pos .ipo-gmp-rs{color:#5eeeb4;text-shadow:0 0 22px rgba(37,194,129,.30)}
+.ipo-gmp-band.is-neg .ipo-gmp-rs{color:#ff9499;text-shadow:0 0 20px rgba(240,100,105,.26)}
+.ipo-gmp-pct{
+  font:600 12.5px/1.15 var(--m);
+  color:#e3e3ea;
+  font-variant-numeric:tabular-nums;
+  padding:3px 7px;
+  border-radius:6px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+}
+.ipo-gmp-band.is-pos .ipo-gmp-pct{color:#a7f3d0;background:rgba(16,185,129,.14);border-color:rgba(52,211,153,.34)}
+.ipo-gmp-band.is-neg .ipo-gmp-pct{color:#fecaca;background:rgba(240,100,105,.15);border-color:rgba(248,113,113,.34)}
 .ipo-gmp-na-val{font:600 14px/1.3 var(--b);color:#a9a9b7}
 .ipo-gmp-na-note{font:400 12px/1.4 var(--b);color:#8e8e9c}
-.ipo-gmp-meta{font:400 11.5px/1.45 var(--b);color:#9c9caa}
-.ipo-fresh-txt.is-fresh{color:#5be2ab;font-weight:600}
-.ipo-fresh-txt.is-delayed{color:#f2cb7a;font-weight:600}
-.ipo-fresh-txt.is-stale{color:#f79296;font-weight:600}
-.ipo-link{color:#b6a0ff;text-decoration:none;font-weight:600}
-.ipo-link:hover{color:#ddd6fe;text-decoration:underline;text-underline-offset:3px}
+.ipo-gmp-meta{font:400 11.5px/1.4 var(--b);color:#9a9db2}
+.ipo-fresh-txt.is-fresh{color:#6ee7b7;font-weight:600}
+.ipo-fresh-txt.is-delayed{color:#f7d689;font-weight:600}
+.ipo-fresh-txt.is-stale{color:#fca5a5;font-weight:600}
+.ipo-link{
+  display:inline-flex;
+  align-items:center;
+  color:#ddd6fe;
+  text-decoration:none;
+  font:600 12px/1.2 var(--b);
+  padding:4px 11px;
+  border-radius:7px;
+  background:rgba(139,92,246,.12);
+  border:1px solid rgba(167,139,250,.30);
+  transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;
+}
+.ipo-link:hover{color:#fff;background:rgba(139,92,246,.24);border-color:rgba(196,181,253,.58);text-decoration:none;transform:translateY(-1px)}
 
 /* Sparkline */
-.ipo-spark{display:flex;align-items:center;gap:8px}
+.ipo-spark{display:flex;align-items:center;gap:8px;opacity:.95;transition:opacity .16s ease}
+.ipo-card:hover .ipo-spark{opacity:1}
 .ipo-spark svg{width:110px;height:32px;display:block}
 .ipo-spark-chg{font:600 11.5px var(--m);color:#ccccd7;font-variant-numeric:tabular-nums}
-.ipo-spark.is-pos .ipo-spark-chg{color:#5be2ab}
-.ipo-spark.is-neg .ipo-spark-chg{color:#f79296}
-.ipo-trend-empty{font:500 11.5px var(--b);color:#8f8f9d}
+.ipo-spark.is-pos .ipo-spark-chg{color:#5eeeb4}
+.ipo-spark.is-neg .ipo-spark-chg{color:#ff9499}
+.ipo-trend-empty{font:500 11.5px var(--b);color:#9698ac}
 
 /* Closed GMP comparison */
 .ipo-vs-gmp{text-align:right}
-.ipo-vs-gmp small{display:block;font:500 11.5px var(--b);color:#9c9caa;margin-bottom:3px}
+.ipo-vs-gmp small{display:block;font:500 11.5px var(--b);color:#a0a3b8;margin-bottom:3px}
 .ipo-vs-gmp strong{font:600 13.5px var(--m);color:#e3e3ea;font-variant-numeric:tabular-nums}
-.ipo-vs-gmp strong.is-pos{color:#5be2ab}
-.ipo-vs-gmp strong.is-neg{color:#f79296}
+.ipo-vs-gmp strong.is-pos{color:#5eeeb4}
+.ipo-vs-gmp strong.is-neg{color:#ff9499}
 
-/* 4-column Key Facts (hairline divided, no nested boxes) */
-.ipo-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07)}
+/* 4-column Recessed Metric Console Tiles (exact height preserved) */
+.ipo-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:2px 0;border:0}
 .ipo-facts.is-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.ipo-fact{min-width:0}
-.ipo-fact small{display:block;font:500 11.5px/1.3 var(--b);color:#9c9caa;margin-bottom:4px}
-.ipo-fact b{display:block;font:600 13.5px/1.3 var(--m);color:#f1f1f5;font-variant-numeric:tabular-nums;word-break:break-word}
-.ipo-fact span{display:block;margin-top:3px;font:400 11.5px/1.3 var(--b);color:#9c9caa}
+.ipo-fact{
+  min-width:0;
+  padding:9px 12px;
+  border-radius:9px;
+  background:linear-gradient(180deg,rgba(255,255,255,.046) 0%,rgba(255,255,255,.018) 100%);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  transition:border-color .18s ease,background .18s ease;
+}
+.ipo-card:hover .ipo-fact{border-color:rgba(255,255,255,.16);background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.022) 100%)}
+.ipo-card.is-gmp-pos:hover .ipo-fact{border-color:rgba(52,211,153,.24);background:linear-gradient(180deg,rgba(52,211,153,.055) 0%,rgba(255,255,255,.02) 100%)}
+.ipo-card.is-gmp-neg:hover .ipo-fact{border-color:rgba(248,113,113,.24);background:linear-gradient(180deg,rgba(248,113,113,.055) 0%,rgba(255,255,255,.02) 100%)}
+.ipo-fact small{display:block;font:500 11px/1.25 var(--b);color:#a1a4ba;margin-bottom:4px;letter-spacing:.01em}
+.ipo-fact b{display:block;font:600 13.5px/1.3 var(--m);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+.ipo-fact span{display:block;margin-top:2px;font:400 11px/1.25 var(--b);color:#989bb0}
 
 /* Subscription Demand Bars */
 .ipo-sub-block{display:flex;flex-direction:column;gap:8px}
@@ -1168,7 +1301,7 @@ input,select,textarea{background:#09090b;color:var(--ink);border:1px solid #2626
 .ipo-sub-val{font:600 12px/1.2 var(--m);color:#e3e3ea;text-align:right;font-variant-numeric:tabular-nums}
 
 /* Card Footer */
-.ipo-card-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto;font:400 12px/1.4 var(--b);color:#9c9caa}
+.ipo-card-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto;font:400 12px/1.3 var(--b);color:#9a9db2}
 
 /* Compact Table View */
 .ipo-table-wrap{overflow-x:auto;border:1px solid #1e1e22;border-radius:12px;background:#09090b}
@@ -1211,8 +1344,9 @@ input,select,textarea{background:#09090b;color:var(--ink);border:1px solid #2626
   .ipo-page{padding:20px 14px 48px}
   .ipo-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .ipo-kpi{padding:14px}
-  .ipo-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .ipo-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .ipo-facts.is-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ipo-card .ipo-fact b{white-space:normal}
   .ipo-toolbar{align-items:stretch}
   .ipo-tabs{width:100%}
   .ipo-tab{flex:1;justify-content:center}
@@ -2040,6 +2174,8 @@ html[data-ui-theme="blue"] .ipo-bridge-labels{color:#9eb2ca}
 html[data-ui-theme="blue"] .ipo-bridge-labels b{color:#eef4fc}
 html[data-ui-theme="blue"] .ipo-bridge-base{background:#38516f}
 html[data-ui-theme="blue"] .ipo-bridge-gain{background:#8fa6c2}
+html[data-ui-theme="blue"] .ipo-bridge-gain.is-pos{background:linear-gradient(90deg,#25c281,#5be2ab)}
+html[data-ui-theme="blue"] .ipo-bridge-gain.is-neg{background:linear-gradient(90deg,#f06469,#f79296)}
 html[data-ui-theme="blue"] .ipo-spot-ladder{border:1px solid #1f3148;background:#0c1726}
 html[data-ui-theme="blue"] .ipo-ladder-head span{color:#f2f6fc}
 html[data-ui-theme="blue"] .ipo-ladder-head small{color:#8fa6c2}
@@ -2050,38 +2186,117 @@ html[data-ui-theme="blue"] .ipo-ladder-val small{color:#9bb0c9}
 html[data-ui-theme="blue"] .ipo-panel-head h2{color:#f2f6fc}
 html[data-ui-theme="blue"] .ipo-panel-head p{color:#9bb0c9}
 html[data-ui-theme="blue"] .ipo-showing{color:#8fa6c2}
-html[data-ui-theme="blue"] .ipo-card{border:1px solid #1f3148;background:#0c1726}
-html[data-ui-theme="blue"] .ipo-card:hover{border-color:#3a506d;background:#0f1d30}
-html[data-ui-theme="blue"] .ipo-card.is-highlighted{border-color:#3e95ff;box-shadow:0 0 0 2px rgba(62,149,255,.35)}
-html[data-ui-theme="blue"] .ipo-card-name{color:#f4f8fd}
-html[data-ui-theme="blue"] .ipo-card-sub{color:#9bb0c9}
+html[data-ui-theme="blue"] .ipo-card{
+  border:1px solid transparent;
+  background:
+    radial-gradient(520px circle at 12% 0%,rgba(148,184,228,.05),transparent 58%),
+    linear-gradient(145deg,#102035 0%,#0a1423 100%) padding-box,
+    linear-gradient(135deg,rgba(148,184,228,.24) 0%,rgba(148,184,228,.12) 52%,rgba(148,184,228,.08) 100%) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 32px -20px rgba(0,0,0,.9);
+}
+html[data-ui-theme="blue"] .ipo-card.is-gmp-pos{
+  background:
+    radial-gradient(540px circle at 14% 0%,rgba(52,211,153,.075),transparent 60%),
+    radial-gradient(420px circle at 90% 100%,rgba(52,211,153,.04),transparent 60%),
+    linear-gradient(145deg,#0f2230 0%,#0a1523 58%,#0a1820 100%) padding-box,
+    linear-gradient(135deg,rgba(52,211,153,.32) 0%,rgba(148,184,228,.13) 50%,rgba(52,211,153,.16) 100%) border-box;
+}
+html[data-ui-theme="blue"] .ipo-card.is-gmp-neg{
+  background:
+    radial-gradient(540px circle at 14% 0%,rgba(248,113,113,.078),transparent 60%),
+    radial-gradient(420px circle at 90% 100%,rgba(248,113,113,.04),transparent 60%),
+    linear-gradient(145deg,#161b2c 0%,#0b1422 58%,#151220 100%) padding-box,
+    linear-gradient(135deg,rgba(248,113,113,.32) 0%,rgba(148,184,228,.13) 50%,rgba(248,113,113,.16) 100%) border-box;
+}
+html[data-ui-theme="blue"] .ipo-card.is-closed.is-gmp-na,html[data-ui-theme="blue"] .ipo-card.is-closed.is-gmp-flat{
+  background:
+    radial-gradient(500px circle at 10% 0%,rgba(148,184,228,.045),transparent 58%),
+    linear-gradient(145deg,#101f33 0%,#091321 100%) padding-box,
+    linear-gradient(135deg,rgba(148,184,228,.20) 0%,rgba(148,184,228,.11) 52%,rgba(148,184,228,.06) 100%) border-box;
+}
+html[data-ui-theme="blue"] .ipo-card:hover{
+  background:
+    radial-gradient(560px circle at 14% 0%,rgba(148,184,228,.09),transparent 60%),
+    linear-gradient(145deg,#13263e 0%,#0c1727 100%) padding-box,
+    linear-gradient(135deg,rgba(148,184,228,.34) 0%,rgba(148,184,228,.18) 52%,rgba(148,184,228,.12) 100%) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 20px 40px -22px rgba(0,0,0,.92);
+}
+html[data-ui-theme="blue"] .ipo-card.is-gmp-pos:hover{
+  background:
+    radial-gradient(580px circle at 14% 0%,rgba(52,211,153,.115),transparent 62%),
+    radial-gradient(460px circle at 90% 100%,rgba(52,211,153,.065),transparent 60%),
+    linear-gradient(145deg,#102633 0%,#0c1726 58%,#0b1d24 100%) padding-box,
+    linear-gradient(135deg,rgba(110,231,183,.50) 0%,rgba(148,184,228,.20) 50%,rgba(52,211,153,.28) 100%) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 20px 40px -22px rgba(16,185,129,.26),0 14px 28px -18px rgba(0,0,0,.92);
+}
+html[data-ui-theme="blue"] .ipo-card.is-gmp-neg:hover{
+  background:
+    radial-gradient(580px circle at 14% 0%,rgba(248,113,113,.12),transparent 62%),
+    radial-gradient(460px circle at 90% 100%,rgba(248,113,113,.065),transparent 60%),
+    linear-gradient(145deg,#1b1d2f 0%,#0c1523 58%,#191423 100%) padding-box,
+    linear-gradient(135deg,rgba(252,165,165,.50) 0%,rgba(148,184,228,.20) 50%,rgba(248,113,113,.28) 100%) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 20px 40px -22px rgba(240,100,105,.26),0 14px 28px -18px rgba(0,0,0,.92);
+}
+html[data-ui-theme="blue"] .ipo-card.is-highlighted{box-shadow:0 0 0 2px rgba(62,149,255,.45)}
+html[data-ui-theme="blue"] .ipo-card-name{color:#f6faff}
+html[data-ui-theme="blue"] .ipo-card-sub{color:#9ab0ca}
+html[data-ui-theme="blue"] .ipo-card-sub span:first-child{background:rgba(62,149,255,.16);border-color:rgba(126,181,255,.34);color:#c2dcff}
+html[data-ui-theme="blue"] .ipo-card-status{background:rgba(62,149,255,.10);border-color:rgba(126,181,255,.28)}
+html[data-ui-theme="blue"] .ipo-card-status.is-open{background:rgba(37,194,129,.10);border-color:rgba(52,211,153,.32)}
+html[data-ui-theme="blue"] .ipo-card-status.is-upcoming{background:rgba(244,206,124,.09);border-color:rgba(244,206,124,.30)}
+html[data-ui-theme="blue"] .ipo-card-status.is-closed{background:rgba(255,255,255,.04);border-color:rgba(148,184,228,.18)}
 html[data-ui-theme="blue"] .ipo-card-status strong{color:#8ec0ff}
-html[data-ui-theme="blue"] .ipo-card-status.is-closed strong{color:#c2d0e0}
-html[data-ui-theme="blue"] .ipo-card-status span{color:#8fa6c2}
-html[data-ui-theme="blue"] .ipo-gmp-band{background:#08121f}
-html[data-ui-theme="blue"] .ipo-gmp-band.is-pos{background:linear-gradient(135deg,rgba(37,194,129,.12) 0%,rgba(8,18,31,.92) 78%)}
-html[data-ui-theme="blue"] .ipo-gmp-band.is-neg{background:linear-gradient(135deg,rgba(240,100,105,.12) 0%,rgba(8,18,31,.92) 78%)}
-html[data-ui-theme="blue"] .ipo-gmp-kicker{color:#8fa6c2}
+html[data-ui-theme="blue"] .ipo-card-status.is-upcoming strong{color:#f7d689}
+html[data-ui-theme="blue"] .ipo-card-status.is-open strong{color:#6ee7b7}
+html[data-ui-theme="blue"] .ipo-card-status.is-closed strong{color:#c9d7e8}
+html[data-ui-theme="blue"] .ipo-card-status span{color:#a4b9d1}
+html[data-ui-theme="blue"] .ipo-fact{background:linear-gradient(180deg,rgba(148,184,228,.07) 0%,rgba(8,18,31,.42) 100%);border-color:rgba(148,184,228,.14)}
+html[data-ui-theme="blue"] .ipo-card:hover .ipo-fact{border-color:rgba(148,184,228,.24);background:linear-gradient(180deg,rgba(148,184,228,.09) 0%,rgba(8,18,31,.46) 100%)}
+html[data-ui-theme="blue"] .ipo-card.is-gmp-pos:hover .ipo-fact{border-color:rgba(52,211,153,.24);background:linear-gradient(180deg,rgba(52,211,153,.06) 0%,rgba(8,18,31,.46) 100%)}
+html[data-ui-theme="blue"] .ipo-card.is-gmp-neg:hover .ipo-fact{border-color:rgba(248,113,113,.24);background:linear-gradient(180deg,rgba(248,113,113,.06) 0%,rgba(8,18,31,.46) 100%)}
+html[data-ui-theme="blue"] .ipo-card-foot{border-top-color:rgba(148,184,228,.14);color:#92a9c4}
+html[data-ui-theme="blue"] .ipo-gmp-band{
+  border-color:transparent;
+  background:
+    linear-gradient(155deg,#102136 0%,#08121f 100%) padding-box,
+    linear-gradient(145deg,rgba(148,184,228,.24) 0%,rgba(148,184,228,.09) 100%) border-box;
+}
+html[data-ui-theme="blue"] .ipo-gmp-band.is-pos{
+  background:
+    radial-gradient(260px circle at 14% 16%,rgba(52,211,153,.13),transparent 66%),
+    linear-gradient(155deg,#0f222d 0%,#091422 70%,#08121f 100%) padding-box,
+    linear-gradient(145deg,rgba(52,211,153,.32) 0%,rgba(148,184,228,.12) 60%,rgba(148,184,228,.07) 100%) border-box;
+}
+html[data-ui-theme="blue"] .ipo-gmp-band.is-neg{
+  background:
+    radial-gradient(260px circle at 14% 16%,rgba(248,113,113,.14),transparent 66%),
+    linear-gradient(155deg,#191625 0%,#091321 70%,#08121f 100%) padding-box,
+    linear-gradient(145deg,rgba(248,113,113,.32) 0%,rgba(148,184,228,.12) 60%,rgba(148,184,228,.07) 100%) border-box;
+}
+html[data-ui-theme="blue"] .ipo-gmp-kicker{color:#9ab0ca}
 html[data-ui-theme="blue"] .ipo-gmp-rs{color:#f4f8fd}
-html[data-ui-theme="blue"] .ipo-gmp-pct{color:#dce8f5}
+html[data-ui-theme="blue"] .ipo-gmp-band.is-pos .ipo-gmp-rs{color:#5eeeb4;text-shadow:0 0 22px rgba(37,194,129,.30)}
+html[data-ui-theme="blue"] .ipo-gmp-band.is-neg .ipo-gmp-rs{color:#ff9499;text-shadow:0 0 20px rgba(240,100,105,.26)}
+html[data-ui-theme="blue"] .ipo-gmp-pct{color:#dce8f5;background:rgba(148,184,228,.09);border-color:rgba(148,184,228,.22)}
+html[data-ui-theme="blue"] .ipo-gmp-band.is-pos .ipo-gmp-pct{color:#a7f3d0;background:rgba(16,185,129,.15);border-color:rgba(52,211,153,.34)}
+html[data-ui-theme="blue"] .ipo-gmp-band.is-neg .ipo-gmp-pct{color:#fecaca;background:rgba(240,100,105,.15);border-color:rgba(248,113,113,.34)}
 html[data-ui-theme="blue"] .ipo-gmp-na-val{color:#9eb2ca}
 html[data-ui-theme="blue"] .ipo-gmp-na-note{color:#7e93ad}
-html[data-ui-theme="blue"] .ipo-gmp-meta{color:#8fa6c2}
-html[data-ui-theme="blue"] .ipo-link{color:#7eb5ff}
-html[data-ui-theme="blue"] .ipo-link:hover{color:#f4f8fd}
+html[data-ui-theme="blue"] .ipo-gmp-meta{color:#92a9c4}
+html[data-ui-theme="blue"] .ipo-link{color:#c2dcff;background:rgba(62,149,255,.14);border-color:rgba(126,181,255,.32)}
+html[data-ui-theme="blue"] .ipo-link:hover{color:#fff;background:rgba(62,149,255,.26);border-color:rgba(147,197,253,.60)}
 html[data-ui-theme="blue"] .ipo-spark-chg{color:#c2d0e0}
-html[data-ui-theme="blue"] .ipo-trend-empty{color:#7f94ae}
-html[data-ui-theme="blue"] .ipo-vs-gmp small{color:#8fa6c2}
+html[data-ui-theme="blue"] .ipo-trend-empty{color:#8fa6c2}
+html[data-ui-theme="blue"] .ipo-vs-gmp small{color:#9ab0ca}
 html[data-ui-theme="blue"] .ipo-vs-gmp strong{color:#dce8f5}
-html[data-ui-theme="blue"] .ipo-fact small{color:#8fa6c2}
-html[data-ui-theme="blue"] .ipo-fact b{color:#eef4fc}
-html[data-ui-theme="blue"] .ipo-fact span{color:#8fa6c2}
+html[data-ui-theme="blue"] .ipo-fact small{color:#9cb3ce}
+html[data-ui-theme="blue"] .ipo-fact b{color:#f4f8fd}
+html[data-ui-theme="blue"] .ipo-fact span{color:#92a9c4}
 html[data-ui-theme="blue"] .ipo-sub-head{color:#9bb0c9}
 html[data-ui-theme="blue"] .ipo-sub-head b{color:#eef4fc}
 html[data-ui-theme="blue"] .ipo-sub-lbl{color:#9bb0c9}
 html[data-ui-theme="blue"] .ipo-sub-fill{background:#3e95ff}
 html[data-ui-theme="blue"] .ipo-sub-val{color:#dce8f5}
-html[data-ui-theme="blue"] .ipo-card-foot{color:#8fa6c2}
 html[data-ui-theme="blue"] .ipo-table-wrap{border:1px solid #1f3148;background:#0c1726}
 html[data-ui-theme="blue"] .ipo-table th{background:#08121f;color:#8fa6c2;border-bottom:1px solid #1f3148}
 html[data-ui-theme="blue"] .ipo-table td{color:#dce8f5}
