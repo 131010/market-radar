@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T11:16:45.561041+00:00",
+  "generated_at": "2026-12-27T11:32:03.001106+00:00",
   "universe_count": 3268,
   "market": {
     "regime": "calm",
@@ -30649,42 +30649,42 @@
     {
       "name": "Economic Times",
       "status": "ok",
-      "count": 19,
+      "count": 18,
       "latency_ms": 123,
-      "detail": "19 headlines"
+      "detail": "18 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 80,
+      "latency_ms": 108,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 87,
-      "latency_ms": 351,
+      "latency_ms": 360,
       "detail": "87 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 13,
-      "latency_ms": 65,
+      "latency_ms": 167,
       "detail": "13 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 91,
+      "latency_ms": 191,
       "detail": "35 headlines"
     }
   ],
   "scorecard": {
     "status": "ready",
-    "total_tracked": 722,
+    "total_tracked": 723,
     "matured_count": 560,
     "early_avg_5d": 0.46,
     "early_avg_15d": 0.41,
@@ -37827,288 +37827,304 @@
       ]
     },
     {
-      "symbol": "MOTILALOFS",
-      "name": "Motilal Oswal Financial Services Limited",
-      "sector": "Financial Services",
-      "event": "Analyst view",
+      "symbol": "IOC",
+      "name": "Indian Oil Corporation Limited",
+      "sector": "Oil Gas & Consumable Fuels",
+      "event": "Capital action",
       "mode": "heat",
       "mentions": 1,
-      "sources": 2,
-      "heat": 9,
-      "news_age_days": 2,
-      "usual_move": 2.0,
+      "sources": 1,
+      "heat": 6,
+      "news_age_days": 0,
+      "usual_move": 4.2,
       "priced_in": 0,
-      "price": 1289.4,
-      "rsi": 59.5,
-      "d50": 11.1,
-      "d200": 35.2,
-      "high_gap": 2.1,
-      "volume_x": 0.6,
+      "price": 146.69,
+      "rsi": 56.2,
+      "d50": 4.1,
+      "d200": 4.1,
+      "high_gap": 21.8,
+      "volume_x": 0.8,
       "vol_persist": false,
-      "close_str": 0.06,
-      "move_since_news": -1.3,
-      "nifty_move": -1.0,
-      "alpha_since_news": -0.3,
-      "pre_news_move": 4.0,
-      "pre_news_vol_x": 0.97,
+      "close_str": 0.86,
+      "move_since_news": 0.0,
+      "nifty_move": 0.0,
+      "alpha_since_news": 0.0,
+      "pre_news_move": 3.0,
+      "pre_news_vol_x": 0.87,
       "leaky": false,
       "conviction_tag": "Neutral",
-      "timing_score": 7.5,
-      "quality_score": 3.3,
+      "timing_score": 10.0,
+      "quality_score": 6.2,
       "quality": [
         {
-          "label": "Return on equity",
-          "now": 14.5,
-          "own": 21.81,
+          "label": "ROCE",
+          "now": 20.53,
+          "own": 14.28,
           "own_years": 3,
-          "peer": 12.67,
+          "peer": 10.77,
           "hi": true,
           "unit": "%"
         },
         {
-          "label": "Return on assets",
-          "now": 4.3,
-          "own": 6.36,
+          "label": "Debt to equity",
+          "now": 0.6,
+          "own": 0.87,
           "own_years": 3,
-          "peer": 3.54,
-          "hi": true,
-          "unit": "%"
+          "peer": 0.64,
+          "hi": false,
+          "unit": "×"
         },
         {
-          "label": "Net profit margin",
-          "now": 22.77,
-          "own": 36.83,
+          "label": "Cash flow ÷ profit",
+          "now": 1.81,
+          "own": 2.42,
           "own_years": 3,
-          "peer": 30.59,
+          "peer": 2.0,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 8.82,
+          "own": 4.65,
+          "own_years": 3,
+          "peer": 15.91,
           "hi": true,
           "unit": "%"
         }
       ],
       "quality_summary": {
-        "bo": 0,
-        "to": 3,
+        "bo": 3,
+        "to": 4,
         "bp": 2,
-        "tp": 3
+        "tp": 4
       },
       "metrics": {
         "roce": [
-          14.5,
-          12.7
+          20.5,
+          10.8
         ],
         "margin": [
-          22.8,
-          30.6
+          8.8,
+          15.9
         ],
         "debt": [
-          75,
-          75
+          79,
+          78
         ],
         "cf": [
-          70,
-          70
+          100,
+          100
         ],
         "val": [
-          56,
+          98,
           68
         ]
       },
       "peers": [
-        "360ONE",
-        "AADHARHFC",
-        "AAVAS",
-        "ABCAPITAL"
+        "AEGISLOG",
+        "AEGISVOPAK",
+        "ATGL",
+        "BHARATCOAL"
       ],
-      "pe": 28.1,
-      "pe_peer": 20.1,
+      "pe": 4.2,
+      "pe_peer": 105.9,
       "series": [
         100.0,
-        99.42,
-        98.07,
-        98.15,
-        102.52,
-        102.8,
-        103.8,
-        104.93,
-        104.55,
-        100.73,
-        103.1,
-        105.5,
-        104.89,
-        104.14,
-        104.72,
-        103.32
+        101.66,
+        102.14,
+        104.04,
+        104.79,
+        102.75,
+        103.46,
+        102.83,
+        102.88,
+        100.69,
+        100.32,
+        102.14,
+        101.44,
+        102.2,
+        102.94,
+        103.33
       ],
       "news_index": 15,
       "candles": [
         {
           "d": "2026-11-27",
-          "o": 1217.0,
-          "h": 1256.95,
-          "l": 1217.0,
-          "c": 1222.15,
-          "v": 1846338
+          "o": 144.0,
+          "h": 144.89,
+          "l": 143.2,
+          "c": 144.21,
+          "v": 7048617
         },
         {
           "d": "2026-11-30",
-          "o": 1226.0,
-          "h": 1252.5,
-          "l": 1217.5,
-          "c": 1219.2,
-          "v": 1398773
+          "o": 144.38,
+          "h": 144.9,
+          "l": 142.91,
+          "c": 142.91,
+          "v": 13060182
         },
         {
           "d": "2026-12-01",
-          "o": 1225.0,
-          "h": 1253.0,
-          "l": 1210.7,
-          "c": 1224.9,
-          "v": 887154
+          "o": 143.85,
+          "h": 146.18,
+          "l": 143.31,
+          "c": 143.59,
+          "v": 15576457
         },
         {
           "d": "2026-12-02",
-          "o": 1226.0,
-          "h": 1229.7,
-          "l": 1207.0,
-          "c": 1218.8,
-          "v": 457698
+          "o": 143.05,
+          "h": 143.3,
+          "l": 140.51,
+          "c": 141.14,
+          "v": 14817990
         },
         {
           "d": "2026-12-03",
-          "o": 1220.0,
-          "h": 1252.9,
-          "l": 1217.1,
-          "c": 1248.0,
-          "v": 1139559
+          "o": 141.1,
+          "h": 142.41,
+          "l": 140.62,
+          "c": 141.96,
+          "v": 6911441
         },
         {
           "d": "2026-12-04",
-          "o": 1252.2,
-          "h": 1264.1,
-          "l": 1215.4,
-          "c": 1240.7,
-          "v": 1470610
+          "o": 142.7,
+          "h": 144.53,
+          "l": 141.78,
+          "c": 144.31,
+          "v": 10081889
         },
         {
           "d": "2026-12-07",
-          "o": 1245.0,
-          "h": 1245.8,
-          "l": 1200.7,
-          "c": 1223.9,
-          "v": 996715
+          "o": 145.3,
+          "h": 145.88,
+          "l": 143.16,
+          "c": 145.0,
+          "v": 14049281
         },
         {
           "d": "2026-12-08",
-          "o": 1223.0,
-          "h": 1248.9,
-          "l": 1213.0,
-          "c": 1224.9,
-          "v": 840102
+          "o": 146.0,
+          "h": 148.15,
+          "l": 145.76,
+          "c": 147.7,
+          "v": 11483729
         },
         {
           "d": "2026-12-09",
-          "o": 1226.6,
-          "h": 1290.9,
-          "l": 1220.6,
-          "c": 1279.5,
-          "v": 3625202
+          "o": 147.7,
+          "h": 149.0,
+          "l": 147.0,
+          "c": 148.76,
+          "v": 7481457
         },
         {
           "d": "2026-12-10",
-          "o": 1279.5,
-          "h": 1284.2,
-          "l": 1260.8,
-          "c": 1283.0,
-          "v": 1175583
+          "o": 149.7,
+          "h": 149.7,
+          "l": 145.16,
+          "c": 145.87,
+          "v": 8461997
         },
         {
           "d": "2026-12-11",
-          "o": 1273.0,
-          "h": 1301.0,
-          "l": 1252.1,
-          "c": 1295.4,
-          "v": 1220248
+          "o": 145.47,
+          "h": 148.38,
+          "l": 145.3,
+          "c": 146.87,
+          "v": 12926241
         },
         {
           "d": "2026-12-14",
-          "o": 1297.5,
-          "h": 1317.5,
-          "l": 1282.6,
-          "c": 1309.5,
-          "v": 1732152
+          "o": 148.41,
+          "h": 149.69,
+          "l": 145.25,
+          "c": 145.98,
+          "v": 13463883
         },
         {
           "d": "2026-12-15",
-          "o": 1311.0,
-          "h": 1330.0,
-          "l": 1288.9,
-          "c": 1304.8,
-          "v": 1451090
+          "o": 145.98,
+          "h": 147.15,
+          "l": 144.6,
+          "c": 146.05,
+          "v": 10835898
         },
         {
           "d": "2026-12-16",
-          "o": 1300.0,
-          "h": 1300.0,
-          "l": 1252.4,
-          "c": 1257.1,
-          "v": 917504
+          "o": 145.9,
+          "h": 146.22,
+          "l": 142.94,
+          "c": 142.94,
+          "v": 11485893
         },
         {
           "d": "2026-12-17",
-          "o": 1258.0,
-          "h": 1323.8,
-          "l": 1236.9,
-          "c": 1286.7,
-          "v": 2800483
+          "o": 142.0,
+          "h": 143.29,
+          "l": 141.1,
+          "c": 142.42,
+          "v": 5441846
         },
         {
           "d": "2026-12-18",
-          "o": 1292.0,
-          "h": 1318.0,
-          "l": 1285.5,
-          "c": 1316.7,
-          "v": 1031685
+          "o": 142.5,
+          "h": 146.05,
+          "l": 141.9,
+          "c": 145.0,
+          "v": 12221335
         },
         {
           "d": "2026-12-21",
-          "o": 1302.0,
-          "h": 1315.0,
-          "l": 1296.3,
-          "c": 1309.0,
-          "v": 877341
+          "o": 144.27,
+          "h": 145.69,
+          "l": 144.0,
+          "c": 144.0,
+          "v": 11547155
         },
         {
           "d": "2026-12-22",
-          "o": 1309.0,
-          "h": 1311.6,
-          "l": 1271.8,
-          "c": 1299.7,
-          "v": 875584
+          "o": 143.95,
+          "h": 145.12,
+          "l": 142.76,
+          "c": 145.09,
+          "v": 6754966
         },
         {
           "d": "2026-12-23",
-          "o": 1293.3,
-          "h": 1313.6,
-          "l": 1288.8,
-          "c": 1306.9,
-          "v": 694690
+          "o": 144.45,
+          "h": 146.77,
+          "l": 144.16,
+          "c": 146.14,
+          "v": 8527918
         },
         {
           "d": "2026-12-24",
-          "o": 1303.0,
-          "h": 1312.0,
-          "l": 1287.9,
-          "c": 1289.4,
-          "v": 787874
+          "o": 146.7,
+          "h": 146.89,
+          "l": 145.5,
+          "c": 146.69,
+          "v": 8779929
         }
       ],
       "candle_news_index": 19,
       "headlines": [
         {
-          "title": "Ashish Dhawan portfolio stock down 21% in 3 months but Motilal Oswal sees 37% returns ahead - Do you own? Target price",
+          "title": "Indian Oil dividend record date this week: Maharatna PSU to reward investors - Check amount, timeline and other details",
           "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/ashish-dhawan-portfolio-stock-down-21-in-3-months-but-motilal-oswal-sees-37-returns-ahead-do-you-own-target-price-11798285562756.html",
-          "published": "2026-12-26T12:50:55+00:00",
+          "link": "https://www.livemint.com/market/stock-market-news/indian-oil-dividend-record-date-this-week-maharatna-psu-to-reward-investors-check-amount-timeline-and-other-details-11798366605668.html",
+          "published": "2026-12-27T11:27:05+00:00",
           "roundup": false
+        },
+        {
+          "title": "10 high dividend yield stocks for 2027: Coal India, REC, PTL Enterprises, Indian Oil and others to watch | List",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/10-high-dividend-yield-stocks-for-2027-coal-india-rec-ptl-enterprises-indian-oil-and-others-to-watch-list-11798349094508.html",
+          "published": "2026-12-27T06:01:51+00:00",
+          "roundup": true
         }
       ]
     },
