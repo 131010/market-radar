@@ -200,6 +200,28 @@ def analyst_target_row(symbol, info, now):
     }
 
 
+NON_COMPANY_SECURITY_TYPES = {
+    "etf", "index", "mutual_fund", "fund", "debt", "bond", "commodity",
+}
+
+
+def is_company_security(stock):
+    """Keep active NSE issuers; exclude only explicitly identified non-company instruments.
+
+    Do not use a positive allowlist for security_type: older and newer security-master
+    rows can have NULL or different equity labels, which silently drops valid issuers.
+    The official NSE ETF master has its own master_source and is excluded explicitly.
+    """
+    source = str(stock.get("master_source") or "").strip().lower()
+    security_type = str(stock.get("security_type") or "").strip().lower()
+    name = str(stock.get("company_name") or "").strip().lower()
+    if source == "nse_etf" or security_type in NON_COMPANY_SECURITY_TYPES:
+        return False
+    if name.endswith(" etf"):
+        return False
+    return True
+
+
 def save_analyst_target(client, symbol):
     """Best effort: a target-price failure never fails the financial refresh."""
     try:
@@ -227,19 +249,19 @@ def main():
     client = mdlib.supabase_client()
     if args.symbols:
         symbols = [s.strip().upper() for s in args.symbols.split(",") if s.strip()]
-        stocks = client.table("stocks").select("symbol,company_name").in_("symbol", symbols).execute().data or []
+        stocks = client.table("stocks").select("symbol,company_name,security_type,master_source").in_("symbol", symbols).execute().data or []
+        stocks = [stock for stock in stocks if is_company_security(stock)]
     else:
         stocks = []
         start = 0
         while True:
             # ETFs and indices never publish company financial statements.
             page = (
-                client.table("stocks").select("symbol,company_name")
+                client.table("stocks").select("symbol,company_name,security_type,master_source")
                 .eq("exchange", "NSE").eq("active", True)
-                .or_("security_type.is.null,security_type.in.(equity,sme)")
                 .order("symbol").range(start, start + PAGE_SIZE - 1).execute().data or []
             )
-            stocks.extend(page)
+            stocks.extend(stock for stock in page if is_company_security(stock))
             if len(page) < PAGE_SIZE:
                 break
             start += PAGE_SIZE
