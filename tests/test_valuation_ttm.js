@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import "../valuation/engine.js";
+const E=globalThis.MRValuationEngine;
+const row=(pt,end,rev)=>({statement:'income',period_type:pt,period_end:end,basis:'provider_default',currency:'INR',unit:'INR',data:{revenue:rev}});
+const run=rows=>E.buildFinancials({statements:rows,company:{}}).revenue;
+const good=['2026-09-30','2026-06-30','2026-03-31','2025-12-31'].map(d=>row('quarterly',d,10)),ann=row('annual','2026-03-31',33);
+assert.equal(run(good.concat(ann)).value,40);
+const gap=['2026-09-30','2026-06-30','2025-06-30','2025-03-31'].map(d=>row('quarterly',d,10));
+assert.equal(run(gap.concat(ann)).value,33);
+const old=['2025-12-31','2025-09-30','2025-06-30','2025-03-31'].map(d=>row('quarterly',d,10));
+assert.equal(run(old.concat(ann)).value,33);
+console.log('TTM tests passed');
