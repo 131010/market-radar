@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T17:17:01.474049+00:00",
+  "generated_at": "2026-12-27T17:32:18.744259+00:00",
   "universe_count": 3254,
   "market": {
     "regime": "calm",
@@ -30650,35 +30650,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 16,
-      "latency_ms": 115,
+      "latency_ms": 55,
       "detail": "16 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 107,
+      "latency_ms": 269,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
-      "count": 67,
-      "latency_ms": 343,
-      "detail": "67 headlines"
+      "count": 66,
+      "latency_ms": 301,
+      "detail": "66 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 9,
-      "latency_ms": 131,
+      "latency_ms": 47,
       "detail": "9 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 71,
+      "latency_ms": 46,
       "detail": "35 headlines"
     }
   ],
@@ -39033,287 +39033,6 @@
       ]
     },
     {
-      "symbol": "PANACEABIO",
-      "name": "Panacea Biotec Limited",
-      "sector": "Healthcare",
-      "event": "Order win",
-      "mode": "heat",
-      "mentions": 1,
-      "sources": 1,
-      "heat": 5,
-      "news_age_days": 2,
-      "usual_move": 2.2,
-      "priced_in": 409,
-      "price": 370.45,
-      "rsi": 59.4,
-      "d50": 7.1,
-      "d200": -6.6,
-      "high_gap": 39.0,
-      "volume_x": 36.7,
-      "vol_persist": false,
-      "close_str": 0.62,
-      "move_since_news": 8.0,
-      "nifty_move": -1.0,
-      "alpha_since_news": 9.0,
-      "pre_news_move": -3.4,
-      "pre_news_vol_x": 0.53,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 6.0,
-      "quality_score": 3.0,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": -0.21,
-          "own": 0.56,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 0.02,
-          "own": 0.02,
-          "own_years": 3,
-          "peer": null,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": -5.11,
-          "own": -13.61,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 1,
-        "to": 3,
-        "bp": 0,
-        "tp": 0
-      },
-      "metrics": {
-        "roce": [
-          -0.2,
-          15.0
-        ],
-        "margin": [
-          -5.1,
-          14.0
-        ],
-        "debt": [
-          99,
-          75
-        ],
-        "cf": [
-          70,
-          70
-        ],
-        "val": [
-          26,
-          65
-        ]
-      },
-      "peers": [],
-      "pe": 123.5,
-      "pe_peer": null,
-      "series": [
-        100.0,
-        99.01,
-        105.38,
-        105.43,
-        103.33,
-        101.19,
-        100.71,
-        94.64,
-        96.62,
-        100.78,
-        100.24,
-        99.56,
-        97.21,
-        96.92,
-        97.32,
-        105.11
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-11-27",
-          "o": 351.95,
-          "h": 361.85,
-          "l": 348.2,
-          "c": 352.75,
-          "v": 103682
-        },
-        {
-          "d": "2026-11-30",
-          "o": 357.0,
-          "h": 358.15,
-          "l": 346.0,
-          "c": 347.3,
-          "v": 39062
-        },
-        {
-          "d": "2026-12-01",
-          "o": 350.95,
-          "h": 357.0,
-          "l": 345.05,
-          "c": 347.8,
-          "v": 56326
-        },
-        {
-          "d": "2026-12-02",
-          "o": 347.8,
-          "h": 353.5,
-          "l": 346.15,
-          "c": 347.2,
-          "v": 37085
-        },
-        {
-          "d": "2026-12-03",
-          "o": 348.2,
-          "h": 356.0,
-          "l": 344.0,
-          "c": 352.45,
-          "v": 32586
-        },
-        {
-          "d": "2026-12-04",
-          "o": 353.7,
-          "h": 353.9,
-          "l": 338.3,
-          "c": 348.95,
-          "v": 61631
-        },
-        {
-          "d": "2026-12-07",
-          "o": 351.5,
-          "h": 375.1,
-          "l": 348.95,
-          "c": 371.4,
-          "v": 491330
-        },
-        {
-          "d": "2026-12-08",
-          "o": 371.45,
-          "h": 383.2,
-          "l": 363.0,
-          "c": 371.6,
-          "v": 141337
-        },
-        {
-          "d": "2026-12-09",
-          "o": 371.6,
-          "h": 376.5,
-          "l": 361.7,
-          "c": 364.2,
-          "v": 77069
-        },
-        {
-          "d": "2026-12-10",
-          "o": 364.0,
-          "h": 367.5,
-          "l": 355.1,
-          "c": 356.65,
-          "v": 31108
-        },
-        {
-          "d": "2026-12-11",
-          "o": 355.0,
-          "h": 360.15,
-          "l": 353.0,
-          "c": 354.95,
-          "v": 28115
-        },
-        {
-          "d": "2026-12-14",
-          "o": 354.95,
-          "h": 358.8,
-          "l": 328.0,
-          "c": 333.55,
-          "v": 120769
-        },
-        {
-          "d": "2026-12-15",
-          "o": 333.55,
-          "h": 343.7,
-          "l": 330.25,
-          "c": 340.55,
-          "v": 65981
-        },
-        {
-          "d": "2026-12-16",
-          "o": 337.0,
-          "h": 371.15,
-          "l": 336.95,
-          "c": 355.2,
-          "v": 546607
-        },
-        {
-          "d": "2026-12-17",
-          "o": 353.0,
-          "h": 362.4,
-          "l": 347.0,
-          "c": 353.3,
-          "v": 65179
-        },
-        {
-          "d": "2026-12-18",
-          "o": 353.3,
-          "h": 359.0,
-          "l": 348.45,
-          "c": 350.9,
-          "v": 38451
-        },
-        {
-          "d": "2026-12-21",
-          "o": 346.7,
-          "h": 348.0,
-          "l": 338.0,
-          "c": 342.6,
-          "v": 56166
-        },
-        {
-          "d": "2026-12-22",
-          "o": 342.5,
-          "h": 347.45,
-          "l": 337.15,
-          "c": 341.6,
-          "v": 54008
-        },
-        {
-          "d": "2026-12-23",
-          "o": 339.3,
-          "h": 345.55,
-          "l": 338.0,
-          "c": 343.0,
-          "v": 40076
-        },
-        {
-          "d": "2026-12-24",
-          "o": 343.0,
-          "h": 388.75,
-          "l": 340.0,
-          "c": 370.45,
-          "v": 4979407
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Panacea Biotec stock surges on ₹350 cr. UNICEF vaccine order",
-          "source": "Zerodha Pulse",
-          "link": "https://www.thehindu.com/business/panacea-biotec-stock-surges-on-350-cr-unicef-vaccine-order/article71853552.ece",
-          "published": "2026-12-24T17:17:03+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
       "symbol": "QUESTLAB",
       "name": "Quest Laboratories Limited",
       "sector": "Other",
@@ -40766,6 +40485,308 @@
           "link": "https://www.livemint.com/market/stock-market-news/indusind-bank-shares-jump-17-in-2026-set-to-end-2-year-slump-whats-driving-recovery-and-how-much-upside-ahead-11798374136677.html",
           "published": "2026-12-27T14:00:13+00:00",
           "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "COALINDIA",
+      "name": "Coal India Limited",
+      "sector": "Oil Gas & Consumable Fuels",
+      "event": "Capital action",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 1,
+      "heat": 5,
+      "news_age_days": 0,
+      "usual_move": 4.2,
+      "priced_in": 0,
+      "price": 383.0,
+      "rsi": 41.3,
+      "d50": -3.1,
+      "d200": -10.3,
+      "high_gap": 20.5,
+      "volume_x": 0.5,
+      "vol_persist": false,
+      "close_str": 0.65,
+      "move_since_news": 0.0,
+      "nifty_move": 0.0,
+      "alpha_since_news": 0.0,
+      "pre_news_move": -1.1,
+      "pre_news_vol_x": 0.6,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 6.0,
+      "quality_score": 5.0,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 19.62,
+          "own": 26.79,
+          "own_years": 3,
+          "peer": 10.77,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 0.12,
+          "own": 0.08,
+          "own_years": 3,
+          "peer": 0.64,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": 1.39,
+          "own": 0.82,
+          "own_years": 3,
+          "peer": 2.0,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 19.02,
+          "own": 28.64,
+          "own_years": 3,
+          "peer": 15.91,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 1,
+        "to": 4,
+        "bp": 3,
+        "tp": 4
+      },
+      "metrics": {
+        "roce": [
+          19.6,
+          10.8
+        ],
+        "margin": [
+          19.0,
+          15.9
+        ],
+        "debt": [
+          96,
+          78
+        ],
+        "cf": [
+          100,
+          100
+        ],
+        "val": [
+          98,
+          68
+        ]
+      },
+      "peers": [
+        "AEGISLOG",
+        "AEGISVOPAK",
+        "ATGL",
+        "BHARATCOAL"
+      ],
+      "pe": 7.3,
+      "pe_peer": 105.9,
+      "series": [
+        100.0,
+        99.23,
+        100.0,
+        100.15,
+        99.67,
+        98.82,
+        99.76,
+        99.3,
+        98.58,
+        97.87,
+        99.18,
+        99.4,
+        99.08,
+        99.45,
+        97.93,
+        98.08
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-11-27",
+          "o": 390.0,
+          "h": 390.7,
+          "l": 384.5,
+          "c": 388.85,
+          "v": 7264118
+        },
+        {
+          "d": "2026-11-30",
+          "o": 388.85,
+          "h": 391.95,
+          "l": 385.0,
+          "c": 390.95,
+          "v": 21510109
+        },
+        {
+          "d": "2026-12-01",
+          "o": 391.0,
+          "h": 397.3,
+          "l": 389.2,
+          "c": 393.8,
+          "v": 10025280
+        },
+        {
+          "d": "2026-12-02",
+          "o": 395.75,
+          "h": 397.0,
+          "l": 390.1,
+          "c": 392.1,
+          "v": 5873643
+        },
+        {
+          "d": "2026-12-03",
+          "o": 393.5,
+          "h": 395.5,
+          "l": 388.7,
+          "c": 390.5,
+          "v": 4896515
+        },
+        {
+          "d": "2026-12-04",
+          "o": 390.5,
+          "h": 392.1,
+          "l": 387.5,
+          "c": 387.5,
+          "v": 5631573
+        },
+        {
+          "d": "2026-12-07",
+          "o": 388.9,
+          "h": 391.95,
+          "l": 388.15,
+          "c": 390.5,
+          "v": 7745023
+        },
+        {
+          "d": "2026-12-08",
+          "o": 390.5,
+          "h": 392.3,
+          "l": 389.25,
+          "c": 391.1,
+          "v": 7197710
+        },
+        {
+          "d": "2026-12-09",
+          "o": 391.5,
+          "h": 392.3,
+          "l": 389.1,
+          "c": 389.2,
+          "v": 8789504
+        },
+        {
+          "d": "2026-12-10",
+          "o": 393.1,
+          "h": 393.6,
+          "l": 385.35,
+          "c": 385.9,
+          "v": 8501195
+        },
+        {
+          "d": "2026-12-11",
+          "o": 385.35,
+          "h": 391.55,
+          "l": 384.5,
+          "c": 389.55,
+          "v": 9212438
+        },
+        {
+          "d": "2026-12-14",
+          "o": 389.55,
+          "h": 390.6,
+          "l": 385.4,
+          "c": 387.75,
+          "v": 6503516
+        },
+        {
+          "d": "2026-12-15",
+          "o": 389.0,
+          "h": 389.0,
+          "l": 384.75,
+          "c": 384.95,
+          "v": 6582288
+        },
+        {
+          "d": "2026-12-16",
+          "o": 384.55,
+          "h": 388.0,
+          "l": 382.2,
+          "c": 382.2,
+          "v": 6278387
+        },
+        {
+          "d": "2026-12-17",
+          "o": 382.2,
+          "h": 388.2,
+          "l": 381.85,
+          "c": 387.3,
+          "v": 4674419
+        },
+        {
+          "d": "2026-12-18",
+          "o": 387.0,
+          "h": 391.2,
+          "l": 386.25,
+          "c": 388.15,
+          "v": 5496604
+        },
+        {
+          "d": "2026-12-21",
+          "o": 388.15,
+          "h": 389.55,
+          "l": 385.5,
+          "c": 386.9,
+          "v": 2856065
+        },
+        {
+          "d": "2026-12-22",
+          "o": 386.8,
+          "h": 388.35,
+          "l": 384.0,
+          "c": 388.35,
+          "v": 2913776
+        },
+        {
+          "d": "2026-12-23",
+          "o": 387.9,
+          "h": 388.0,
+          "l": 380.05,
+          "c": 382.4,
+          "v": 8979537
+        },
+        {
+          "d": "2026-12-24",
+          "o": 382.3,
+          "h": 384.1,
+          "l": 380.95,
+          "c": 383.0,
+          "v": 3730560
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "PSU dividend stocks: ONGC, PFC, Coal India, NMDC — high yield or rising payouts, what matters more?",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/psu-dividend-stocks-ongc-pfc-coal-india-nmdc-high-yield-or-rising-payouts-what-matters-more-11798376414263.html",
+          "published": "2026-12-27T13:33:16+00:00",
+          "roundup": false
+        },
+        {
+          "title": "10 high dividend yield stocks for 2027: Coal India, REC, PTL Enterprises, Indian Oil and others to watch | List",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/10-high-dividend-yield-stocks-for-2027-coal-india-rec-ptl-enterprises-indian-oil-and-others-to-watch-list-11798349094508.html",
+          "published": "2026-12-27T06:01:51+00:00",
+          "roundup": true
         }
       ]
     }
