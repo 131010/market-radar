@@ -463,7 +463,7 @@ export default {
       const symbol = (url.searchParams.get("symbol") || "").trim().toUpperCase().replace(/[^A-Z0-9&.-]/g, "").slice(0, 30);
       if (!symbol) return Response.json({ ok: false, error: "A valid NSE symbol is required" }, { status: 400, headers: cors });
       if (!env.INDIANAPI_KEY) return Response.json({ ok: false, error: "Analyst data is not configured" }, { status: 503, headers: cors });
-      const cacheKey = new Request("https://analyst-cache.internal/v2/" + encodeURIComponent(symbol));
+      const cacheKey = new Request("https://analyst-cache.internal/v3/" + encodeURIComponent(symbol));
       const edgeCache = typeof caches !== "undefined" ? caches.default : null;
       if (edgeCache) {
         const cached = await edgeCache.match(cacheKey);
@@ -519,12 +519,30 @@ export default {
         flatten(payload && payload.analystView, "Analyst view", details, 0);
         flatten(payload && payload.recosBar, "Recommendation mix", details, 0);
       }
-      const hasTarget = finite(priceTarget.Mean) !== null || finite(priceTarget.Median) !== null;
+      // Fallback target price: latest stored Yahoo snapshot, ignored once older than 30 days.
+      let stored = null;
+      if (finite(priceTarget.Mean) === null && finite(priceTarget.Median) === null && env.SUPABASE_SERVICE_ROLE_KEY) {
+        try {
+          const since = new Date(Date.now() - 30 * 864e5).toISOString();
+          const rows = await fetch(getSupabaseUrl(env) + "/rest/v1/analyst_consensus_snapshots?provider=eq.yahoo&symbol=eq." + encodeURIComponent(symbol) +
+            "&captured_at=gte." + encodeURIComponent(since) + "&order=captured_at.desc&limit=1",
+            { headers: { "apikey": env.SUPABASE_SERVICE_ROLE_KEY, "Authorization": "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY } });
+          if (rows.ok) stored = (await rows.json())[0] || null;
+        } catch (error) {
+          console.error("stored_target_read_failed", symbol, String(error));
+        }
+      }
+      const hasTarget = finite(priceTarget.Mean) !== null || finite(priceTarget.Median) !== null || finite(stored && stored.target_mean) !== null;
       const hasRecommendation = distribution.length > 0 || details.length > 0 || finite(recommendation.Mean) !== null;
       const status = hasTarget ? "target_and_recommendations" : hasRecommendation ? "recommendations_only" : "no_coverage";
+      const storedTarget = stored && finite(stored.target_mean) !== null ? {
+        currency: "INR", mean: finite(stored.target_mean), median: finite(stored.target_median), high: finite(stored.target_high),
+        low: finite(stored.target_low), estimate_count: finite(stored.target_estimate_count), standard_deviation: null,
+        source: "Yahoo Finance (unofficial)", as_of: stored.snapshot_date
+      } : null;
       const result = {
         ok: true, symbol, provider: "IndianAPI", status, mode, retrieved_at: new Date().toISOString(),
-        target: hasTarget ? {
+        target: storedTarget ? storedTarget : hasTarget ? {
           currency: String(priceTarget.CurrencyCode || "INR").toUpperCase(),
           mean: finite(priceTarget.Mean), median: finite(priceTarget.Median), high: finite(priceTarget.High),
           low: finite(priceTarget.Low), estimate_count: finite(priceTarget.NumberOfEstimates),
@@ -535,7 +553,7 @@ export default {
           distribution, details: details.slice(0, 24)
         },
         snapshots: Array.isArray(payload && payload.priceTargetSnapshots) ? payload.priceTargetSnapshots.slice(0, 4) : [],
-        note: hasTarget ? "External analyst consensus target prices; not Market Radar's internal valuation." :
+        note: storedTarget ? "Target price from Yahoo Finance (unofficial); ratings from IndianAPI. Not Market Radar's internal valuation." : hasTarget ? "External analyst consensus target prices; not Market Radar's internal valuation." :
           hasRecommendation ? "External analyst recommendation data only. Target-price consensus is not available on the connected API tier." :
           "IndianAPI returned no analyst coverage for this symbol."
       };
