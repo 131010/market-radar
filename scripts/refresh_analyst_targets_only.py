@@ -94,7 +94,7 @@ def main():
             print(f"[{index}/{len(pending)}] Fetching {symbol}.NS", flush=True)
             with request_deadline(YAHOO_REQUEST_TIMEOUT_SECONDS):
                 info = yf.Ticker(symbol + ".NS").info
-            row = analyst_target_row(symbol, info, datetime.now(timezone.utc))
+            row = analyst_target_row(symbol, info or {}, datetime.now(timezone.utc))
             if row:
                 client.table("analyst_consensus_snapshots").upsert(
                     row, on_conflict="provider,symbol,provider_record_key"
