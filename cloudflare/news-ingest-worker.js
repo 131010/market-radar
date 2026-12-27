@@ -457,7 +457,8 @@ export default {
       }, { headers: cors });
     }
 
-    // On-demand analyst consensus. Try target prices first, then fall back to the core
+    // On-demand analyst consensus. Browser caching is disabled; edge cache remains versioned.
+    // Try target prices first, then fall back to the core
     // stock endpoint for recommendations-only coverage. Edge cache TTL: six hours.
     if (url.pathname === "/analyst-consensus" && request.method === "GET") {
       const symbol = (url.searchParams.get("symbol") || "").trim().toUpperCase().replace(/[^A-Z0-9&.-]/g, "").slice(0, 30);
