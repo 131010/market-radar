@@ -1,0 +1,28 @@
+name: Audit analyst target-price coverage
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Audit complete active NSE universe against saved analyst snapshots
+        run: python scripts/audit_analyst_target_coverage.py
+      - name: Upload coverage audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: analyst-target-coverage-audit
+          path: analyst-target-audit/
+          if-no-files-found: error
