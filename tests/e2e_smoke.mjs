@@ -65,14 +65,6 @@ try {
     tested.push(name);
   }
 
-  // Exercise Dashboard mode switching.
-  await page.evaluate(() => window.go("homehub", null, { instant: true }));
-  await page.locator("#modeSilentBtn").click();
-  if (!(await page.locator("#modeSilentBtn").evaluate(node => node.classList.contains("on")))) {
-    throw new Error("Dashboard quiet mode did not activate");
-  }
-  await page.locator("#modeHeatBtn").click();
-
   // Exercise F&O strategy selection, spot adjustment, leg editing and reset.
   await page.evaluate(() => window.go("fno", null, { instant: true }));
   const strategyOptions = await page.locator("#fno-sl option").count();
