@@ -22,7 +22,7 @@ const NSE_GENERIC_LINK = "https://www.nseindia.com/companies-listing/corporate-f
 // Per-run insert budget: keeps a run well inside Cloudflare's subrequest limit even if a feed returns thousands of items.
 const MAX_ROWS_PER_RUN = 1500;
 const INSERT_BATCH_SIZE = 500;
-const SUPABASE_URL_FALLBACK = "https://frwehaewtfpjzjuhtfit.supabase.co";
+const SUPABASE_URL_FALLBACK = "https://ymuhvwpvzuvifpkitshl.supabase.co";
 
 function getSupabaseUrl(env) {
   const url = env.SUPABASE_URL || SUPABASE_URL_FALLBACK;
@@ -601,7 +601,7 @@ export default {
         return Response.json({ ok: false, error: "Invalid statement or period type" }, { status: 400, headers: cors });
       }
       const params = new URLSearchParams({
-        select: "id,symbol,statement,period_type,basis,period_end,currency,unit,data,provider,source_url,fetched_at",
+        select: "id,symbol,statement,period_type,basis,period_end,currency,unit,data,normalized_data,normalization_version,provider,source_url,fetched_at",
         symbol: "eq." + symbol, statement: "eq." + statement, period_type: "eq." + periodType,
         order: "period_end.desc", limit: "20"
       });
