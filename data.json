@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T14:32:19.572668+00:00",
+  "generated_at": "2026-12-28T14:47:03.412335+00:00",
   "universe_count": 3254,
   "market": {
     "regime": "calm",
@@ -30530,35 +30530,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 20,
-      "latency_ms": 120,
+      "latency_ms": 172,
       "detail": "20 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 323,
+      "latency_ms": 122,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
-      "count": 83,
-      "latency_ms": 318,
-      "detail": "83 headlines"
+      "count": 85,
+      "latency_ms": 433,
+      "detail": "85 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 32,
-      "latency_ms": 89,
+      "latency_ms": 210,
       "detail": "32 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 69,
+      "latency_ms": 137,
       "detail": "35 headlines"
     }
   ],
@@ -36364,313 +36364,6 @@
   },
   "stocks": [
     {
-      "symbol": "YESBANK",
-      "name": "Yes Bank Limited",
-      "sector": "Financial Services",
-      "event": "M&A or stake",
-      "mode": "heat",
-      "mentions": 4,
-      "sources": 3,
-      "heat": 17,
-      "news_age_days": 0,
-      "usual_move": 2.5,
-      "priced_in": 292,
-      "price": 21.2,
-      "rsi": 78.7,
-      "d50": 21.3,
-      "d200": 2.0,
-      "high_gap": 16.8,
-      "volume_x": 7.4,
-      "vol_persist": true,
-      "close_str": 0.93,
-      "move_since_news": 7.7,
-      "nifty_move": 0.4,
-      "alpha_since_news": 7.3,
-      "pre_news_move": 11.1,
-      "pre_news_vol_x": 1.76,
-      "leaky": true,
-      "conviction_tag": "Quiet Accumulation",
-      "timing_score": 0.5,
-      "quality_score": 5.0,
-      "quality": [
-        {
-          "label": "Return on equity",
-          "now": 6.86,
-          "own": 3.32,
-          "own_years": 3,
-          "peer": 12.67,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Return on assets",
-          "now": 0.75,
-          "own": 0.37,
-          "own_years": 3,
-          "peer": 3.54,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Net profit margin",
-          "now": 19.05,
-          "own": 10.53,
-          "own_years": 3,
-          "peer": 30.59,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 3,
-        "to": 3,
-        "bp": 0,
-        "tp": 3
-      },
-      "metrics": {
-        "roce": [
-          6.9,
-          12.7
-        ],
-        "margin": [
-          19.1,
-          30.6
-        ],
-        "debt": [
-          75,
-          75
-        ],
-        "cf": [
-          70,
-          70
-        ],
-        "val": [
-          92,
-          68
-        ]
-      },
-      "peers": [
-        "360ONE",
-        "AADHARHFC",
-        "AAVAS",
-        "ABCAPITAL"
-      ],
-      "pe": 14.9,
-      "pe_peer": 20.1,
-      "series": [
-        100.0,
-        99.49,
-        100.74,
-        103.92,
-        102.67,
-        102.61,
-        102.1,
-        102.67,
-        100.74,
-        100.74,
-        105.57,
-        104.94,
-        104.09,
-        104.94,
-        111.88,
-        120.45
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-11-30",
-          "o": 17.9,
-          "h": 17.92,
-          "l": 17.62,
-          "c": 17.91,
-          "v": 116361545
-        },
-        {
-          "d": "2026-12-01",
-          "o": 17.9,
-          "h": 17.94,
-          "l": 17.73,
-          "c": 17.73,
-          "v": 53784071
-        },
-        {
-          "d": "2026-12-02",
-          "o": 17.82,
-          "h": 17.82,
-          "l": 17.46,
-          "c": 17.62,
-          "v": 79014776
-        },
-        {
-          "d": "2026-12-03",
-          "o": 17.65,
-          "h": 17.68,
-          "l": 17.31,
-          "c": 17.4,
-          "v": 70464879
-        },
-        {
-          "d": "2026-12-04",
-          "o": 17.25,
-          "h": 17.6,
-          "l": 17.04,
-          "c": 17.6,
-          "v": 92631336
-        },
-        {
-          "d": "2026-12-07",
-          "o": 17.6,
-          "h": 17.69,
-          "l": 17.46,
-          "c": 17.51,
-          "v": 48254766
-        },
-        {
-          "d": "2026-12-08",
-          "o": 17.64,
-          "h": 17.76,
-          "l": 17.56,
-          "c": 17.73,
-          "v": 54894660
-        },
-        {
-          "d": "2026-12-09",
-          "o": 17.72,
-          "h": 18.6,
-          "l": 17.67,
-          "c": 18.29,
-          "v": 237368400
-        },
-        {
-          "d": "2026-12-10",
-          "o": 18.24,
-          "h": 18.42,
-          "l": 17.96,
-          "c": 18.07,
-          "v": 93122068
-        },
-        {
-          "d": "2026-12-11",
-          "o": 18.0,
-          "h": 18.23,
-          "l": 17.92,
-          "c": 18.06,
-          "v": 84724899
-        },
-        {
-          "d": "2026-12-14",
-          "o": 18.1,
-          "h": 18.27,
-          "l": 17.9,
-          "c": 17.97,
-          "v": 68809765
-        },
-        {
-          "d": "2026-12-15",
-          "o": 18.13,
-          "h": 18.13,
-          "l": 17.78,
-          "c": 18.07,
-          "v": 84246081
-        },
-        {
-          "d": "2026-12-16",
-          "o": 18.03,
-          "h": 18.04,
-          "l": 17.64,
-          "c": 17.73,
-          "v": 63752366
-        },
-        {
-          "d": "2026-12-17",
-          "o": 17.73,
-          "h": 17.75,
-          "l": 17.56,
-          "c": 17.73,
-          "v": 45516667
-        },
-        {
-          "d": "2026-12-18",
-          "o": 17.77,
-          "h": 18.77,
-          "l": 17.76,
-          "c": 18.58,
-          "v": 263339124
-        },
-        {
-          "d": "2026-12-21",
-          "o": 18.62,
-          "h": 19.07,
-          "l": 18.23,
-          "c": 18.47,
-          "v": 129931743
-        },
-        {
-          "d": "2026-12-22",
-          "o": 18.42,
-          "h": 18.66,
-          "l": 17.75,
-          "c": 18.32,
-          "v": 137356311
-        },
-        {
-          "d": "2026-12-23",
-          "o": 18.25,
-          "h": 18.55,
-          "l": 18.07,
-          "c": 18.47,
-          "v": 83375476
-        },
-        {
-          "d": "2026-12-24",
-          "o": 18.43,
-          "h": 20.24,
-          "l": 18.39,
-          "c": 19.69,
-          "v": 490437002
-        },
-        {
-          "d": "2026-12-28",
-          "o": 20.6,
-          "h": 21.31,
-          "l": 19.75,
-          "c": 21.2,
-          "v": 896378526
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "YES Bank Says No Impact From Acquisition Report, Board To Review Fundraising On Dec 30",
-          "source": "Zerodha Pulse",
-          "link": "https://www.ndtvprofit.com/markets/yes-bank-issues-clarification-says-no-impact-from-acquisition-report-board-to-review-fundraising-on-december-30-acquisition-report-apans-sumitomo-mits-12520472#publisher=newsstand",
-          "published": "2026-12-28T12:15:57+00:00",
-          "roundup": false
-        },
-        {
-          "title": "Japan's SMFG plans to raise stake in Yes Bank; open offer, fresh equity issue likely: Report. Shares up 18% in December",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/japans-smfg-plans-to-raise-stake-in-yes-bank-open-offer-fresh-equity-issue-likely-report-shares-up-18-in-december-11798452941983.html",
-          "published": "2026-12-28T11:30:09+00:00",
-          "roundup": false
-        },
-        {
-          "title": "Japan's SMFG confirms plans under consideration to raise stake in Yes Bank",
-          "source": "Zerodha Pulse",
-          "link": "https://www.business-standard.com/companies/news/japan-smfg-confirms-plans-under-consideration-to-raise-stake-in-yes-bank-126122800238_1.html",
-          "published": "2026-12-28T05:24:44+00:00",
-          "roundup": false
-        },
-        {
-          "title": "YES Bank spikes 5% as lender weighs fundraise amid SMBC stake hike buzz",
-          "source": "Business Standard",
-          "link": "https://www.business-standard.com/markets/news/yes-bank-share-price-spikes-5-as-lender-weighs-fundraise-amid-smbc-stake-hike-buzz-126122800176_1.html",
-          "published": "2026-12-28T04:30:53+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
       "symbol": "INFY",
       "name": "Infosys Limited",
       "sector": "Information Technology",
@@ -38476,6 +38169,299 @@
           "source": "Business Standard",
           "link": "https://www.business-standard.com/markets/news/tenneco-clean-air-shares-rally-over-14-amid-heavy-trading-volume-126122800493_1.html",
           "published": "2026-12-28T08:46:21+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "YESBANK",
+      "name": "Yes Bank Limited",
+      "sector": "Financial Services",
+      "event": "Fundraise",
+      "mode": "heat",
+      "mentions": 2,
+      "sources": 2,
+      "heat": 10,
+      "news_age_days": 0,
+      "usual_move": 1.6,
+      "priced_in": 456,
+      "price": 21.2,
+      "rsi": 78.7,
+      "d50": 21.3,
+      "d200": 2.0,
+      "high_gap": 16.8,
+      "volume_x": 7.4,
+      "vol_persist": true,
+      "close_str": 0.93,
+      "move_since_news": 7.7,
+      "nifty_move": 0.4,
+      "alpha_since_news": 7.3,
+      "pre_news_move": 11.1,
+      "pre_news_vol_x": 1.76,
+      "leaky": true,
+      "conviction_tag": "Quiet Accumulation",
+      "timing_score": 0.5,
+      "quality_score": 5.0,
+      "quality": [
+        {
+          "label": "Return on equity",
+          "now": 6.86,
+          "own": 3.32,
+          "own_years": 3,
+          "peer": 12.67,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Return on assets",
+          "now": 0.75,
+          "own": 0.37,
+          "own_years": 3,
+          "peer": 3.54,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Net profit margin",
+          "now": 19.05,
+          "own": 10.53,
+          "own_years": 3,
+          "peer": 30.59,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 3,
+        "to": 3,
+        "bp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "roce": [
+          6.9,
+          12.7
+        ],
+        "margin": [
+          19.1,
+          30.6
+        ],
+        "debt": [
+          75,
+          75
+        ],
+        "cf": [
+          70,
+          70
+        ],
+        "val": [
+          92,
+          68
+        ]
+      },
+      "peers": [
+        "360ONE",
+        "AADHARHFC",
+        "AAVAS",
+        "ABCAPITAL"
+      ],
+      "pe": 14.9,
+      "pe_peer": 20.1,
+      "series": [
+        100.0,
+        99.49,
+        100.74,
+        103.92,
+        102.67,
+        102.61,
+        102.1,
+        102.67,
+        100.74,
+        100.74,
+        105.57,
+        104.94,
+        104.09,
+        104.94,
+        111.88,
+        120.45
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-11-30",
+          "o": 17.9,
+          "h": 17.92,
+          "l": 17.62,
+          "c": 17.91,
+          "v": 116361545
+        },
+        {
+          "d": "2026-12-01",
+          "o": 17.9,
+          "h": 17.94,
+          "l": 17.73,
+          "c": 17.73,
+          "v": 53784071
+        },
+        {
+          "d": "2026-12-02",
+          "o": 17.82,
+          "h": 17.82,
+          "l": 17.46,
+          "c": 17.62,
+          "v": 79014776
+        },
+        {
+          "d": "2026-12-03",
+          "o": 17.65,
+          "h": 17.68,
+          "l": 17.31,
+          "c": 17.4,
+          "v": 70464879
+        },
+        {
+          "d": "2026-12-04",
+          "o": 17.25,
+          "h": 17.6,
+          "l": 17.04,
+          "c": 17.6,
+          "v": 92631336
+        },
+        {
+          "d": "2026-12-07",
+          "o": 17.6,
+          "h": 17.69,
+          "l": 17.46,
+          "c": 17.51,
+          "v": 48254766
+        },
+        {
+          "d": "2026-12-08",
+          "o": 17.64,
+          "h": 17.76,
+          "l": 17.56,
+          "c": 17.73,
+          "v": 54894660
+        },
+        {
+          "d": "2026-12-09",
+          "o": 17.72,
+          "h": 18.6,
+          "l": 17.67,
+          "c": 18.29,
+          "v": 237368400
+        },
+        {
+          "d": "2026-12-10",
+          "o": 18.24,
+          "h": 18.42,
+          "l": 17.96,
+          "c": 18.07,
+          "v": 93122068
+        },
+        {
+          "d": "2026-12-11",
+          "o": 18.0,
+          "h": 18.23,
+          "l": 17.92,
+          "c": 18.06,
+          "v": 84724899
+        },
+        {
+          "d": "2026-12-14",
+          "o": 18.1,
+          "h": 18.27,
+          "l": 17.9,
+          "c": 17.97,
+          "v": 68809765
+        },
+        {
+          "d": "2026-12-15",
+          "o": 18.13,
+          "h": 18.13,
+          "l": 17.78,
+          "c": 18.07,
+          "v": 84246081
+        },
+        {
+          "d": "2026-12-16",
+          "o": 18.03,
+          "h": 18.04,
+          "l": 17.64,
+          "c": 17.73,
+          "v": 63752366
+        },
+        {
+          "d": "2026-12-17",
+          "o": 17.73,
+          "h": 17.75,
+          "l": 17.56,
+          "c": 17.73,
+          "v": 45516667
+        },
+        {
+          "d": "2026-12-18",
+          "o": 17.77,
+          "h": 18.77,
+          "l": 17.76,
+          "c": 18.58,
+          "v": 263339124
+        },
+        {
+          "d": "2026-12-21",
+          "o": 18.62,
+          "h": 19.07,
+          "l": 18.23,
+          "c": 18.47,
+          "v": 129931743
+        },
+        {
+          "d": "2026-12-22",
+          "o": 18.42,
+          "h": 18.66,
+          "l": 17.75,
+          "c": 18.32,
+          "v": 137356311
+        },
+        {
+          "d": "2026-12-23",
+          "o": 18.25,
+          "h": 18.55,
+          "l": 18.07,
+          "c": 18.47,
+          "v": 83375476
+        },
+        {
+          "d": "2026-12-24",
+          "o": 18.43,
+          "h": 20.24,
+          "l": 18.39,
+          "c": 19.69,
+          "v": 490437002
+        },
+        {
+          "d": "2026-12-28",
+          "o": 20.6,
+          "h": 21.31,
+          "l": 19.75,
+          "c": 21.2,
+          "v": 896378526
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Japan's SMFG plans to raise stake in Yes Bank; open offer, fresh equity issue likely: Report. Shares up 18% in December",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/japans-smfg-plans-to-raise-stake-in-yes-bank-open-offer-fresh-equity-issue-likely-report-shares-up-18-in-december-11798452941983.html",
+          "published": "2026-12-28T11:30:09+00:00",
+          "roundup": false
+        },
+        {
+          "title": "YES Bank spikes 5% as lender weighs fundraise amid SMBC stake hike buzz",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/yes-bank-share-price-spikes-5-as-lender-weighs-fundraise-amid-smbc-stake-hike-buzz-126122800176_1.html",
+          "published": "2026-12-28T04:30:53+00:00",
           "roundup": false
         }
       ]
@@ -40837,296 +40823,6 @@
     }
   ],
   "silent_stocks": [
-    {
-      "symbol": "SUNCLAY",
-      "name": "Sundaram Clayton Limited",
-      "sector": "Industrials",
-      "event": "Order win",
-      "mode": "silent",
-      "mentions": 1,
-      "sources": 1,
-      "heat": 5,
-      "news_age_days": 0,
-      "usual_move": 2.2,
-      "priced_in": 0,
-      "price": 839.2,
-      "rsi": 14.4,
-      "d50": -18.9,
-      "d200": -32.7,
-      "high_gap": 45.1,
-      "volume_x": 10.0,
-      "vol_persist": false,
-      "close_str": 0.09,
-      "move_since_news": -9.3,
-      "nifty_move": 0.4,
-      "alpha_since_news": -9.7,
-      "pre_news_move": -2.1,
-      "pre_news_vol_x": 0.31,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 3.0,
-      "quality_score": 6.7,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 19.77,
-          "own": 0.91,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 1.0,
-          "own": 1.78,
-          "own_years": 3,
-          "peer": null,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": -0.02,
-          "own": null,
-          "own_years": 0,
-          "peer": null,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": -4.93,
-          "own": -3.15,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 2,
-        "to": 3,
-        "bp": 0,
-        "tp": 0
-      },
-      "metrics": {
-        "roce": [
-          19.8,
-          15.0
-        ],
-        "margin": [
-          -4.9,
-          14.0
-        ],
-        "debt": [
-          65,
-          75
-        ],
-        "cf": [
-          10,
-          70
-        ],
-        "val": [
-          95,
-          65
-        ]
-      },
-      "peers": [],
-      "pe": 7.7,
-      "pe_peer": null,
-      "series": [
-        100.0,
-        98.76,
-        98.05,
-        98.32,
-        97.66,
-        96.92,
-        96.42,
-        94.69,
-        94.74,
-        94.08,
-        94.98,
-        94.71,
-        93.94,
-        92.84,
-        92.1,
-        83.52
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-11-30",
-          "o": 1039.4,
-          "h": 1040.9,
-          "l": 1014.0,
-          "c": 1021.0,
-          "v": 7100
-        },
-        {
-          "d": "2026-12-01",
-          "o": 1032.7,
-          "h": 1042.3,
-          "l": 1018.7,
-          "c": 1021.6,
-          "v": 3279
-        },
-        {
-          "d": "2026-12-02",
-          "o": 1030.1,
-          "h": 1053.8,
-          "l": 1015.0,
-          "c": 1033.6,
-          "v": 8997
-        },
-        {
-          "d": "2026-12-03",
-          "o": 1028.8,
-          "h": 1031.0,
-          "l": 1008.1,
-          "c": 1014.4,
-          "v": 3326
-        },
-        {
-          "d": "2026-12-04",
-          "o": 1028.2,
-          "h": 1028.2,
-          "l": 997.7,
-          "c": 1004.8,
-          "v": 3063
-        },
-        {
-          "d": "2026-12-07",
-          "o": 1014.8,
-          "h": 1020.1,
-          "l": 985.0,
-          "c": 992.3,
-          "v": 7397
-        },
-        {
-          "d": "2026-12-08",
-          "o": 993.0,
-          "h": 1005.6,
-          "l": 979.0,
-          "c": 985.2,
-          "v": 4385
-        },
-        {
-          "d": "2026-12-09",
-          "o": 986.0,
-          "h": 998.0,
-          "l": 976.0,
-          "c": 987.9,
-          "v": 10635
-        },
-        {
-          "d": "2026-12-10",
-          "o": 980.1,
-          "h": 1002.0,
-          "l": 978.4,
-          "c": 981.3,
-          "v": 4244
-        },
-        {
-          "d": "2026-12-11",
-          "o": 997.6,
-          "h": 998.0,
-          "l": 970.0,
-          "c": 973.9,
-          "v": 4300
-        },
-        {
-          "d": "2026-12-14",
-          "o": 974.0,
-          "h": 990.0,
-          "l": 965.0,
-          "c": 968.8,
-          "v": 3247
-        },
-        {
-          "d": "2026-12-15",
-          "o": 968.8,
-          "h": 981.9,
-          "l": 945.0,
-          "c": 951.4,
-          "v": 7555
-        },
-        {
-          "d": "2026-12-16",
-          "o": 957.1,
-          "h": 963.5,
-          "l": 940.0,
-          "c": 951.9,
-          "v": 20559
-        },
-        {
-          "d": "2026-12-17",
-          "o": 945.1,
-          "h": 960.0,
-          "l": 940.1,
-          "c": 945.3,
-          "v": 3105
-        },
-        {
-          "d": "2026-12-18",
-          "o": 943.0,
-          "h": 972.8,
-          "l": 943.0,
-          "c": 954.4,
-          "v": 4049
-        },
-        {
-          "d": "2026-12-21",
-          "o": 959.0,
-          "h": 960.0,
-          "l": 935.9,
-          "c": 951.6,
-          "v": 2271
-        },
-        {
-          "d": "2026-12-22",
-          "o": 952.6,
-          "h": 956.7,
-          "l": 935.0,
-          "c": 943.9,
-          "v": 2694
-        },
-        {
-          "d": "2026-12-23",
-          "o": 944.2,
-          "h": 948.0,
-          "l": 929.7,
-          "c": 932.9,
-          "v": 3449
-        },
-        {
-          "d": "2026-12-24",
-          "o": 934.1,
-          "h": 938.0,
-          "l": 916.9,
-          "c": 925.4,
-          "v": 5877
-        },
-        {
-          "d": "2026-12-28",
-          "o": 929.2,
-          "h": 930.6,
-          "l": 830.0,
-          "c": 839.2,
-          "v": 56243
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Sundaram-Clayton Confirms SEBI Notice On Company Secy Appointment, Says Not A Removal Order",
-          "source": "Zerodha Pulse",
-          "link": "https://www.ndtvprofit.com/markets/sundaram-clayton-confirms-sebi-notice-on-company-secy-appointment-says-not-a-removal-order-12521787#publisher=newsstand",
-          "published": "2026-12-28T11:33:36+00:00",
-          "roundup": false
-        }
-      ]
-    },
     {
       "symbol": "HUBTOWN",
       "name": "Hubtown Limited",
