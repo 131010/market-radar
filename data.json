@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-28T03:47:01.377400+00:00",
+  "generated_at": "2026-12-28T04:02:17.257500+00:00",
   "universe_count": 3254,
   "market": {
     "regime": "calm",
-    "nifty_5d": -2.08,
+    "nifty_5d": -2.07,
     "vix": null,
     "breadth": {
       "as_of": "2026-12-24",
@@ -30473,42 +30473,12 @@
       },
       "sensex": {
         "name": "SENSEX",
-        "value": 82179.2,
-        "change_pct": -0.95,
-        "as_of": "2026-12-24",
-        "data_status": "current",
-        "series": [
-          81911.01,
-          81592.45,
-          82104.79,
-          82532.19,
-          82031.81,
-          83021.75,
-          83919.71,
-          82435.99,
-          83938.28,
-          84328.59,
-          83339.26,
-          85021.02,
-          84483.08,
-          83630.69,
-          83367.37,
-          83796.94,
-          84478.13,
-          84406.94,
-          84512.45,
-          83839.77,
-          84605.19,
-          84602.55,
-          84459.91,
-          83537.32,
-          83586.55,
-          83654.4,
-          83277.82,
-          82831.56,
-          82965.33,
-          82179.2
-        ]
+        "value": null,
+        "change_pct": null,
+        "as_of": null,
+        "data_status": "unavailable",
+        "detail": "provider session 2026-12-28 does not match official NSE session 2026-12-24",
+        "series": []
       },
       "nifty_bank": {
         "name": "NIFTY BANK",
@@ -30560,35 +30530,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 19,
-      "latency_ms": 54,
+      "latency_ms": 125,
       "detail": "19 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 189,
+      "latency_ms": 157,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
-      "count": 67,
-      "latency_ms": 276,
-      "detail": "67 headlines"
+      "count": 66,
+      "latency_ms": 304,
+      "detail": "66 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 14,
-      "latency_ms": 66,
+      "latency_ms": 209,
       "detail": "14 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 34,
-      "latency_ms": 68,
+      "latency_ms": 118,
       "detail": "34 headlines"
     }
   ],
@@ -36702,22 +36672,22 @@
       "news_age_days": 1,
       "usual_move": null,
       "priced_in": null,
-      "price": 1091.4,
-      "rsi": 40.1,
-      "d50": -5.0,
-      "d200": -4.9,
-      "high_gap": 35.4,
-      "volume_x": 0.0,
+      "price": 1084.0,
+      "rsi": 38.4,
+      "d50": -5.6,
+      "d200": -5.5,
+      "high_gap": 35.9,
+      "volume_x": 0.1,
       "vol_persist": false,
-      "close_str": 0.32,
-      "move_since_news": 0.7,
+      "close_str": 0.05,
+      "move_since_news": 0.0,
       "nifty_move": -0.3,
-      "alpha_since_news": 1.0,
+      "alpha_since_news": 0.3,
       "pre_news_move": -1.1,
       "pre_news_vol_x": 0.51,
       "leaky": false,
       "conviction_tag": "Neutral",
-      "timing_score": 4.0,
+      "timing_score": 2.5,
       "quality_score": 6.2,
       "quality": [
         {
@@ -36809,7 +36779,7 @@
         95.46,
         94.42,
         92.5,
-        93.18
+        92.55
       ],
       "news_index": 15,
       "candles": [
@@ -36969,9 +36939,9 @@
           "d": "2026-12-28",
           "o": 1090.0,
           "h": 1097.7,
-          "l": 1088.5,
-          "c": 1091.4,
-          "v": 239170
+          "l": 1083.3,
+          "c": 1084.0,
+          "v": 713372
         }
       ],
       "candle_news_index": 19,
@@ -37017,23 +36987,23 @@
       "heat": 11,
       "news_age_days": 0,
       "usual_move": 1.6,
-      "priced_in": 94,
-      "price": 19.92,
-      "rsi": 72.1,
-      "d50": 14.2,
-      "d200": -4.1,
-      "high_gap": 21.8,
-      "volume_x": 0.5,
-      "vol_persist": false,
-      "close_str": 0.03,
-      "move_since_news": 1.2,
+      "priced_in": 194,
+      "price": 20.25,
+      "rsi": 74.2,
+      "d50": 16.0,
+      "d200": -2.5,
+      "high_gap": 20.5,
+      "volume_x": 1.8,
+      "vol_persist": true,
+      "close_str": 0.49,
+      "move_since_news": 2.8,
       "nifty_move": -0.3,
-      "alpha_since_news": 1.5,
+      "alpha_since_news": 3.1,
       "pre_news_move": 11.1,
       "pre_news_vol_x": 1.76,
       "leaky": true,
       "conviction_tag": "Neutral",
-      "timing_score": 0.5,
+      "timing_score": 1.5,
       "quality_score": 5.0,
       "quality": [
         {
@@ -37116,7 +37086,7 @@
         104.09,
         104.94,
         111.88,
-        113.18
+        115.06
       ],
       "news_index": 15,
       "candles": [
@@ -37275,10 +37245,10 @@
         {
           "d": "2026-12-28",
           "o": 20.6,
-          "h": 20.69,
-          "l": 19.9,
-          "c": 19.92,
-          "v": 62217619
+          "h": 20.78,
+          "l": 19.75,
+          "c": 20.25,
+          "v": 211802573
         }
       ],
       "candle_news_index": 19,
@@ -37317,18 +37287,18 @@
       "heat": 10,
       "news_age_days": 2,
       "usual_move": 2.2,
-      "priced_in": 18,
-      "price": 407.75,
-      "rsi": 63.3,
-      "d50": 11.3,
-      "d200": 35.8,
-      "high_gap": 1.1,
+      "priced_in": 9,
+      "price": 406.65,
+      "rsi": 62.5,
+      "d50": 11.0,
+      "d200": 35.5,
+      "high_gap": 1.4,
       "volume_x": 0.0,
       "vol_persist": false,
-      "close_str": 0.35,
-      "move_since_news": 0.1,
+      "close_str": 0.27,
+      "move_since_news": -0.1,
       "nifty_move": -0.3,
-      "alpha_since_news": 0.4,
+      "alpha_since_news": 0.2,
       "pre_news_move": -1.3,
       "pre_news_vol_x": 0.97,
       "leaky": false,
@@ -37425,7 +37395,7 @@
         107.13,
         110.51,
         109.61,
-        109.77
+        109.48
       ],
       "news_index": 15,
       "candles": [
@@ -37585,9 +37555,9 @@
           "d": "2026-12-28",
           "o": 407.15,
           "h": 409.95,
-          "l": 406.55,
-          "c": 407.75,
-          "v": 468777
+          "l": 405.4,
+          "c": 406.65,
+          "v": 1032828
         }
       ],
       "candle_news_index": 19,
@@ -37620,22 +37590,22 @@
       "news_age_days": 0,
       "usual_move": null,
       "priced_in": null,
-      "price": 2900.0,
-      "rsi": 67.2,
-      "d50": 18.5,
-      "d200": 66.6,
-      "high_gap": 0.5,
-      "volume_x": 0.1,
+      "price": 2834.6,
+      "rsi": 61.9,
+      "d50": 15.9,
+      "d200": 62.8,
+      "high_gap": 2.8,
+      "volume_x": 0.2,
       "vol_persist": false,
-      "close_str": 0.84,
-      "move_since_news": -0.5,
+      "close_str": 0.16,
+      "move_since_news": -2.8,
       "nifty_move": -0.3,
-      "alpha_since_news": -0.2,
+      "alpha_since_news": -2.5,
       "pre_news_move": 6.2,
       "pre_news_vol_x": 1.24,
       "leaky": true,
       "conviction_tag": "Neutral",
-      "timing_score": 3.5,
+      "timing_score": 5.0,
       "quality_score": 5.0,
       "quality": [
         {
@@ -37727,7 +37697,7 @@
         110.34,
         111.16,
         112.5,
-        111.88
+        109.36
       ],
       "news_index": 15,
       "candles": [
@@ -37887,9 +37857,9 @@
           "d": "2026-12-28",
           "o": 2900.0,
           "h": 2904.9,
-          "l": 2873.4,
-          "c": 2900.0,
-          "v": 119568
+          "l": 2821.4,
+          "c": 2834.6,
+          "v": 370838
         }
       ],
       "candle_news_index": 19,
@@ -37915,17 +37885,17 @@
       "news_age_days": 1,
       "usual_move": null,
       "priced_in": null,
-      "price": 2474.1,
-      "rsi": 44.1,
-      "d50": -1.4,
-      "d200": 5.3,
-      "high_gap": 24.9,
-      "volume_x": 0.0,
+      "price": 2452.9,
+      "rsi": 42.3,
+      "d50": -2.2,
+      "d200": 4.4,
+      "high_gap": 25.6,
+      "volume_x": 0.1,
       "vol_persist": false,
-      "close_str": 0.34,
-      "move_since_news": -0.0,
+      "close_str": 0.1,
+      "move_since_news": -0.9,
       "nifty_move": -0.3,
-      "alpha_since_news": 0.3,
+      "alpha_since_news": -0.6,
       "pre_news_move": -0.8,
       "pre_news_vol_x": 0.63,
       "leaky": false,
@@ -38022,7 +37992,7 @@
         99.49,
         98.19,
         97.21,
-        97.18
+        96.34
       ],
       "news_index": 15,
       "candles": [
@@ -38182,9 +38152,9 @@
           "d": "2026-12-28",
           "o": 2472.0,
           "h": 2489.9,
-          "l": 2466.0,
-          "c": 2474.1,
-          "v": 58866
+          "l": 2448.8,
+          "c": 2452.9,
+          "v": 181265
         }
       ],
       "candle_news_index": 19,
@@ -38217,17 +38187,17 @@
       "news_age_days": 0,
       "usual_move": null,
       "priced_in": null,
-      "price": 1826.6,
-      "rsi": 29.7,
-      "d50": -8.0,
-      "d200": -8.1,
-      "high_gap": 22.7,
+      "price": 1833.1,
+      "rsi": 31.3,
+      "d50": -7.7,
+      "d200": -7.8,
+      "high_gap": 22.4,
       "volume_x": 0.0,
       "vol_persist": false,
-      "close_str": 0.7,
-      "move_since_news": 0.0,
+      "close_str": 0.96,
+      "move_since_news": 0.4,
       "nifty_move": -0.3,
-      "alpha_since_news": 0.3,
+      "alpha_since_news": 0.7,
       "pre_news_move": -3.9,
       "pre_news_vol_x": 0.76,
       "leaky": false,
@@ -38324,7 +38294,7 @@
         94.99,
         95.31,
         94.61,
-        94.64
+        94.98
       ],
       "news_index": 15,
       "candles": [
@@ -38483,10 +38453,10 @@
         {
           "d": "2026-12-28",
           "o": 1827.0,
-          "h": 1829.3,
+          "h": 1833.6,
           "l": 1820.4,
-          "c": 1826.6,
-          "v": 4861
+          "c": 1833.1,
+          "v": 24681
         }
       ],
       "candle_news_index": 19,
@@ -38518,23 +38488,23 @@
       "heat": 9,
       "news_age_days": 0,
       "usual_move": 2.2,
-      "priced_in": 291,
-      "price": 1028.05,
-      "rsi": 54.7,
-      "d50": 2.6,
-      "d200": -13.0,
-      "high_gap": 33.1,
-      "volume_x": 0.6,
-      "vol_persist": false,
-      "close_str": 0.87,
-      "move_since_news": 6.1,
+      "priced_in": 382,
+      "price": 1048.0,
+      "rsi": 56.8,
+      "d50": 4.6,
+      "d200": -11.3,
+      "high_gap": 31.9,
+      "volume_x": 3.2,
+      "vol_persist": true,
+      "close_str": 0.99,
+      "move_since_news": 8.1,
       "nifty_move": -0.3,
-      "alpha_since_news": 6.4,
+      "alpha_since_news": 8.4,
       "pre_news_move": 1.2,
       "pre_news_vol_x": 10.72,
       "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 5.0,
+      "conviction_tag": "Quiet Accumulation",
+      "timing_score": 6.0,
       "quality_score": 5.0,
       "quality": [
         {
@@ -38626,7 +38596,7 @@
         90.84,
         104.29,
         98.2,
-        104.15
+        106.17
       ],
       "news_index": 15,
       "candles": [
@@ -38785,10 +38755,10 @@
         {
           "d": "2026-12-28",
           "o": 990.0,
-          "h": 1034.0,
+          "h": 1048.65,
           "l": 989.0,
-          "c": 1028.05,
-          "v": 705446
+          "c": 1048.0,
+          "v": 3961340
         }
       ],
       "candle_news_index": 19,
@@ -38821,17 +38791,17 @@
       "news_age_days": 1,
       "usual_move": 2.2,
       "priced_in": 0,
-      "price": 324.45,
-      "rsi": 26.9,
-      "d50": -11.6,
-      "d200": -20.6,
-      "high_gap": 43.2,
-      "volume_x": 0.0,
+      "price": 322.35,
+      "rsi": 26.1,
+      "d50": -12.2,
+      "d200": -21.1,
+      "high_gap": 43.6,
+      "volume_x": 0.1,
       "vol_persist": false,
-      "close_str": 0.09,
-      "move_since_news": -1.1,
+      "close_str": 0.06,
+      "move_since_news": -1.7,
       "nifty_move": -0.3,
-      "alpha_since_news": -0.8,
+      "alpha_since_news": -1.4,
       "pre_news_move": -4.9,
       "pre_news_vol_x": 1.66,
       "leaky": false,
@@ -38928,7 +38898,7 @@
         87.96,
         89.67,
         89.1,
-        88.17
+        87.6
       ],
       "news_index": 15,
       "candles": [
@@ -39087,10 +39057,10 @@
         {
           "d": "2026-12-28",
           "o": 328.85,
-          "h": 328.95,
-          "l": 324.0,
-          "c": 324.45,
-          "v": 86171
+          "h": 329.4,
+          "l": 321.9,
+          "c": 322.35,
+          "v": 305331
         }
       ],
       "candle_news_index": 19,
@@ -39115,23 +39085,23 @@
       "heat": 5,
       "news_age_days": 2,
       "usual_move": 2.4,
-      "priced_in": 12,
-      "price": 69.03,
-      "rsi": 53.3,
-      "d50": -1.3,
-      "d200": -13.6,
-      "high_gap": 28.5,
-      "volume_x": 1.9,
-      "vol_persist": true,
-      "close_str": 0.5,
-      "move_since_news": 0.0,
+      "priced_in": 25,
+      "price": 69.26,
+      "rsi": 54.3,
+      "d50": -1.0,
+      "d200": -13.3,
+      "high_gap": 28.2,
+      "volume_x": 0.0,
+      "vol_persist": false,
+      "close_str": 1.0,
+      "move_since_news": 0.3,
       "nifty_move": -0.3,
-      "alpha_since_news": 0.3,
+      "alpha_since_news": 0.6,
       "pre_news_move": 3.6,
       "pre_news_vol_x": 1.69,
       "leaky": false,
       "conviction_tag": "Neutral",
-      "timing_score": 7.0,
+      "timing_score": 6.0,
       "quality_score": 2.5,
       "quality": [
         {
@@ -39218,7 +39188,7 @@
         100.74,
         100.85,
         102.75,
-        102.75
+        103.1
       ],
       "news_index": 15,
       "candles": [
@@ -39377,10 +39347,10 @@
         {
           "d": "2026-12-28",
           "o": 69.03,
-          "h": 69.03,
+          "h": 69.26,
           "l": 69.03,
-          "c": 69.03,
-          "v": 51813
+          "c": 69.26,
+          "v": 314
         }
       ],
       "candle_news_index": 19,
@@ -39406,17 +39376,17 @@
       "news_age_days": 0,
       "usual_move": 1.7,
       "priced_in": 0,
-      "price": 362.8,
-      "rsi": 22.1,
-      "d50": -15.5,
-      "d200": -23.4,
-      "high_gap": 57.1,
-      "volume_x": 0.1,
+      "price": 361.0,
+      "rsi": 21.6,
+      "d50": -15.9,
+      "d200": -23.8,
+      "high_gap": 57.3,
+      "volume_x": 0.2,
       "vol_persist": false,
-      "close_str": 0.36,
-      "move_since_news": -1.2,
+      "close_str": 0.13,
+      "move_since_news": -1.7,
       "nifty_move": -0.3,
-      "alpha_since_news": -0.9,
+      "alpha_since_news": -1.4,
       "pre_news_move": -6.7,
       "pre_news_vol_x": 0.6,
       "leaky": true,
@@ -39508,7 +39478,7 @@
         91.28,
         90.63,
         89.43,
-        88.33
+        87.89
       ],
       "news_index": 15,
       "candles": [
@@ -39668,9 +39638,9 @@
           "d": "2026-12-28",
           "o": 365.0,
           "h": 365.55,
-          "l": 361.25,
-          "c": 362.8,
-          "v": 28275
+          "l": 360.3,
+          "c": 361.0,
+          "v": 93747
         }
       ],
       "candle_news_index": 19,
@@ -39696,14 +39666,14 @@
       "news_age_days": 0,
       "usual_move": 2.0,
       "priced_in": 15,
-      "price": 10389.0,
-      "rsi": 48.0,
-      "d50": -0.8,
+      "price": 10386.0,
+      "rsi": 47.9,
+      "d50": -0.9,
       "d200": -0.7,
       "high_gap": 16.0,
       "volume_x": 0.0,
       "vol_persist": false,
-      "close_str": 0.67,
+      "close_str": 0.51,
       "move_since_news": 0.0,
       "nifty_move": -0.3,
       "alpha_since_news": 0.3,
@@ -39803,7 +39773,7 @@
         103.31,
         103.22,
         103.57,
-        103.61
+        103.58
       ],
       "news_index": 15,
       "candles": [
@@ -39962,10 +39932,10 @@
         {
           "d": "2026-12-28",
           "o": 10401.0,
-          "h": 10408.0,
+          "h": 10419.0,
           "l": 10351.0,
-          "c": 10389.0,
-          "v": 2382
+          "c": 10386.0,
+          "v": 6623
         }
       ],
       "candle_news_index": 19,
@@ -39991,22 +39961,22 @@
       "news_age_days": 0,
       "usual_move": 1.6,
       "priced_in": 0,
-      "price": 130.02,
-      "rsi": 34.8,
-      "d50": -4.5,
-      "d200": -19.8,
-      "high_gap": 40.4,
+      "price": 131.97,
+      "rsi": 38.0,
+      "d50": -3.1,
+      "d200": -18.6,
+      "high_gap": 39.5,
       "volume_x": 0.0,
       "vol_persist": false,
-      "close_str": 0.0,
-      "move_since_news": -1.8,
+      "close_str": 0.83,
+      "move_since_news": -0.3,
       "nifty_move": -0.3,
-      "alpha_since_news": -1.5,
+      "alpha_since_news": 0.0,
       "pre_news_move": -2.7,
       "pre_news_vol_x": 0.52,
       "leaky": false,
       "conviction_tag": "Neutral",
-      "timing_score": 2.0,
+      "timing_score": 4.5,
       "quality_score": 6.7,
       "quality": [
         {
@@ -40093,7 +40063,7 @@
         92.62,
         90.89,
         92.75,
-        91.11
+        92.47
       ],
       "news_index": 15,
       "candles": [
@@ -40254,8 +40224,8 @@
           "o": 132.36,
           "h": 132.36,
           "l": 130.02,
-          "c": 130.02,
-          "v": 87
+          "c": 131.97,
+          "v": 217
         }
       ],
       "candle_news_index": 19,
@@ -40281,17 +40251,17 @@
       "news_age_days": 0,
       "usual_move": null,
       "priced_in": null,
-      "price": 364.85,
-      "rsi": 37.2,
-      "d50": -2.2,
-      "d200": -0.3,
-      "high_gap": 14.2,
+      "price": 363.4,
+      "rsi": 36.3,
+      "d50": -2.6,
+      "d200": -0.7,
+      "high_gap": 14.5,
       "volume_x": 0.0,
       "vol_persist": false,
-      "close_str": 0.26,
-      "move_since_news": -0.4,
+      "close_str": 0.12,
+      "move_since_news": -0.8,
       "nifty_move": -0.3,
-      "alpha_since_news": -0.1,
+      "alpha_since_news": -0.5,
       "pre_news_move": -5.3,
       "pre_news_vol_x": 0.91,
       "leaky": true,
@@ -40379,7 +40349,7 @@
         98.34,
         95.26,
         94.88,
-        94.55
+        94.17
       ],
       "news_index": 15,
       "candles": [
@@ -40539,9 +40509,9 @@
           "d": "2026-12-28",
           "o": 365.95,
           "h": 366.25,
-          "l": 364.35,
-          "c": 364.85,
-          "v": 13865
+          "l": 363.0,
+          "c": 363.4,
+          "v": 28252
         }
       ],
       "candle_news_index": 19,
@@ -40567,17 +40537,17 @@
       "news_age_days": 0,
       "usual_move": 4.2,
       "priced_in": 0,
-      "price": 347.9,
-      "rsi": 39.3,
-      "d50": -6.2,
+      "price": 345.3,
+      "rsi": 38.4,
+      "d50": -6.9,
       "d200": null,
-      "high_gap": 29.8,
-      "volume_x": 0.0,
+      "high_gap": 30.4,
+      "volume_x": 0.1,
       "vol_persist": false,
-      "close_str": 0.08,
-      "move_since_news": -0.6,
+      "close_str": 0.03,
+      "move_since_news": -1.3,
       "nifty_move": -0.3,
-      "alpha_since_news": -0.3,
+      "alpha_since_news": -1.0,
       "pre_news_move": -4.2,
       "pre_news_vol_x": 3.3,
       "leaky": false,
@@ -40632,7 +40602,7 @@
         85.21,
         87.63,
         86.69,
-        86.21
+        85.57
       ],
       "news_index": 15,
       "candles": [
@@ -40792,9 +40762,9 @@
           "d": "2026-12-28",
           "o": 351.2,
           "h": 352.2,
-          "l": 347.55,
-          "c": 347.9,
-          "v": 224823
+          "l": 345.05,
+          "c": 345.3,
+          "v": 640956
         }
       ],
       "candle_news_index": 19,
@@ -40822,14 +40792,14 @@
       "news_age_days": 0,
       "usual_move": 4.2,
       "priced_in": 0,
-      "price": 219.78,
+      "price": 219.86,
       "rsi": 31.5,
-      "d50": -8.6,
+      "d50": -8.5,
       "d200": -37.3,
       "high_gap": 72.1,
-      "volume_x": 0.0,
+      "volume_x": 0.1,
       "vol_persist": false,
-      "close_str": 0.08,
+      "close_str": 0.34,
       "move_since_news": -1.0,
       "nifty_move": -0.3,
       "alpha_since_news": -0.7,
@@ -40929,7 +40899,7 @@
         93.8,
         93.65,
         93.32,
-        92.38
+        92.42
       ],
       "news_index": 15,
       "candles": [
@@ -41089,9 +41059,9 @@
           "d": "2026-12-28",
           "o": 221.35,
           "h": 221.99,
-          "l": 219.6,
-          "c": 219.78,
-          "v": 314808
+          "l": 218.75,
+          "c": 219.86,
+          "v": 834858
         }
       ],
       "candle_news_index": 19,
