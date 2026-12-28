@@ -1,5 +1,5 @@
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 import pandas as pd
 
@@ -51,6 +51,19 @@ class IndexFreshnessTests(unittest.TestCase):
             self.assertIsNone(item["change_pct"])
             self.assertIsNone(item["as_of"])
             self.assertEqual(item["data_status"], "unavailable")
+
+    def test_uses_the_correct_provider_ticker_for_each_index(self):
+        current = history("2026-12-21")
+        with patch.object(radar_data, "get_history", return_value=current) as fetch:
+            radar_data.get_index_snapshots(current, "2026-12-21")
+        self.assertEqual(
+            fetch.call_args_list,
+            [
+                call("^BSESN", period="1y"),
+                call("^NSEBANK", period="1y"),
+                call("^CNXIT", period="1y"),
+            ],
+        )
 
     def test_missing_index_feed_is_explicitly_unavailable(self):
         current = history("2026-12-21")
