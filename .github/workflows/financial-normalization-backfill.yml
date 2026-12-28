@@ -8,9 +8,6 @@ on:
       - 'scripts/backfill_financial_normalization.py'
       - 'scripts/refresh_screener_financials.py'
       - '.github/workflows/financial-normalization-backfill.yml'
-  workflow_run:
-    workflows: ["Refresh NSE company financial statements"]
-    types: [completed]
   workflow_dispatch:
     inputs:
       limit:
@@ -76,5 +73,5 @@ jobs:
       # runs. A schema-version bump must only recompute already stored rows; it
       # must never launch a full-universe Screener/provider collection.
       - name: Fill remaining missing statement periods from Screener.in
-        if: steps.guard.outputs.skip != 'true' && (github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && (inputs.limit == '0' || inputs.symbols != '')))
+        if: steps.guard.outputs.skip != 'true' && (github.event_name == 'workflow_dispatch' && (inputs.limit == '0' || inputs.symbols != ''))
         run: python scripts/refresh_screener_financials.py --limit 0 --delay 1 --symbols "${{ inputs.symbols || '' }}"
