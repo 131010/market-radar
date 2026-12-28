@@ -1,6 +1,11 @@
 name: Collect NSE end-of-day prices
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/market-data-eod.yml'
   schedule:
     - cron: '30 12 * * 1-5'
   workflow_dispatch:
