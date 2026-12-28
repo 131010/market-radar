@@ -349,7 +349,7 @@ def get_history(symbol, period="1y"):
     return res
 
 
-def get_index_snapshots(nifty_hist, expected_as_of):
+def get_index_snapshots(nifty_hist, expected_as_of, last_good_indices=None):
     """Return index values for the exact latest official NSE breadth session.
 
     Yahoo may publish a newer session before the NSE bhavcopy-backed breadth
@@ -397,12 +397,40 @@ def get_index_snapshots(nifty_hist, expected_as_of):
                 "series": [_clean_num(v, 2) for v in close.iloc[:position + 1].tail(30).tolist()],
             }
         except Exception as exc:
-            print(f"  warning: refusing mismatched index data for {label} ({ticker}) - {exc}")
-            snapshots[key] = {
-                "name": label, "value": None, "change_pct": None,
-                "as_of": None, "data_status": "unavailable",
-                "detail": str(exc)[:200], "series": [],
-            }
+            cached = (last_good_indices or {}).get(key)
+            cached_series = cached.get("series") if isinstance(cached, dict) else None
+            cached_value = cached.get("value") if isinstance(cached, dict) else None
+            cached_change = cached.get("change_pct") if isinstance(cached, dict) else None
+            valid_cached = (
+                isinstance(cached, dict)
+                and cached.get("as_of") == expected_as_of
+                and isinstance(cached_value, (int, float))
+                and math.isfinite(float(cached_value)) and float(cached_value) > 0
+                and isinstance(cached_change, (int, float))
+                and math.isfinite(float(cached_change))
+                and isinstance(cached_series, list) and len(cached_series) >= 2
+                and all(isinstance(v, (int, float)) and math.isfinite(float(v)) and float(v) > 0
+                        for v in cached_series[-30:])
+            )
+            if valid_cached:
+                print(f"  retaining last verified {label} close for {expected_as_of}; provider refresh failed: {exc}")
+                snapshots[key] = {
+                    **cached,
+                    "name": label,
+                    "value": _clean_num(cached_value, 2),
+                    "change_pct": _clean_num(cached_change, 2),
+                    "as_of": expected_as_of,
+                    "data_status": "current",
+                    "refresh_status": "cached_same_session",
+                    "detail": f"Retained last verified close for official NSE session {expected_as_of}; Yahoo history temporarily unavailable.",
+                }
+            else:
+                print(f"  warning: refusing mismatched index data for {label} ({ticker}) - {exc}")
+                snapshots[key] = {
+                    "name": label, "value": None, "change_pct": None,
+                    "as_of": None, "data_status": "unavailable",
+                    "detail": str(exc)[:200], "series": [],
+                }
     return snapshots
 
 
@@ -1179,7 +1207,13 @@ def main():
     # Full-universe daily returns are separate from news-ranked stock research.
     breadth = get_market_breadth(universe, peer_table)
     market["breadth"] = breadth
-    market["indices"] = get_index_snapshots(nifty_hist, breadth["as_of"])
+    try:
+        with open("data.json", encoding="utf-8") as handle:
+            previous_market_data = json.load(handle)
+        last_good_indices = previous_market_data.get("market", {}).get("indices", {})
+    except Exception:
+        last_good_indices = {}
+    market["indices"] = get_index_snapshots(nifty_hist, breadth["as_of"], last_good_indices)
     market["events"] = get_upcoming_market_events()
 
     # Determine top-quartile heat cutoff for "Retail Spike" classification

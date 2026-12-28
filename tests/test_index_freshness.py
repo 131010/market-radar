@@ -74,6 +74,42 @@ class IndexFreshnessTests(unittest.TestCase):
             self.assertEqual(result[key]["data_status"], "unavailable")
             self.assertIsNone(result[key]["value"])
 
+    def test_missing_provider_data_retains_verified_same_session_snapshot(self):
+        last_good = {
+            key: {
+                "name": key,
+                "value": 1000.0 + index,
+                "change_pct": 0.5,
+                "as_of": "2026-12-28",
+                "data_status": "current",
+                "series": [990.0, 1000.0 + index],
+            }
+            for index, key in enumerate(("nifty_50", "sensex", "nifty_bank", "nifty_it"))
+        }
+        with patch.object(radar_data, "get_history", return_value=None):
+            result = radar_data.get_index_snapshots(None, "2026-12-28", last_good)
+        for index, key in enumerate(("nifty_50", "sensex", "nifty_bank", "nifty_it")):
+            self.assertEqual(result[key]["value"], 1000.0 + index)
+            self.assertEqual(result[key]["as_of"], "2026-12-28")
+            self.assertEqual(result[key]["data_status"], "current")
+            self.assertEqual(result[key]["refresh_status"], "cached_same_session")
+
+    def test_cached_index_from_an_older_session_is_never_relabelled_as_current(self):
+        old = {
+            key: {
+                "value": 1000.0, "change_pct": 0.5,
+                "as_of": "2026-12-24", "data_status": "current",
+                "series": [990.0, 1000.0],
+            }
+            for key in ("nifty_50", "sensex", "nifty_bank", "nifty_it")
+        }
+        with patch.object(radar_data, "get_history", return_value=None):
+            result = radar_data.get_index_snapshots(None, "2026-12-28", old)
+        for item in result.values():
+            self.assertIsNone(item["value"])
+            self.assertIsNone(item["as_of"])
+            self.assertEqual(item["data_status"], "unavailable")
+
 
 if __name__ == "__main__":
     unittest.main()
