@@ -105,9 +105,16 @@ try {
   await page.locator("#liveNewsList").getByText("Reliance Industries announces a new investment").waitFor({ timeout: 10000 });
   await page.locator("#nwSearch").fill("Reliance");
   await page.locator("#liveNewsList").getByText("Reliance Industries announces a new investment").waitFor({ timeout: 5000 });
-  await page.evaluate(() => window.nwSetView("grid"));
-  if (!(await page.locator("#liveNewsList").evaluate(node => node.classList.contains("is-grid")))) {
-    throw new Error("News grid layout did not activate");
+  // The editorial News Desk uses category tabs and an in-page reader (no grid/list toggle).
+  await page.locator("#page-news .nw-tab[data-nwf=\"all\"]").click();
+  if (!(await page.locator("#page-news .nw-tab[data-nwf=\"all\"]").evaluate(node => node.classList.contains("on")))) {
+    throw new Error("News All Updates filter did not activate");
+  }
+  const firstStory = page.locator("#liveNewsList .nw-card").first();
+  await firstStory.click();
+  await page.locator("#nwReader").getByText("Reliance Industries announces a new investment").waitFor({ timeout: 5000 });
+  if (!(await firstStory.evaluate(node => node.classList.contains("is-active")))) {
+    throw new Error("News story selection did not activate the article reader");
   }
   await page.locator("#liveNewsRefresh").click();
 
