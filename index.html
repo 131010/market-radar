@@ -5256,7 +5256,7 @@ function renderWatchlist(){
           : lookup
             ? '<p style="font-size:13px;color:var(--mr-amb-hi);margin:6px 0 0">Could not verify this symbol against the NSE directory/news index: ' + esc(lookup.error) + '</p>'
             : '<p style="font-size:13px;color:var(--mr-dim);margin:6px 0 0">Checking the full-market news index…</p>';
-      const sourceLink = latest?.source_url && /^https?:\\/\\//i.test(latest.source_url)
+      const sourceLink = latest?.source_url && /^https?:\/\//i.test(latest.source_url)
         ? '<a class="wl-status" href="' + esc(latest.source_url) + '" target="_blank" rel="noopener noreferrer">Open source ↗</a>'
         : '';
       return `<div class="wl-card quiet">
