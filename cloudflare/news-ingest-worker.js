@@ -2,6 +2,7 @@
  * India Market Radar — full-market news ingestion worker.
  * Deploy verification marker: Worker-native RSS parser is active.
  * Deploy verification marker: Supabase financial payload includes canonical normalised data.
+ * Deploy verification marker: symbol-specific full-market news lookup is enabled.
  *
  * Primary coverage:
  *   - NSE market-wide corporate announcements RSS
