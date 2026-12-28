@@ -27,6 +27,21 @@ class IndexFreshnessTests(unittest.TestCase):
             self.assertEqual(item["value"], 101.0)
             self.assertAlmostEqual(item["change_pct"], 1.0)
 
+    def test_newer_provider_session_uses_matching_official_close(self):
+        newer = pd.DataFrame(
+            {"Close": [99.0, 100.0, 102.0], "Open": [98.0, 99.0, 101.0],
+             "High": [100.0, 101.0, 103.0], "Low": [97.0, 98.0, 100.0]},
+            index=pd.to_datetime(["2026-12-23", "2026-12-24", "2026-12-28"]),
+        )
+        with patch.object(radar_data, "get_history", return_value=newer):
+            result = radar_data.get_index_snapshots(newer, "2026-12-24")
+        for item in result.values():
+            self.assertEqual(item["data_status"], "current")
+            self.assertEqual(item["as_of"], "2026-12-24")
+            self.assertEqual(item["value"], 100.0)
+            self.assertAlmostEqual(item["change_pct"], 1.01, places=2)
+            self.assertEqual(item["series"], [99.0, 100.0])
+
     def test_old_provider_session_is_hidden_not_labelled_as_today(self):
         old = history("2026-12-18")
         with patch.object(radar_data, "get_history", return_value=old):
