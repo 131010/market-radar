@@ -72,6 +72,9 @@ jobs:
         if: steps.guard.outputs.skip != 'true'
         run: python scripts/backfill_financial_normalization.py --limit "${{ inputs.limit || '0' }}"
 
+      # Provider refreshes are deliberately excluded from code-push normalisation
+      # runs. A schema-version bump must only recompute already stored rows; it
+      # must never launch a full-universe Screener/provider collection.
       - name: Fill remaining missing statement periods from Screener.in
-        if: steps.guard.outputs.skip != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_run' || inputs.limit == '0' || inputs.symbols != '')
+        if: steps.guard.outputs.skip != 'true' && (github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && (inputs.limit == '0' || inputs.symbols != '')))
         run: python scripts/refresh_screener_financials.py --limit 0 --delay 1 --symbols "${{ inputs.symbols || '' }}"
