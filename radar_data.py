@@ -359,7 +359,7 @@ def get_index_snapshots(nifty_hist, expected_as_of):
     """
     index_tickers = {
         "nifty_50": ("NIFTY 50", "^NSEI"),
-        "sensex": ("SENSEX", "^BSESEN"),
+        "sensex": ("SENSEX", "^BSESN"),
         "nifty_bank": ("NIFTY BANK", "^NSEBANK"),
         "nifty_it": ("NIFTY IT", "^CNXIT"),
     }
