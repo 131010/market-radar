@@ -18,6 +18,13 @@ on:
     # GitHub cron remains best-effort; the published-data monitor is the safety net.
     - cron: '17,47 * * * *'
   workflow_dispatch:      # Lets you run it manually anytime
+  workflow_run:
+    workflows:
+      - Collect NSE end-of-day prices
+    types:
+      - completed
+    branches:
+      - main
 
 # A workflow-file push also provides a safe way to kick off an immediate refresh.
 # Prevent overlapping scheduled/manual runs from racing to push data.
@@ -33,7 +40,7 @@ permissions:
 jobs:
   update-and-deploy:
     # Also protect manual dispatches: never deploy a feature branch to production.
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
