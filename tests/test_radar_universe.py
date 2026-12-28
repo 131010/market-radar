@@ -48,6 +48,7 @@ class RadarUniverseTests(unittest.TestCase):
                 "active": True,
                 "series": "EQ" if i < 2500 else "SM",
                 "master_source": "nse_equity_l" if i < 2500 else "nse_sme_equity_l",
+                "industry": "IT Services" if i % 2 == 0 else None,
             }
             for i in range(3005)
         ]
