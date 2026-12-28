@@ -8,6 +8,7 @@ on:
     paths:
       - 'index.html'
       - 'radar_data.py'
+      - 'tests/test_index_freshness.py'
       - 'ipo/**'
       - 'valuation/**'
       - '.github/workflows/update.yml'
