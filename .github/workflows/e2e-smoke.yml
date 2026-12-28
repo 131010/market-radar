@@ -1,0 +1,47 @@
+name: Website browser smoke tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "tests/e2e_smoke.mjs"
+      - ".github/workflows/e2e-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-browser-smoke
+  cancel-in-progress: false
+
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start static website
+        run: |
+          python -m http.server 8000 > /tmp/market-radar-http.log 2>&1 &
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:8000/index.html >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/market-radar-http.log
+          exit 1
+      - name: Test all page routes and Watchlist lookup in Chromium
+        run: node tests/e2e_smoke.mjs
