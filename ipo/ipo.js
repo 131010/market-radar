@@ -115,7 +115,11 @@
   };
 
   const freshnessInfo = x => {
-    const state = x.gmp_freshness || "unknown";
+    const quoteTime = x.gmp_as_of ? Date.parse(x.gmp_as_of) : NaN;
+    const ageHours = Number.isFinite(quoteTime)
+      ? Math.max(0, (Date.now() - quoteTime) / 3600000)
+      : (x.gmp_age_hours != null && Number.isFinite(Number(x.gmp_age_hours)) ? Number(x.gmp_age_hours) : null);
+    const state = ageHours == null ? "unknown" : ageHours <= 6 ? "fresh" : ageHours <= 24 ? "delayed" : "stale";
     const map = {
       fresh: { label: "Fresh quote", cls: "fresh" },
       delayed: { label: "Delayed quote", cls: "delayed" },
@@ -125,11 +129,10 @@
     };
     const info = map[state] || { label: state, cls: "unavailable" };
     let ageTxt = "";
-    if (x.gmp_age_hours != null && Number.isFinite(Number(x.gmp_age_hours))) {
-      const hrs = Number(x.gmp_age_hours);
-      if (hrs >= 48) ageTxt = Math.round(hrs / 24) + "d ago";
-      else if (hrs >= 1) ageTxt = Math.round(hrs) + "h ago";
-      else ageTxt = Math.max(1, Math.round(hrs * 60)) + "m ago";
+    if (ageHours != null) {
+      if (ageHours >= 48) ageTxt = Math.round(ageHours / 24) + "d ago";
+      else if (ageHours >= 1) ageTxt = Math.round(ageHours) + "h ago";
+      else ageTxt = Math.max(1, Math.round(ageHours * 60)) + "m ago";
     }
     const providerUrl = /^https:\/\/(www\.)?ipoguru\.in\//.test(String(x.gmp_source_url || ""))
       ? x.gmp_source_url
