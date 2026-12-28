@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-28T22:46:54.102770+00:00",
-  "universe_count": 3254,
+  "generated_at": "2026-12-28T22:54:54.700345+00:00",
+  "universe_count": 3258,
   "market": {
     "regime": "calm",
     "nifty_5d": -1.48,
@@ -12,9 +12,9 @@
       "provider_detail": "Supabase public.price_bars (provider=nse_bhavcopy)",
       "data_status": "current",
       "change_method": "NSE official close versus previous NSE bhavcopy close; common trading sessions",
-      "universe_count": 3254,
+      "universe_count": 3258,
       "valid_count": 3043,
-      "coverage_pct": 93.5,
+      "coverage_pct": 93.4,
       "advances": 1012,
       "declines": 1912,
       "unchanged": 119,
@@ -30655,28 +30655,28 @@
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 364,
+      "latency_ms": 422,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 82,
-      "latency_ms": 1150,
+      "latency_ms": 1278,
       "detail": "82 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
-      "count": 29,
-      "latency_ms": 96,
-      "detail": "29 headlines"
+      "count": 30,
+      "latency_ms": 218,
+      "detail": "30 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 77,
+      "latency_ms": 147,
       "detail": "35 headlines"
     }
   ],
@@ -40336,292 +40336,6 @@
           "source": "Zerodha Pulse",
           "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/south-korea-shares-slip-on-chip-export-curbs/articleshow/137096454.cms",
           "published": "2026-12-28T04:52:44+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
-      "symbol": "IIFL",
-      "name": "IIFL Finance Limited",
-      "sector": "Financial Services",
-      "event": "Other",
-      "mode": "heat",
-      "mentions": 1,
-      "sources": 1,
-      "heat": 5,
-      "news_age_days": 0,
-      "usual_move": null,
-      "priced_in": null,
-      "price": 474.95,
-      "rsi": 32.9,
-      "d50": -16.6,
-      "d200": -12.6,
-      "high_gap": 31.8,
-      "volume_x": 0.8,
-      "vol_persist": false,
-      "close_str": 0.76,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
-      "pre_news_move": -10.0,
-      "pre_news_vol_x": 3.56,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 2.5,
-      "quality_score": 0.0,
-      "quality": [
-        {
-          "label": "Return on equity",
-          "now": 11.93,
-          "own": 12.1,
-          "own_years": 3,
-          "peer": 12.67,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Return on assets",
-          "now": 1.86,
-          "own": 2.07,
-          "own_years": 3,
-          "peer": 3.54,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Net profit margin",
-          "now": 12.44,
-          "own": 13.02,
-          "own_years": 3,
-          "peer": 30.59,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 0,
-        "to": 3,
-        "bp": 0,
-        "tp": 3
-      },
-      "metrics": {
-        "roce": [
-          11.9,
-          12.7
-        ],
-        "margin": [
-          12.4,
-          30.6
-        ],
-        "debt": [
-          75,
-          75
-        ],
-        "cf": [
-          70,
-          70
-        ],
-        "val": [
-          98,
-          68
-        ]
-      },
-      "peers": [
-        "360ONE",
-        "AADHARHFC",
-        "AAVAS",
-        "ABCAPITAL"
-      ],
-      "pe": 7.9,
-      "pe_peer": 20.1,
-      "series": [
-        100.0,
-        98.39,
-        98.33,
-        97.02,
-        97.51,
-        97.04,
-        98.09,
-        96.8,
-        95.61,
-        96.76,
-        96.0,
-        95.13,
-        83.33,
-        80.75,
-        85.33,
-        86.36
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-11-27",
-          "o": 602.5,
-          "h": 605.0,
-          "l": 593.1,
-          "c": 598.5,
-          "v": 3022235
-        },
-        {
-          "d": "2026-11-30",
-          "o": 600.1,
-          "h": 603.7,
-          "l": 569.85,
-          "c": 577.95,
-          "v": 3079637
-        },
-        {
-          "d": "2026-12-01",
-          "o": 576.6,
-          "h": 579.5,
-          "l": 566.45,
-          "c": 570.6,
-          "v": 2850823
-        },
-        {
-          "d": "2026-12-02",
-          "o": 565.0,
-          "h": 571.45,
-          "l": 549.35,
-          "c": 553.4,
-          "v": 3149158
-        },
-        {
-          "d": "2026-12-03",
-          "o": 556.0,
-          "h": 574.4,
-          "l": 548.0,
-          "c": 549.95,
-          "v": 3265861
-        },
-        {
-          "d": "2026-12-04",
-          "o": 548.85,
-          "h": 562.0,
-          "l": 539.5,
-          "c": 541.1,
-          "v": 3625527
-        },
-        {
-          "d": "2026-12-07",
-          "o": 547.1,
-          "h": 560.9,
-          "l": 538.15,
-          "c": 540.75,
-          "v": 2396797
-        },
-        {
-          "d": "2026-12-08",
-          "o": 545.0,
-          "h": 552.8,
-          "l": 528.75,
-          "c": 533.55,
-          "v": 2829411
-        },
-        {
-          "d": "2026-12-09",
-          "o": 535.0,
-          "h": 539.7,
-          "l": 530.3,
-          "c": 536.25,
-          "v": 1900915
-        },
-        {
-          "d": "2026-12-10",
-          "o": 535.0,
-          "h": 545.1,
-          "l": 525.5,
-          "c": 533.65,
-          "v": 3515421
-        },
-        {
-          "d": "2026-12-11",
-          "o": 527.0,
-          "h": 544.0,
-          "l": 525.0,
-          "c": 539.45,
-          "v": 3031109
-        },
-        {
-          "d": "2026-12-14",
-          "o": 540.5,
-          "h": 542.65,
-          "l": 530.0,
-          "c": 532.35,
-          "v": 1698110
-        },
-        {
-          "d": "2026-12-15",
-          "o": 535.0,
-          "h": 536.9,
-          "l": 515.85,
-          "c": 525.8,
-          "v": 3046733
-        },
-        {
-          "d": "2026-12-16",
-          "o": 526.0,
-          "h": 540.5,
-          "l": 524.9,
-          "c": 532.15,
-          "v": 2002514
-        },
-        {
-          "d": "2026-12-17",
-          "o": 534.05,
-          "h": 535.25,
-          "l": 524.45,
-          "c": 527.95,
-          "v": 1042665
-        },
-        {
-          "d": "2026-12-18",
-          "o": 530.5,
-          "h": 532.6,
-          "l": 521.95,
-          "c": 523.15,
-          "v": 902920
-        },
-        {
-          "d": "2026-12-21",
-          "o": 524.0,
-          "h": 524.0,
-          "l": 451.0,
-          "c": 458.3,
-          "v": 25110456
-        },
-        {
-          "d": "2026-12-22",
-          "o": 464.2,
-          "h": 468.0,
-          "l": 419.1,
-          "c": 444.1,
-          "v": 27093147
-        },
-        {
-          "d": "2026-12-23",
-          "o": 451.1,
-          "h": 471.1,
-          "l": 442.05,
-          "c": 469.25,
-          "v": 13541442
-        },
-        {
-          "d": "2026-12-24",
-          "o": 474.8,
-          "h": 478.0,
-          "l": 465.45,
-          "c": 474.95,
-          "v": 4786755
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Blackstone to proceed with IIFL Finance investment despite tax proceedings",
-          "source": "Zerodha Pulse",
-          "link": "https://www.business-standard.com/companies/news/blackstone-to-proceed-with-iifl-finance-investment-despite-tax-proceedings-126122801148_1.html",
-          "published": "2026-12-28T14:53:02+00:00",
           "roundup": false
         }
       ]
