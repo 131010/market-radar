@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T15:32:21.806406+00:00",
+  "generated_at": "2026-12-28T15:46:45.128707+00:00",
   "universe_count": 3254,
   "market": {
     "regime": "calm",
@@ -30530,41 +30530,41 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 21,
-      "latency_ms": 280,
+      "latency_ms": 296,
       "detail": "21 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 90,
+      "latency_ms": 169,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 83,
-      "latency_ms": 319,
+      "latency_ms": 353,
       "detail": "83 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 32,
-      "latency_ms": 256,
+      "latency_ms": 213,
       "detail": "32 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 280,
+      "latency_ms": 180,
       "detail": "35 headlines"
     }
   ],
   "scorecard": {
     "status": "ready",
-    "total_tracked": 775,
+    "total_tracked": 776,
     "matured_count": 575,
     "early_avg_5d": 0.45,
     "early_avg_15d": 0.31,
@@ -40223,6 +40223,292 @@
       ]
     },
     {
+      "symbol": "IIFL",
+      "name": "IIFL Finance Limited",
+      "sector": "Financial Services",
+      "event": "Other",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 1,
+      "heat": 5,
+      "news_age_days": 0,
+      "usual_move": null,
+      "priced_in": null,
+      "price": 486.75,
+      "rsi": 37.1,
+      "d50": -14.2,
+      "d200": -10.4,
+      "high_gap": 30.1,
+      "volume_x": 1.0,
+      "vol_persist": false,
+      "close_str": 0.65,
+      "move_since_news": 2.5,
+      "nifty_move": 0.4,
+      "alpha_since_news": 2.1,
+      "pre_news_move": -10.0,
+      "pre_news_vol_x": 3.56,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 2.5,
+      "quality_score": 0.0,
+      "quality": [
+        {
+          "label": "Return on equity",
+          "now": 11.93,
+          "own": 12.1,
+          "own_years": 3,
+          "peer": 12.67,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Return on assets",
+          "now": 1.86,
+          "own": 2.07,
+          "own_years": 3,
+          "peer": 3.54,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Net profit margin",
+          "now": 12.44,
+          "own": 13.02,
+          "own_years": 3,
+          "peer": 30.59,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 0,
+        "to": 3,
+        "bp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "roce": [
+          11.9,
+          12.7
+        ],
+        "margin": [
+          12.4,
+          30.6
+        ],
+        "debt": [
+          75,
+          75
+        ],
+        "cf": [
+          70,
+          70
+        ],
+        "val": [
+          98,
+          68
+        ]
+      },
+      "peers": [
+        "360ONE",
+        "AADHARHFC",
+        "AAVAS",
+        "ABCAPITAL"
+      ],
+      "pe": 7.9,
+      "pe_peer": 20.1,
+      "series": [
+        100.0,
+        99.94,
+        98.6,
+        99.1,
+        98.62,
+        99.7,
+        98.38,
+        97.17,
+        98.35,
+        97.57,
+        96.68,
+        84.7,
+        82.07,
+        86.72,
+        87.77,
+        89.96
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-11-30",
+          "o": 600.1,
+          "h": 603.7,
+          "l": 569.85,
+          "c": 577.95,
+          "v": 3079637
+        },
+        {
+          "d": "2026-12-01",
+          "o": 576.6,
+          "h": 579.5,
+          "l": 566.45,
+          "c": 570.6,
+          "v": 2850823
+        },
+        {
+          "d": "2026-12-02",
+          "o": 565.0,
+          "h": 571.45,
+          "l": 549.35,
+          "c": 553.4,
+          "v": 3149158
+        },
+        {
+          "d": "2026-12-03",
+          "o": 556.0,
+          "h": 574.4,
+          "l": 548.0,
+          "c": 549.95,
+          "v": 3265861
+        },
+        {
+          "d": "2026-12-04",
+          "o": 548.85,
+          "h": 562.0,
+          "l": 539.5,
+          "c": 541.1,
+          "v": 3625527
+        },
+        {
+          "d": "2026-12-07",
+          "o": 547.1,
+          "h": 560.9,
+          "l": 538.15,
+          "c": 540.75,
+          "v": 2396797
+        },
+        {
+          "d": "2026-12-08",
+          "o": 545.0,
+          "h": 552.8,
+          "l": 528.75,
+          "c": 533.55,
+          "v": 2829411
+        },
+        {
+          "d": "2026-12-09",
+          "o": 535.0,
+          "h": 539.7,
+          "l": 530.3,
+          "c": 536.25,
+          "v": 1900915
+        },
+        {
+          "d": "2026-12-10",
+          "o": 535.0,
+          "h": 545.1,
+          "l": 525.5,
+          "c": 533.65,
+          "v": 3515421
+        },
+        {
+          "d": "2026-12-11",
+          "o": 527.0,
+          "h": 544.0,
+          "l": 525.0,
+          "c": 539.45,
+          "v": 3031109
+        },
+        {
+          "d": "2026-12-14",
+          "o": 540.5,
+          "h": 542.65,
+          "l": 530.0,
+          "c": 532.35,
+          "v": 1698110
+        },
+        {
+          "d": "2026-12-15",
+          "o": 535.0,
+          "h": 536.9,
+          "l": 515.85,
+          "c": 525.8,
+          "v": 3046733
+        },
+        {
+          "d": "2026-12-16",
+          "o": 526.0,
+          "h": 540.5,
+          "l": 524.9,
+          "c": 532.15,
+          "v": 2002514
+        },
+        {
+          "d": "2026-12-17",
+          "o": 534.05,
+          "h": 535.25,
+          "l": 524.45,
+          "c": 527.95,
+          "v": 1042665
+        },
+        {
+          "d": "2026-12-18",
+          "o": 530.5,
+          "h": 532.6,
+          "l": 521.95,
+          "c": 523.15,
+          "v": 902920
+        },
+        {
+          "d": "2026-12-21",
+          "o": 524.0,
+          "h": 524.0,
+          "l": 451.0,
+          "c": 458.3,
+          "v": 25110456
+        },
+        {
+          "d": "2026-12-22",
+          "o": 464.2,
+          "h": 468.0,
+          "l": 419.1,
+          "c": 444.1,
+          "v": 27093147
+        },
+        {
+          "d": "2026-12-23",
+          "o": 451.1,
+          "h": 471.1,
+          "l": 442.05,
+          "c": 469.25,
+          "v": 13541442
+        },
+        {
+          "d": "2026-12-24",
+          "o": 474.8,
+          "h": 478.0,
+          "l": 465.45,
+          "c": 474.95,
+          "v": 4786755
+        },
+        {
+          "d": "2026-12-28",
+          "o": 475.1,
+          "h": 498.2,
+          "l": 465.1,
+          "c": 486.75,
+          "v": 5526786
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Blackstone to proceed with IIFL Finance investment despite tax proceedings",
+          "source": "Zerodha Pulse",
+          "link": "https://www.business-standard.com/companies/news/blackstone-to-proceed-with-iifl-finance-investment-despite-tax-proceedings-126122801148_1.html",
+          "published": "2026-12-28T14:53:02+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
       "symbol": "CEIGALL",
       "name": "Ceigall India Limited",
       "sector": "Industrials",
@@ -40508,287 +40794,6 @@
           "source": "Zerodha Pulse",
           "link": "https://www.business-standard.com/companies/news/ceigall-india-gets-shareholders-nod-to-raise-1-000-cr-for-growth-plans-126122800553_1.html",
           "published": "2026-12-28T09:54:15+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
-      "symbol": "EQUITASBNK",
-      "name": "Equitas Small Finance Bank Limited",
-      "sector": "Financial Services",
-      "event": "Other",
-      "mode": "heat",
-      "mentions": 1,
-      "sources": 1,
-      "heat": 5,
-      "news_age_days": 0,
-      "usual_move": null,
-      "priced_in": null,
-      "price": 48.62,
-      "rsi": 41.0,
-      "d50": -12.3,
-      "d200": -26.9,
-      "high_gap": 41.5,
-      "volume_x": 0.2,
-      "vol_persist": false,
-      "close_str": 0.1,
-      "move_since_news": -2.6,
-      "nifty_move": 0.4,
-      "alpha_since_news": -3.0,
-      "pre_news_move": 5.5,
-      "pre_news_vol_x": 0.57,
-      "leaky": true,
-      "conviction_tag": "Neutral",
-      "timing_score": 3.0,
-      "quality_score": 0.0,
-      "quality": [
-        {
-          "label": "Return on equity",
-          "now": 1.68,
-          "own": 8.98,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Return on assets",
-          "now": 0.17,
-          "own": 1.23,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Net profit margin",
-          "now": 2.4,
-          "own": 14.58,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 0,
-        "to": 3,
-        "bp": 0,
-        "tp": 0
-      },
-      "metrics": {
-        "roce": [
-          1.7,
-          15.0
-        ],
-        "margin": [
-          2.4,
-          14.0
-        ],
-        "debt": [
-          75,
-          75
-        ],
-        "cf": [
-          70,
-          70
-        ],
-        "val": [
-          95,
-          65
-        ]
-      },
-      "peers": [],
-      "pe": 7.9,
-      "pe_peer": null,
-      "series": [
-        100.0,
-        99.22,
-        97.74,
-        97.6,
-        95.68,
-        98.92,
-        96.26,
-        97.62,
-        95.86,
-        94.62,
-        96.18,
-        93.02,
-        94.4,
-        98.48,
-        99.86,
-        97.28
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-11-30",
-          "o": 54.5,
-          "h": 54.85,
-          "l": 52.11,
-          "c": 52.27,
-          "v": 13113244
-        },
-        {
-          "d": "2026-12-01",
-          "o": 52.5,
-          "h": 53.95,
-          "l": 51.95,
-          "c": 52.17,
-          "v": 12206146
-        },
-        {
-          "d": "2026-12-02",
-          "o": 52.17,
-          "h": 52.97,
-          "l": 50.93,
-          "c": 51.11,
-          "v": 18556726
-        },
-        {
-          "d": "2026-12-03",
-          "o": 51.45,
-          "h": 51.9,
-          "l": 48.97,
-          "c": 50.33,
-          "v": 15559314
-        },
-        {
-          "d": "2026-12-04",
-          "o": 50.9,
-          "h": 51.45,
-          "l": 49.43,
-          "c": 49.98,
-          "v": 12719993
-        },
-        {
-          "d": "2026-12-07",
-          "o": 50.15,
-          "h": 50.49,
-          "l": 48.42,
-          "c": 49.59,
-          "v": 15147144
-        },
-        {
-          "d": "2026-12-08",
-          "o": 50.0,
-          "h": 50.38,
-          "l": 48.77,
-          "c": 48.85,
-          "v": 8117731
-        },
-        {
-          "d": "2026-12-09",
-          "o": 49.0,
-          "h": 49.2,
-          "l": 48.32,
-          "c": 48.78,
-          "v": 5930642
-        },
-        {
-          "d": "2026-12-10",
-          "o": 49.02,
-          "h": 49.03,
-          "l": 47.69,
-          "c": 47.82,
-          "v": 12599642
-        },
-        {
-          "d": "2026-12-11",
-          "o": 47.9,
-          "h": 49.92,
-          "l": 47.3,
-          "c": 49.44,
-          "v": 11404720
-        },
-        {
-          "d": "2026-12-14",
-          "o": 49.0,
-          "h": 49.69,
-          "l": 48.01,
-          "c": 48.11,
-          "v": 4746793
-        },
-        {
-          "d": "2026-12-15",
-          "o": 48.6,
-          "h": 49.13,
-          "l": 47.87,
-          "c": 48.79,
-          "v": 7489684
-        },
-        {
-          "d": "2026-12-16",
-          "o": 48.1,
-          "h": 48.49,
-          "l": 47.72,
-          "c": 47.91,
-          "v": 4241934
-        },
-        {
-          "d": "2026-12-17",
-          "o": 48.0,
-          "h": 48.01,
-          "l": 47.11,
-          "c": 47.29,
-          "v": 6306190
-        },
-        {
-          "d": "2026-12-18",
-          "o": 47.52,
-          "h": 48.8,
-          "l": 47.07,
-          "c": 48.07,
-          "v": 5431543
-        },
-        {
-          "d": "2026-12-21",
-          "o": 48.36,
-          "h": 48.36,
-          "l": 45.97,
-          "c": 46.49,
-          "v": 7326507
-        },
-        {
-          "d": "2026-12-22",
-          "o": 46.51,
-          "h": 48.2,
-          "l": 45.93,
-          "c": 47.18,
-          "v": 5769431
-        },
-        {
-          "d": "2026-12-23",
-          "o": 47.3,
-          "h": 49.7,
-          "l": 46.87,
-          "c": 49.22,
-          "v": 8203777
-        },
-        {
-          "d": "2026-12-24",
-          "o": 49.0,
-          "h": 50.79,
-          "l": 48.5,
-          "c": 49.91,
-          "v": 5862022
-        },
-        {
-          "d": "2026-12-28",
-          "o": 49.6,
-          "h": 49.66,
-          "l": 48.5,
-          "c": 48.62,
-          "v": 2250877
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Equitas Small Finance Bank raises $80 million, with $50 million from IFC",
-          "source": "Zerodha Pulse",
-          "link": "https://www.business-standard.com/companies/news/equitas-sfb-raises-80-million-50-million-ifc-funding-mse-lending-126122800444_1.html",
-          "published": "2026-12-28T08:13:37+00:00",
           "roundup": false
         }
       ]
