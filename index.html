@@ -5177,6 +5177,26 @@ function setWlSort(s){
   wlSort = s || "priority";
   renderWatchlist();
 }
+const wlNewsLookup = Object.create(null);
+const wlNewsPending = new Set();
+function loadWatchlistNews(symbols){
+  const candidates = [...new Set(symbols)].slice(0, 30);
+  candidates.forEach(async sym => {
+    if(wlNewsPending.has(sym) || Object.prototype.hasOwnProperty.call(wlNewsLookup, sym)) return;
+    wlNewsPending.add(sym);
+    try{
+      const response = await fetch(LIVE_NEWS_API + "?symbol=" + encodeURIComponent(sym) + "&limit=5", {cache:"no-store"});
+      const payload = await response.json();
+      if(!response.ok || !payload || payload.ok !== true) throw new Error(payload?.error || "News lookup unavailable");
+      wlNewsLookup[sym] = {ok:true, company:payload.company || null, items:Array.isArray(payload.items)?payload.items:[]};
+    }catch(error){
+      wlNewsLookup[sym] = {ok:false, error:String(error?.message || error)};
+    }finally{
+      wlNewsPending.delete(sym);
+      if(curPage === "watchlist") renderWatchlist();
+    }
+  });
+}
 function renderWatchlist(){
   $("wlCount").textContent = `${watchlist.length} tracked · stored locally`;
   const active = watchlist.map(sym => ({ sym, data: STOCKS.find(s => s.symbol === sym) }));
@@ -5195,7 +5215,7 @@ function renderWatchlist(){
 
   let rows = active.filter(({data}) => {
     if(wlFilter === "all") return true;
-    if(wlFilter === "quiet") return !data;
+    if(wlFilter === "quiet") return !data && !(wlNewsLookup[sym]?.items?.length);
     if(!data) return false;
     if(wlFilter === "early") return data.priced_in < 40;
     if(wlFilter === "part") return data.priced_in >= 40 && data.priced_in < 85;
@@ -5226,12 +5246,26 @@ function renderWatchlist(){
 
   $("wlGrid").innerHTML = rows.map(({sym, data}) => {
     if(!data){
+      const lookup = wlNewsLookup[sym];
+      const companyName = lookup?.company?.company_name || "NSE symbol";
+      const latest = lookup?.items?.[0];
+      const headline = latest
+        ? `<p class="wl-headline">${esc(latest.title || "Company mention")}</p><div class="wl-status">${esc(latest.source || "News source")} · full-market news match</div>`
+        : lookup?.ok
+          ? '<p style="font-size:13px;color:var(--mr-dim);margin:6px 0 0">No matching headline in the latest news index. This does not prove that no news exists; catalyst scoring is unavailable.</p>'
+          : lookup
+            ? '<p style="font-size:13px;color:var(--mr-amb-hi);margin:6px 0 0">Could not verify this symbol against the NSE directory/news index: ' + esc(lookup.error) + '</p>'
+            : '<p style="font-size:13px;color:var(--mr-dim);margin:6px 0 0">Checking the full-market news index…</p>';
+      const sourceLink = latest?.source_url && /^https?:\\/\\//i.test(latest.source_url)
+        ? '<a class="wl-status" href="' + esc(latest.source_url) + '" target="_blank" rel="noopener noreferrer">Open source ↗</a>'
+        : '';
       return `<div class="wl-card quiet">
         <div class="wl-card-top">
-          <div><div class="wl-sym">${esc(sym)}</div><div class="wl-name">NSE symbol</div></div>
+          <div><div class="wl-sym">${esc(sym)}</div><div class="wl-name">${esc(companyName)} · company news lookup</div></div>
           <button type="button" class="wl-rm" onclick="toggleWatch('${esc(sym)}')" aria-label="Remove ${esc(sym)}">×</button>
         </div>
-        <p style="font-size:13px;color:var(--mr-dim);margin:6px 0 0">Not in the current news-ranked feed. This is not a full-universe news search, so no catalyst or priced-in assessment is available.</p>
+        ${headline}${sourceLink}
+        <div class="wl-foot"><span>Full-market mentions</span><span>No catalyst score</span></div>
       </div>`;
     }
     const piCls = data.priced_in < 40 ? "early" : data.priced_in < 85 ? "mid" : "late";
@@ -5264,6 +5298,7 @@ function renderWatchlist(){
       </div>
     </div>`;
   }).join("");
+  loadWatchlistNews(rows.filter(({data}) => !data).map(({sym}) => sym));
 }
 
 /* ==================== PAGE 10: FORMULA SANDBOX ==================== */
