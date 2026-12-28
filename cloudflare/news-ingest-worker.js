@@ -785,21 +785,57 @@ export default {
       }
       const requestedLimit = Number(url.searchParams.get("limit") || 100);
       const limit = Math.max(1, Math.min(250, Number.isFinite(requestedLimit) ? requestedLimit : 100));
+      const symbol = (url.searchParams.get("symbol") || "").trim().toUpperCase().replace(/[^A-Z0-9&.-]/g, "").slice(0, 30);
       const baseUrl = getSupabaseUrl(env);
-      const endpoint = baseUrl +
-        "/rest/v1/live_news_items?select=id,title,source,source_url,published_at,ingested_at,summary,date_source&order=published_at.desc&limit=" + limit;
-      const response = await fetch(endpoint, {
-        headers: {
-          "apikey": env.SUPABASE_SERVICE_ROLE_KEY,
-          "Authorization": "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY
-        }
+      const headers = {
+        "apikey": env.SUPABASE_SERVICE_ROLE_KEY,
+        "Authorization": "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY
+      };
+      let company = null;
+      const params = new URLSearchParams({
+        select: "id,title,source,source_url,published_at,ingested_at,summary,date_source",
+        order: "published_at.desc",
+        limit: String(limit)
       });
+      if (symbol) {
+        const companyParams = new URLSearchParams({
+          select: "symbol,company_name",
+          exchange: "eq.NSE",
+          active: "eq.true",
+          symbol: "eq." + symbol,
+          limit: "1"
+        });
+        const companyResponse = await fetch(baseUrl + "/rest/v1/stocks?" + companyParams.toString(), { headers });
+        if (!companyResponse.ok) {
+          return Response.json({ ok: false, error: "NSE company directory unavailable" }, { status: 502, headers: cors });
+        }
+        const companies = await companyResponse.json();
+        company = companies[0] || null;
+        if (!company) {
+          return Response.json({ ok: false, error: "Symbol is not in the active NSE security master" }, { status: 404, headers: cors });
+        }
+        const companyTerm = String(company.company_name || "")
+          .replace(/[^A-Za-z0-9 ]/g, " ")
+          .replace(/\\s+/g, " ")
+          .trim()
+          .slice(0, 80);
+        const filters = [
+          "title.ilike.*" + symbol + "*",
+          "summary.ilike.*" + symbol + "*"
+        ];
+        if (companyTerm.length >= 4) {
+          filters.push("title.ilike.*" + companyTerm + "*");
+          filters.push("summary.ilike.*" + companyTerm + "*");
+        }
+        params.set("or", "(" + filters.join(",") + ")");
+      }
+      const response = await fetch(baseUrl + "/rest/v1/live_news_items?" + params.toString(), { headers });
       if (!response.ok) {
         return Response.json({ ok: false, error: "News database unavailable" }, { status: 502, headers: cors });
       }
       const items = await response.json();
-      return Response.json({ ok: true, items }, {
-        headers: { ...cors, "Cache-Control": "public, max-age=20, s-maxage=20" }
+      return Response.json({ ok: true, symbol: symbol || null, company, items }, {
+        headers: { ...cors, "Cache-Control": symbol ? "public, max-age=60, s-maxage=60" : "public, max-age=20, s-maxage=20" }
       });
     }
 
