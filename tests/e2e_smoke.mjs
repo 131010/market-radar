@@ -48,7 +48,10 @@ await page.route("https://query1.finance.yahoo.com/**", route => route.abort());
 try {
   const siteUrl = process.env.SITE_URL || "http://127.0.0.1:8000/index.html";
   if (siteUrl.startsWith("https://")) await page.waitForTimeout(5000);
-  await page.goto(siteUrl, { waitUntil: "domcontentloaded" });
+  const testUrl = siteUrl.startsWith("https://")
+    ? siteUrl + (siteUrl.includes("?") ? "&" : "?") + "browser_audit=" + Date.now()
+    : siteUrl;
+  await page.goto(testUrl, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => typeof window.go === "function");
   await page.waitForTimeout(500);
 
