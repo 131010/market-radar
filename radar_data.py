@@ -978,7 +978,7 @@ def load_universe():
     while True:
         response = (
             client.table("stocks")
-            .select("symbol,company_name,active,series,master_source")
+            .select("symbol,company_name,active,series,master_source,industry")
             .eq("active", True)
             .in_("master_source", allowed_sources)
             .order("symbol")
@@ -1000,6 +1000,7 @@ def load_universe():
                 "SYMBOL": symbol,
                 "NAME OF COMPANY": name,
                 "SERIES": str(row.get("series") or "EQ").strip().upper(),
+                "INDUSTRY": str(row.get("industry") or "").strip(),
             }
 
     if len(cleaned) < 3000:
