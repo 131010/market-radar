@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'cloudflare/news-ingest-worker.js'
+      - 'wrangler.toml'
   workflow_dispatch:
 
 permissions:
@@ -65,4 +66,4 @@ jobs:
           echo "$directory2" | python -c 'import json,sys; d=json.load(sys.stdin); rows=d.get("companies") or []; assert d.get("ok") is True, d; assert len(rows) == 1000, len(rows); print("Full NSE directory page 2: OK")'
 
           financials="$(curl --fail --silent --show-error --max-time 30 "$BASE_URL/company-financials?symbol=RELIANCE&statement=income&period_type=annual")"
-          echo "$financials" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True, d; assert d.get("company"), "Financial API responded but company metadata is missing"; print("Financial API: OK; statement rows:", len(d.get("statements") or []))'
+          echo "$financials" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True, d; assert d.get("company"), "Financial API responded but company metadata is missing"; rows=d.get("statements") or []; assert rows, "No RELIANCE annual income statements returned"; assert all("normalized_data" in r for r in rows), "normalized_data missing from Financial API"; print("Financial API: OK; normalised statement rows:", len(rows))'
