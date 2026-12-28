@@ -8,6 +8,10 @@ on:
       - "tests/e2e_smoke.mjs"
       - ".github/workflows/e2e-smoke.yml"
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Update Market Radar"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -19,6 +23,7 @@ concurrency:
 jobs:
   browser-smoke:
     runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && contains(fromJSON('["push","workflow_dispatch","workflow_run"]'), github.event.workflow_run.event))
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -33,6 +38,7 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Start static website
+        if: github.event_name != 'workflow_run'
         run: |
           python -m http.server 8000 > /tmp/market-radar-http.log 2>&1 &
           for attempt in $(seq 1 20); do
@@ -44,4 +50,6 @@ jobs:
           cat /tmp/market-radar-http.log
           exit 1
       - name: Test all page routes and Watchlist lookup in Chromium
+        env:
+          SITE_URL: ${{ github.event_name == 'workflow_run' && 'https://131010.github.io/market-radar/' || 'http://127.0.0.1:8000/index.html' }}
         run: node tests/e2e_smoke.mjs
