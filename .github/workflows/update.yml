@@ -21,6 +21,7 @@ on:
   workflow_run:
     workflows:
       - Collect NSE end-of-day prices
+      - Refresh IPO dashboard data
     types:
       - completed
     branches:
