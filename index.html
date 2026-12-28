@@ -7627,6 +7627,20 @@ window.setUiTheme = function(mode){
     try{await fetchPortfolio();}
     catch(error){status(error&&error.message?error.message:"Could not restore the portfolio session.",true);}
   });
+
+  // Refresh unlocked portfolio data every 30 minutes and when returning to the tab.
+  let portfolioRefreshInFlight = false;
+  async function refreshPortfolioIfActive(){
+    if(!sessionToken || Date.now()>=sessionExpiresAt || document.visibilityState==="hidden" || portfolioRefreshInFlight) return;
+    portfolioRefreshInFlight = true;
+    try{await fetchPortfolio();}
+    catch(error){status(error&&error.message?error.message:"Automatic portfolio refresh failed.",true);}
+    finally{portfolioRefreshInFlight = false;}
+  }
+  window.setInterval(refreshPortfolioIfActive, 30 * 60 * 1000);
+  document.addEventListener("visibilitychange",function(){
+    if(document.visibilityState==="visible") refreshPortfolioIfActive();
+  });
   document.addEventListener("keydown",function(event){
     const modal=el("mrGrowwModal");
     if(event.key==="Escape"&&modal&&!modal.hidden)window.mrGrowwCloseModal();
