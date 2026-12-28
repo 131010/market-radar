@@ -61,6 +61,16 @@ class SupabaseBreadthTests(unittest.TestCase):
         self.assertEqual(result["data_status"],"current")
         self.assertEqual(result["valid_count"],10)
         self.assertEqual(result["advances"]+result["declines"]+result["unchanged"],10)
+    def test_uses_security_master_industry_when_peer_table_does_not_cover_symbol(self):
+        universe = make_universe(3)
+        universe["INDUSTRY"] = ["IT Services", "Banks", ""]
+        rows = make_bars(3)
+        result = build_market_breadth(universe, None, FakeClient(rows))
+        sectors = {row["symbol"]: row["sector"] for row in result["stocks"]}
+        self.assertEqual(sectors["S0"], "IT Services")
+        self.assertEqual(sectors["S1"], "Banks")
+        self.assertEqual(sectors["S2"], "Other / unclassified")
+
     def test_skips_incomplete_latest_session(self):
         today = date.today()
         latest, previous, prior = today.isoformat(), (today - timedelta(days=1)).isoformat(), (today - timedelta(days=2)).isoformat()
