@@ -35,8 +35,12 @@ jobs:
           python-version: "3.12"
       - name: Install Playwright
         run: npm install --no-save playwright
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-v1
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
       - name: Start static website
         if: github.event_name != 'workflow_run'
         run: |
