@@ -7531,8 +7531,8 @@ window.setUiTheme = function(mode){
     finally{if(button)button.disabled=false;}
   }
 
-  async function fetchPortfolio(){
-    const r=await fetch(API+"/portfolio",{method:"GET",headers:{Authorization:"Bearer "+sessionToken},cache:"no-store"});
+  async function fetchPortfolio(forceRefresh=false){
+    const r=await fetch(API+"/portfolio"+(forceRefresh?"?refresh=1":""),{method:"GET",headers:{Authorization:"Bearer "+sessionToken},cache:"no-store"});
     const data=await r.json().catch(()=>({}));
     if(r.status===401){
       clearSession();resetValues();
@@ -7583,7 +7583,7 @@ window.setUiTheme = function(mode){
     }
     if(!passkeyEnrolled){await registerPasskey();return;}
     button.disabled=true;
-    try{status("Refreshing your Groww holdings and NSE closing prices…",false);await fetchPortfolio();}
+    try{status("Refreshing your Groww holdings and NSE closing prices…",false);await fetchPortfolio(true);}
     catch(error){status(error&&error.message?error.message:"Could not load the portfolio.",true);}
     finally{button.disabled=false;button.textContent=sessionToken?"Refresh portfolio":"Unlock with Face ID / Touch ID";}
   };
