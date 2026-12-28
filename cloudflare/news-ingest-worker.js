@@ -816,7 +816,7 @@ export default {
         }
         const companyTerm = String(company.company_name || "")
           .replace(/[^A-Za-z0-9 ]/g, " ")
-          .replace(/\\s+/g, " ")
+          .replace(/\s+/g, " ")
           .trim()
           .slice(0, 80);
         const filters = [
