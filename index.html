@@ -5180,7 +5180,7 @@ function setWlSort(s){
 const wlNewsLookup = Object.create(null);
 const wlNewsPending = new Set();
 function loadWatchlistNews(symbols){
-  const candidates = [...new Set(symbols)].slice(0, 30);
+  const candidates = [...new Set(symbols)];
   candidates.forEach(async sym => {
     if(wlNewsPending.has(sym) || Object.prototype.hasOwnProperty.call(wlNewsLookup, sym)) return;
     wlNewsPending.add(sym);
