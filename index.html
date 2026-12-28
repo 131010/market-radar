@@ -4705,7 +4705,7 @@ function buildSectorData(){
   if(useMkt){
     DASH_MARKET.breadth.stocks.forEach(x => {
       const k = x.sector || "Other / unclassified";
-      if(/^other/i.test(k)) return;
+      // Keep unclassified equities visible as an explicit bucket; never silently omit them.
       const g = map[k] || (map[k] = { sector: k, items: [], news: newsMap[k] || [], up: 0, dn: 0, flat: 0, vals: [], mode: "market" });
       const ch = Number(x.change_pct) || 0;
       g.vals.push(ch);
@@ -5231,7 +5231,7 @@ function renderWatchlist(){
           <div><div class="wl-sym">${esc(sym)}</div><div class="wl-name">NSE symbol</div></div>
           <button type="button" class="wl-rm" onclick="toggleWatch('${esc(sym)}')" aria-label="Remove ${esc(sym)}">×</button>
         </div>
-        <p style="font-size:13px;color:var(--mr-dim);margin:6px 0 0">Quiet — no tracked material headlines in the last 3 days.</p>
+        <p style="font-size:13px;color:var(--mr-dim);margin:6px 0 0">Not in the current news-ranked feed. This is not a full-universe news search, so no catalyst or priced-in assessment is available.</p>
       </div>`;
     }
     const piCls = data.priced_in < 40 ? "early" : data.priced_in < 85 ? "mid" : "late";
