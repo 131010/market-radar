@@ -112,7 +112,7 @@ try {
   }
   const firstStory = page.locator("#liveNewsList .nw-card").first();
   await firstStory.click();
-  await page.locator("#nwReader").getByText("Reliance Industries announces a new investment").waitFor({ timeout: 5000 });
+  await page.locator("#nwReader").getByText("Reliance Industries announces a new investment", { exact: true }).waitFor({ timeout: 5000 });
   if (!(await firstStory.evaluate(node => node.classList.contains("is-active")))) {
     throw new Error("News story selection did not activate the article reader");
   }
