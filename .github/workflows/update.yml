@@ -138,16 +138,17 @@ jobs:
           path: '.'
       - id: deployment
         uses: actions/deploy-pages@v4
+        continue-on-error: true
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       # GitHub Pages occasionally reports "0 artifacts found" immediately after
       # a successful upload. Retry that transient artifact lookup once.
       - name: Wait before retrying Pages deployment
-        if: failure() && steps.deployment.outcome == 'failure'
+        if: steps.deployment.outcome == 'failure'
         run: sleep 20
       - id: deployment_retry
         name: Retry GitHub Pages deployment once
-        if: failure() && steps.deployment.outcome == 'failure'
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
