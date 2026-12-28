@@ -5,36 +5,33 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const pageErrors = [];
 page.on("pageerror", error => pageErrors.push(error.message));
 
-await page.route("https://india-market-radar.hanshulrao789.workers.dev/news**", async route => {
+await page.route("https://india-market-radar.hanshulrao789.workers.dev/**", async route => {
   const url = new URL(route.request().url());
-  const symbol = url.searchParams.get("symbol");
-  if (symbol === "RELIANCE") {
+  if (url.pathname === "/news") {
+    const symbol = url.searchParams.get("symbol");
+    const payload = symbol === "RELIANCE"
+      ? {
+          ok: true,
+          symbol,
+          company: { symbol, company_name: "Reliance Industries Limited" },
+          items: [{
+            id: 1,
+            title: "Reliance Industries announces a new investment",
+            source: "Mock exchange feed",
+            source_url: "https://example.com/reliance-news",
+            published_at: new Date().toISOString()
+          }]
+        }
+      : { ok: true, symbol: symbol || null, items: [] };
     return route.fulfill({
       status: 200,
       contentType: "application/json",
       headers: { "access-control-allow-origin": "*" },
-      body: JSON.stringify({
-        ok: true,
-        symbol,
-        company: { symbol, company_name: "Reliance Industries Limited" },
-        items: [{
-          id: 1,
-          title: "Reliance Industries announces a new investment",
-          source: "Mock exchange feed",
-          source_url: "https://example.com/reliance-news",
-          published_at: new Date().toISOString()
-        }]
-      })
+      body: JSON.stringify(payload)
     });
   }
-  return route.fulfill({
-    status: 200,
-    contentType: "application/json",
-    headers: { "access-control-allow-origin": "*" },
-    body: JSON.stringify({ ok: true, symbol: symbol || null, items: [] })
-  });
+  return route.abort();
 });
-await page.route("https://india-market-radar.hanshulrao789.workers.dev/**", route => route.abort());
 await page.route("https://query1.finance.yahoo.com/**", route => route.abort());
 
 try {
