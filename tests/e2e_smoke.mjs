@@ -75,10 +75,13 @@ try {
   await page.evaluate(() => window.fnoStepSpot(50));
   const spotAfter = Number(await page.locator("#fno-sp").inputValue());
   if (spotAfter !== spotBefore + 50) throw new Error("F&O underlying spot control did not update");
-  const legsBefore = await page.locator("#fno-lg tr").count();
+  const legsBefore = await page.locator("#fno-legs-meta").textContent();
+  const legCountBefore = Number((legsBefore || "").match(/\\d+/)?.[0] || 0);
   await page.evaluate(() => window.fnoAddLeg("C"));
-  const legsAfter = await page.locator("#fno-lg tr").count();
-  if (legsAfter <= legsBefore) throw new Error("F&O Add Call did not add a leg");
+  const legsAfter = await page.locator("#fno-legs-meta").textContent();
+  const legCountAfter = Number((legsAfter || "").match(/\\d+/)?.[0] || 0);
+  console.log("F&O leg builder:", legsBefore, "->", legsAfter);
+  if (legCountAfter !== legCountBefore + 1) throw new Error("F&O Add Call did not add a leg");
   await page.evaluate(() => window.fnoResetStrategy());
 
   // Exercise IPO tabs, card/table layout and GMP-only filter.
