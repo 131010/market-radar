@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T00:16:59.297218+00:00",
+  "generated_at": "2026-12-28T00:32:18.446524+00:00",
   "universe_count": 3254,
   "market": {
     "regime": "calm",
@@ -30650,35 +30650,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 16,
-      "latency_ms": 124,
+      "latency_ms": 209,
       "detail": "16 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 56,
+      "latency_ms": 122,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 57,
-      "latency_ms": 298,
+      "latency_ms": 1160,
       "detail": "57 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 8,
-      "latency_ms": 141,
+      "latency_ms": 161,
       "detail": "8 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 122,
+      "latency_ms": 113,
       "detail": "35 headlines"
     }
   ],
@@ -40499,315 +40499,11 @@
       ]
     },
     {
-      "symbol": "RELIANCE",
-      "name": "Reliance Industries Limited",
-      "sector": "Oil Gas & Consumable Fuels",
-      "event": "M&A or stake",
-      "mode": "heat",
-      "mentions": 1,
-      "sources": 1,
-      "heat": 5,
-      "news_age_days": 1,
-      "usual_move": 2.7,
-      "priced_in": 0,
-      "price": 1228.8,
-      "rsi": 30.0,
-      "d50": -4.3,
-      "d200": -6.1,
-      "high_gap": 22.8,
-      "volume_x": 0.6,
-      "vol_persist": false,
-      "close_str": 0.46,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
-      "pre_news_move": -1.2,
-      "pre_news_vol_x": 0.56,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 4.5,
-      "quality_score": 5.0,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 8.99,
-          "own": 9.06,
-          "own_years": 3,
-          "peer": 10.77,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 0.44,
-          "own": 0.45,
-          "own_years": 3,
-          "peer": 0.64,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": 2.38,
-          "own": 2.19,
-          "own_years": 3,
-          "peer": 2.0,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 11.48,
-          "own": 11.89,
-          "own_years": 3,
-          "peer": 15.91,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 2,
-        "to": 4,
-        "bp": 2,
-        "tp": 4
-      },
-      "metrics": {
-        "roce": [
-          9.0,
-          10.8
-        ],
-        "margin": [
-          11.5,
-          15.9
-        ],
-        "debt": [
-          85,
-          78
-        ],
-        "cf": [
-          100,
-          100
-        ],
-        "val": [
-          98,
-          68
-        ]
-      },
-      "peers": [
-        "AEGISLOG",
-        "AEGISVOPAK",
-        "ATGL",
-        "BHARATCOAL"
-      ],
-      "pe": 21.9,
-      "pe_peer": 105.9,
-      "series": [
-        100.0,
-        100.44,
-        100.25,
-        99.36,
-        99.19,
-        95.74,
-        96.18,
-        96.11,
-        95.16,
-        92.84,
-        93.13,
-        93.28,
-        92.5,
-        92.46,
-        92.46,
-        92.0
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-11-27",
-          "o": 1393.8,
-          "h": 1398.0,
-          "l": 1373.1,
-          "c": 1382.6,
-          "v": 12173225
-        },
-        {
-          "d": "2026-11-30",
-          "o": 1389.0,
-          "h": 1391.0,
-          "l": 1373.7,
-          "c": 1383.4,
-          "v": 13388167
-        },
-        {
-          "d": "2026-12-01",
-          "o": 1378.0,
-          "h": 1388.0,
-          "l": 1367.7,
-          "c": 1369.1,
-          "v": 20591561
-        },
-        {
-          "d": "2026-12-02",
-          "o": 1362.1,
-          "h": 1368.0,
-          "l": 1340.0,
-          "c": 1349.1,
-          "v": 16139138
-        },
-        {
-          "d": "2026-12-03",
-          "o": 1358.1,
-          "h": 1360.4,
-          "l": 1330.5,
-          "c": 1335.7,
-          "v": 25838580
-        },
-        {
-          "d": "2026-12-04",
-          "o": 1335.5,
-          "h": 1346.7,
-          "l": 1322.6,
-          "c": 1341.6,
-          "v": 16641669
-        },
-        {
-          "d": "2026-12-07",
-          "o": 1337.2,
-          "h": 1348.8,
-          "l": 1319.3,
-          "c": 1339.0,
-          "v": 18515939
-        },
-        {
-          "d": "2026-12-08",
-          "o": 1329.9,
-          "h": 1341.5,
-          "l": 1321.0,
-          "c": 1327.1,
-          "v": 23141171
-        },
-        {
-          "d": "2026-12-09",
-          "o": 1322.1,
-          "h": 1326.4,
-          "l": 1298.1,
-          "c": 1324.9,
-          "v": 22520783
-        },
-        {
-          "d": "2026-12-10",
-          "o": 1320.6,
-          "h": 1323.5,
-          "l": 1275.0,
-          "c": 1278.8,
-          "v": 20770090
-        },
-        {
-          "d": "2026-12-11",
-          "o": 1274.0,
-          "h": 1291.0,
-          "l": 1269.0,
-          "c": 1284.7,
-          "v": 13572546
-        },
-        {
-          "d": "2026-12-14",
-          "o": 1285.5,
-          "h": 1294.1,
-          "l": 1276.8,
-          "c": 1283.7,
-          "v": 8438357
-        },
-        {
-          "d": "2026-12-15",
-          "o": 1285.6,
-          "h": 1289.9,
-          "l": 1270.3,
-          "c": 1271.0,
-          "v": 15662739
-        },
-        {
-          "d": "2026-12-16",
-          "o": 1268.5,
-          "h": 1273.5,
-          "l": 1238.0,
-          "c": 1240.0,
-          "v": 11259477
-        },
-        {
-          "d": "2026-12-17",
-          "o": 1241.1,
-          "h": 1247.2,
-          "l": 1227.3,
-          "c": 1244.0,
-          "v": 18112153
-        },
-        {
-          "d": "2026-12-18",
-          "o": 1247.9,
-          "h": 1261.0,
-          "l": 1239.2,
-          "c": 1246.0,
-          "v": 14151721
-        },
-        {
-          "d": "2026-12-21",
-          "o": 1244.6,
-          "h": 1247.6,
-          "l": 1229.2,
-          "c": 1235.5,
-          "v": 11049162
-        },
-        {
-          "d": "2026-12-22",
-          "o": 1234.6,
-          "h": 1237.5,
-          "l": 1219.2,
-          "c": 1235.0,
-          "v": 8660628
-        },
-        {
-          "d": "2026-12-23",
-          "o": 1235.0,
-          "h": 1235.8,
-          "l": 1223.4,
-          "c": 1235.0,
-          "v": 6463204
-        },
-        {
-          "d": "2026-12-24",
-          "o": 1235.0,
-          "h": 1235.6,
-          "l": 1223.0,
-          "c": 1228.8,
-          "v": 8846107
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Best 3 stocks to buy: Ganesh Dongre of Anand Rathi recommends PNB, Reliance, Ashok Leyland shares | Target, stop-loss",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/best-3-stocks-to-buy-ganesh-dongre-of-anand-rathi-recommends-pnb-reliance-ashok-leyland-shares-target-stoploss-11798344253466.html",
-          "published": "2026-12-27T04:32:58+00:00",
-          "roundup": true
-        },
-        {
-          "title": "Reliance to acquire 52% stake in Hathway: How has the cable and broadband stock performed over years? Check returns",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/reliance-to-acquire-52-stake-in-hathway-how-has-the-cable-and-broadband-stock-performed-over-years-check-returns-11798281544848.html",
-          "published": "2026-12-26T11:21:48+00:00",
-          "roundup": false
-        }
-      ]
-    }
-  ],
-  "silent_stocks": [
-    {
       "symbol": "SUNLOC",
       "name": "Sunil Healthcare Limited",
       "sector": "Healthcare",
       "event": "Capital action",
-      "mode": "silent",
+      "mode": "heat",
       "mentions": 1,
       "sources": 1,
       "heat": 5,
@@ -41091,7 +40787,9 @@
           "roundup": false
         }
       ]
-    },
+    }
+  ],
+  "silent_stocks": [
     {
       "symbol": "JMFINANCIL",
       "name": "JM Financial Limited",
