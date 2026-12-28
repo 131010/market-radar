@@ -6832,9 +6832,9 @@ async function fetchStatement(sym,stmt,view){
  var p=await getJSON(API+"/company-financials?"+new URLSearchParams({symbol:sym,statement:stmt,period_type:apiView}).toString());
  if(!p||!Array.isArray(p.statements))throw new Error("unexpected response from the financial data service");
  if(view==="half_yearly"){
-  p.statements=p.statements.filter(function(r){return String((r.normalized_data||{}).reporting_frequency||"").toLowerCase()==="half_yearly";});
+  p.statements=p.statements.filter(function(r){return String((r.normalized_data||{}).reporting_frequency||r.period_type||"").toLowerCase()==="half_yearly";});
  }else if(view==="quarterly"){
-  p.statements=p.statements.filter(function(r){return String((r.normalized_data||{}).reporting_frequency||"").toLowerCase()!=="half_yearly";});
+  p.statements=p.statements.filter(function(r){return String((r.normalized_data||{}).reporting_frequency||r.period_type||"").toLowerCase()!=="half_yearly";});
  }
  S.cache[key]={t:Date.now(),p:p};S.avail[key]=p.statements.length;
  return p;
