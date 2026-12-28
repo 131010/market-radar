@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T01:47:02.249970+00:00",
+  "generated_at": "2026-12-28T02:02:33.337940+00:00",
   "universe_count": 3254,
   "market": {
     "regime": "calm",
@@ -30649,36 +30649,36 @@
     {
       "name": "Economic Times",
       "status": "ok",
-      "count": 16,
-      "latency_ms": 62,
-      "detail": "16 headlines"
+      "count": 17,
+      "latency_ms": 168,
+      "detail": "17 headlines"
     },
     {
       "name": "Moneycontrol",
-      "status": "warn",
+      "status": "ok",
       "count": 0,
-      "latency_ms": 463,
+      "latency_ms": 82,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
-      "count": 64,
-      "latency_ms": 388,
-      "detail": "64 headlines"
+      "count": 63,
+      "latency_ms": 326,
+      "detail": "63 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
-      "count": 8,
-      "latency_ms": 80,
-      "detail": "8 headlines"
+      "count": 7,
+      "latency_ms": 291,
+      "detail": "7 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 125,
+      "latency_ms": 72,
       "detail": "35 headlines"
     }
   ],
@@ -37860,6 +37860,299 @@
       ]
     },
     {
+      "symbol": "YESBANK",
+      "name": "Yes Bank Limited",
+      "sector": "Financial Services",
+      "event": "Fundraise",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 1,
+      "heat": 6,
+      "news_age_days": 0,
+      "usual_move": 1.6,
+      "priced_in": 0,
+      "price": 19.69,
+      "rsi": 70.5,
+      "d50": 12.7,
+      "d200": -5.2,
+      "high_gap": 22.7,
+      "volume_x": 4.9,
+      "vol_persist": false,
+      "close_str": 0.7,
+      "move_since_news": 0.0,
+      "nifty_move": 0.0,
+      "alpha_since_news": 0.0,
+      "pre_news_move": 11.1,
+      "pre_news_vol_x": 1.76,
+      "leaky": true,
+      "conviction_tag": "Quiet Accumulation",
+      "timing_score": 5.5,
+      "quality_score": 5.0,
+      "quality": [
+        {
+          "label": "Return on equity",
+          "now": 6.86,
+          "own": 3.32,
+          "own_years": 3,
+          "peer": 12.67,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Return on assets",
+          "now": 0.75,
+          "own": 0.37,
+          "own_years": 3,
+          "peer": 3.54,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Net profit margin",
+          "now": 19.05,
+          "own": 10.53,
+          "own_years": 3,
+          "peer": 30.59,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 3,
+        "to": 3,
+        "bp": 0,
+        "tp": 3
+      },
+      "metrics": {
+        "roce": [
+          6.9,
+          12.7
+        ],
+        "margin": [
+          19.1,
+          30.6
+        ],
+        "debt": [
+          75,
+          75
+        ],
+        "cf": [
+          70,
+          70
+        ],
+        "val": [
+          92,
+          68
+        ]
+      },
+      "peers": [
+        "360ONE",
+        "AADHARHFC",
+        "AAVAS",
+        "ABCAPITAL"
+      ],
+      "pe": 14.9,
+      "pe_peer": 20.1,
+      "series": [
+        100.0,
+        101.15,
+        100.63,
+        101.9,
+        105.11,
+        103.85,
+        103.79,
+        103.28,
+        103.85,
+        101.9,
+        101.9,
+        106.78,
+        106.15,
+        105.29,
+        106.15,
+        113.16
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-11-27",
+          "o": 17.7,
+          "h": 18.25,
+          "l": 17.64,
+          "c": 17.8,
+          "v": 109023187
+        },
+        {
+          "d": "2026-11-30",
+          "o": 17.9,
+          "h": 17.92,
+          "l": 17.62,
+          "c": 17.91,
+          "v": 116361545
+        },
+        {
+          "d": "2026-12-01",
+          "o": 17.9,
+          "h": 17.94,
+          "l": 17.73,
+          "c": 17.73,
+          "v": 53784071
+        },
+        {
+          "d": "2026-12-02",
+          "o": 17.82,
+          "h": 17.82,
+          "l": 17.46,
+          "c": 17.62,
+          "v": 79014776
+        },
+        {
+          "d": "2026-12-03",
+          "o": 17.65,
+          "h": 17.68,
+          "l": 17.31,
+          "c": 17.4,
+          "v": 70464879
+        },
+        {
+          "d": "2026-12-04",
+          "o": 17.25,
+          "h": 17.6,
+          "l": 17.04,
+          "c": 17.6,
+          "v": 92631336
+        },
+        {
+          "d": "2026-12-07",
+          "o": 17.6,
+          "h": 17.69,
+          "l": 17.46,
+          "c": 17.51,
+          "v": 48254766
+        },
+        {
+          "d": "2026-12-08",
+          "o": 17.64,
+          "h": 17.76,
+          "l": 17.56,
+          "c": 17.73,
+          "v": 54894660
+        },
+        {
+          "d": "2026-12-09",
+          "o": 17.72,
+          "h": 18.6,
+          "l": 17.67,
+          "c": 18.29,
+          "v": 237368400
+        },
+        {
+          "d": "2026-12-10",
+          "o": 18.24,
+          "h": 18.42,
+          "l": 17.96,
+          "c": 18.07,
+          "v": 93122068
+        },
+        {
+          "d": "2026-12-11",
+          "o": 18.0,
+          "h": 18.23,
+          "l": 17.92,
+          "c": 18.06,
+          "v": 84724899
+        },
+        {
+          "d": "2026-12-14",
+          "o": 18.1,
+          "h": 18.27,
+          "l": 17.9,
+          "c": 17.97,
+          "v": 68809765
+        },
+        {
+          "d": "2026-12-15",
+          "o": 18.13,
+          "h": 18.13,
+          "l": 17.78,
+          "c": 18.07,
+          "v": 84246081
+        },
+        {
+          "d": "2026-12-16",
+          "o": 18.03,
+          "h": 18.04,
+          "l": 17.64,
+          "c": 17.73,
+          "v": 63752366
+        },
+        {
+          "d": "2026-12-17",
+          "o": 17.73,
+          "h": 17.75,
+          "l": 17.56,
+          "c": 17.73,
+          "v": 45516667
+        },
+        {
+          "d": "2026-12-18",
+          "o": 17.77,
+          "h": 18.77,
+          "l": 17.76,
+          "c": 18.58,
+          "v": 263339124
+        },
+        {
+          "d": "2026-12-21",
+          "o": 18.62,
+          "h": 19.07,
+          "l": 18.23,
+          "c": 18.47,
+          "v": 129931743
+        },
+        {
+          "d": "2026-12-22",
+          "o": 18.42,
+          "h": 18.66,
+          "l": 17.75,
+          "c": 18.32,
+          "v": 137356311
+        },
+        {
+          "d": "2026-12-23",
+          "o": 18.25,
+          "h": 18.55,
+          "l": 18.07,
+          "c": 18.47,
+          "v": 83375476
+        },
+        {
+          "d": "2026-12-24",
+          "o": 18.43,
+          "h": 20.24,
+          "l": 18.39,
+          "c": 19.69,
+          "v": 490437002
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Top stocks to watch today: Yes Bank, RVNL, IREDA shares in focus on Monday, Dec 28 | Full list here",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/top-stocks-to-watch-today-yes-bank-rvnl-ireda-shares-in-focus-on-monday-dec-28-full-list-here-11798421352980.html",
+          "published": "2026-12-28T01:51:39+00:00",
+          "roundup": true
+        },
+        {
+          "title": "YES Bank stock in focus on Monday over fundraising plan: Board to meet soon to explore preferential allotment for funds",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/yes-bank-fundraising-plan-board-to-meet-soon-to-explore-preferential-allotment-other-routes-to-raise-funds-11798380224632.html",
+          "published": "2026-12-27T14:34:02+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
       "symbol": "AMBUJACEM",
       "name": "Ambuja Cements Limited",
       "sector": "Construction Materials",
@@ -38440,292 +38733,6 @@
           "source": "Zerodha Pulse",
           "link": "https://www.thehindu.com/business/Industry/kokuyo-targets-2-3x-revenue-by-2030-bets-big-on-gcc-boom-acquisitions/article71856841.ece",
           "published": "2026-12-25T14:51:40+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
-      "symbol": "YESBANK",
-      "name": "Yes Bank Limited",
-      "sector": "Financial Services",
-      "event": "Fundraise",
-      "mode": "heat",
-      "mentions": 1,
-      "sources": 1,
-      "heat": 5,
-      "news_age_days": 0,
-      "usual_move": 1.6,
-      "priced_in": 0,
-      "price": 19.69,
-      "rsi": 70.5,
-      "d50": 12.7,
-      "d200": -5.2,
-      "high_gap": 22.7,
-      "volume_x": 4.9,
-      "vol_persist": false,
-      "close_str": 0.7,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
-      "pre_news_move": 11.1,
-      "pre_news_vol_x": 1.76,
-      "leaky": true,
-      "conviction_tag": "Quiet Accumulation",
-      "timing_score": 5.5,
-      "quality_score": 5.0,
-      "quality": [
-        {
-          "label": "Return on equity",
-          "now": 6.86,
-          "own": 3.32,
-          "own_years": 3,
-          "peer": 12.67,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Return on assets",
-          "now": 0.75,
-          "own": 0.37,
-          "own_years": 3,
-          "peer": 3.54,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Net profit margin",
-          "now": 19.05,
-          "own": 10.53,
-          "own_years": 3,
-          "peer": 30.59,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 3,
-        "to": 3,
-        "bp": 0,
-        "tp": 3
-      },
-      "metrics": {
-        "roce": [
-          6.9,
-          12.7
-        ],
-        "margin": [
-          19.1,
-          30.6
-        ],
-        "debt": [
-          75,
-          75
-        ],
-        "cf": [
-          70,
-          70
-        ],
-        "val": [
-          92,
-          68
-        ]
-      },
-      "peers": [
-        "360ONE",
-        "AADHARHFC",
-        "AAVAS",
-        "ABCAPITAL"
-      ],
-      "pe": 14.9,
-      "pe_peer": 20.1,
-      "series": [
-        100.0,
-        101.15,
-        100.63,
-        101.9,
-        105.11,
-        103.85,
-        103.79,
-        103.28,
-        103.85,
-        101.9,
-        101.9,
-        106.78,
-        106.15,
-        105.29,
-        106.15,
-        113.16
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-11-27",
-          "o": 17.7,
-          "h": 18.25,
-          "l": 17.64,
-          "c": 17.8,
-          "v": 109023187
-        },
-        {
-          "d": "2026-11-30",
-          "o": 17.9,
-          "h": 17.92,
-          "l": 17.62,
-          "c": 17.91,
-          "v": 116361545
-        },
-        {
-          "d": "2026-12-01",
-          "o": 17.9,
-          "h": 17.94,
-          "l": 17.73,
-          "c": 17.73,
-          "v": 53784071
-        },
-        {
-          "d": "2026-12-02",
-          "o": 17.82,
-          "h": 17.82,
-          "l": 17.46,
-          "c": 17.62,
-          "v": 79014776
-        },
-        {
-          "d": "2026-12-03",
-          "o": 17.65,
-          "h": 17.68,
-          "l": 17.31,
-          "c": 17.4,
-          "v": 70464879
-        },
-        {
-          "d": "2026-12-04",
-          "o": 17.25,
-          "h": 17.6,
-          "l": 17.04,
-          "c": 17.6,
-          "v": 92631336
-        },
-        {
-          "d": "2026-12-07",
-          "o": 17.6,
-          "h": 17.69,
-          "l": 17.46,
-          "c": 17.51,
-          "v": 48254766
-        },
-        {
-          "d": "2026-12-08",
-          "o": 17.64,
-          "h": 17.76,
-          "l": 17.56,
-          "c": 17.73,
-          "v": 54894660
-        },
-        {
-          "d": "2026-12-09",
-          "o": 17.72,
-          "h": 18.6,
-          "l": 17.67,
-          "c": 18.29,
-          "v": 237368400
-        },
-        {
-          "d": "2026-12-10",
-          "o": 18.24,
-          "h": 18.42,
-          "l": 17.96,
-          "c": 18.07,
-          "v": 93122068
-        },
-        {
-          "d": "2026-12-11",
-          "o": 18.0,
-          "h": 18.23,
-          "l": 17.92,
-          "c": 18.06,
-          "v": 84724899
-        },
-        {
-          "d": "2026-12-14",
-          "o": 18.1,
-          "h": 18.27,
-          "l": 17.9,
-          "c": 17.97,
-          "v": 68809765
-        },
-        {
-          "d": "2026-12-15",
-          "o": 18.13,
-          "h": 18.13,
-          "l": 17.78,
-          "c": 18.07,
-          "v": 84246081
-        },
-        {
-          "d": "2026-12-16",
-          "o": 18.03,
-          "h": 18.04,
-          "l": 17.64,
-          "c": 17.73,
-          "v": 63752366
-        },
-        {
-          "d": "2026-12-17",
-          "o": 17.73,
-          "h": 17.75,
-          "l": 17.56,
-          "c": 17.73,
-          "v": 45516667
-        },
-        {
-          "d": "2026-12-18",
-          "o": 17.77,
-          "h": 18.77,
-          "l": 17.76,
-          "c": 18.58,
-          "v": 263339124
-        },
-        {
-          "d": "2026-12-21",
-          "o": 18.62,
-          "h": 19.07,
-          "l": 18.23,
-          "c": 18.47,
-          "v": 129931743
-        },
-        {
-          "d": "2026-12-22",
-          "o": 18.42,
-          "h": 18.66,
-          "l": 17.75,
-          "c": 18.32,
-          "v": 137356311
-        },
-        {
-          "d": "2026-12-23",
-          "o": 18.25,
-          "h": 18.55,
-          "l": 18.07,
-          "c": 18.47,
-          "v": 83375476
-        },
-        {
-          "d": "2026-12-24",
-          "o": 18.43,
-          "h": 20.24,
-          "l": 18.39,
-          "c": 19.69,
-          "v": 490437002
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "YES Bank stock in focus on Monday over fundraising plan: Board to meet soon to explore preferential allotment for funds",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/yes-bank-fundraising-plan-board-to-meet-soon-to-explore-preferential-allotment-other-routes-to-raise-funds-11798380224632.html",
-          "published": "2026-12-27T14:34:02+00:00",
           "roundup": false
         }
       ]
