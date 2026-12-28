@@ -5213,7 +5213,7 @@ function renderWatchlist(){
     <div class="wl-kpi"><small>Early setups</small><b style="color:var(--mr-grn-hi)">${earlyCnt}</b><span>Under 40% priced in</span></div>
   `;
 
-  let rows = active.filter(({data}) => {
+  let rows = active.filter(({sym, data}) => {
     if(wlFilter === "all") return true;
     if(wlFilter === "quiet") return !data && !(wlNewsLookup[sym]?.items?.length);
     if(!data) return false;
