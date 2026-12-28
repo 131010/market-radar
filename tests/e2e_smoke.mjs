@@ -22,7 +22,18 @@ await page.route("https://india-market-radar.hanshulrao789.workers.dev/**", asyn
             published_at: new Date().toISOString()
           }]
         }
-      : { ok: true, symbol: symbol || null, items: [] };
+      : {
+          ok: true,
+          symbol: symbol || null,
+          items: [{
+            id: 2,
+            title: "Reliance Industries announces a new investment",
+            source: "NSE — All-company announcements",
+            source_url: "https://example.com/reliance-news",
+            published_at: new Date().toISOString(),
+            summary: "Mock company announcement for browser testing."
+          }]
+        };
     return route.fulfill({
       status: 200,
       contentType: "application/json",
@@ -53,6 +64,56 @@ try {
     if (!active) throw new Error("Page did not activate: " + name);
     tested.push(name);
   }
+
+  // Exercise Dashboard mode switching.
+  await page.evaluate(() => window.go("homehub", null, { instant: true }));
+  await page.locator("#modeSilentBtn").click();
+  if (!(await page.locator("#modeSilentBtn").evaluate(node => node.classList.contains("on")))) {
+    throw new Error("Dashboard quiet mode did not activate");
+  }
+  await page.locator("#modeHeatBtn").click();
+
+  // Exercise F&O strategy selection, spot adjustment, leg editing and reset.
+  await page.evaluate(() => window.go("fno", null, { instant: true }));
+  const strategyOptions = await page.locator("#fno-sl option").count();
+  if (strategyOptions < 10) throw new Error("F&O strategy templates did not load");
+  const spotBefore = Number(await page.locator("#fno-sp").inputValue());
+  await page.evaluate(() => window.fnoStepSpot(50));
+  const spotAfter = Number(await page.locator("#fno-sp").inputValue());
+  if (spotAfter !== spotBefore + 50) throw new Error("F&O underlying spot control did not update");
+  const legsBefore = await page.locator("#fno-lg tr").count();
+  await page.evaluate(() => window.fnoAddLeg("C"));
+  const legsAfter = await page.locator("#fno-lg tr").count();
+  if (legsAfter <= legsBefore) throw new Error("F&O Add Call did not add a leg");
+  await page.evaluate(() => window.fnoResetStrategy());
+
+  // Exercise IPO tabs, card/table layout and GMP-only filter.
+  await page.evaluate(() => window.go("ipo", null, { instant: true }));
+  await page.waitForFunction(() => Number(document.getElementById("ipoOpenCount")?.textContent || 0) > 0, { timeout: 10000 });
+  await page.locator("#ipoTabClosed").click();
+  if (!(await page.locator("#ipoClosedPanel").evaluate(node => !node.hidden))) throw new Error("IPO Recently closed tab did not open");
+  await page.locator("#ipoViewTable").click();
+  if (await page.locator("#ipoViewTable").getAttribute("aria-pressed") !== "true") throw new Error("IPO table view did not activate");
+  await page.locator("#ipoGmpOnlyBtn").click();
+  if (await page.locator("#ipoGmpOnlyBtn").getAttribute("aria-pressed") !== "true") throw new Error("IPO GMP-only filter did not activate");
+  await page.locator("#ipoGmpOnlyBtn").click();
+  await page.locator("#ipoTabOpen").click();
+
+  // Exercise News Intelligence refresh, search and layout controls.
+  await page.evaluate(() => window.go("news", null, { instant: true }));
+  await page.evaluate(async () => await window.pollLiveNews(true));
+  await page.locator("#liveNewsList").getByText("Reliance Industries announces a new investment").waitFor({ timeout: 10000 });
+  await page.locator("#nwSearch").fill("Reliance");
+  await page.locator("#liveNewsList").getByText("Reliance Industries announces a new investment").waitFor({ timeout: 5000 });
+  await page.evaluate(() => window.nwSetView("grid"));
+  if (!(await page.locator("#liveNewsList").evaluate(node => node.classList.contains("is-grid")))) {
+    throw new Error("News grid layout did not activate");
+  }
+  await page.locator("#liveNewsRefresh").click();
+
+  // Exercise a Screener search interaction.
+  await page.evaluate(() => window.go("screener", null, { instant: true }));
+  await page.locator("#tSearch").fill("INFY");
 
   // Exercise a real Watchlist action and the custom-symbol full-market news lookup.
   await page.evaluate(() => window.go("watchlist", null, { instant: true }));
