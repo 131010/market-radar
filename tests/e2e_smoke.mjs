@@ -86,10 +86,10 @@ try {
   if (!(await page.locator("#ipoClosedPanel").evaluate(node => !node.hidden))) throw new Error("IPO Recently closed tab did not open");
   await page.locator("#ipoViewTable").click();
   if (await page.locator("#ipoViewTable").getAttribute("aria-pressed") !== "true") throw new Error("IPO table view did not activate");
+  await page.locator("#ipoTabOpen").click();
   await page.locator("#ipoGmpOnlyBtn").click();
   if (await page.locator("#ipoGmpOnlyBtn").getAttribute("aria-pressed") !== "true") throw new Error("IPO GMP-only filter did not activate");
   await page.locator("#ipoGmpOnlyBtn").click();
-  await page.locator("#ipoTabOpen").click();
 
   // Exercise News Intelligence refresh, search and layout controls.
   await page.evaluate(() => window.go("news", null, { instant: true }));
