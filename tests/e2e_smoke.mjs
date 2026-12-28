@@ -46,7 +46,9 @@ await page.route("https://india-market-radar.hanshulrao789.workers.dev/**", asyn
 await page.route("https://query1.finance.yahoo.com/**", route => route.abort());
 
 try {
-  await page.goto("http://127.0.0.1:8000/index.html", { waitUntil: "domcontentloaded" });
+  const siteUrl = process.env.SITE_URL || "http://127.0.0.1:8000/index.html";
+  if (siteUrl.startsWith("https://")) await page.waitForTimeout(5000);
+  await page.goto(siteUrl, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => typeof window.go === "function");
   await page.waitForTimeout(500);
 
