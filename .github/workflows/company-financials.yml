@@ -50,7 +50,7 @@ jobs:
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
       NSE_COOKIE: ${{ secrets.NSE_COOKIE }}
       LIMIT: ${{ inputs.limit || '50' }}
-      FORCE: ${{ (inputs.force || github.event_name == 'push') && '--force' || '' }}
+      FORCE: ${{ inputs.force && '--force' || '' }}
       SYMBOLS: ${{ inputs.symbols }}
       REFRESH_HOURS: ${{ inputs.refresh_hours || '20' }}
     steps:
@@ -66,13 +66,13 @@ jobs:
         run: python scripts/refresh_company_financials.py --limit "$LIMIT" --refresh-hours "$REFRESH_HOURS" --symbols "$SYMBOLS" $FORCE
 
       - name: Continue full-universe backfill with the next batch
-        if: success() && steps.refresh.outputs.batch_selected == '50' && (github.event_name == 'push' || inputs.backfill == true) && !inputs.symbols
+        if: success() && steps.refresh.outputs.batch_selected == '50' && inputs.backfill == true && !inputs.symbols
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run company-financials.yml --ref main -f limit=50 -f force=true -f refresh_hours=168 -f backfill=true
 
       - name: Backfill canonical financial data after the final universe batch
-        if: success() && steps.refresh.outputs.batch_selected != '50' && (github.event_name == 'push' || inputs.backfill == true) && !inputs.symbols
+        if: success() && steps.refresh.outputs.batch_selected != '50' && inputs.backfill == true && !inputs.symbols
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run financial-normalization-backfill.yml --ref main -f limit=0
