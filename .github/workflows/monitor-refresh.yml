@@ -1,6 +1,10 @@
 name: Monitor Market Radar published data freshness
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/monitor-refresh.yml"
   # Check immediately after every production refresh, including failures.
   workflow_run:
     workflows: ["Update Market Radar"]
