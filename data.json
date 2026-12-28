@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T17:30:44.678848+00:00",
+  "generated_at": "2026-12-28T17:33:16.278537+00:00",
   "universe_count": 3254,
   "market": {
     "regime": "calm",
@@ -10,7 +10,7 @@
       "previous_as_of": "2026-12-23",
       "price_source": "NSE official bhavcopy",
       "provider_detail": "Supabase public.price_bars (provider=nse_bhavcopy)",
-      "data_status": "current",
+      "data_status": "stale_cached",
       "change_method": "NSE official close versus previous NSE bhavcopy close; common trading sessions",
       "universe_count": 3254,
       "valid_count": 3044,
@@ -30459,7 +30459,8 @@
           "as_of": "2026-12-24",
           "previous_as_of": "2026-12-23"
         }
-      ]
+      ],
+      "refresh_error": "APIError: {'message': 'canceling statement due to statement timeout', 'code': '57014', 'hint': None, 'details': None}"
     },
     "indices": {
       "nifty_50": {
@@ -30503,12 +30504,42 @@
       },
       "sensex": {
         "name": "SENSEX",
-        "value": null,
-        "change_pct": null,
-        "as_of": null,
-        "data_status": "unavailable",
-        "detail": "provider returned fewer than two daily closes",
-        "series": []
+        "value": 82179.2,
+        "change_pct": -0.95,
+        "as_of": "2026-12-24",
+        "data_status": "current",
+        "series": [
+          81911.01,
+          81592.45,
+          82104.79,
+          82532.19,
+          82031.81,
+          83021.75,
+          83919.71,
+          82435.99,
+          83938.28,
+          84328.59,
+          83339.26,
+          85021.02,
+          84483.08,
+          83630.69,
+          83367.37,
+          83796.94,
+          84478.13,
+          84406.94,
+          84512.45,
+          83839.77,
+          84605.19,
+          84602.55,
+          84459.91,
+          83537.32,
+          83586.55,
+          83654.4,
+          83277.82,
+          82831.56,
+          82965.33,
+          82179.2
+        ]
       },
       "nifty_bank": {
         "name": "NIFTY BANK",
@@ -30620,35 +30651,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 21,
-      "latency_ms": 140,
+      "latency_ms": 177,
       "detail": "21 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 83,
+      "latency_ms": 101,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 80,
-      "latency_ms": 330,
+      "latency_ms": 339,
       "detail": "80 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 29,
-      "latency_ms": 232,
+      "latency_ms": 147,
       "detail": "29 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 171,
+      "latency_ms": 217,
       "detail": "35 headlines"
     }
   ],
