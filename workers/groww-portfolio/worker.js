@@ -193,6 +193,12 @@ async function passkeyStore(env,path,method="GET",body){
   return data;
 }
 async function readPasskey(env){const d=await passkeyStore(env,"/credential");return d.credential||null;}
+async function readPortfolioCache(env){const d=await passkeyStore(env,"/portfolio-cache");return d.portfolio||null;}
+async function writePortfolioCache(env,portfolio){
+  portfolio.refreshed_at=new Date().toISOString();
+  await passkeyStore(env,"/portfolio-cache","POST",portfolio);
+  return portfolio;
+}
 async function storeChallenge(env,purpose,challenge){await passkeyStore(env,"/challenge","POST",{purpose,challenge,expiresAt:Date.now()+300000});}
 async function consumeChallenge(env,purpose){const d=await passkeyStore(env,"/consume","POST",{purpose});if(!d.challenge)throw new Error("Passkey challenge expired or already used.");return d.challenge;}
 function bearer(request){return (request.headers.get("Authorization")||"").replace(/^Bearer\s+/i,"");}
@@ -280,6 +286,13 @@ export class PortfolioPasskeyStore {
   async fetch(request){
     const url=new URL(request.url);
     if(url.pathname==="/credential"&&request.method==="GET")return Response.json({credential:await this.state.storage.get("credential")||null});
+    if(url.pathname==="/portfolio-cache"&&request.method==="GET")return Response.json({portfolio:await this.state.storage.get("portfolio_cache")||null});
+    if(url.pathname==="/portfolio-cache"&&request.method==="POST"){
+      const b=await request.json();
+      if(!b||typeof b!=="object"||!b.refreshed_at||!Array.isArray(b.rows))return Response.json({error:"Invalid portfolio snapshot."},{status:400});
+      await this.state.storage.put("portfolio_cache",b);
+      return Response.json({ok:true,refreshed_at:b.refreshed_at});
+    }
     if(url.pathname==="/credential"&&request.method==="POST"){
       const b=await request.json();if(!b.credential?.id||!b.credential?.publicKey||!b.credential?.algorithm)return Response.json({error:"Invalid credential record."},{status:400});
       await this.state.storage.put("credential",b.credential);return Response.json({ok:true});
@@ -308,6 +321,16 @@ export class PortfolioPasskeyStore {
 }
 
 export default {
+  async scheduled(controller, env, ctx) {
+    try {
+      const portfolio=await buildPortfolio(env);
+      await writePortfolioCache(env,portfolio);
+      console.log("Scheduled Groww portfolio refresh succeeded",portfolio.refreshed_at,portfolio.market_as_of,portfolio.holdings_count);
+    } catch(error) {
+      console.error("Scheduled Groww portfolio refresh failed",String(error&&error.message||error));
+      throw error;
+    }
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin") || "";
@@ -375,7 +398,12 @@ export default {
     if(url.pathname==="/portfolio"&&request.method==="GET"){
       const credential=await readPasskey(env),requiredMethod=credential?"passkey":"passcode";
       if(!env.SESSION_SIGNING_SECRET||!await validSession(bearer(request),env.SESSION_SIGNING_SECRET,requiredMethod))return response({error:"Authentication required."},401);
-      try{return response(await buildPortfolio(env));}catch(e){return response({error:String(e.message||e)},502);}
+      try{
+        if(url.searchParams.get("refresh")==="1")return response(await writePortfolioCache(env,await buildPortfolio(env)));
+        let cached=await readPortfolioCache(env);
+        if(!cached)cached=await writePortfolioCache(env,await buildPortfolio(env));
+        return response(cached);
+      }catch(e){return response({error:String(e.message||e)},502);}
     }
     return response({error:"Not found"},404);
   }
