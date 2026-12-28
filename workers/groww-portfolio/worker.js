@@ -208,7 +208,7 @@ async function buildPortfolio(env) {
   const token = growwAuth.access_token;
   const [holdingsPayload, data, csvText] = await Promise.all([
     getJson(BASE + "/v1/holdings/user", {"Authorization":"Bearer "+token,"X-API-VERSION":"1.0","Accept":"application/json"}),
-    getJson(DATA_URL, {"Accept":"application/json"}),
+    getJson(DATA_URL + "?portfolio_refresh=" + Date.now(), {"Accept":"application/json","Cache-Control":"no-cache"}),
     (async()=>{const r=await fetch(UNIVERSE_URL);if(!r.ok)throw new Error("Could not load NSE symbol/ISIN master.");return r.text();})()
   ]);
   if (holdingsPayload?.status === "FAILURE") {
