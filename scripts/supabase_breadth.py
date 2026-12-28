@@ -56,7 +56,19 @@ def build_market_breadth(universe, peer_table, client=None):
     names = {str(s).strip().upper(): str(n) for s, n in zip(universe["SYMBOL"], universe["NAME OF COMPANY"])}
     sectors = {}
     if peer_table is not None and "Symbol" in peer_table.columns and "Industry" in peer_table.columns:
-        sectors = {str(s).strip().upper(): str(i) for s, i in zip(peer_table["Symbol"], peer_table["Industry"])}
+        sectors = {
+            str(symbol).strip().upper(): str(industry).strip()
+            for symbol, industry in zip(peer_table["Symbol"], peer_table["Industry"])
+            if str(industry or "").strip()
+        }
+    # The NIFTY 500 peer table covers only large-cap constituents. Fill its
+    # gaps from the authoritative NSE security master so SME and non-NIFTY
+    # stocks are not silently discarded from sector breadth.
+    if "INDUSTRY" in universe.columns:
+        for symbol, industry in zip(universe["SYMBOL"], universe["INDUSTRY"]):
+            key, value = str(symbol).strip().upper(), str(industry or "").strip()
+            if key and value and key not in sectors:
+                sectors[key] = value
     candidate = _latest_date(client)
     if not candidate:
         raise BreadthUnavailable("Supabase has no NSE bhavcopy EOD dates.")
