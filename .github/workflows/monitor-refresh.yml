@@ -141,4 +141,76 @@ jobs:
               print(f"Closed resolved alert issue #{alert['number']}")
           else:
               print(f"Production data is fresh: {published_age:.1f} minutes old.")
+
+          # IPO ingestion has its own three-hour schedule and its own output
+          # snapshot. Monitor it independently so a missed cron cannot leave
+          # old IPO/GMP data silently published.
+          ipo_title = "Market Radar IPO data stale or refresh failed"
+          ipo_url = "https://131010.github.io/market-radar/ipo/data.json"
+          ipo_problem = None
+          ipo_age = None
+          try:
+              ipo_data = request(ipo_url + "?freshness_check=" + str(int(now.timestamp())))
+              ipo_stamp = ipo_data.get("generated_at_utc")
+              if not ipo_stamp:
+                  raise ValueError("ipo/data.json has no generated_at_utc timestamp")
+              ipo_published_at = datetime.fromisoformat(ipo_stamp.replace("Z", "+00:00"))
+              if ipo_published_at.tzinfo is None:
+                  ipo_published_at = ipo_published_at.replace(tzinfo=timezone.utc)
+              ipo_age = (now - ipo_published_at).total_seconds() / 60
+              if ipo_age < -5:
+                  raise ValueError(f"IPO timestamp is unexpectedly in the future: {ipo_stamp}")
+              if ipo_age > 300:
+                  ipo_problem = f"Published IPO data is {ipo_age:.0f} minutes old (limit 300 minutes). generated_at_utc={ipo_stamp}."
+          except Exception as exc:
+              ipo_problem = f"Could not verify live IPO data: {type(exc).__name__}: {exc}"
+
+          ipo_runs = request(api + "/actions/workflows/ipo-ingest.yml/runs?per_page=50", github=True).get("workflow_runs", [])
+          ipo_active = [r for r in ipo_runs if r.get("status") in ("queued", "in_progress")]
+          ipo_latest_active = max(ipo_active, key=lambda r: r.get("created_at", "")) if ipo_active else None
+          ipo_latest_success = next((r for r in ipo_runs if r.get("conclusion") == "success"), None)
+          ipo_dispatch_note = "No IPO recovery dispatch was necessary."
+          if ipo_problem:
+              if ipo_latest_active:
+                  ipo_dispatch_note = f"IPO refresh is already {ipo_latest_active['status']}: {ipo_latest_active.get('html_url', '')}"
+              else:
+                  recent_ipo_dispatch = next((
+                      r for r in ipo_runs
+                      if r.get("event") == "workflow_dispatch"
+                      and (now - datetime.fromisoformat(r["created_at"].replace("Z", "+00:00"))).total_seconds() < 25 * 60
+                  ), None)
+                  if recent_ipo_dispatch:
+                      ipo_dispatch_note = f"An IPO recovery dispatch was already created recently: {recent_ipo_dispatch.get('html_url', '')}"
+                  else:
+                      try:
+                          request(api + "/actions/workflows/ipo-ingest.yml/dispatches", "POST", {"ref": "main"}, github=True)
+                          ipo_dispatch_note = "IPO recovery refresh dispatched to main."
+                      except Exception as exc:
+                          ipo_dispatch_note = f"IPO recovery dispatch failed: {type(exc).__name__}: {exc}"
+
+          ipo_alert = next((i for i in issues if i.get("title") == ipo_title and "pull_request" not in i), None)
+          if ipo_problem:
+              ipo_success_link = ipo_latest_success.get("html_url", "No successful run found") if ipo_latest_success else "No successful run found"
+              ipo_body = (
+                  "The monitor checks the timestamp served by the production IPO page, "
+                  "not merely whether an ingestion workflow ran.\n\n"
+                  f"**Finding:** {ipo_problem}\n\n"
+                  f"**Latest successful IPO ingestion:** {ipo_success_link}\n\n"
+                  f"**Recovery:** {ipo_dispatch_note}\n\n"
+                  "GMP remains an unofficial provider quote and can still be delayed by provider limits."
+              )
+              if ipo_alert:
+                  request(api + f"/issues/{ipo_alert['number']}", "PATCH", {"body": ipo_body}, github=True)
+                  print(f"Updated IPO alert issue #{ipo_alert['number']}")
+              else:
+                  created = request(api + "/issues", "POST", {"title": ipo_title, "body": ipo_body}, github=True)
+                  print(f"Opened IPO alert issue #{created['number']}")
+          elif ipo_alert:
+              request(api + f"/issues/{ipo_alert['number']}", "PATCH",
+                      {"state": "closed", "state_reason": "completed",
+                       "body": ipo_alert.get("body", "") + "\n\nResolved: production ipo/data.json is fresh again."},
+                      github=True)
+              print(f"Closed resolved IPO alert issue #{ipo_alert['number']}")
+          else:
+              print(f"Production IPO data is fresh: {ipo_age:.1f} minutes old.")
           PY
