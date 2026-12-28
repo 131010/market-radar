@@ -25,7 +25,7 @@ await page.route("https://india-market-radar.hanshulrao789.workers.dev/**", asyn
       : {
           ok: true,
           symbol: symbol || null,
-          items: [{
+          items: symbol ? [] : [{
             id: 2,
             title: "Reliance Industries announces a new investment",
             source: "NSE — All-company announcements",
