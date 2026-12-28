@@ -142,6 +142,8 @@
       : "";
     return {
       ...info,
+      state,
+      ageHours,
       ageTxt,
       providerHtml
     };
@@ -811,12 +813,17 @@
       const matched = gs.matched == null ? d.open.filter(x => x.gmp != null).length : gs.matched;
       if ($("ipoGmpCoverage")) $("ipoGmpCoverage").textContent = matched + " / " + d.open.length;
       if ($("ipoGmpFreshSub")) {
-        const freshCount = gs.fresh || 0;
-        const staleCount = gs.stale || 0;
-        const parts = [];
-        parts.push(freshCount + " fresh");
-        if (gs.delayed) parts.push(gs.delayed + " delayed");
+        // Recalculate from each quote's actual timestamp; the published
+        // ingestion summary becomes stale as soon as time passes.
+        const quotedRows = d.open.filter(x => x.gmp != null);
+        const freshCount = quotedRows.filter(x => freshnessInfo(x).state === "fresh").length;
+        const delayedCount = quotedRows.filter(x => freshnessInfo(x).state === "delayed").length;
+        const staleCount = quotedRows.filter(x => freshnessInfo(x).state === "stale").length;
+        const unknownCount = quotedRows.filter(x => freshnessInfo(x).state === "unknown").length;
+        const parts = [freshCount + " fresh"];
+        if (delayedCount) parts.push(delayedCount + " delayed");
         if (staleCount) parts.push(staleCount + " older");
+        if (unknownCount) parts.push(unknownCount + " time unknown");
         $("ipoGmpFreshSub").textContent = parts.join(" · ");
       }
 
