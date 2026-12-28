@@ -71,5 +71,8 @@ jobs:
           news="$(curl --fail --silent --show-error --max-time 30 "$BASE_URL/news?limit=1")"
           echo "$news" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True, d; assert isinstance(d.get("items"), list), d; print("Live news endpoint: OK; returned rows:", len(d["items"]))'
 
+          company_news="$(curl --fail --silent --show-error --max-time 30 "$BASE_URL/news?symbol=RELIANCE&limit=5")"
+          echo "$company_news" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True, d; assert d.get("company",{}).get("symbol")=="RELIANCE", d; assert isinstance(d.get("items"), list), d; print("Watchlist company news lookup: OK; matches:", len(d["items"]))'
+
           feeds="$(curl --fail --silent --show-error --max-time 30 "$BASE_URL/feeds")"
           echo "$feeds" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True, d; assert isinstance(d.get("feeds"), list), d; print("News feed health endpoint: OK; feeds:", len(d["feeds"]))'
