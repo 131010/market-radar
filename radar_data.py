@@ -350,15 +350,16 @@ def get_history(symbol, period="1y"):
 
 
 def get_index_snapshots(nifty_hist, expected_as_of):
-    """Return index values only when they match the official NSE breadth session.
+    """Return index values for the exact latest official NSE breadth session.
 
-    Yahoo can lag the NSE bhavcopy by one or more sessions. Never present an
-    older close as today's value: mark that index unavailable until its date
-    matches the official market session.
+    Yahoo may publish a newer session before the NSE bhavcopy-backed breadth
+    feed has caught up. In that case, select the historical close matching
+    expected_as_of (and its immediately preceding close), rather than hiding
+    a valid common-session quote or mixing dates.
     """
     index_tickers = {
         "nifty_50": ("NIFTY 50", "^NSEI"),
-        "sensex": ("SENSEX", "^BSESN"),
+        "sensex": ("SENSEX", "^BSESEN"),
         "nifty_bank": ("NIFTY BANK", "^NSEBANK"),
         "nifty_it": ("NIFTY IT", "^CNXIT"),
     }
@@ -371,21 +372,32 @@ def get_index_snapshots(nifty_hist, expected_as_of):
             close = pd.to_numeric(hist["Close"], errors="coerce").dropna()
             if len(close) < 2:
                 raise ValueError("provider returned fewer than two valid closes")
-            session = pd.Timestamp(close.index[-1]).strftime("%Y-%m-%d")
-            if session != expected_as_of:
-                raise ValueError(f"provider session {session} does not match official NSE session {expected_as_of}")
-            latest, previous = float(close.iloc[-1]), float(close.iloc[-2])
+            matching = [
+                i for i, stamp in enumerate(close.index)
+                if pd.Timestamp(stamp).strftime("%Y-%m-%d") == expected_as_of
+            ]
+            if not matching:
+                latest_session = pd.Timestamp(close.index[-1]).strftime("%Y-%m-%d")
+                raise ValueError(
+                    f"provider history has no close for official NSE session {expected_as_of} "
+                    f"(latest provider session {latest_session})"
+                )
+            position = matching[-1]
+            if position < 1:
+                raise ValueError("provider returned no preceding close for the official NSE session")
+            latest, previous = float(close.iloc[position]), float(close.iloc[position - 1])
             if latest <= 0 or previous <= 0:
                 raise ValueError("provider returned a non-positive index close")
             change = ((latest / previous) - 1) * 100
+            session = expected_as_of
             snapshots[key] = {
                 "name": label, "value": _clean_num(latest, 2),
                 "change_pct": _clean_num(change, 2), "as_of": session,
                 "data_status": "current",
-                "series": [_clean_num(v, 2) for v in close.tail(30).tolist()],
+                "series": [_clean_num(v, 2) for v in close.iloc[:position + 1].tail(30).tolist()],
             }
         except Exception as exc:
-            print(f"  warning: refusing stale index data for {label} ({ticker}) - {exc}")
+            print(f"  warning: refusing mismatched index data for {label} ({ticker}) - {exc}")
             snapshots[key] = {
                 "name": label, "value": None, "change_pct": None,
                 "as_of": None, "data_status": "unavailable",
