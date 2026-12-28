@@ -67,3 +67,9 @@ jobs:
 
           financials="$(curl --fail --silent --show-error --max-time 30 "$BASE_URL/company-financials?symbol=RELIANCE&statement=income&period_type=annual")"
           echo "$financials" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True, d; assert d.get("company"), "Financial API responded but company metadata is missing"; rows=d.get("statements") or []; assert rows, "No RELIANCE annual income statements returned"; assert all("normalized_data" in r for r in rows), "normalized_data missing from Financial API"; print("Financial API: OK; normalised statement rows:", len(rows))'
+
+          news="$(curl --fail --silent --show-error --max-time 30 "$BASE_URL/news?limit=1")"
+          echo "$news" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True, d; assert isinstance(d.get("items"), list), d; print("Live news endpoint: OK; returned rows:", len(d["items"]))'
+
+          feeds="$(curl --fail --silent --show-error --max-time 30 "$BASE_URL/feeds")"
+          echo "$feeds" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True, d; assert isinstance(d.get("feeds"), list), d; print("News feed health endpoint: OK; feeds:", len(d["feeds"]))'
