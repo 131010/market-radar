@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T13:46:36.970899+00:00",
+  "generated_at": "2026-12-29T14:02:19.101480+00:00",
   "universe_count": 3258,
   "market": {
     "regime": "calm",
@@ -30640,35 +30640,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 24,
-      "latency_ms": 335,
+      "latency_ms": 67,
       "detail": "24 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 74,
+      "latency_ms": 67,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 90,
-      "latency_ms": 342,
+      "latency_ms": 346,
       "detail": "90 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 35,
-      "latency_ms": 171,
+      "latency_ms": 223,
       "detail": "35 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 78,
+      "latency_ms": 88,
       "detail": "35 headlines"
     }
   ],
@@ -42247,301 +42247,6 @@
           "source": "Business Standard",
           "link": "https://www.business-standard.com/markets/news/hubtown-stock-tanks-51-in-four-days-nears-52-week-low-here-s-why-126122800369_1.html",
           "published": "2026-12-28T07:25:28+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
-      "symbol": "DIVISLAB",
-      "name": "Divi's Laboratories Limited",
-      "sector": "Healthcare",
-      "event": "Price move",
-      "mode": "silent",
-      "mentions": 1,
-      "sources": 1,
-      "heat": 5,
-      "news_age_days": 0,
-      "usual_move": null,
-      "priced_in": null,
-      "price": 13253.0,
-      "rsi": 73.6,
-      "d50": 16.8,
-      "d200": 57.3,
-      "high_gap": 0.0,
-      "volume_x": 1.5,
-      "vol_persist": false,
-      "close_str": 0.93,
-      "move_since_news": 2.3,
-      "nifty_move": -0.5,
-      "alpha_since_news": 2.8,
-      "pre_news_move": 2.4,
-      "pre_news_vol_x": 0.62,
-      "leaky": false,
-      "conviction_tag": "Quiet Accumulation",
-      "timing_score": 5.5,
-      "quality_score": 7.5,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 18.96,
-          "own": 17.29,
-          "own_years": 3,
-          "peer": 28.55,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 0.0,
-          "own": 0.0,
-          "own_years": 3,
-          "peer": 0.05,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": 1.07,
-          "own": 0.96,
-          "own_years": 3,
-          "peer": 0.83,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 28.21,
-          "own": 25.64,
-          "own_years": 3,
-          "peer": 25.44,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 3,
-        "to": 4,
-        "bp": 3,
-        "tp": 4
-      },
-      "metrics": {
-        "roce": [
-          19.0,
-          28.6
-        ],
-        "margin": [
-          28.2,
-          25.4
-        ],
-        "debt": [
-          100,
-          98
-        ],
-        "cf": [
-          86,
-          66
-        ],
-        "val": [
-          15,
-          68
-        ]
-      },
-      "peers": [
-        "ABBOTINDIA",
-        "ACUTAAS",
-        "AJANTPHARM",
-        "ALKEM"
-      ],
-      "pe": 104.1,
-      "pe_peer": 35.0,
-      "series": [
-        100.0,
-        98.68,
-        98.08,
-        98.9,
-        98.8,
-        100.16,
-        100.35,
-        97.88,
-        98.9,
-        98.29,
-        97.86,
-        100.38,
-        100.09,
-        100.42,
-        100.61,
-        102.94
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-12-01",
-          "o": 11901.0,
-          "h": 12162.0,
-          "l": 11847.0,
-          "c": 12134.0,
-          "v": 565445
-        },
-        {
-          "d": "2026-12-02",
-          "o": 12134.0,
-          "h": 12450.0,
-          "l": 12076.0,
-          "c": 12450.0,
-          "v": 684982
-        },
-        {
-          "d": "2026-12-03",
-          "o": 12464.0,
-          "h": 12681.0,
-          "l": 12382.0,
-          "c": 12681.0,
-          "v": 819034
-        },
-        {
-          "d": "2026-12-04",
-          "o": 12675.0,
-          "h": 12926.0,
-          "l": 12651.0,
-          "c": 12841.0,
-          "v": 672638
-        },
-        {
-          "d": "2026-12-07",
-          "o": 12850.0,
-          "h": 12884.0,
-          "l": 12680.0,
-          "c": 12875.0,
-          "v": 551642
-        },
-        {
-          "d": "2026-12-08",
-          "o": 12845.0,
-          "h": 12990.0,
-          "l": 12688.0,
-          "c": 12705.0,
-          "v": 605694
-        },
-        {
-          "d": "2026-12-09",
-          "o": 12742.0,
-          "h": 12761.0,
-          "l": 12543.0,
-          "c": 12628.0,
-          "v": 603739
-        },
-        {
-          "d": "2026-12-10",
-          "o": 12611.0,
-          "h": 12791.0,
-          "l": 12552.0,
-          "c": 12733.0,
-          "v": 438214
-        },
-        {
-          "d": "2026-12-11",
-          "o": 12700.0,
-          "h": 12845.0,
-          "l": 12333.0,
-          "c": 12721.0,
-          "v": 388703
-        },
-        {
-          "d": "2026-12-14",
-          "o": 12800.0,
-          "h": 12958.0,
-          "l": 12696.0,
-          "c": 12895.0,
-          "v": 365046
-        },
-        {
-          "d": "2026-12-15",
-          "o": 12950.0,
-          "h": 12950.0,
-          "l": 12802.0,
-          "c": 12920.0,
-          "v": 471396
-        },
-        {
-          "d": "2026-12-16",
-          "o": 12836.0,
-          "h": 13039.0,
-          "l": 12505.0,
-          "c": 12602.0,
-          "v": 510915
-        },
-        {
-          "d": "2026-12-17",
-          "o": 12602.0,
-          "h": 12790.0,
-          "l": 12519.0,
-          "c": 12734.0,
-          "v": 512906
-        },
-        {
-          "d": "2026-12-18",
-          "o": 12790.0,
-          "h": 12807.0,
-          "l": 12655.0,
-          "c": 12655.0,
-          "v": 482352
-        },
-        {
-          "d": "2026-12-21",
-          "o": 12750.0,
-          "h": 12785.0,
-          "l": 12550.0,
-          "c": 12600.0,
-          "v": 242202
-        },
-        {
-          "d": "2026-12-22",
-          "o": 12604.0,
-          "h": 12955.0,
-          "l": 12601.0,
-          "c": 12924.0,
-          "v": 616700
-        },
-        {
-          "d": "2026-12-23",
-          "o": 12900.0,
-          "h": 13040.0,
-          "l": 12770.0,
-          "c": 12887.0,
-          "v": 488147
-        },
-        {
-          "d": "2026-12-24",
-          "o": 12870.0,
-          "h": 12987.0,
-          "l": 12787.0,
-          "c": 12929.0,
-          "v": 388944
-        },
-        {
-          "d": "2026-12-28",
-          "o": 12929.0,
-          "h": 12972.0,
-          "l": 12736.0,
-          "c": 12954.0,
-          "v": 298020
-        },
-        {
-          "d": "2026-12-29",
-          "o": 12900.0,
-          "h": 13280.0,
-          "l": 12894.0,
-          "c": 13253.0,
-          "v": 811905
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "101% return in 6 months: Divi’s Laboratories shares hit 52-week high—What's fuelling the pharma stock's rally?",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/101-return-in-6-months-divi-s-laboratories-shares-hit-52-week-high-whats-fuelling-the-pharma-stock-rally-outlook-11798522093441.html",
-          "published": "2026-12-29T06:09:01+00:00",
           "roundup": false
         }
       ]
