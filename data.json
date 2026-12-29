@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-29T02:32:03.620423+00:00",
+  "generated_at": "2026-12-29T02:46:54.890355+00:00",
   "universe_count": 3258,
   "market": {
     "regime": "calm",
-    "nifty_5d": -1.48,
+    "nifty_5d": -1.31,
     "vix": null,
     "breadth": {
       "as_of": "2026-12-28",
@@ -30471,7 +30471,7 @@
           25607.2,
           26150.55,
           25893.25,
-          25670,
+          25670.0,
           25648.5,
           25698.9,
           25921.2,
@@ -30486,17 +30486,15 @@
           25728.55,
           25562.55,
           25465.2,
-          25526,
+          25526.0,
           25280.4,
           25390.65
-        ],
-        "refresh_status": "cached_same_session",
-        "detail": "Retained last verified close for official NSE session 2026-12-28; Yahoo history temporarily unavailable."
+        ]
       },
       "sensex": {
         "name": "SENSEX",
-        "value": 82479.22,
-        "change_pct": 0.37,
+        "value": 82519.08,
+        "change_pct": 0.41,
         "as_of": "2026-12-28",
         "data_status": "current",
         "series": [
@@ -30529,10 +30527,8 @@
           82831.56,
           82965.33,
           82179.2,
-          82479.22
-        ],
-        "refresh_status": "cached_same_session",
-        "detail": "Retained last verified close for official NSE session 2026-12-28; Yahoo history temporarily unavailable."
+          82519.08
+        ]
       },
       "nifty_bank": {
         "name": "NIFTY BANK",
@@ -30545,7 +30541,7 @@
           61575.9,
           62273.25,
           62038.65,
-          63063,
+          63063.0,
           64635.2,
           62585.35,
           63703.25,
@@ -30567,13 +30563,11 @@
           63579.75,
           63909.6,
           62906.95,
-          62739,
+          62739.0,
           62990.5,
           62977.1,
           63391.75
-        ],
-        "refresh_status": "cached_same_session",
-        "detail": "Retained last verified close for official NSE session 2026-12-28; Yahoo history temporarily unavailable."
+        ]
       },
       "nifty_it": {
         "name": "NIFTY IT",
@@ -30597,7 +30591,7 @@
           32547.25,
           32296.95,
           32923.9,
-          34444,
+          34444.0,
           34655.9,
           35143.75,
           34495.1,
@@ -30612,9 +30606,7 @@
           32353.1,
           31582.5,
           31871.55
-        ],
-        "refresh_status": "cached_same_session",
-        "detail": "Retained last verified close for official NSE session 2026-12-28; Yahoo history temporarily unavailable."
+        ]
       }
     },
     "events": [
@@ -30648,36 +30640,36 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 21,
-      "latency_ms": 149,
+      "latency_ms": 89,
       "detail": "21 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 344,
+      "latency_ms": 73,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
-      "count": 84,
-      "latency_ms": 361,
-      "detail": "84 headlines"
+      "count": 87,
+      "latency_ms": 289,
+      "detail": "87 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
-      "count": 34,
-      "latency_ms": 240,
-      "detail": "34 headlines"
+      "count": 33,
+      "latency_ms": 255,
+      "detail": "33 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
-      "count": 35,
-      "latency_ms": 122,
-      "detail": "35 headlines"
+      "count": 34,
+      "latency_ms": 63,
+      "detail": "34 headlines"
     }
   ],
   "scorecard": {
@@ -36493,22 +36485,22 @@
       "news_age_days": 2,
       "usual_move": null,
       "priced_in": null,
-      "price": 1083.5,
-      "rsi": 38.2,
-      "d50": -5.6,
-      "d200": -5.6,
-      "high_gap": 35.9,
-      "volume_x": 0.5,
+      "price": 1093.3,
+      "rsi": 40.5,
+      "d50": -4.8,
+      "d200": -4.7,
+      "high_gap": 35.3,
+      "volume_x": 0.4,
       "vol_persist": false,
-      "close_str": 0.15,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
+      "close_str": 0.73,
+      "move_since_news": 0.9,
+      "nifty_move": 0.4,
+      "alpha_since_news": 0.5,
       "pre_news_move": -1.1,
       "pre_news_vol_x": 0.51,
       "leaky": false,
       "conviction_tag": "Neutral",
-      "timing_score": 2.5,
+      "timing_score": 4.0,
       "quality_score": 6.2,
       "quality": [
         {
@@ -36586,32 +36578,24 @@
       "pe_peer": 43.6,
       "series": [
         100.0,
-        101.69,
-        106.09,
-        106.69,
-        108.77,
-        106.62,
-        104.53,
-        103.25,
-        101.07,
-        97.92,
-        95.09,
-        95.41,
-        96.8,
-        97.07,
-        96.02,
-        94.07
+        104.32,
+        104.92,
+        106.96,
+        104.84,
+        102.79,
+        101.53,
+        99.39,
+        96.29,
+        93.5,
+        93.82,
+        95.19,
+        95.46,
+        94.42,
+        92.5,
+        93.34
       ],
       "news_index": 15,
       "candles": [
-        {
-          "d": "2026-11-27",
-          "o": 1179.0,
-          "h": 1179.0,
-          "l": 1151.3,
-          "c": 1151.3,
-          "v": 10015114
-        },
         {
           "d": "2026-11-30",
           "o": 1161.0,
@@ -36763,6 +36747,14 @@
           "l": 1079.0,
           "c": 1083.5,
           "v": 6044106
+        },
+        {
+          "d": "2026-12-28",
+          "o": 1090.0,
+          "h": 1097.7,
+          "l": 1081.5,
+          "c": 1093.3,
+          "v": 3898791
         }
       ],
       "candle_news_index": 19,
@@ -36818,8 +36810,8 @@
       "vol_persist": false,
       "close_str": 0.21,
       "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
+      "nifty_move": 0.4,
+      "alpha_since_news": -0.4,
       "pre_news_move": -6.5,
       "pre_news_vol_x": 0.25,
       "leaky": false,
@@ -37099,17 +37091,17 @@
       "news_age_days": 0,
       "usual_move": null,
       "priced_in": null,
-      "price": 1393.3,
-      "rsi": 49.0,
-      "d50": 3.7,
-      "d200": 7.8,
-      "high_gap": 5.1,
-      "volume_x": 0.7,
+      "price": 1394.0,
+      "rsi": 49.2,
+      "d50": 3.5,
+      "d200": 7.9,
+      "high_gap": 5.0,
+      "volume_x": 0.5,
       "vol_persist": false,
-      "close_str": 0.27,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
+      "close_str": 0.87,
+      "move_since_news": 0.1,
+      "nifty_move": 0.4,
+      "alpha_since_news": -0.3,
       "pre_news_move": -2.5,
       "pre_news_vol_x": 0.7,
       "leaky": false,
@@ -37183,32 +37175,24 @@
       "pe_peer": 20.1,
       "series": [
         100.0,
-        102.52,
-        103.3,
-        101.39,
-        100.77,
-        101.17,
-        104.26,
-        103.94,
-        103.89,
-        102.31,
-        101.58,
-        99.85,
-        98.93,
-        99.11,
-        99.55,
-        98.99
+        100.76,
+        98.89,
+        98.29,
+        98.68,
+        101.7,
+        101.38,
+        101.34,
+        99.79,
+        99.08,
+        97.39,
+        96.5,
+        96.67,
+        97.1,
+        96.56,
+        96.6
       ],
       "news_index": 15,
       "candles": [
-        {
-          "d": "2026-11-27",
-          "o": 1401.0,
-          "h": 1407.7,
-          "l": 1380.0,
-          "c": 1380.1,
-          "v": 5674143
-        },
         {
           "d": "2026-11-30",
           "o": 1390.0,
@@ -37360,6 +37344,14 @@
           "l": 1389.5,
           "c": 1393.3,
           "v": 4304562
+        },
+        {
+          "d": "2026-12-28",
+          "o": 1386.7,
+          "h": 1397.1,
+          "l": 1374.0,
+          "c": 1394.0,
+          "v": 3007702
         }
       ],
       "candle_news_index": 19,
@@ -37392,22 +37384,22 @@
       "news_age_days": 0,
       "usual_move": null,
       "priced_in": null,
-      "price": 456.45,
-      "rsi": 45.2,
-      "d50": 0.2,
-      "d200": -14.2,
-      "high_gap": 29.9,
-      "volume_x": 0.9,
+      "price": 523.2,
+      "rsi": 65.7,
+      "d50": 14.5,
+      "d200": -1.6,
+      "high_gap": 19.7,
+      "volume_x": 35.1,
       "vol_persist": false,
-      "close_str": 0.32,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
+      "close_str": 0.73,
+      "move_since_news": 14.6,
+      "nifty_move": 0.4,
+      "alpha_since_news": 14.2,
       "pre_news_move": -7.4,
       "pre_news_vol_x": 1.2,
       "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 6.5,
+      "conviction_tag": "Quiet Accumulation",
+      "timing_score": 4.5,
       "quality_score": 8.8,
       "quality": [
         {
@@ -37485,32 +37477,24 @@
       "pe_peer": 16.7,
       "series": [
         100.0,
-        100.5,
-        100.01,
-        103.92,
-        106.31,
-        108.33,
-        110.16,
-        108.58,
-        110.17,
-        110.51,
-        109.58,
-        108.59,
-        104.04,
-        101.2,
-        102.82,
-        101.43
+        99.51,
+        103.41,
+        105.78,
+        107.79,
+        109.61,
+        108.04,
+        109.62,
+        109.96,
+        109.03,
+        108.05,
+        103.53,
+        100.7,
+        102.31,
+        100.93,
+        115.69
       ],
       "news_index": 15,
       "candles": [
-        {
-          "d": "2026-11-27",
-          "o": 447.5,
-          "h": 455.0,
-          "l": 443.8,
-          "c": 449.7,
-          "v": 231168
-        },
         {
           "d": "2026-11-30",
           "o": 455.0,
@@ -37662,6 +37646,14 @@
           "l": 453.0,
           "c": 456.45,
           "v": 1031763
+        },
+        {
+          "d": "2026-12-28",
+          "o": 457.25,
+          "h": 547.65,
+          "l": 457.25,
+          "c": 523.2,
+          "v": 39487776
         }
       ],
       "candle_news_index": 19,
@@ -37693,23 +37685,23 @@
       "heat": 10,
       "news_age_days": 0,
       "usual_move": 1.6,
-      "priced_in": 0,
-      "price": 19.69,
-      "rsi": 70.5,
-      "d50": 12.7,
-      "d200": -5.2,
-      "high_gap": 22.7,
-      "volume_x": 4.9,
-      "vol_persist": false,
-      "close_str": 0.7,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
+      "priced_in": 456,
+      "price": 21.2,
+      "rsi": 78.7,
+      "d50": 21.3,
+      "d200": 2.0,
+      "high_gap": 16.8,
+      "volume_x": 7.4,
+      "vol_persist": true,
+      "close_str": 0.93,
+      "move_since_news": 7.7,
+      "nifty_move": 0.4,
+      "alpha_since_news": 7.3,
       "pre_news_move": 11.1,
       "pre_news_vol_x": 1.76,
       "leaky": true,
       "conviction_tag": "Quiet Accumulation",
-      "timing_score": 5.5,
+      "timing_score": 0.5,
       "quality_score": 5.0,
       "quality": [
         {
@@ -37778,32 +37770,24 @@
       "pe_peer": 20.1,
       "series": [
         100.0,
-        101.15,
-        100.63,
-        101.9,
-        105.11,
-        103.85,
-        103.79,
-        103.28,
-        103.85,
-        101.9,
-        101.9,
-        106.78,
-        106.15,
-        105.29,
-        106.15,
-        113.16
+        99.49,
+        100.74,
+        103.92,
+        102.67,
+        102.61,
+        102.1,
+        102.67,
+        100.74,
+        100.74,
+        105.57,
+        104.94,
+        104.09,
+        104.94,
+        111.88,
+        120.45
       ],
       "news_index": 15,
       "candles": [
-        {
-          "d": "2026-11-27",
-          "o": 17.7,
-          "h": 18.25,
-          "l": 17.64,
-          "c": 17.8,
-          "v": 109023187
-        },
         {
           "d": "2026-11-30",
           "o": 17.9,
@@ -37955,6 +37939,14 @@
           "l": 18.39,
           "c": 19.69,
           "v": 490437002
+        },
+        {
+          "d": "2026-12-28",
+          "o": 20.6,
+          "h": 21.31,
+          "l": 19.75,
+          "c": 21.2,
+          "v": 895505242
         }
       ],
       "candle_news_index": 19,
@@ -37987,22 +37979,22 @@
       "news_age_days": 1,
       "usual_move": null,
       "priced_in": null,
-      "price": 405.35,
-      "rsi": 47.0,
-      "d50": 6.2,
-      "d200": 72.0,
-      "high_gap": 13.8,
-      "volume_x": 0.5,
+      "price": 373.65,
+      "rsi": 38.2,
+      "d50": -2.2,
+      "d200": 57.5,
+      "high_gap": 20.5,
+      "volume_x": 1.3,
       "vol_persist": false,
-      "close_str": 0.71,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
+      "close_str": 0.08,
+      "move_since_news": -7.8,
+      "nifty_move": 0.4,
+      "alpha_since_news": -8.2,
       "pre_news_move": -5.9,
       "pre_news_vol_x": 0.62,
-      "leaky": false,
+      "leaky": true,
       "conviction_tag": "Neutral",
-      "timing_score": 6.5,
+      "timing_score": 2.5,
       "quality_score": 7.5,
       "quality": [
         {
@@ -38080,32 +38072,24 @@
       "pe_peer": 26.1,
       "series": [
         100.0,
-        102.5,
-        105.73,
-        103.34,
-        109.4,
-        109.54,
-        108.4,
-        102.0,
-        103.05,
-        103.9,
-        100.42,
-        103.19,
-        100.59,
-        93.88,
-        95.13,
-        94.45
+        103.15,
+        100.82,
+        106.73,
+        106.87,
+        105.75,
+        99.51,
+        100.53,
+        101.36,
+        97.97,
+        100.67,
+        98.14,
+        91.59,
+        92.81,
+        92.15,
+        84.94
       ],
       "news_index": 15,
       "candles": [
-        {
-          "d": "2026-11-27",
-          "o": 371.1,
-          "h": 391.9,
-          "l": 370.25,
-          "c": 389.5,
-          "v": 19712550
-        },
         {
           "d": "2026-11-30",
           "o": 391.55,
@@ -38257,6 +38241,14 @@
           "l": 392.0,
           "c": 405.35,
           "v": 8372007
+        },
+        {
+          "d": "2026-12-28",
+          "o": 402.0,
+          "h": 405.0,
+          "l": 371.0,
+          "c": 373.65,
+          "v": 21211792
         }
       ],
       "candle_news_index": 19,
@@ -38282,17 +38274,17 @@
       "news_age_days": 2,
       "usual_move": null,
       "priced_in": null,
-      "price": 2474.9,
-      "rsi": 44.2,
-      "d50": -1.2,
-      "d200": 5.3,
-      "high_gap": 24.9,
-      "volume_x": 0.5,
+      "price": 2492.4,
+      "rsi": 46.1,
+      "d50": -0.7,
+      "d200": 6.1,
+      "high_gap": 24.4,
+      "volume_x": 0.4,
       "vol_persist": false,
-      "close_str": 0.34,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
+      "close_str": 1.0,
+      "move_since_news": 0.7,
+      "nifty_move": 0.4,
+      "alpha_since_news": 0.3,
       "pre_news_move": -0.8,
       "pre_news_vol_x": 0.63,
       "leaky": false,
@@ -38375,32 +38367,24 @@
       "pe_peer": 43.6,
       "series": [
         100.0,
-        101.84,
-        106.58,
-        106.68,
-        107.72,
-        106.8,
-        105.86,
-        104.58,
-        105.2,
-        102.48,
-        99.8,
-        101.6,
-        100.55,
-        101.32,
-        100.0,
-        99.0
+        104.66,
+        104.76,
+        105.77,
+        104.87,
+        103.95,
+        102.69,
+        103.3,
+        100.63,
+        98.0,
+        99.76,
+        98.73,
+        99.49,
+        98.19,
+        97.21,
+        97.89
       ],
       "news_index": 15,
       "candles": [
-        {
-          "d": "2026-11-27",
-          "o": 2629.9,
-          "h": 2629.9,
-          "l": 2563.1,
-          "c": 2572.5,
-          "v": 3272501
-        },
         {
           "d": "2026-11-30",
           "o": 2581.9,
@@ -38552,6 +38536,14 @@
           "l": 2456.9,
           "c": 2474.9,
           "v": 2006973
+        },
+        {
+          "d": "2026-12-28",
+          "o": 2472.0,
+          "h": 2492.4,
+          "l": 2448.0,
+          "c": 2492.4,
+          "v": 1247707
         }
       ],
       "candle_news_index": 19,
@@ -38584,17 +38576,17 @@
       "news_age_days": 2,
       "usual_move": null,
       "priced_in": null,
-      "price": 859.8,
-      "rsi": 56.4,
-      "d50": 7.4,
-      "d200": 11.2,
-      "high_gap": 14.2,
+      "price": 857.55,
+      "rsi": 55.0,
+      "d50": 6.7,
+      "d200": 11.0,
+      "high_gap": 14.4,
       "volume_x": 0.6,
       "vol_persist": false,
-      "close_str": 0.53,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
+      "close_str": 0.6,
+      "move_since_news": -0.3,
+      "nifty_move": 0.4,
+      "alpha_since_news": -0.7,
       "pre_news_move": -2.0,
       "pre_news_vol_x": 0.57,
       "leaky": false,
@@ -38668,32 +38660,24 @@
       "pe_peer": 20.1,
       "series": [
         100.0,
-        100.01,
-        100.81,
-        101.03,
-        100.52,
-        99.07,
-        100.66,
-        101.51,
-        101.42,
-        101.97,
-        101.8,
-        101.68,
-        100.75,
-        100.31,
-        100.35,
-        99.74
+        100.8,
+        101.02,
+        100.51,
+        99.06,
+        100.64,
+        101.5,
+        101.4,
+        101.96,
+        101.79,
+        101.66,
+        100.74,
+        100.3,
+        100.34,
+        99.73,
+        99.47
       ],
       "news_index": 15,
       "candles": [
-        {
-          "d": "2026-11-27",
-          "o": 857.9,
-          "h": 866.25,
-          "l": 855.3,
-          "c": 857.25,
-          "v": 32950848
-        },
         {
           "d": "2026-11-30",
           "o": 866.0,
@@ -38845,6 +38829,14 @@
           "l": 854.0,
           "c": 859.8,
           "v": 15537659
+        },
+        {
+          "d": "2026-12-28",
+          "o": 860.0,
+          "h": 861.8,
+          "l": 851.1,
+          "c": 857.55,
+          "v": 15191390
         }
       ],
       "candle_news_index": 19,
@@ -38862,299 +38854,6 @@
           "link": "https://economictimes.indiatimes.com/markets/stocks/news/worst-nifty-losers-of-2026-infosys-hdfc-bank-8-others-that-dragged-the-benchmark-lower-see-full-list/slideshow/137053980.cms",
           "published": "2026-12-26T04:52:06+00:00",
           "roundup": true
-        }
-      ]
-    },
-    {
-      "symbol": "BANKINDIA",
-      "name": "Bank of India",
-      "sector": "Financial Services",
-      "event": "Other",
-      "mode": "heat",
-      "mentions": 1,
-      "sources": 2,
-      "heat": 9,
-      "news_age_days": 0,
-      "usual_move": null,
-      "priced_in": null,
-      "price": 162.2,
-      "rsi": 48.6,
-      "d50": 5.8,
-      "d200": 11.5,
-      "high_gap": 10.7,
-      "volume_x": 0.5,
-      "vol_persist": false,
-      "close_str": 0.0,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
-      "pre_news_move": -1.6,
-      "pre_news_vol_x": 1.07,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 6.5,
-      "quality_score": 6.7,
-      "quality": [
-        {
-          "label": "Return on equity",
-          "now": 11.46,
-          "own": 9.16,
-          "own_years": 3,
-          "peer": 12.67,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Return on assets",
-          "now": 0.87,
-          "own": 0.69,
-          "own_years": 3,
-          "peer": 3.54,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Net profit margin",
-          "now": 31.62,
-          "own": 22.38,
-          "own_years": 3,
-          "peer": 30.59,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 3,
-        "to": 3,
-        "bp": 1,
-        "tp": 3
-      },
-      "metrics": {
-        "roce": [
-          11.5,
-          12.7
-        ],
-        "margin": [
-          31.6,
-          30.6
-        ],
-        "debt": [
-          75,
-          75
-        ],
-        "cf": [
-          70,
-          70
-        ],
-        "val": [
-          98,
-          68
-        ]
-      },
-      "peers": [
-        "360ONE",
-        "AADHARHFC",
-        "AAVAS",
-        "ABCAPITAL"
-      ],
-      "pe": 6.3,
-      "pe_peer": 20.1,
-      "series": [
-        100.0,
-        104.73,
-        108.89,
-        109.37,
-        112.79,
-        110.85,
-        111.26,
-        107.54,
-        108.33,
-        101.44,
-        102.39,
-        106.84,
-        99.89,
-        101.13,
-        102.37,
-        100.76
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-11-27",
-          "o": 160.0,
-          "h": 168.98,
-          "l": 160.0,
-          "c": 162.5,
-          "v": 25779773
-        },
-        {
-          "d": "2026-11-30",
-          "o": 164.2,
-          "h": 167.32,
-          "l": 163.55,
-          "c": 163.78,
-          "v": 10968162
-        },
-        {
-          "d": "2026-12-01",
-          "o": 164.1,
-          "h": 167.21,
-          "l": 163.63,
-          "c": 165.2,
-          "v": 9946674
-        },
-        {
-          "d": "2026-12-02",
-          "o": 164.21,
-          "h": 165.56,
-          "l": 162.28,
-          "c": 164.86,
-          "v": 5764413
-        },
-        {
-          "d": "2026-12-03",
-          "o": 164.65,
-          "h": 165.0,
-          "l": 159.73,
-          "c": 160.98,
-          "v": 9948808
-        },
-        {
-          "d": "2026-12-04",
-          "o": 161.0,
-          "h": 170.0,
-          "l": 160.3,
-          "c": 168.59,
-          "v": 28209059
-        },
-        {
-          "d": "2026-12-07",
-          "o": 168.59,
-          "h": 175.33,
-          "l": 167.8,
-          "c": 175.29,
-          "v": 23101666
-        },
-        {
-          "d": "2026-12-08",
-          "o": 175.51,
-          "h": 183.47,
-          "l": 174.85,
-          "c": 176.07,
-          "v": 27620000
-        },
-        {
-          "d": "2026-12-09",
-          "o": 176.58,
-          "h": 184.0,
-          "l": 176.31,
-          "c": 181.57,
-          "v": 17639465
-        },
-        {
-          "d": "2026-12-10",
-          "o": 182.0,
-          "h": 183.17,
-          "l": 178.45,
-          "c": 178.45,
-          "v": 9354222
-        },
-        {
-          "d": "2026-12-11",
-          "o": 178.0,
-          "h": 180.0,
-          "l": 176.03,
-          "c": 179.1,
-          "v": 12717568
-        },
-        {
-          "d": "2026-12-14",
-          "o": 178.21,
-          "h": 178.26,
-          "l": 171.82,
-          "c": 173.11,
-          "v": 13422288
-        },
-        {
-          "d": "2026-12-15",
-          "o": 173.8,
-          "h": 177.33,
-          "l": 173.69,
-          "c": 174.39,
-          "v": 9736296
-        },
-        {
-          "d": "2026-12-16",
-          "o": 174.0,
-          "h": 174.0,
-          "l": 162.7,
-          "c": 163.3,
-          "v": 17306248
-        },
-        {
-          "d": "2026-12-17",
-          "o": 163.25,
-          "h": 167.69,
-          "l": 163.0,
-          "c": 164.82,
-          "v": 9671486
-        },
-        {
-          "d": "2026-12-18",
-          "o": 165.19,
-          "h": 172.24,
-          "l": 165.05,
-          "c": 171.99,
-          "v": 19339644
-        },
-        {
-          "d": "2026-12-21",
-          "o": 170.94,
-          "h": 171.22,
-          "l": 160.61,
-          "c": 160.8,
-          "v": 13390985
-        },
-        {
-          "d": "2026-12-22",
-          "o": 161.0,
-          "h": 163.58,
-          "l": 158.45,
-          "c": 162.8,
-          "v": 11795438
-        },
-        {
-          "d": "2026-12-23",
-          "o": 162.8,
-          "h": 165.58,
-          "l": 162.3,
-          "c": 164.8,
-          "v": 7166390
-        },
-        {
-          "d": "2026-12-24",
-          "o": 165.0,
-          "h": 166.2,
-          "l": 162.2,
-          "c": 162.2,
-          "v": 7233125
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Stocks To Watch Today: Shriram Finance, PC Jeweller, Canara Bank, Aditya Birla Capital, TVS Supply Chain And Bank of India",
-          "source": "Zerodha Pulse",
-          "link": "https://www.ndtvprofit.com/markets/stocks-to-watch-today-shriram-finance-pc-jeweller-canara-bank-aditya-birla-capital-tvs-supply-chain-and-bank-of-india-12523593#publisher=newsstand",
-          "published": "2026-12-28T18:30:01+00:00",
-          "roundup": true
-        },
-        {
-          "title": "Bank of India shares fall 5% after cyber incident after likely data breach",
-          "source": "Business Standard",
-          "link": "https://www.business-standard.com/markets/news/bank-of-india-shares-fall-5-after-cyber-incident-bank-flags-data-breach-126122800496_1.html",
-          "published": "2026-12-28T08:49:10+00:00",
-          "roundup": false
         }
       ]
     },
@@ -39179,13 +38878,13 @@
       "vol_persist": false,
       "close_str": 0.5,
       "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
+      "nifty_move": 0.4,
+      "alpha_since_news": -0.4,
       "pre_news_move": 5.0,
       "pre_news_vol_x": 1.47,
       "leaky": true,
       "conviction_tag": "Neutral",
-      "timing_score": 5.0,
+      "timing_score": 2.5,
       "quality_score": 2.5,
       "quality": [
         {
@@ -39459,22 +39158,22 @@
       "heat": 5,
       "news_age_days": 2,
       "usual_move": 2.2,
-      "priced_in": 0,
-      "price": 327.9,
-      "rsi": 28.2,
-      "d50": -10.8,
-      "d200": -19.9,
-      "high_gap": 42.6,
-      "volume_x": 1.6,
+      "priced_in": 36,
+      "price": 331.7,
+      "rsi": 32.0,
+      "d50": -9.7,
+      "d200": -18.8,
+      "high_gap": 41.9,
+      "volume_x": 2.8,
       "vol_persist": true,
-      "close_str": 0.47,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
+      "close_str": 0.84,
+      "move_since_news": 1.2,
+      "nifty_move": 0.4,
+      "alpha_since_news": 0.8,
       "pre_news_move": -4.9,
       "pre_news_vol_x": 1.66,
       "leaky": false,
-      "conviction_tag": "Neutral",
+      "conviction_tag": "Quiet Accumulation",
       "timing_score": 5.5,
       "quality_score": 5.0,
       "quality": [
@@ -39553,32 +39252,24 @@
       "pe_peer": 50.2,
       "series": [
         100.0,
-        98.17,
-        97.93,
-        99.61,
-        97.88,
-        97.05,
-        97.68,
-        97.35,
-        95.64,
-        93.64,
-        92.0,
-        90.97,
-        86.5,
-        86.35,
-        88.04,
-        87.47
+        99.76,
+        101.47,
+        99.7,
+        98.86,
+        99.5,
+        99.16,
+        97.42,
+        95.38,
+        93.71,
+        92.66,
+        88.11,
+        87.96,
+        89.67,
+        89.1,
+        90.14
       ],
       "news_index": 15,
       "candles": [
-        {
-          "d": "2026-11-27",
-          "o": 391.0,
-          "h": 395.35,
-          "l": 384.0,
-          "c": 385.3,
-          "v": 1189875
-        },
         {
           "d": "2026-11-30",
           "o": 388.95,
@@ -39730,6 +39421,14 @@
           "l": 322.85,
           "c": 327.9,
           "v": 4075579
+        },
+        {
+          "d": "2026-12-28",
+          "o": 328.85,
+          "h": 333.9,
+          "l": 320.0,
+          "c": 331.7,
+          "v": 7565319
         }
       ],
       "candle_news_index": 19,
@@ -39755,17 +39454,17 @@
       "news_age_days": 0,
       "usual_move": null,
       "priced_in": null,
-      "price": 474.95,
-      "rsi": 32.9,
-      "d50": -16.6,
-      "d200": -12.6,
-      "high_gap": 31.8,
-      "volume_x": 0.8,
+      "price": 486.75,
+      "rsi": 37.1,
+      "d50": -14.2,
+      "d200": -10.4,
+      "high_gap": 30.1,
+      "volume_x": 1.0,
       "vol_persist": false,
-      "close_str": 0.76,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
+      "close_str": 0.65,
+      "move_since_news": 2.5,
+      "nifty_move": 0.4,
+      "alpha_since_news": 2.1,
       "pre_news_move": -10.0,
       "pre_news_vol_x": 3.56,
       "leaky": false,
@@ -39839,32 +39538,24 @@
       "pe_peer": 20.1,
       "series": [
         100.0,
-        98.39,
-        98.33,
-        97.02,
-        97.51,
-        97.04,
-        98.09,
-        96.8,
-        95.61,
-        96.76,
-        96.0,
-        95.13,
-        83.33,
-        80.75,
-        85.33,
-        86.36
+        99.94,
+        98.6,
+        99.1,
+        98.62,
+        99.7,
+        98.38,
+        97.17,
+        98.35,
+        97.57,
+        96.68,
+        84.7,
+        82.07,
+        86.72,
+        87.77,
+        89.96
       ],
       "news_index": 15,
       "candles": [
-        {
-          "d": "2026-11-27",
-          "o": 602.5,
-          "h": 605.0,
-          "l": 593.1,
-          "c": 598.5,
-          "v": 3022235
-        },
         {
           "d": "2026-11-30",
           "o": 600.1,
@@ -40016,10 +39707,25 @@
           "l": 465.45,
           "c": 474.95,
           "v": 4786755
+        },
+        {
+          "d": "2026-12-28",
+          "o": 475.1,
+          "h": 498.2,
+          "l": 465.1,
+          "c": 486.75,
+          "v": 5526979
         }
       ],
       "candle_news_index": 19,
       "headlines": [
+        {
+          "title": "Stock Picks Today: IndiGo, IIFL Finance, Jubilant Ingrevia, Nuvama Wealth And More On Brokerages' Radar",
+          "source": "Zerodha Pulse",
+          "link": "https://www.ndtvprofit.com/markets/stock-picks-today-interglobe-aviation-iifl-finance-jubilant-ingrevia-360-one-wam-sagility-nuvama-wealth-and-more-on-brokerages-radar-12524074#publisher=newsstand",
+          "published": "2026-12-29T01:35:02+00:00",
+          "roundup": true
+        },
         {
           "title": "Blackstone to proceed with IIFL Finance investment despite tax proceedings",
           "source": "Zerodha Pulse",
@@ -40050,8 +39756,8 @@
       "vol_persist": false,
       "close_str": 0.15,
       "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
+      "nifty_move": 0.4,
+      "alpha_since_news": -0.4,
       "pre_news_move": -6.2,
       "pre_news_vol_x": 0.4,
       "leaky": false,
@@ -40323,6 +40029,292 @@
           "roundup": false
         }
       ]
+    },
+    {
+      "symbol": "CHOICEIN",
+      "name": "Choice International Limited",
+      "sector": "Financial Services",
+      "event": "Other",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 1,
+      "heat": 5,
+      "news_age_days": 1,
+      "usual_move": null,
+      "priced_in": null,
+      "price": 366.15,
+      "rsi": 38.0,
+      "d50": -1.9,
+      "d200": 0.1,
+      "high_gap": 13.9,
+      "volume_x": 0.3,
+      "vol_persist": false,
+      "close_str": 0.41,
+      "move_since_news": 0.0,
+      "nifty_move": 0.4,
+      "alpha_since_news": -0.4,
+      "pre_news_move": -5.3,
+      "pre_news_vol_x": 0.91,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 3.5,
+      "quality_score": 5.0,
+      "quality": [
+        {
+          "label": "Return on equity",
+          "now": 13.02,
+          "own": 16.18,
+          "own_years": 3,
+          "peer": 12.67,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Return on assets",
+          "now": 6.1,
+          "own": 6.22,
+          "own_years": 3,
+          "peer": 3.54,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Net profit margin",
+          "now": 19.45,
+          "own": 16.68,
+          "own_years": 3,
+          "peer": 30.59,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 1,
+        "to": 3,
+        "bp": 2,
+        "tp": 3
+      },
+      "metrics": {
+        "roce": [
+          13.0,
+          12.7
+        ],
+        "margin": [
+          19.4,
+          30.6
+        ],
+        "debt": [
+          75,
+          75
+        ],
+        "cf": [
+          70,
+          70
+        ],
+        "val": [
+          15,
+          68
+        ]
+      },
+      "peers": [
+        "360ONE",
+        "AADHARHFC",
+        "AAVAS",
+        "ABCAPITAL"
+      ],
+      "pe": 61.5,
+      "pe_peer": 20.1,
+      "series": [
+        100.0,
+        100.01,
+        99.86,
+        99.42,
+        99.11,
+        99.29,
+        99.7,
+        99.51,
+        100.83,
+        102.35,
+        100.2,
+        101.27,
+        101.8,
+        98.35,
+        95.27,
+        94.89
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-11-27",
+          "o": 380.7,
+          "h": 389.4,
+          "l": 380.7,
+          "c": 385.23,
+          "v": 2982668
+        },
+        {
+          "d": "2026-11-30",
+          "o": 387.48,
+          "h": 391.9,
+          "l": 385.0,
+          "c": 386.45,
+          "v": 888882
+        },
+        {
+          "d": "2026-12-01",
+          "o": 386.77,
+          "h": 389.02,
+          "l": 384.58,
+          "c": 386.45,
+          "v": 1631360
+        },
+        {
+          "d": "2026-12-02",
+          "o": 387.5,
+          "h": 392.5,
+          "l": 382.25,
+          "c": 383.2,
+          "v": 1229146
+        },
+        {
+          "d": "2026-12-03",
+          "o": 385.75,
+          "h": 390.0,
+          "l": 382.15,
+          "c": 385.85,
+          "v": 3260602
+        },
+        {
+          "d": "2026-12-04",
+          "o": 386.98,
+          "h": 388.75,
+          "l": 383.5,
+          "c": 385.9,
+          "v": 2053010
+        },
+        {
+          "d": "2026-12-07",
+          "o": 386.75,
+          "h": 389.02,
+          "l": 382.75,
+          "c": 385.33,
+          "v": 756262
+        },
+        {
+          "d": "2026-12-08",
+          "o": 385.98,
+          "h": 388.92,
+          "l": 381.52,
+          "c": 383.62,
+          "v": 1319336
+        },
+        {
+          "d": "2026-12-09",
+          "o": 384.27,
+          "h": 386.4,
+          "l": 381.0,
+          "c": 382.4,
+          "v": 680096
+        },
+        {
+          "d": "2026-12-10",
+          "o": 383.48,
+          "h": 388.0,
+          "l": 382.25,
+          "c": 383.12,
+          "v": 1066636
+        },
+        {
+          "d": "2026-12-11",
+          "o": 383.25,
+          "h": 386.35,
+          "l": 379.5,
+          "c": 384.7,
+          "v": 2905402
+        },
+        {
+          "d": "2026-12-14",
+          "o": 385.5,
+          "h": 390.0,
+          "l": 382.0,
+          "c": 383.98,
+          "v": 1204564
+        },
+        {
+          "d": "2026-12-15",
+          "o": 387.8,
+          "h": 392.2,
+          "l": 387.4,
+          "c": 389.05,
+          "v": 3108338
+        },
+        {
+          "d": "2026-12-16",
+          "o": 389.48,
+          "h": 402.5,
+          "l": 387.0,
+          "c": 394.92,
+          "v": 4260850
+        },
+        {
+          "d": "2026-12-17",
+          "o": 397.08,
+          "h": 401.45,
+          "l": 380.25,
+          "c": 386.62,
+          "v": 2590538
+        },
+        {
+          "d": "2026-12-18",
+          "o": 395.0,
+          "h": 398.95,
+          "l": 379.05,
+          "c": 390.75,
+          "v": 2219374
+        },
+        {
+          "d": "2026-12-21",
+          "o": 389.9,
+          "h": 397.95,
+          "l": 378.3,
+          "c": 392.8,
+          "v": 1107434
+        },
+        {
+          "d": "2026-12-22",
+          "o": 388.9,
+          "h": 390.9,
+          "l": 375.0,
+          "c": 379.5,
+          "v": 668663
+        },
+        {
+          "d": "2026-12-23",
+          "o": 378.0,
+          "h": 378.95,
+          "l": 362.4,
+          "c": 367.6,
+          "v": 1151734
+        },
+        {
+          "d": "2026-12-24",
+          "o": 366.5,
+          "h": 370.55,
+          "l": 363.05,
+          "c": 366.15,
+          "v": 551705
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "LIC Housing, Hyundai: Choice Broking's Sachin Gupta shares 3 trading ideas",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/stocks-to-buy-lic-housing-hyundai-choice-broking-s-sachin-gupta-shares-3-trading-ideas-126122800069_1.html",
+          "published": "2026-12-28T02:17:57+00:00",
+          "roundup": false
+        }
+      ]
     }
   ],
   "silent_stocks": [
@@ -40338,22 +40330,22 @@
       "news_age_days": 0,
       "usual_move": null,
       "priced_in": null,
-      "price": 159.47,
-      "rsi": 32.5,
-      "d50": -18.5,
-      "d200": -18.4,
-      "high_gap": 42.7,
+      "price": 143.53,
+      "rsi": 29.6,
+      "d50": -26.5,
+      "d200": -26.4,
+      "high_gap": 48.5,
       "volume_x": 0.1,
       "vol_persist": false,
       "close_str": 0.5,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
+      "move_since_news": -10.0,
+      "nifty_move": 0.4,
+      "alpha_since_news": -10.4,
       "pre_news_move": -42.0,
       "pre_news_vol_x": 1.64,
-      "leaky": false,
+      "leaky": true,
       "conviction_tag": "Neutral",
-      "timing_score": 2.5,
+      "timing_score": 1.5,
       "quality_score": 10.0,
       "quality": [
         {
@@ -40426,32 +40418,24 @@
       "pe_peer": null,
       "series": [
         100.0,
-        95.38,
-        91.51,
-        95.74,
-        95.86,
-        98.01,
-        98.02,
-        98.3,
-        98.95,
-        104.59,
-        113.26,
-        114.65,
-        113.95,
-        91.16,
-        72.93,
-        65.64
+        95.94,
+        100.37,
+        100.5,
+        102.76,
+        102.77,
+        103.06,
+        103.74,
+        109.65,
+        118.75,
+        120.21,
+        119.47,
+        95.58,
+        76.46,
+        68.82,
+        61.94
       ],
       "news_index": 15,
       "candles": [
-        {
-          "d": "2026-11-27",
-          "o": 222.0,
-          "h": 223.45,
-          "l": 208.0,
-          "c": 214.54,
-          "v": 14161302
-        },
         {
           "d": "2026-11-30",
           "o": 215.01,
@@ -40603,6 +40587,14 @@
           "l": 159.47,
           "c": 159.47,
           "v": 903495
+        },
+        {
+          "d": "2026-12-28",
+          "o": 143.53,
+          "h": 143.53,
+          "l": 143.53,
+          "c": 143.53,
+          "v": 986407
         }
       ],
       "candle_news_index": 19,
@@ -40628,22 +40620,22 @@
       "news_age_days": 0,
       "usual_move": 4.2,
       "priced_in": 0,
-      "price": 222.0,
-      "rsi": 33.3,
-      "d50": -7.9,
-      "d200": -37.1,
+      "price": 222.4,
+      "rsi": 33.9,
+      "d50": -7.5,
+      "d200": -36.6,
       "high_gap": 71.8,
-      "volume_x": 0.5,
+      "volume_x": 0.6,
       "vol_persist": false,
-      "close_str": 0.1,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
+      "close_str": 0.93,
+      "move_since_news": 0.2,
+      "nifty_move": 0.4,
+      "alpha_since_news": -0.2,
       "pre_news_move": -1.9,
       "pre_news_vol_x": 0.73,
       "leaky": false,
       "conviction_tag": "Neutral",
-      "timing_score": 4.5,
+      "timing_score": 2.0,
       "quality_score": 7.5,
       "quality": [
         {
@@ -40721,32 +40713,24 @@
       "pe_peer": 24.6,
       "series": [
         100.0,
-        99.44,
-        102.82,
-        101.3,
-        101.57,
-        99.17,
-        97.8,
-        97.88,
-        96.38,
-        94.79,
-        94.61,
-        96.44,
-        94.15,
-        93.27,
-        93.12,
-        92.79
+        103.4,
+        101.87,
+        102.14,
+        99.74,
+        98.36,
+        98.43,
+        96.93,
+        95.33,
+        95.15,
+        96.99,
+        94.68,
+        93.8,
+        93.65,
+        93.32,
+        93.48
       ],
       "news_index": 15,
       "candles": [
-        {
-          "d": "2026-11-27",
-          "o": 242.6,
-          "h": 246.9,
-          "l": 242.6,
-          "c": 245.31,
-          "v": 12386447
-        },
         {
           "d": "2026-11-30",
           "o": 247.82,
@@ -40898,6 +40882,14 @@
           "l": 221.75,
           "c": 222.0,
           "v": 4248110
+        },
+        {
+          "d": "2026-12-28",
+          "o": 221.35,
+          "h": 222.72,
+          "l": 218.4,
+          "c": 222.4,
+          "v": 5557816
         }
       ],
       "candle_news_index": 19,
