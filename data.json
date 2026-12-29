@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T03:16:48.077334+00:00",
+  "generated_at": "2026-12-29T03:32:16.092465+00:00",
   "universe_count": 3258,
   "market": {
     "regime": "calm",
@@ -30640,41 +30640,41 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 22,
-      "latency_ms": 75,
+      "latency_ms": 174,
       "detail": "22 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 438,
+      "latency_ms": 64,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 85,
-      "latency_ms": 454,
+      "latency_ms": 503,
       "detail": "85 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 33,
-      "latency_ms": 162,
+      "latency_ms": 158,
       "detail": "33 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 34,
-      "latency_ms": 193,
+      "latency_ms": 102,
       "detail": "34 headlines"
     }
   ],
   "scorecard": {
     "status": "ready",
-    "total_tracked": 779,
+    "total_tracked": 781,
     "matured_count": 575,
     "early_avg_5d": 0.45,
     "early_avg_15d": 0.31,
@@ -40604,6 +40604,545 @@
           "source": "Business Standard",
           "link": "https://www.business-standard.com/markets/news/hubtown-stock-tanks-51-in-four-days-nears-52-week-low-here-s-why-126122800369_1.html",
           "published": "2026-12-28T07:25:28+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "CANFINHOME",
+      "name": "Can Fin Homes Limited",
+      "sector": "Financial Services",
+      "event": "Capital action",
+      "mode": "silent",
+      "mentions": 1,
+      "sources": 1,
+      "heat": 5,
+      "news_age_days": 0,
+      "usual_move": 4.2,
+      "priced_in": 0,
+      "price": 755.85,
+      "rsi": 47.4,
+      "d50": -0.2,
+      "d200": -7.0,
+      "high_gap": 20.5,
+      "volume_x": 0.7,
+      "vol_persist": false,
+      "close_str": 0.52,
+      "move_since_news": 0.0,
+      "nifty_move": 0.0,
+      "alpha_since_news": 0.0,
+      "pre_news_move": -0.1,
+      "pre_news_vol_x": 1.01,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 6.0,
+      "quality_score": 6.7,
+      "quality": [
+        {
+          "label": "Return on equity",
+          "now": 18.16,
+          "own": 17.07,
+          "own_years": 3,
+          "peer": 12.67,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Return on assets",
+          "now": 2.45,
+          "own": 2.01,
+          "own_years": 3,
+          "peer": 3.54,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Net profit margin",
+          "now": 25.75,
+          "own": 22.02,
+          "own_years": 3,
+          "peer": 30.59,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 3,
+        "to": 3,
+        "bp": 1,
+        "tp": 3
+      },
+      "metrics": {
+        "roce": [
+          18.2,
+          12.7
+        ],
+        "margin": [
+          25.8,
+          30.6
+        ],
+        "debt": [
+          75,
+          75
+        ],
+        "cf": [
+          70,
+          70
+        ],
+        "val": [
+          98,
+          68
+        ]
+      },
+      "peers": [
+        "360ONE",
+        "AADHARHFC",
+        "AAVAS",
+        "ABCAPITAL"
+      ],
+      "pe": 8.7,
+      "pe_peer": 20.1,
+      "series": [
+        100.0,
+        99.02,
+        100.15,
+        99.81,
+        98.84,
+        97.58,
+        97.53,
+        97.77,
+        97.33,
+        95.39,
+        96.59,
+        94.49,
+        99.57,
+        96.32,
+        95.65,
+        96.46
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-11-27",
+          "o": 787.6,
+          "h": 800.3,
+          "l": 777.1,
+          "c": 795.3,
+          "v": 231365
+        },
+        {
+          "d": "2026-11-30",
+          "o": 794.85,
+          "h": 795.9,
+          "l": 778.2,
+          "c": 780.2,
+          "v": 135778
+        },
+        {
+          "d": "2026-12-01",
+          "o": 780.2,
+          "h": 797.0,
+          "l": 777.45,
+          "c": 791.6,
+          "v": 133947
+        },
+        {
+          "d": "2026-12-02",
+          "o": 792.0,
+          "h": 792.0,
+          "l": 780.65,
+          "c": 782.55,
+          "v": 154819
+        },
+        {
+          "d": "2026-12-03",
+          "o": 783.6,
+          "h": 794.1,
+          "l": 778.0,
+          "c": 783.55,
+          "v": 78607
+        },
+        {
+          "d": "2026-12-04",
+          "o": 780.6,
+          "h": 786.2,
+          "l": 769.55,
+          "c": 775.85,
+          "v": 91389
+        },
+        {
+          "d": "2026-12-07",
+          "o": 772.0,
+          "h": 786.45,
+          "l": 770.1,
+          "c": 784.7,
+          "v": 88046
+        },
+        {
+          "d": "2026-12-08",
+          "o": 784.0,
+          "h": 791.0,
+          "l": 778.9,
+          "c": 782.05,
+          "v": 118913
+        },
+        {
+          "d": "2026-12-09",
+          "o": 778.95,
+          "h": 781.95,
+          "l": 770.1,
+          "c": 774.45,
+          "v": 100685
+        },
+        {
+          "d": "2026-12-10",
+          "o": 770.6,
+          "h": 771.95,
+          "l": 757.5,
+          "c": 764.55,
+          "v": 157697
+        },
+        {
+          "d": "2026-12-11",
+          "o": 760.9,
+          "h": 775.0,
+          "l": 753.15,
+          "c": 764.2,
+          "v": 185017
+        },
+        {
+          "d": "2026-12-14",
+          "o": 767.75,
+          "h": 772.85,
+          "l": 762.05,
+          "c": 766.05,
+          "v": 67056
+        },
+        {
+          "d": "2026-12-15",
+          "o": 769.9,
+          "h": 770.75,
+          "l": 758.1,
+          "c": 762.65,
+          "v": 59541
+        },
+        {
+          "d": "2026-12-16",
+          "o": 760.0,
+          "h": 764.75,
+          "l": 745.7,
+          "c": 747.4,
+          "v": 59525
+        },
+        {
+          "d": "2026-12-17",
+          "o": 749.0,
+          "h": 759.25,
+          "l": 739.35,
+          "c": 756.85,
+          "v": 63401
+        },
+        {
+          "d": "2026-12-18",
+          "o": 756.85,
+          "h": 756.85,
+          "l": 738.9,
+          "c": 740.4,
+          "v": 220860
+        },
+        {
+          "d": "2026-12-21",
+          "o": 744.1,
+          "h": 787.8,
+          "l": 739.8,
+          "c": 780.15,
+          "v": 412713
+        },
+        {
+          "d": "2026-12-22",
+          "o": 772.3,
+          "h": 774.3,
+          "l": 746.8,
+          "c": 754.75,
+          "v": 160063
+        },
+        {
+          "d": "2026-12-23",
+          "o": 755.6,
+          "h": 762.45,
+          "l": 746.2,
+          "c": 749.5,
+          "v": 138959
+        },
+        {
+          "d": "2026-12-24",
+          "o": 753.0,
+          "h": 762.0,
+          "l": 749.15,
+          "c": 755.85,
+          "v": 91533
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Dividend, buyback record date today: Can Fin Homes, Vedanta Aluminium Metal - Details",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/dividend-buyback-record-date-today-can-fin-homes-vedanta-aluminium-metal-details-11798512838855.html",
+          "published": "2026-12-29T03:21:58+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "VAML",
+      "name": "Vedanta Aluminium Metal Limited",
+      "sector": "Metals & Mining",
+      "event": "Capital action",
+      "mode": "silent",
+      "mentions": 1,
+      "sources": 1,
+      "heat": 5,
+      "news_age_days": 0,
+      "usual_move": 4.2,
+      "priced_in": 0,
+      "price": 348.2,
+      "rsi": 39.4,
+      "d50": -6.2,
+      "d200": null,
+      "high_gap": 29.8,
+      "volume_x": 0.4,
+      "vol_persist": false,
+      "close_str": 0.48,
+      "move_since_news": 0.0,
+      "nifty_move": 0.0,
+      "alpha_since_news": 0.0,
+      "pre_news_move": -0.3,
+      "pre_news_vol_x": 1.01,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 4.5,
+      "quality_score": null,
+      "quality": [],
+      "quality_summary": null,
+      "metrics": {
+        "roce": [
+          15.0,
+          15.0
+        ],
+        "margin": [
+          14.0,
+          14.0
+        ],
+        "debt": [
+          75,
+          75
+        ],
+        "cf": [
+          70,
+          70
+        ],
+        "val": [
+          87,
+          68
+        ]
+      },
+      "peers": [
+        "ADANIENT",
+        "GMDCLTD",
+        "GRAVITA",
+        "HINDALCO"
+      ],
+      "pe": 20.6,
+      "pe_peer": 24.6,
+      "series": [
+        100.0,
+        102.3,
+        99.7,
+        96.15,
+        93.83,
+        92.17,
+        94.09,
+        95.91,
+        95.3,
+        90.45,
+        86.52,
+        85.53,
+        85.21,
+        87.63,
+        86.69,
+        86.28
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-11-30",
+          "o": 368.4,
+          "h": 390.95,
+          "l": 365.75,
+          "c": 381.6,
+          "v": 23556148
+        },
+        {
+          "d": "2026-12-01",
+          "o": 381.0,
+          "h": 396.0,
+          "l": 380.9,
+          "c": 394.0,
+          "v": 6946838
+        },
+        {
+          "d": "2026-12-02",
+          "o": 392.0,
+          "h": 404.0,
+          "l": 391.55,
+          "c": 401.1,
+          "v": 5224681
+        },
+        {
+          "d": "2026-12-03",
+          "o": 403.1,
+          "h": 412.0,
+          "l": 386.3,
+          "c": 392.45,
+          "v": 6438506
+        },
+        {
+          "d": "2026-12-04",
+          "o": 394.0,
+          "h": 404.85,
+          "l": 390.5,
+          "c": 403.55,
+          "v": 4903769
+        },
+        {
+          "d": "2026-12-07",
+          "o": 402.9,
+          "h": 413.9,
+          "l": 400.55,
+          "c": 412.85,
+          "v": 4787190
+        },
+        {
+          "d": "2026-12-08",
+          "o": 412.95,
+          "h": 418.2,
+          "l": 399.0,
+          "c": 402.35,
+          "v": 5767187
+        },
+        {
+          "d": "2026-12-09",
+          "o": 405.0,
+          "h": 405.7,
+          "l": 384.65,
+          "c": 388.0,
+          "v": 7638512
+        },
+        {
+          "d": "2026-12-10",
+          "o": 391.75,
+          "h": 397.1,
+          "l": 376.9,
+          "c": 378.65,
+          "v": 5893116
+        },
+        {
+          "d": "2026-12-11",
+          "o": 373.9,
+          "h": 381.4,
+          "l": 367.2,
+          "c": 371.95,
+          "v": 7389119
+        },
+        {
+          "d": "2026-12-14",
+          "o": 375.95,
+          "h": 384.75,
+          "l": 371.4,
+          "c": 379.7,
+          "v": 8064522
+        },
+        {
+          "d": "2026-12-15",
+          "o": 379.95,
+          "h": 388.8,
+          "l": 378.05,
+          "c": 387.05,
+          "v": 8904504
+        },
+        {
+          "d": "2026-12-16",
+          "o": 391.7,
+          "h": 402.0,
+          "l": 381.45,
+          "c": 384.6,
+          "v": 10787878
+        },
+        {
+          "d": "2026-12-17",
+          "o": 384.05,
+          "h": 387.95,
+          "l": 363.1,
+          "c": 365.0,
+          "v": 11247222
+        },
+        {
+          "d": "2026-12-18",
+          "o": 372.8,
+          "h": 376.0,
+          "l": 340.0,
+          "c": 349.15,
+          "v": 88494028
+        },
+        {
+          "d": "2026-12-21",
+          "o": 353.0,
+          "h": 354.7,
+          "l": 343.65,
+          "c": 345.15,
+          "v": 11244067
+        },
+        {
+          "d": "2026-12-22",
+          "o": 346.7,
+          "h": 347.5,
+          "l": 338.5,
+          "c": 343.85,
+          "v": 6487050
+        },
+        {
+          "d": "2026-12-23",
+          "o": 349.9,
+          "h": 355.0,
+          "l": 341.5,
+          "c": 353.65,
+          "v": 15892569
+        },
+        {
+          "d": "2026-12-24",
+          "o": 356.0,
+          "h": 356.2,
+          "l": 349.3,
+          "c": 349.85,
+          "v": 6512416
+        },
+        {
+          "d": "2026-12-28",
+          "o": 351.2,
+          "h": 352.2,
+          "l": 344.5,
+          "c": 348.2,
+          "v": 5669773
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Dividend, buyback record date today: Can Fin Homes, Vedanta Aluminium Metal - Details",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/dividend-buyback-record-date-today-can-fin-homes-vedanta-aluminium-metal-details-11798512838855.html",
+          "published": "2026-12-29T03:21:58+00:00",
           "roundup": false
         }
       ]
