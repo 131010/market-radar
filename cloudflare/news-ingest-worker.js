@@ -42,16 +42,16 @@ const DEFAULT_FEEDS = [
   { name: "RBI — Publications", url: "https://rbi.org.in/Publication_rss.xml" },
   // Yahoo Finance symbol feeds are supplementary only; NSE/BSE feeds above
   // remain the market-wide source for all listed-company announcements.
-  { name: "Yahoo Finance — NIFTY 50", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5ENSEI&region=IN&lang=en-IN", fallbackUrls: ["https://news.google.com/rss/search?q=NIFTY+50+Indian+stock+market&hl=en-IN&gl=IN&ceid=IN%3Aen"], fallbackSourceName: "Google News fallback — NIFTY 50", maxAgeDays: 7 },
-  { name: "Yahoo Finance — BSE Sensex", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EBSESN&region=IN&lang=en-IN", fallbackUrls: ["https://news.google.com/rss/search?q=Sensex+Indian+stock+market&hl=en-IN&gl=IN&ceid=IN%3Aen"], fallbackSourceName: "Google News fallback — BSE Sensex", maxAgeDays: 7 },
-  { name: "Yahoo Finance — Bank Nifty", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5ENSEBANK&region=IN&lang=en-IN", fallbackUrls: ["https://news.google.com/rss/search?q=%22Bank+Nifty%22+OR+%22Nifty+Bank%22+India&hl=en-IN&gl=IN&ceid=IN%3Aen"], fallbackSourceName: "Google News fallback — Bank Nifty", maxAgeDays: 7 },
-  { name: "Yahoo Finance — Reliance", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=RELIANCE.NS&region=IN&lang=en-IN", fallbackUrls: ["https://news.google.com/rss/search?q=%22Reliance+Industries%22+shares+India&hl=en-IN&gl=IN&ceid=IN%3Aen"], fallbackSourceName: "Google News fallback — Reliance", maxAgeDays: 7 },
-  { name: "Yahoo Finance — HDFC Bank", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=HDFCBANK.NS&region=IN&lang=en-IN", fallbackUrls: ["https://news.google.com/rss/search?q=%22HDFC+Bank%22+shares+India&hl=en-IN&gl=IN&ceid=IN%3Aen"], fallbackSourceName: "Google News fallback — HDFC Bank", maxAgeDays: 7 },
-  { name: "Yahoo Finance — ICICI Bank", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=ICICIBANK.NS&region=IN&lang=en-IN", fallbackUrls: ["https://news.google.com/rss/search?q=%22ICICI+Bank%22+shares+India&hl=en-IN&gl=IN&ceid=IN%3Aen"], fallbackSourceName: "Google News fallback — ICICI Bank", maxAgeDays: 7 },
-  { name: "Yahoo Finance — Infosys", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=INFY.NS&region=IN&lang=en-IN", fallbackUrls: ["https://news.google.com/rss/search?q=Infosys+shares+India&hl=en-IN&gl=IN&ceid=IN%3Aen"], fallbackSourceName: "Google News fallback — Infosys", maxAgeDays: 7 },
-  { name: "Yahoo Finance — TCS", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=TCS.NS&region=IN&lang=en-IN", fallbackUrls: ["https://news.google.com/rss/search?q=%22Tata+Consultancy+Services%22+shares+India&hl=en-IN&gl=IN&ceid=IN%3Aen"], fallbackSourceName: "Google News fallback — TCS", maxAgeDays: 7 },
-  { name: "Yahoo Finance — SBI", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=SBIN.NS&region=IN&lang=en-IN", fallbackUrls: ["https://news.google.com/rss/search?q=%22State+Bank+of+India%22+shares+India&hl=en-IN&gl=IN&ceid=IN%3Aen"], fallbackSourceName: "Google News fallback — SBI", maxAgeDays: 7 },
-  { name: "Yahoo Finance — L&T", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=LT.NS&region=IN&lang=en-IN", fallbackUrls: ["https://news.google.com/rss/search?q=%22Larsen+and+Toubro%22+shares+India&hl=en-IN&gl=IN&ceid=IN%3Aen"], fallbackSourceName: "Google News fallback — L&T", maxAgeDays: 7 }
+  { name: "Yahoo Finance — NIFTY 50", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5ENSEI&region=IN&lang=en-IN", fallbackUrls: ["https://query1.finance.yahoo.com/v1/finance/search?q=%5ENSEI&quotesCount=0&newsCount=20&region=IN&lang=en-IN"], fallbackSourceName: "Yahoo Finance Search API — NIFTY 50", maxAgeDays: 7 },
+  { name: "Yahoo Finance — BSE Sensex", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EBSESN&region=IN&lang=en-IN", fallbackUrls: ["https://query1.finance.yahoo.com/v1/finance/search?q=%5EBSESN&quotesCount=0&newsCount=20&region=IN&lang=en-IN"], fallbackSourceName: "Yahoo Finance Search API — BSE Sensex", maxAgeDays: 7 },
+  { name: "Yahoo Finance — Bank Nifty", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5ENSEBANK&region=IN&lang=en-IN", fallbackUrls: ["https://query1.finance.yahoo.com/v1/finance/search?q=%5ENSEBANK&quotesCount=0&newsCount=20&region=IN&lang=en-IN"], fallbackSourceName: "Yahoo Finance Search API — Bank Nifty", maxAgeDays: 7 },
+  { name: "Yahoo Finance — Reliance", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=RELIANCE.NS&region=IN&lang=en-IN", fallbackUrls: ["https://query1.finance.yahoo.com/v1/finance/search?q=RELIANCE.NS&quotesCount=0&newsCount=20&region=IN&lang=en-IN"], fallbackSourceName: "Yahoo Finance Search API — Reliance", maxAgeDays: 7 },
+  { name: "Yahoo Finance — HDFC Bank", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=HDFCBANK.NS&region=IN&lang=en-IN", fallbackUrls: ["https://query1.finance.yahoo.com/v1/finance/search?q=HDFCBANK.NS&quotesCount=0&newsCount=20&region=IN&lang=en-IN"], fallbackSourceName: "Yahoo Finance Search API — HDFC Bank", maxAgeDays: 7 },
+  { name: "Yahoo Finance — ICICI Bank", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=ICICIBANK.NS&region=IN&lang=en-IN", fallbackUrls: ["https://query1.finance.yahoo.com/v1/finance/search?q=ICICIBANK.NS&quotesCount=0&newsCount=20&region=IN&lang=en-IN"], fallbackSourceName: "Yahoo Finance Search API — ICICI Bank", maxAgeDays: 7 },
+  { name: "Yahoo Finance — Infosys", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=INFY.NS&region=IN&lang=en-IN", fallbackUrls: ["https://query1.finance.yahoo.com/v1/finance/search?q=INFY.NS&quotesCount=0&newsCount=20&region=IN&lang=en-IN"], fallbackSourceName: "Yahoo Finance Search API — Infosys", maxAgeDays: 7 },
+  { name: "Yahoo Finance — TCS", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=TCS.NS&region=IN&lang=en-IN", fallbackUrls: ["https://query1.finance.yahoo.com/v1/finance/search?q=TCS.NS&quotesCount=0&newsCount=20&region=IN&lang=en-IN"], fallbackSourceName: "Yahoo Finance Search API — TCS", maxAgeDays: 7 },
+  { name: "Yahoo Finance — SBI", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=SBIN.NS&region=IN&lang=en-IN", fallbackUrls: ["https://query1.finance.yahoo.com/v1/finance/search?q=SBIN.NS&quotesCount=0&newsCount=20&region=IN&lang=en-IN"], fallbackSourceName: "Yahoo Finance Search API — SBI", maxAgeDays: 7 },
+  { name: "Yahoo Finance — L&T", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=LT.NS&region=IN&lang=en-IN", fallbackUrls: ["https://query1.finance.yahoo.com/v1/finance/search?q=LT.NS&quotesCount=0&newsCount=20&region=IN&lang=en-IN"], fallbackSourceName: "Yahoo Finance Search API — L&T", maxAgeDays: 7 }
 ];
 
 // RSS parser compatibility fix (kept Worker-native; no DOMParser dependency).
@@ -200,6 +200,40 @@ function parseFeedDetailed(xmlText, sourceName, now = Date.now()) {
   return { items, raw: nodes.length, skipped, rejected_sample: rejectedSample };
 }
 function parseFeed(xmlText, sourceName) { return parseFeedDetailed(xmlText, sourceName).items; }
+
+// Yahoo's RSS endpoint returns HTTP 200 but empty/stale content for several
+// NSE symbols. Its public finance search endpoint exposes the ticker's news
+// stream as JSON; use that only when the RSS candidate is empty or stale.
+function parseYahooSearchDetailed(jsonText, sourceName) {
+  const payload = JSON.parse(jsonText);
+  const news = Array.isArray(payload.news) ? payload.news : [];
+  const skipped = { no_title: 0, no_link: 0, no_date: 0, link_fallback_used: 0, linkless_accepted: 0, date_first_seen: 0 };
+  const items = [];
+  let rejectedSample = null;
+  for (const article of news) {
+    const title = String(article && article.title || "").trim();
+    const rawLink = article && (article.link || article.url || (article.canonicalUrl && article.canonicalUrl.url) || (article.clickThroughUrl && article.clickThroughUrl.url));
+    const link = typeof rawLink === "string" ? rawLink.trim() : "";
+    const rawTime = article && (article.providerPublishTime || article.published_at || article.pubDate || article.published);
+    let date = null;
+    if (rawTime !== null && rawTime !== undefined && rawTime !== "") {
+      const numeric = Number(rawTime);
+      const ms = Number.isFinite(numeric) ? (numeric > 1e12 ? numeric : numeric * 1000) : Date.parse(String(rawTime));
+      if (Number.isFinite(ms)) date = new Date(ms);
+    }
+    if (!title) skipped.no_title++;
+    else if (!/^https?:\/\//i.test(link)) skipped.no_link++;
+    else if (!date || Number.isNaN(date.getTime())) skipped.no_date++;
+    else items.push({
+      title, source: sourceName.slice(0, 120), source_url: link.slice(0, 2000),
+      published_at: date.toISOString(), summary: null, date_source: "feed", linkless: false
+    });
+    if (!rejectedSample && (!title || !/^https?:\/\//i.test(link) || !date)) {
+      rejectedSample = snippetOf(JSON.stringify(article), 420);
+    }
+  }
+  return { items, raw: news.length, skipped, rejected_sample: rejectedSample };
+}
 function snippetOf(text, max = 220) { return String(text || "").replace(/[\u0000-\u001f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max); }
 function diagnose(t) {
   if (t.status === "ok") {
@@ -312,7 +346,7 @@ async function ingest(env) {
             const response = await fetch(candidateUrl, {
               headers: {
                 "User-Agent": USER_AGENT,
-                "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
+                "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, application/json, */*",
                 "Accept-Language": "en-IN,en;q=0.9",
                 "Referer": isPib ? "https://pib.gov.in/" : "https://www.nseindia.com/"
               },
@@ -325,7 +359,10 @@ async function ingest(env) {
               httpError.status = response.status;
               throw httpError;
             }
-            const detail = parseFeedDetailed(bodyText, candidate.sourceName);
+            const isYahooSearch = /query\d?\.finance\.yahoo\.com\/v1\/finance\/search/i.test(candidateUrl);
+            const detail = isYahooSearch
+              ? parseYahooSearchDetailed(bodyText, candidate.sourceName)
+              : parseFeedDetailed(bodyText, candidate.sourceName);
             const candidateItems = detail.items;
             const newest = candidateItems.reduce((m, item) => item.published_at > m ? item.published_at : m, "");
             candidateDiag.raw_items = detail.raw;
