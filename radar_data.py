@@ -463,6 +463,7 @@ def get_index_snapshots(nifty_hist, expected_as_of, last_good_indices=None):
     }
     snapshots = {}
     for key, (label, ticker) in index_tickers.items():
+        hist = None
         try:
             hist = nifty_hist if ticker == "^NSEI" else get_history(ticker, period="1y")
             if hist is None or len(hist) < 2:
@@ -495,7 +496,7 @@ def get_index_snapshots(nifty_hist, expected_as_of, last_good_indices=None):
                 "series": [_clean_num(v, 2) for v in close.iloc[:position + 1].tail(30).tolist()],
             }
         except Exception as exc:
-            official = _official_index_snapshot(key, label, expected_as_of, hist if "hist" in locals() else None)
+            official = _official_index_snapshot(key, label, expected_as_of, hist)
             if official is not None:
                 print("  using official {} archive for {} on {}".format("BSE" if key == "sensex" else "NSE", label, expected_as_of))
                 snapshots[key] = official
