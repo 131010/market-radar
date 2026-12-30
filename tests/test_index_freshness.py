@@ -111,5 +111,36 @@ class IndexFreshnessTests(unittest.TestCase):
             self.assertEqual(item["data_status"], "unavailable")
 
 
+    def test_official_nse_archive_fallback_builds_current_nifty_snapshot(self):
+        archive = pd.DataFrame({
+            "Index Name": ["Nifty 50", "Nifty Bank", "Nifty IT"],
+            "Index Date": ["29-Dec-2026"] * 3,
+            "Closing": [25274.85, 62500.0, 31800.0],
+            "Points Change": [-115.80, -500.0, -200.0],
+            "Change(%)": [-0.46, -0.79, -0.63],
+        })
+        hist = history("2026-12-28")
+        with patch.object(radar_data, "_official_index_csv", return_value=archive):
+            result = radar_data._official_index_snapshot("nifty_50", "NIFTY 50", "2026-12-29", hist)
+        self.assertEqual(result["value"], 25274.85)
+        self.assertEqual(result["change_pct"], -0.46)
+        self.assertEqual(result["as_of"], "2026-12-29")
+        self.assertEqual(result["data_status"], "current")
+        self.assertEqual(result["refresh_status"], "official_archive")
+        self.assertEqual(result["series"], [101.0, 25274.85])
+
+    def test_official_bse_archive_fallback_builds_current_sensex_snapshot(self):
+        archive = pd.DataFrame({
+            "Index Name": ["SENSEX"], "Date": ["29/12/2026"],
+            "Close": [82181.98], "Prev Close": [82519.50], "Change %": [-0.41],
+        })
+        with patch.object(radar_data, "_official_index_csv", return_value=archive):
+            result = radar_data._official_index_snapshot("sensex", "SENSEX", "2026-12-29")
+        self.assertEqual(result["value"], 82181.98)
+        self.assertEqual(result["change_pct"], -0.41)
+        self.assertEqual(result["as_of"], "2026-12-29")
+        self.assertEqual(result["refresh_status"], "official_archive")
+
+
 if __name__ == "__main__":
     unittest.main()
