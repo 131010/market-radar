@@ -413,12 +413,16 @@ def _official_index_snapshot(key, label, expected_as_of, hist=None):
     else:
         close_col = columns.get("close") or columns.get("closing")
         previous_col = columns.get("prevclose") or columns.get("previousclose")
-        pct_col = columns.get("changepct") or columns.get("changepercent")
+        change_points_col = next((col for col in frame.columns if re.sub(r"[^a-z0-9]", "", str(col).lower()) == "change"), None)
+        pct_col = next((col for col in frame.columns if "%" in str(col) or re.sub(r"[^a-z0-9]", "", str(col).lower()) in {"changepct", "changepercent"}), None)
         if not close_col:
             return None
         row = frame.iloc[-1]
         close = pd.to_numeric(pd.Series([row[close_col]]), errors="coerce").iloc[0]
         previous = pd.to_numeric(pd.Series([row[previous_col]]), errors="coerce").iloc[0] if previous_col else float("nan")
+        change_points = pd.to_numeric(pd.Series([row[change_points_col]]), errors="coerce").iloc[0] if change_points_col else float("nan")
+        if pd.isna(previous) and pd.notna(change_points):
+            previous = close - change_points
         pct = pd.to_numeric(pd.Series([row[pct_col]]), errors="coerce").iloc[0] if pct_col else float("nan")
     if pd.isna(close) or float(close) <= 0:
         return None
