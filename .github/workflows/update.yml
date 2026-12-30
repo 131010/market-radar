@@ -17,7 +17,7 @@ on:
   schedule:
     # Run every 30 minutes, away from the busiest top-of-hour schedule minute.
     # GitHub cron remains best-effort; the published-data monitor is the safety net.
-    - cron: '17,47 * * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:      # Lets you run it manually anytime
   workflow_run:
     workflows:
