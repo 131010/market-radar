@@ -361,27 +361,37 @@ def _official_index_csv(expected_as_of, exchange):
             url = "https://nsearchives.nseindia.com/content/indices/ind_close_all_{}.csv".format(dt.strftime("%d%m%Y"))
             response = requests.get(url, headers=UA, timeout=20)
         else:
-            url = "https://api.bseindia.com/BseIndiaAPI/api/ProduceCSVForDate/w"
+            # BSE's daily-all archive is a JSON endpoint and avoids the
+            # CSV export endpoint that intermittently rejects server requests.
+            url = "https://api.bseindia.com/BseIndiaAPI/api/IndexArchDailyAll/w"
             params = {
-                "strIndex": "SENSEX",
-                "dtFromDate": dt.strftime("%d/%m/%Y"),
-                "dtToDate": dt.strftime("%d/%m/%Y"),
+                "fmdt": dt.strftime("%d/%m/%Y"),
+                "todt": dt.strftime("%d/%m/%Y"),
+                "index": "All",
                 "period": "D",
             }
             headers = {
                 "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36",
                 "Accept": "application/json, text/plain, */*",
-                "Accept-Language": "en-US,en;q=0.5",
-                "Origin": "https://www.bseindia.com/",
-                "Referer": "https://www.bseindia.com/",
-                "Connection": "keep-alive",
-                "Sec-Fetch-Site": "same-site",
+                "Accept-Language": "en-US,en;q=0.9",
+                "Origin": "https://www.bseindia.com",
+                "Referer": "https://www.bseindia.com/indices/IndexArchiveData.html",
             }
             session = requests.Session()
             session.headers.update(headers)
             response = session.get(url, params=params, timeout=20)
         response.raise_for_status()
-        frame = pd.read_csv(io.StringIO(response.text))
+        if exchange == "NSE":
+            frame = pd.read_csv(io.StringIO(response.text))
+        else:
+            payload = response.json()
+            if isinstance(payload, list):
+                records = payload
+            elif isinstance(payload, dict):
+                records = next((value for value in payload.values() if isinstance(value, list)), [])
+            else:
+                records = []
+            frame = pd.DataFrame(records)
         if frame.empty:
             raise ValueError("official archive returned an empty CSV")
         _OFFICIAL_INDEX_MEMO[cache_key] = frame
