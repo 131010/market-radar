@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T16:16:53.346940+00:00",
+  "generated_at": "2026-12-30T16:32:19.046530+00:00",
   "universe_count": 3259,
   "market": {
     "regime": "calm",
@@ -30740,35 +30740,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 35,
-      "latency_ms": 169,
+      "latency_ms": 77,
       "detail": "35 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 312,
+      "latency_ms": 45,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 108,
-      "latency_ms": 1097,
+      "latency_ms": 1245,
       "detail": "108 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 35,
-      "latency_ms": 215,
+      "latency_ms": 207,
       "detail": "35 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 105,
+      "latency_ms": 64,
       "detail": "35 headlines"
     }
   ],
@@ -37578,315 +37578,6 @@
       ]
     },
     {
-      "symbol": "KAYNES",
-      "name": "Kaynes Technology India Limited",
-      "sector": "Capital Goods",
-      "event": "Price move",
-      "mode": "heat",
-      "mentions": 2,
-      "sources": 3,
-      "heat": 15,
-      "news_age_days": 0,
-      "usual_move": null,
-      "priced_in": null,
-      "price": 2328.0,
-      "rsi": 27.6,
-      "d50": -20.5,
-      "d200": -31.7,
-      "high_gap": 48.4,
-      "volume_x": 4.5,
-      "vol_persist": false,
-      "close_str": 0.1,
-      "move_since_news": -9.9,
-      "nifty_move": -0.8,
-      "alpha_since_news": -9.1,
-      "pre_news_move": -1.8,
-      "pre_news_vol_x": 1.06,
-      "leaky": false,
-      "conviction_tag": "Retail Spike",
-      "timing_score": 3.5,
-      "quality_score": 1.2,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 11.99,
-          "own": 14.32,
-          "own_years": 3,
-          "peer": 27.56,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 0.19,
-          "own": 0.2,
-          "own_years": 3,
-          "peer": 0.01,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": -1.65,
-          "own": -0.08,
-          "own_years": 3,
-          "peer": 0.86,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 13.12,
-          "own": 13.3,
-          "own_years": 3,
-          "peer": 14.51,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 1,
-        "to": 4,
-        "bp": 0,
-        "tp": 4
-      },
-      "metrics": {
-        "roce": [
-          12.0,
-          27.6
-        ],
-        "margin": [
-          13.1,
-          14.5
-        ],
-        "debt": [
-          93,
-          100
-        ],
-        "cf": [
-          10,
-          69
-        ],
-        "val": [
-          43,
-          68
-        ]
-      },
-      "peers": [
-        "ABB",
-        "ACE",
-        "AIAENG",
-        "APARINDS"
-      ],
-      "pe": 60.8,
-      "pe_peer": 37.3,
-      "series": [
-        100.0,
-        98.98,
-        99.16,
-        98.31,
-        96.9,
-        95.59,
-        94.97,
-        94.64,
-        95.69,
-        95.95,
-        94.35,
-        98.21,
-        98.76,
-        99.31,
-        94.24,
-        84.87
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-12-02",
-          "o": 2729.9,
-          "h": 2738.8,
-          "l": 2672.4,
-          "c": 2706.0,
-          "v": 742290
-        },
-        {
-          "d": "2026-12-03",
-          "o": 2725.0,
-          "h": 2967.0,
-          "l": 2725.0,
-          "c": 2940.0,
-          "v": 4493413
-        },
-        {
-          "d": "2026-12-04",
-          "o": 2942.6,
-          "h": 2951.0,
-          "l": 2737.0,
-          "c": 2747.0,
-          "v": 3485401
-        },
-        {
-          "d": "2026-12-07",
-          "o": 2760.0,
-          "h": 2768.2,
-          "l": 2710.0,
-          "c": 2723.0,
-          "v": 953300
-        },
-        {
-          "d": "2026-12-08",
-          "o": 2729.0,
-          "h": 2797.0,
-          "l": 2726.8,
-          "c": 2743.0,
-          "v": 980505
-        },
-        {
-          "d": "2026-12-09",
-          "o": 2764.0,
-          "h": 2766.8,
-          "l": 2715.0,
-          "c": 2715.0,
-          "v": 492700
-        },
-        {
-          "d": "2026-12-10",
-          "o": 2719.0,
-          "h": 2739.3,
-          "l": 2706.1,
-          "c": 2720.0,
-          "v": 379976
-        },
-        {
-          "d": "2026-12-11",
-          "o": 2700.0,
-          "h": 2709.0,
-          "l": 2681.1,
-          "c": 2696.6,
-          "v": 385497
-        },
-        {
-          "d": "2026-12-14",
-          "o": 2721.0,
-          "h": 2721.0,
-          "l": 2657.0,
-          "c": 2658.0,
-          "v": 463920
-        },
-        {
-          "d": "2026-12-15",
-          "o": 2668.0,
-          "h": 2689.9,
-          "l": 2622.0,
-          "c": 2622.0,
-          "v": 508647
-        },
-        {
-          "d": "2026-12-16",
-          "o": 2639.0,
-          "h": 2642.0,
-          "l": 2600.1,
-          "c": 2605.0,
-          "v": 376363
-        },
-        {
-          "d": "2026-12-17",
-          "o": 2605.0,
-          "h": 2627.1,
-          "l": 2565.0,
-          "c": 2595.9,
-          "v": 597964
-        },
-        {
-          "d": "2026-12-18",
-          "o": 2603.8,
-          "h": 2652.0,
-          "l": 2582.0,
-          "c": 2624.9,
-          "v": 790293
-        },
-        {
-          "d": "2026-12-21",
-          "o": 2625.0,
-          "h": 2647.7,
-          "l": 2592.2,
-          "c": 2632.0,
-          "v": 446534
-        },
-        {
-          "d": "2026-12-22",
-          "o": 2629.0,
-          "h": 2639.0,
-          "l": 2580.0,
-          "c": 2588.0,
-          "v": 358953
-        },
-        {
-          "d": "2026-12-23",
-          "o": 2589.9,
-          "h": 2769.7,
-          "l": 2585.7,
-          "c": 2694.0,
-          "v": 2368707
-        },
-        {
-          "d": "2026-12-24",
-          "o": 2685.0,
-          "h": 2735.0,
-          "l": 2676.3,
-          "c": 2709.0,
-          "v": 1006259
-        },
-        {
-          "d": "2026-12-28",
-          "o": 2695.2,
-          "h": 2733.5,
-          "l": 2646.0,
-          "c": 2724.0,
-          "v": 673089
-        },
-        {
-          "d": "2026-12-29",
-          "o": 2723.8,
-          "h": 2725.9,
-          "l": 2577.3,
-          "c": 2584.9,
-          "v": 1359067
-        },
-        {
-          "d": "2026-12-30",
-          "o": 2545.0,
-          "h": 2580.0,
-          "l": 2301.0,
-          "c": 2328.0,
-          "v": 4816438
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Buy, Sell Or Hold: Tata Chemicals, Hindustan Copper, BHEL, Indian Hotels And Kaynes Tech — Ask Profit",
-          "source": "Zerodha Pulse",
-          "link": "https://www.ndtvprofit.com/markets/buy-sell-or-hold-tata-chemicals-hindustan-copper-bhel-indian-hotels-and-kaynes-tech-ask-profit-12531605#publisher=newsstand",
-          "published": "2026-12-30T14:33:34+00:00",
-          "roundup": true
-        },
-        {
-          "title": "Volume shocker: Kaynes tanks 10% on trades of 4 mn shares; hits 3-year low",
-          "source": "Business Standard",
-          "link": "https://www.business-standard.com/markets/news/volume-shocker-kaynes-tanks-10-on-trades-of-4-mn-shares-hits-3-year-low-126123000524_1.html",
-          "published": "2026-12-30T08:33:34+00:00",
-          "roundup": false
-        },
-        {
-          "title": "Kaynes Technology share price crashes 10% to 52-week low; stock down 40% in 2026 | What's weighing on the stock?",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/kaynes-technology-share-price-crashes-10-to-52-week-low-stock-down-40-in-2026-whats-weighing-on-the-stock-11798614755967.html",
-          "published": "2026-12-30T07:32:00+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
       "symbol": "RBLBANK",
       "name": "RBL Bank Limited",
       "sector": "Financial Services",
@@ -38816,7 +38507,7 @@
       "pre_news_move": -2.9,
       "pre_news_vol_x": 1.33,
       "leaky": false,
-      "conviction_tag": "Neutral",
+      "conviction_tag": "Retail Spike",
       "timing_score": 3.0,
       "quality_score": 1.2,
       "quality": [
@@ -39118,7 +38809,7 @@
       "pre_news_move": -12.1,
       "pre_news_vol_x": 1.13,
       "leaky": true,
-      "conviction_tag": "Neutral",
+      "conviction_tag": "Retail Spike",
       "timing_score": 3.5,
       "quality_score": 7.5,
       "quality": [
@@ -39980,6 +39671,308 @@
           "source": "Economic Times",
           "link": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-indigo-rbl-bank-share-price-30-december-2026/liveblog/137155562.cms",
           "published": "2026-12-30T01:33:58+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "KAYNES",
+      "name": "Kaynes Technology India Limited",
+      "sector": "Capital Goods",
+      "event": "Other",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 2,
+      "heat": 9,
+      "news_age_days": 0,
+      "usual_move": null,
+      "priced_in": null,
+      "price": 2328.0,
+      "rsi": 27.6,
+      "d50": -20.5,
+      "d200": -31.7,
+      "high_gap": 48.4,
+      "volume_x": 4.5,
+      "vol_persist": false,
+      "close_str": 0.1,
+      "move_since_news": -9.9,
+      "nifty_move": -0.8,
+      "alpha_since_news": -9.1,
+      "pre_news_move": -1.8,
+      "pre_news_vol_x": 1.06,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 3.5,
+      "quality_score": 1.2,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 11.99,
+          "own": 14.32,
+          "own_years": 3,
+          "peer": 27.56,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 0.19,
+          "own": 0.2,
+          "own_years": 3,
+          "peer": 0.01,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": -1.65,
+          "own": -0.08,
+          "own_years": 3,
+          "peer": 0.86,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 13.12,
+          "own": 13.3,
+          "own_years": 3,
+          "peer": 14.51,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 1,
+        "to": 4,
+        "bp": 0,
+        "tp": 4
+      },
+      "metrics": {
+        "roce": [
+          12.0,
+          27.6
+        ],
+        "margin": [
+          13.1,
+          14.5
+        ],
+        "debt": [
+          93,
+          100
+        ],
+        "cf": [
+          10,
+          69
+        ],
+        "val": [
+          43,
+          68
+        ]
+      },
+      "peers": [
+        "ABB",
+        "ACE",
+        "AIAENG",
+        "APARINDS"
+      ],
+      "pe": 60.8,
+      "pe_peer": 37.3,
+      "series": [
+        100.0,
+        98.98,
+        99.16,
+        98.31,
+        96.9,
+        95.59,
+        94.97,
+        94.64,
+        95.69,
+        95.95,
+        94.35,
+        98.21,
+        98.76,
+        99.31,
+        94.24,
+        84.87
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-12-02",
+          "o": 2729.9,
+          "h": 2738.8,
+          "l": 2672.4,
+          "c": 2706.0,
+          "v": 742290
+        },
+        {
+          "d": "2026-12-03",
+          "o": 2725.0,
+          "h": 2967.0,
+          "l": 2725.0,
+          "c": 2940.0,
+          "v": 4493413
+        },
+        {
+          "d": "2026-12-04",
+          "o": 2942.6,
+          "h": 2951.0,
+          "l": 2737.0,
+          "c": 2747.0,
+          "v": 3485401
+        },
+        {
+          "d": "2026-12-07",
+          "o": 2760.0,
+          "h": 2768.2,
+          "l": 2710.0,
+          "c": 2723.0,
+          "v": 953300
+        },
+        {
+          "d": "2026-12-08",
+          "o": 2729.0,
+          "h": 2797.0,
+          "l": 2726.8,
+          "c": 2743.0,
+          "v": 980505
+        },
+        {
+          "d": "2026-12-09",
+          "o": 2764.0,
+          "h": 2766.8,
+          "l": 2715.0,
+          "c": 2715.0,
+          "v": 492700
+        },
+        {
+          "d": "2026-12-10",
+          "o": 2719.0,
+          "h": 2739.3,
+          "l": 2706.1,
+          "c": 2720.0,
+          "v": 379976
+        },
+        {
+          "d": "2026-12-11",
+          "o": 2700.0,
+          "h": 2709.0,
+          "l": 2681.1,
+          "c": 2696.6,
+          "v": 385497
+        },
+        {
+          "d": "2026-12-14",
+          "o": 2721.0,
+          "h": 2721.0,
+          "l": 2657.0,
+          "c": 2658.0,
+          "v": 463920
+        },
+        {
+          "d": "2026-12-15",
+          "o": 2668.0,
+          "h": 2689.9,
+          "l": 2622.0,
+          "c": 2622.0,
+          "v": 508647
+        },
+        {
+          "d": "2026-12-16",
+          "o": 2639.0,
+          "h": 2642.0,
+          "l": 2600.1,
+          "c": 2605.0,
+          "v": 376363
+        },
+        {
+          "d": "2026-12-17",
+          "o": 2605.0,
+          "h": 2627.1,
+          "l": 2565.0,
+          "c": 2595.9,
+          "v": 597964
+        },
+        {
+          "d": "2026-12-18",
+          "o": 2603.8,
+          "h": 2652.0,
+          "l": 2582.0,
+          "c": 2624.9,
+          "v": 790293
+        },
+        {
+          "d": "2026-12-21",
+          "o": 2625.0,
+          "h": 2647.7,
+          "l": 2592.2,
+          "c": 2632.0,
+          "v": 446534
+        },
+        {
+          "d": "2026-12-22",
+          "o": 2629.0,
+          "h": 2639.0,
+          "l": 2580.0,
+          "c": 2588.0,
+          "v": 358953
+        },
+        {
+          "d": "2026-12-23",
+          "o": 2589.9,
+          "h": 2769.7,
+          "l": 2585.7,
+          "c": 2694.0,
+          "v": 2368707
+        },
+        {
+          "d": "2026-12-24",
+          "o": 2685.0,
+          "h": 2735.0,
+          "l": 2676.3,
+          "c": 2709.0,
+          "v": 1006259
+        },
+        {
+          "d": "2026-12-28",
+          "o": 2695.2,
+          "h": 2733.5,
+          "l": 2646.0,
+          "c": 2724.0,
+          "v": 673089
+        },
+        {
+          "d": "2026-12-29",
+          "o": 2723.8,
+          "h": 2725.9,
+          "l": 2577.3,
+          "c": 2584.9,
+          "v": 1359067
+        },
+        {
+          "d": "2026-12-30",
+          "o": 2545.0,
+          "h": 2580.0,
+          "l": 2301.0,
+          "c": 2328.0,
+          "v": 4816438
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Buy, Sell Or Hold: Tata Chemicals, Hindustan Copper, BHEL, Indian Hotels And Kaynes Tech — Ask Profit",
+          "source": "Zerodha Pulse",
+          "link": "https://www.ndtvprofit.com/markets/buy-sell-or-hold-tata-chemicals-hindustan-copper-bhel-indian-hotels-and-kaynes-tech-ask-profit-12531605#publisher=newsstand",
+          "published": "2026-12-30T14:33:34+00:00",
+          "roundup": true
+        },
+        {
+          "title": "Volume shocker: Kaynes tanks 10% on trades of 4 mn shares; hits 3-year low",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/volume-shocker-kaynes-tanks-10-on-trades-of-4-mn-shares-hits-3-year-low-126123000524_1.html",
+          "published": "2026-12-30T08:33:34+00:00",
           "roundup": false
         }
       ]
