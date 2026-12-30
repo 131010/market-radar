@@ -41,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           BASE_URL="https://market-radar-groww-portfolio.hanshulrao789.workers.dev"
-          health="$(curl --fail --silent --show-error --max-time 20 "$BASE_URL/health")"
+          health="$(curl --fail --silent --show-error --max-time 20 "$BASE_URL/health?check=$(date +%s)")"
           echo "$health" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True and "cache_present" in d and "stale" in d and "expected_market_as_of" in d, d; print("Portfolio Worker health metadata: OK; cache present:", d["cache_present"], "stale:", d["stale"], "market session:", d["expected_market_as_of"])'
           status="$(curl --fail --silent --show-error --max-time 20 "$BASE_URL/passkey/status")"
           echo "$status" | python -c 'import json,sys; d=json.load(sys.stdin); assert "enrolled" in d, d; print("Passkey storage status: OK; enrolled:", d["enrolled"])'
