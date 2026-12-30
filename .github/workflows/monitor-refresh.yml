@@ -49,7 +49,11 @@ jobs:
 
           def request(url, method="GET", payload=None, github=False):
               data = json.dumps(payload).encode() if payload is not None else None
-              req_headers = dict(headers) if github else {"Cache-Control": "no-cache"}
+              req_headers = dict(headers) if github else {
+                  "Cache-Control": "no-cache",
+                  "Accept": "application/json",
+                  "User-Agent": "Mozilla/5.0 (compatible; MarketRadarMonitor/1.0)",
+              }
               if data is not None:
                   req_headers["Content-Type"] = "application/json"
               req = urllib.request.Request(url, data=data, headers=req_headers, method=method)
