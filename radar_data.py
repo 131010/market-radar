@@ -348,6 +348,104 @@ def get_history(symbol, period="1y"):
     _HIST_MEMO[key] = res
     return res
 
+_OFFICIAL_INDEX_MEMO = {}
+
+def _official_index_csv(expected_as_of, exchange):
+    """Fetch one official daily index archive file for the requested session."""
+    cache_key = (exchange, expected_as_of)
+    if cache_key in _OFFICIAL_INDEX_MEMO:
+        return _OFFICIAL_INDEX_MEMO[cache_key]
+    try:
+        dt = pd.Timestamp(expected_as_of)
+        if exchange == "NSE":
+            url = "https://nsearchives.nseindia.com/content/indices/ind_close_all_{}.csv".format(dt.strftime("%d%m%Y"))
+            response = requests.get(url, headers=UA, timeout=20)
+        else:
+            url = "https://api.bseindia.com/BseIndiaAPI/api/ProduceCSVForDate/w"
+            params = {
+                "strIndex": "SENSEX",
+                "dtFromDate": dt.strftime("%d/%m/%Y"),
+                "dtToDate": dt.strftime("%d/%m/%Y"),
+                "period": "D",
+            }
+            headers = {**UA, "Referer": "https://www.bseindia.com/indices/IndexArchiveData.html"}
+            response = requests.get(url, params=params, headers=headers, timeout=20)
+        response.raise_for_status()
+        frame = pd.read_csv(io.StringIO(response.text))
+        if frame.empty:
+            raise ValueError("official archive returned an empty CSV")
+        _OFFICIAL_INDEX_MEMO[cache_key] = frame
+        return frame
+    except Exception as exc:
+        print("  official {} index archive unavailable for {}: {}".format(exchange, expected_as_of, exc))
+        _OFFICIAL_INDEX_MEMO[cache_key] = None
+        return None
+
+
+def _official_index_snapshot(key, label, expected_as_of, hist=None):
+    """Build an exact-session close from NSE/BSE's official daily index archive."""
+    exchange = "BSE" if key == "sensex" else "NSE"
+    frame = _official_index_csv(expected_as_of, exchange)
+    if frame is None:
+        return None
+    columns = {re.sub(r"[^a-z0-9]", "", str(col).lower()): col for col in frame.columns}
+    if exchange == "NSE":
+        name_col = columns.get("indexname") or columns.get("index")
+        close_col = columns.get("closing") or columns.get("close")
+        points_col = columns.get("pointschange")
+        pct_col = columns.get("change")
+        aliases = {
+            "nifty_50": {"nifty50"},
+            "nifty_bank": {"niftybank"},
+            "nifty_it": {"niftyit"},
+        }
+        if not name_col or not close_col:
+            return None
+        names = frame[name_col].astype(str).str.lower().str.replace(r"[^a-z0-9]", "", regex=True)
+        matches = frame[names.isin(aliases.get(key, set()))]
+        if matches.empty:
+            return None
+        row = matches.iloc[-1]
+        close = pd.to_numeric(pd.Series([row[close_col]]), errors="coerce").iloc[0]
+        points = pd.to_numeric(pd.Series([row[points_col]]), errors="coerce").iloc[0] if points_col else float("nan")
+        pct = pd.to_numeric(pd.Series([row[pct_col]]), errors="coerce").iloc[0] if pct_col else float("nan")
+        previous = close - points if pd.notna(points) else float("nan")
+    else:
+        close_col = columns.get("close") or columns.get("closing")
+        previous_col = columns.get("prevclose") or columns.get("previousclose")
+        pct_col = columns.get("changepct") or columns.get("changepercent")
+        if not close_col:
+            return None
+        row = frame.iloc[-1]
+        close = pd.to_numeric(pd.Series([row[close_col]]), errors="coerce").iloc[0]
+        previous = pd.to_numeric(pd.Series([row[previous_col]]), errors="coerce").iloc[0] if previous_col else float("nan")
+        pct = pd.to_numeric(pd.Series([row[pct_col]]), errors="coerce").iloc[0] if pct_col else float("nan")
+    if pd.isna(close) or float(close) <= 0:
+        return None
+    if pd.isna(previous) or float(previous) <= 0:
+        if hist is not None and len(hist):
+            prior = pd.to_numeric(hist["Close"], errors="coerce").dropna()
+            if len(prior):
+                previous = float(prior.iloc[-1])
+    if pd.isna(previous) or float(previous) <= 0:
+        return None
+    if pd.isna(pct):
+        pct = (float(close) / float(previous) - 1) * 100
+    series = []
+    if hist is not None and len(hist):
+        series = pd.to_numeric(hist["Close"], errors="coerce").dropna().tail(29).tolist()
+    if not series or abs(float(series[-1]) - float(previous)) > max(0.02, float(previous) * 0.000001):
+        series.append(float(previous))
+    series.append(float(close))
+    return {
+        "name": label, "value": _clean_num(float(close), 2),
+        "change_pct": _clean_num(float(pct), 2), "as_of": expected_as_of,
+        "data_status": "current", "refresh_status": "official_archive",
+        "detail": "Official {} daily index archive for {}.".format(exchange, expected_as_of),
+        "series": [_clean_num(v, 2) for v in series[-30:]],
+    }
+
+
 
 def get_index_snapshots(nifty_hist, expected_as_of, last_good_indices=None):
     """Return index values for the exact latest official NSE breadth session.
@@ -397,6 +495,11 @@ def get_index_snapshots(nifty_hist, expected_as_of, last_good_indices=None):
                 "series": [_clean_num(v, 2) for v in close.iloc[:position + 1].tail(30).tolist()],
             }
         except Exception as exc:
+            official = _official_index_snapshot(key, label, expected_as_of, hist if "hist" in locals() else None)
+            if official is not None:
+                print("  using official {} archive for {} on {}".format("BSE" if key == "sensex" else "NSE", label, expected_as_of))
+                snapshots[key] = official
+                continue
             cached = (last_good_indices or {}).get(key)
             cached_series = cached.get("series") if isinstance(cached, dict) else None
             cached_value = cached.get("value") if isinstance(cached, dict) else None
