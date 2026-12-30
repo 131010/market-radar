@@ -881,14 +881,20 @@ export default {
         if (/^Yahoo Finance/i.test(source)) return 7 * 24 * 60;
         return 14 * 24 * 60;
       };
+      const ageMinutes = (stamp) => {
+        if (!stamp) return null;
+        const parsed = Date.parse(stamp);
+        return Number.isFinite(parsed) ? Math.round((nowMs - parsed) / 60000) : null;
+      };
       const feeds = rows.map((f) => {
-        const minutesSinceSuccess = f.last_success_at ? Math.max(0, Math.round((nowMs - Date.parse(f.last_success_at)) / 60000)) : null;
-        const minutesSinceItem = f.newest_item_at ? Math.max(0, Math.round((nowMs - Date.parse(f.newest_item_at)) / 60000)) : null;
+        const minutesSinceSuccess = ageMinutes(f.last_success_at);
+        const minutesSinceItem = ageMinutes(f.newest_item_at);
         const maxArticleAgeMinutes = freshnessPolicy(f.source);
         let freshnessReason = null;
         if (f.status !== "ok") freshnessReason = "latest_fetch_failed";
-        else if (minutesSinceSuccess === null || minutesSinceSuccess > 20) freshnessReason = "fetch_stale";
-        else if (minutesSinceItem === null) freshnessReason = "no_published_items";
+        else if (minutesSinceSuccess === null || minutesSinceSuccess < -5 || minutesSinceSuccess > 20) freshnessReason = "fetch_stale";
+        else if (minutesSinceItem === null) freshnessReason = f.newest_item_at ? "invalid_article_timestamp" : "no_published_items";
+        else if (minutesSinceItem < -5) freshnessReason = "future_article_timestamp";
         else if (minutesSinceItem > maxArticleAgeMinutes) freshnessReason = "latest_article_stale";
         return {
           ...f, minutes_since_success: minutesSinceSuccess,
@@ -896,6 +902,9 @@ export default {
           freshness_status: freshnessReason ? "stale" : "fresh", freshness_reason: freshnessReason
         };
       });
+      const expectedSources = DEFAULT_FEEDS.map((feed) => feed.name);
+      const presentSources = new Set(rows.map((feed) => feed.source));
+      const missing = expectedSources.filter((source) => !presentSources.has(source));
       const failing = feeds.filter((f) => f.status !== "ok").map((f) => f.source);
       const suspect = feeds.filter((f) => ["all_items_rejected", "partial_rejection", "not_a_feed"].includes(f.diagnosis)).map((f) => f.source);
       const empty = feeds.filter((f) => f.diagnosis === "empty_feed").map((f) => f.source);
@@ -903,10 +912,10 @@ export default {
         source: f.source, reason: f.freshness_reason, minutes_since_success: f.minutes_since_success,
         minutes_since_latest_item: f.minutes_since_latest_item, max_article_age_minutes: f.max_article_age_minutes
       }));
-      const healthy = feeds.length >= DEFAULT_FEEDS.length && !failing.length && !suspect.length && !stale.length;
+      const healthy = !missing.length && !failing.length && !suspect.length && !stale.length;
       return Response.json({
         ok: true, healthy, generated_at: new Date(nowMs).toISOString(), total: feeds.length,
-        failing, suspect, empty, stale, feeds
+        missing, failing, suspect, empty, stale, feeds
       }, { headers: { ...cors, "Cache-Control": "public, max-age=30, s-maxage=30" } });
     }
 
