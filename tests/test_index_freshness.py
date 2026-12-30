@@ -16,6 +16,12 @@ def history(session):
 
 
 class IndexFreshnessTests(unittest.TestCase):
+    def setUp(self):
+        self.official_fallback = patch.object(radar_data, "_official_index_snapshot", return_value=None)
+        self.official_fallback.start()
+
+    def tearDown(self):
+        self.official_fallback.stop()
     def test_all_index_quotes_are_accepted_only_for_official_session(self):
         current = history("2026-12-21")
         with patch.object(radar_data, "get_history", return_value=current):
