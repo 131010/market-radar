@@ -256,6 +256,7 @@ jobs:
                   raise ValueError(f"Only {news_snapshot.get('total')} feed statuses are visible; expected at least 17")
               if news_snapshot.get("healthy") is not True:
                   details = {
+                      "missing": news_snapshot.get("missing") or [],
                       "failing": news_snapshot.get("failing") or [],
                       "suspect": news_snapshot.get("suspect") or [],
                       "empty": news_snapshot.get("empty") or [],
