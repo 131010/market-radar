@@ -3,7 +3,7 @@ main = "worker.js"
 compatibility_date = "2026-12-19"
 
 [triggers]
-crons = ["30 3,4-10 * * 1-5"]
+crons = ["*/15 3-10 * * 1-5"]
 
 [observability]
 enabled = true
