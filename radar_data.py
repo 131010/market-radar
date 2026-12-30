@@ -431,13 +431,23 @@ def _official_index_snapshot(key, label, expected_as_of, hist=None):
         pct = pd.to_numeric(pd.Series([row[pct_col]]), errors="coerce").iloc[0] if pct_col else float("nan")
         previous = close - points if pd.notna(points) else float("nan")
     else:
-        close_col = columns.get("close") or columns.get("closing")
+        name_col = columns.get("indexname") or columns.get("index")
+        close_col = columns.get("close") or columns.get("closing") or columns.get("closingindexvalue")
         previous_col = columns.get("prevclose") or columns.get("previousclose")
         change_points_col = next((col for col in frame.columns if re.sub(r"[^a-z0-9]", "", str(col).lower()) == "change"), None)
         pct_col = next((col for col in frame.columns if "%" in str(col) or re.sub(r"[^a-z0-9]", "", str(col).lower()) in {"changepct", "changepercent"}), None)
         if not close_col:
             return None
-        row = frame.iloc[-1]
+        if name_col:
+            names = frame[name_col].astype(str).str.lower().str.replace(r"[^a-z0-9]", "", regex=True)
+            matches = frame[names.isin({"sensex", "bsesensex"})]
+            if matches.empty:
+                return None
+            row = matches.iloc[-1]
+        else:
+            if len(frame) != 1:
+                return None
+            row = frame.iloc[0]
         close = pd.to_numeric(pd.Series([row[close_col]]), errors="coerce").iloc[0]
         previous = pd.to_numeric(pd.Series([row[previous_col]]), errors="coerce").iloc[0] if previous_col else float("nan")
         change_points = pd.to_numeric(pd.Series([row[change_points_col]]), errors="coerce").iloc[0] if change_points_col else float("nan")
