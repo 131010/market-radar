@@ -7,7 +7,7 @@ on:
       - ".github/workflows/monitor-refresh.yml"
   # Check immediately after every production refresh, including failures.
   workflow_run:
-    workflows: ["Update Market Radar"]
+    workflows: ["Update Market Radar", "Deploy India Market Radar Cloudflare Worker"]
     types: [completed]
   # Best-effort GitHub dead-man check. An external scheduler is still required
   # because GitHub scheduled events themselves can be delayed or omitted.
@@ -240,4 +240,63 @@ jobs:
               print(f"Closed resolved IPO alert issue #{ipo_alert['number']}")
           else:
               print(f"Production IPO data is fresh: {ipo_age:.1f} minutes old.")
+
+          # News is monitored independently from market data and IPOs.
+          # A successful HTTP 200 is insufficient: all configured feeds must
+          # have a recent successful fetch AND a sufficiently recent article.
+          news_title = "Market Radar News feeds stale or unhealthy"
+          news_url = "https://india-market-radar.hanshulrao789.workers.dev/feeds"
+          news_problem = None
+          news_snapshot = {}
+          try:
+              news_snapshot = request(news_url + "?freshness_check=" + str(int(now.timestamp())))
+              if news_snapshot.get("ok") is not True:
+                  raise ValueError("News feed health endpoint did not return ok=true")
+              if int(news_snapshot.get("total") or 0) < 17:
+                  raise ValueError(f"Only {news_snapshot.get('total')} feed statuses are visible; expected at least 17")
+              if news_snapshot.get("healthy") is not True:
+                  details = {
+                      "failing": news_snapshot.get("failing") or [],
+                      "suspect": news_snapshot.get("suspect") or [],
+                      "empty": news_snapshot.get("empty") or [],
+                      "stale": news_snapshot.get("stale") or [],
+                  }
+                  news_problem = "One or more News feeds are unhealthy: " + json.dumps(details, sort_keys=True)
+              stamp = news_snapshot.get("generated_at")
+              if not stamp:
+                  raise ValueError("News feed health response has no generated_at timestamp")
+              checked_at = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+              if checked_at.tzinfo is None:
+                  checked_at = checked_at.replace(tzinfo=timezone.utc)
+              check_age = (now - checked_at).total_seconds() / 60
+              if check_age < -5 or check_age > 10:
+                  raise ValueError(f"News feed health snapshot is not current ({check_age:.1f} minutes old)")
+          except Exception as exc:
+              news_problem = f"Could not verify live News feed health: {type(exc).__name__}: {exc}"
+
+          news_alert = next((i for i in issues if i.get("title") == news_title and "pull_request" not in i), None)
+          if news_problem:
+              news_body = (
+                  "The monitor checks the live Cloudflare Worker /feeds endpoint. "
+                  "A feed is only healthy when its latest fetch is within 20 minutes "
+                  "and its newest published item is within that source's freshness window.\n\n"
+                  f"**Finding:** {news_problem}\n\n"
+                  f"**Health snapshot:** {json.dumps(news_snapshot, sort_keys=True)[:12000]}\n\n"
+                  "The Worker is scheduled every five minutes. This alert does not dispatch "
+                  "the market-data workflow; investigate the affected News feeds and Worker logs."
+              )
+              if news_alert:
+                  request(api + f"/issues/{news_alert['number']}", "PATCH", {"body": news_body}, github=True)
+                  print(f"Updated News alert issue #{news_alert['number']}")
+              else:
+                  created = request(api + "/issues", "POST", {"title": news_title, "body": news_body}, github=True)
+                  print(f"Opened News alert issue #{created['number']}")
+          elif news_alert:
+              request(api + f"/issues/{news_alert['number']}", "PATCH",
+                      {"state": "closed", "state_reason": "completed",
+                       "body": news_alert.get("body", "") + "\n\nResolved: all configured News feeds are fetching successfully and passing article-freshness checks."},
+                      github=True)
+              print(f"Closed resolved News alert issue #{news_alert['number']}")
+          else:
+              print(f"News is healthy: {news_snapshot.get('total')} feeds; no failing, suspect, or stale feeds.")
           PY
