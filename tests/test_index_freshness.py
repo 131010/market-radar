@@ -17,7 +17,7 @@ def history(session):
 
 class IndexFreshnessTests(unittest.TestCase):
     def setUp(self):
-        self.official_fallback = patch.object(radar_data, "_official_index_snapshot", return_value=None)
+        self.official_fallback = patch.object(radar_data, "_official_index_csv", return_value=None)
         self.official_fallback.start()
 
     def tearDown(self):
