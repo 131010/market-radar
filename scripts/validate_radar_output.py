@@ -106,8 +106,7 @@ def validate(new_dir, prev_dir, now=None):
             continue
         value, change, session = item.get("value"), item.get("change_pct"), item.get("as_of")
         if value is None:
-            if change is not None or session is not None or item.get("data_status") != "unavailable":
-                index_contract_errors.append(key + ": unavailable quote must not expose change/date")
+            index_contract_errors.append(key + ": required index quote is unavailable")
         else:
             if (not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0
                     or not isinstance(change, (int, float)) or not math.isfinite(change)
