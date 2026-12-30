@@ -81,6 +81,18 @@ jobs:
                       f"Published data is {published_age:.0f} minutes old "
                       f"(limit {max_age_minutes} minutes). generated_at={stamp}."
                   )
+              # Validate index values/session as well as the top-level timestamp.
+              breadth = (published.get("market") or {}).get("breadth") or {}
+              indices = (published.get("market") or {}).get("indices") or {}
+              expected_session = breadth.get("as_of")
+              required = ("nifty_50", "sensex", "nifty_bank", "nifty_it")
+              bad = []
+              for key in required:
+                  item = indices.get(key) or {}
+                  if (item.get("data_status") != "current" or item.get("as_of") != expected_session or not isinstance(item.get("value"), (int, float)) or item.get("value", 0) <= 0 or not isinstance(item.get("change_pct"), (int, float))):
+                      bad.append(key)
+              if bad:
+                  problem = "Index integrity check failed for " + ", ".join(bad) + "; expected official session " + str(expected_session)
           except Exception as exc:
               problem = f"Could not verify the live published data.json timestamp: {type(exc).__name__}: {exc}"
 
