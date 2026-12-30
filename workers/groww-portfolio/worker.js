@@ -271,6 +271,7 @@ async function buildPortfolio(env) {
     source:"Groww holdings + NSE official bhavcopy",
     auth_method:growwAuth.auth_method,
     market_as_of:latestDates.sort().at(-1) || breadth.as_of || null,
+    source_market_as_of:breadth.as_of || null,
     holdings_count:rows.length, valued_count:valued.length,
     invested:Number(invested.toFixed(2)), current_value:complete?Number(current.toFixed(2)):null,
     overall_return:complete?Number((current-invested).toFixed(2)):null,
@@ -401,7 +402,14 @@ export default {
       try{
         if(url.searchParams.get("refresh")==="1")return response(await writePortfolioCache(env,await buildPortfolio(env)));
         let cached=await readPortfolioCache(env);
-        if(!cached)cached=await writePortfolioCache(env,await buildPortfolio(env));
+        // The Groww snapshot is a separate cache from data.json. Rebuild it
+        // automatically when a newer official NSE session has been published.
+        const published=await getJson(DATA_URL + "?portfolio_freshness=" + Date.now(), {"Accept":"application/json","Cache-Control":"no-cache"});
+        const publishedAsOf=published.market?.breadth?.as_of || null;
+        const cachedSourceAsOf=cached?.source_market_as_of || cached?.market_as_of || null;
+        if(!cached || (publishedAsOf && (!cachedSourceAsOf || cachedSourceAsOf < publishedAsOf))) {
+          cached=await writePortfolioCache(env,await buildPortfolio(env));
+        }
         return response(cached);
       }catch(e){return response({error:String(e.message||e)},502);}
     }
