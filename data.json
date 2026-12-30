@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T19:32:11.831747+00:00",
+  "generated_at": "2026-12-30T19:47:01.352871+00:00",
   "universe_count": 3259,
   "market": {
     "regime": "calm",
@@ -10,7 +10,7 @@
       "previous_as_of": "2026-12-28",
       "price_source": "NSE official bhavcopy",
       "provider_detail": "Supabase public.price_bars (provider=nse_bhavcopy)",
-      "data_status": "stale_cached",
+      "data_status": "current",
       "change_method": "NSE official close versus previous NSE bhavcopy close; common trading sessions",
       "universe_count": 3259,
       "valid_count": 3053,
@@ -30549,8 +30549,7 @@
           "as_of": "2026-12-29",
           "previous_as_of": "2026-12-28"
         }
-      ],
-      "refresh_error": "APIError: {'message': 'canceling statement due to statement timeout', 'code': '57014', 'hint': None, 'details': None}"
+      ]
     },
     "indices": {
       "nifty_50": {
@@ -30741,35 +30740,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 35,
-      "latency_ms": 168,
+      "latency_ms": 242,
       "detail": "35 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 402,
+      "latency_ms": 449,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
-      "count": 106,
-      "latency_ms": 377,
-      "detail": "106 headlines"
+      "count": 107,
+      "latency_ms": 455,
+      "detail": "107 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 35,
-      "latency_ms": 196,
+      "latency_ms": 226,
       "detail": "35 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 250,
+      "latency_ms": 295,
       "detail": "35 headlines"
     }
   ],
@@ -37541,6 +37540,13 @@
       ],
       "candle_news_index": 19,
       "headlines": [
+        {
+          "title": "Stocks To Watch Today: Yes Bank, BHEL, IRFC, JSW Energy And NTPC Green",
+          "source": "Zerodha Pulse",
+          "link": "https://www.ndtvprofit.com/markets/stocks-to-watch-today-yes-bank-bhel-irfc-jsw-energy-and-ntpc-green-12532350#publisher=newsstand",
+          "published": "2026-12-30T18:30:01+00:00",
+          "roundup": true
+        },
         {
           "title": "Yes Bank Board approves ₹53,180 crore investment by Japan’s SMBC",
           "source": "Zerodha Pulse",
