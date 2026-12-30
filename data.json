@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T18:46:53.022506+00:00",
+  "generated_at": "2026-12-30T19:02:34.479680+00:00",
   "universe_count": 3259,
   "market": {
     "regime": "calm",
@@ -30740,35 +30740,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 35,
-      "latency_ms": 184,
+      "latency_ms": 196,
       "detail": "35 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 363,
+      "latency_ms": 476,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 106,
-      "latency_ms": 387,
+      "latency_ms": 420,
       "detail": "106 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 35,
-      "latency_ms": 236,
+      "latency_ms": 219,
       "detail": "35 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 106,
+      "latency_ms": 175,
       "detail": "35 headlines"
     }
   ],
@@ -39697,301 +39697,6 @@
       ]
     },
     {
-      "symbol": "LAURUSLABS",
-      "name": "Laurus Labs Limited",
-      "sector": "Healthcare",
-      "event": "Other",
-      "mode": "heat",
-      "mentions": 1,
-      "sources": 2,
-      "heat": 9,
-      "news_age_days": 0,
-      "usual_move": null,
-      "priced_in": null,
-      "price": 2871.7,
-      "rsi": 63.8,
-      "d50": 16.6,
-      "d200": 64.1,
-      "high_gap": 1.5,
-      "volume_x": 0.5,
-      "vol_persist": false,
-      "close_str": 0.97,
-      "move_since_news": 0.0,
-      "nifty_move": 0.0,
-      "alpha_since_news": 0.0,
-      "pre_news_move": 6.7,
-      "pre_news_vol_x": 1.23,
-      "leaky": true,
-      "conviction_tag": "Neutral",
-      "timing_score": 5.0,
-      "quality_score": 5.0,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 19.53,
-          "own": 14.41,
-          "own_years": 3,
-          "peer": 28.55,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 0.48,
-          "own": 0.58,
-          "own_years": 3,
-          "peer": 0.05,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": 1.83,
-          "own": 2.36,
-          "own_years": 3,
-          "peer": 0.83,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 19.44,
-          "own": 13.59,
-          "own_years": 3,
-          "peer": 25.34,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 3,
-        "to": 4,
-        "bp": 1,
-        "tp": 4
-      },
-      "metrics": {
-        "roce": [
-          19.5,
-          28.6
-        ],
-        "margin": [
-          19.4,
-          25.3
-        ],
-        "debt": [
-          83,
-          98
-        ],
-        "cf": [
-          100,
-          66
-        ],
-        "val": [
-          15,
-          68
-        ]
-      },
-      "peers": [
-        "ABBOTINDIA",
-        "ACUTAAS",
-        "AJANTPHARM",
-        "ALKEM"
-      ],
-      "pe": 106.0,
-      "pe_peer": 34.0,
-      "series": [
-        100.0,
-        99.93,
-        98.67,
-        99.56,
-        98.98,
-        100.84,
-        102.71,
-        96.73,
-        99.75,
-        98.83,
-        97.77,
-        103.92,
-        104.7,
-        105.96,
-        103.2,
-        104.35
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-12-01",
-          "o": 2599.9,
-          "h": 2599.9,
-          "l": 2431.0,
-          "c": 2519.3,
-          "v": 3225263
-        },
-        {
-          "d": "2026-12-02",
-          "o": 2529.0,
-          "h": 2573.6,
-          "l": 2505.0,
-          "c": 2571.4,
-          "v": 1673250
-        },
-        {
-          "d": "2026-12-03",
-          "o": 2570.0,
-          "h": 2571.0,
-          "l": 2527.9,
-          "c": 2553.0,
-          "v": 1045500
-        },
-        {
-          "d": "2026-12-04",
-          "o": 2550.0,
-          "h": 2592.0,
-          "l": 2523.1,
-          "c": 2592.0,
-          "v": 1731941
-        },
-        {
-          "d": "2026-12-07",
-          "o": 2595.1,
-          "h": 2765.0,
-          "l": 2583.0,
-          "c": 2752.0,
-          "v": 4048098
-        },
-        {
-          "d": "2026-12-08",
-          "o": 2735.0,
-          "h": 2776.6,
-          "l": 2725.1,
-          "c": 2750.0,
-          "v": 1961138
-        },
-        {
-          "d": "2026-12-09",
-          "o": 2740.0,
-          "h": 2750.2,
-          "l": 2680.0,
-          "c": 2715.5,
-          "v": 3104219
-        },
-        {
-          "d": "2026-12-10",
-          "o": 2726.0,
-          "h": 2757.1,
-          "l": 2715.0,
-          "c": 2740.0,
-          "v": 1609171
-        },
-        {
-          "d": "2026-12-11",
-          "o": 2727.0,
-          "h": 2756.0,
-          "l": 2712.0,
-          "c": 2724.0,
-          "v": 1324824
-        },
-        {
-          "d": "2026-12-14",
-          "o": 2738.0,
-          "h": 2778.0,
-          "l": 2722.0,
-          "c": 2775.0,
-          "v": 1844878
-        },
-        {
-          "d": "2026-12-15",
-          "o": 2785.4,
-          "h": 2837.2,
-          "l": 2751.1,
-          "c": 2826.5,
-          "v": 1893743
-        },
-        {
-          "d": "2026-12-16",
-          "o": 2810.0,
-          "h": 2846.0,
-          "l": 2656.3,
-          "c": 2662.0,
-          "v": 2969832
-        },
-        {
-          "d": "2026-12-17",
-          "o": 2670.0,
-          "h": 2748.0,
-          "l": 2663.3,
-          "c": 2745.0,
-          "v": 2085771
-        },
-        {
-          "d": "2026-12-18",
-          "o": 2758.7,
-          "h": 2762.1,
-          "l": 2714.8,
-          "c": 2719.7,
-          "v": 2050033
-        },
-        {
-          "d": "2026-12-21",
-          "o": 2747.5,
-          "h": 2748.9,
-          "l": 2663.1,
-          "c": 2690.6,
-          "v": 1322691
-        },
-        {
-          "d": "2026-12-22",
-          "o": 2740.0,
-          "h": 2860.0,
-          "l": 2711.6,
-          "c": 2860.0,
-          "v": 6008537
-        },
-        {
-          "d": "2026-12-23",
-          "o": 2860.0,
-          "h": 2898.0,
-          "l": 2828.8,
-          "c": 2881.3,
-          "v": 2641297
-        },
-        {
-          "d": "2026-12-24",
-          "o": 2880.0,
-          "h": 2931.3,
-          "l": 2871.4,
-          "c": 2916.0,
-          "v": 1999715
-        },
-        {
-          "d": "2026-12-28",
-          "o": 2900.0,
-          "h": 2904.9,
-          "l": 2800.0,
-          "c": 2840.0,
-          "v": 1975146
-        },
-        {
-          "d": "2026-12-29",
-          "o": 2841.0,
-          "h": 2872.8,
-          "l": 2831.8,
-          "c": 2871.7,
-          "v": 1259066
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Laurus Labs shares crash 9%: What's driving pharma stock lower today after multibagger return of 135% in 2026?",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/laurus-labs-shares-crash-9-whats-driving-pharma-stock-lower-today-after-multibagger-return-of-135-in-2026-11798615613659.html",
-          "published": "2026-12-30T07:39:37+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
       "symbol": "TCS",
       "name": "Tata Consultancy Services Limited",
       "sector": "Information Technology",
@@ -41744,15 +41449,13 @@
           "roundup": false
         }
       ]
-    }
-  ],
-  "silent_stocks": [
+    },
     {
       "symbol": "SOUTHWEST",
       "name": "South West Pinnacle Exploration Limited",
       "sector": "Energy",
       "event": "M&A or stake",
-      "mode": "silent",
+      "mode": "heat",
       "mentions": 1,
       "sources": 1,
       "heat": 5,
@@ -42036,7 +41739,9 @@
           "roundup": false
         }
       ]
-    },
+    }
+  ],
+  "silent_stocks": [
     {
       "symbol": "ASHOKA",
       "name": "Ashoka Buildcon Limited",
