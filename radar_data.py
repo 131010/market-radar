@@ -434,8 +434,11 @@ def _official_index_snapshot(key, label, expected_as_of, hist=None):
     series = []
     if hist is not None and len(hist):
         series = pd.to_numeric(hist["Close"], errors="coerce").dropna().tail(29).tolist()
-    if not series or abs(float(series[-1]) - float(previous)) > max(0.02, float(previous) * 0.000001):
-        series.append(float(previous))
+    if series:
+        if abs(float(series[-1]) - float(previous)) > max(0.02, float(previous) * 0.000001):
+            series[-1] = float(previous)
+    else:
+        series = [float(previous)]
     series.append(float(close))
     return {
         "name": label, "value": _clean_num(float(close), 2),
