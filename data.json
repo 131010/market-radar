@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T17:16:46.514177+00:00",
+  "generated_at": "2026-12-30T17:25:10.653269+00:00",
   "universe_count": 3259,
   "market": {
     "regime": "calm",
@@ -30740,35 +30740,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 35,
-      "latency_ms": 406,
+      "latency_ms": 77,
       "detail": "35 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 167,
+      "latency_ms": 32,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
-      "count": 108,
-      "latency_ms": 337,
-      "detail": "108 headlines"
+      "count": 107,
+      "latency_ms": 272,
+      "detail": "107 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 35,
-      "latency_ms": 132,
+      "latency_ms": 84,
       "detail": "35 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 106,
+      "latency_ms": 112,
       "detail": "35 headlines"
     }
   ],
@@ -37871,6 +37871,310 @@
       ]
     },
     {
+      "symbol": "SAGCEM",
+      "name": "Sagar Cements Limited",
+      "sector": "Basic Materials",
+      "event": "Fundraise",
+      "mode": "heat",
+      "mentions": 3,
+      "sources": 2,
+      "heat": 12,
+      "news_age_days": 0,
+      "usual_move": 1.7,
+      "priced_in": 0,
+      "price": 128.93,
+      "rsi": 38.0,
+      "d50": -5.1,
+      "d200": -20.2,
+      "high_gap": 40.9,
+      "volume_x": 1.5,
+      "vol_persist": true,
+      "close_str": 0.24,
+      "move_since_news": -4.8,
+      "nifty_move": -0.8,
+      "alpha_since_news": -4.0,
+      "pre_news_move": 2.5,
+      "pre_news_vol_x": 0.79,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 3.0,
+      "quality_score": 6.7,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 1.31,
+          "own": 0.95,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 1.01,
+          "own": 0.77,
+          "own_years": 3,
+          "peer": null,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": 5.81,
+          "own": null,
+          "own_years": 0,
+          "peer": null,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 1.88,
+          "own": -0.86,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 2,
+        "to": 3,
+        "bp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "roce": [
+          1.3,
+          15.0
+        ],
+        "margin": [
+          1.9,
+          14.0
+        ],
+        "debt": [
+          65,
+          75
+        ],
+        "cf": [
+          100,
+          70
+        ],
+        "val": [
+          60,
+          60
+        ]
+      },
+      "peers": [],
+      "pe": null,
+      "pe_peer": null,
+      "series": [
+        100.0,
+        96.5,
+        96.78,
+        95.79,
+        95.02,
+        94.75,
+        94.4,
+        94.39,
+        93.48,
+        91.76,
+        91.73,
+        90.02,
+        91.86,
+        90.34,
+        94.04,
+        89.48
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-12-02",
+          "o": 142.0,
+          "h": 143.0,
+          "l": 139.01,
+          "c": 142.01,
+          "v": 15172
+        },
+        {
+          "d": "2026-12-03",
+          "o": 140.0,
+          "h": 143.48,
+          "l": 140.0,
+          "c": 142.54,
+          "v": 5362
+        },
+        {
+          "d": "2026-12-04",
+          "o": 144.18,
+          "h": 144.18,
+          "l": 141.95,
+          "c": 142.71,
+          "v": 10536
+        },
+        {
+          "d": "2026-12-07",
+          "o": 140.2,
+          "h": 143.8,
+          "l": 140.2,
+          "c": 142.03,
+          "v": 25252
+        },
+        {
+          "d": "2026-12-08",
+          "o": 142.03,
+          "h": 145.0,
+          "l": 140.7,
+          "c": 144.09,
+          "v": 23690
+        },
+        {
+          "d": "2026-12-09",
+          "o": 144.09,
+          "h": 144.09,
+          "l": 137.49,
+          "c": 139.05,
+          "v": 35871
+        },
+        {
+          "d": "2026-12-10",
+          "o": 138.12,
+          "h": 142.02,
+          "l": 135.15,
+          "c": 139.45,
+          "v": 36526
+        },
+        {
+          "d": "2026-12-11",
+          "o": 138.9,
+          "h": 139.99,
+          "l": 137.0,
+          "c": 138.02,
+          "v": 7383
+        },
+        {
+          "d": "2026-12-14",
+          "o": 139.0,
+          "h": 140.0,
+          "l": 134.14,
+          "c": 136.91,
+          "v": 83896
+        },
+        {
+          "d": "2026-12-15",
+          "o": 135.25,
+          "h": 138.8,
+          "l": 135.0,
+          "c": 136.52,
+          "v": 10947
+        },
+        {
+          "d": "2026-12-16",
+          "o": 137.97,
+          "h": 137.97,
+          "l": 136.0,
+          "c": 136.02,
+          "v": 10990
+        },
+        {
+          "d": "2026-12-17",
+          "o": 136.02,
+          "h": 137.0,
+          "l": 135.61,
+          "c": 136.01,
+          "v": 8241
+        },
+        {
+          "d": "2026-12-18",
+          "o": 136.01,
+          "h": 136.92,
+          "l": 133.56,
+          "c": 134.69,
+          "v": 14102
+        },
+        {
+          "d": "2026-12-21",
+          "o": 136.0,
+          "h": 136.0,
+          "l": 131.1,
+          "c": 132.22,
+          "v": 16002
+        },
+        {
+          "d": "2026-12-22",
+          "o": 133.66,
+          "h": 134.0,
+          "l": 128.46,
+          "c": 132.18,
+          "v": 16721
+        },
+        {
+          "d": "2026-12-23",
+          "o": 129.11,
+          "h": 131.98,
+          "l": 129.0,
+          "c": 129.71,
+          "v": 23362
+        },
+        {
+          "d": "2026-12-24",
+          "o": 129.72,
+          "h": 133.0,
+          "l": 129.67,
+          "c": 132.36,
+          "v": 16786
+        },
+        {
+          "d": "2026-12-28",
+          "o": 132.36,
+          "h": 132.36,
+          "l": 128.01,
+          "c": 130.17,
+          "v": 15732
+        },
+        {
+          "d": "2026-12-29",
+          "o": 128.5,
+          "h": 139.4,
+          "l": 128.02,
+          "c": 135.5,
+          "v": 56941
+        },
+        {
+          "d": "2026-12-30",
+          "o": 135.5,
+          "h": 138.92,
+          "l": 125.85,
+          "c": 128.93,
+          "v": 33388
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Sagar Defence stock wipes out listing gains, ends nearly 1% lower",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/ipo/sagar-defence-stock-wipes-out-listing-gains-ends-nearly-1-lower-126123000859_1.html",
+          "published": "2026-12-30T17:19:03+00:00",
+          "roundup": false
+        },
+        {
+          "title": "IPO Listings Today: Sagar Defence vs Krishna Buildspace vs Supreet Chemicals - Check gains, discount vs share price band",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/ipo-listings-today-sagar-defence-vs-krishna-buildspace-vs-supreet-chemicals-check-gains-discount-vs-share-price-band-11798616761734.html",
+          "published": "2026-12-30T08:50:04+00:00",
+          "roundup": false
+        },
+        {
+          "title": "Sagar Defence Engineering shares see a soft start, list at 7% premium",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/sagar-defence-engineering-shares-see-a-soft-start-list-at-7-premium-126123000185_1.html",
+          "published": "2026-12-30T04:30:55+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
       "symbol": "MOTILALOFS",
       "name": "Motilal Oswal Financial Services Limited",
       "sector": "Financial Services",
@@ -38507,7 +38811,7 @@
       "pre_news_move": -2.9,
       "pre_news_vol_x": 1.33,
       "leaky": false,
-      "conviction_tag": "Retail Spike",
+      "conviction_tag": "Neutral",
       "timing_score": 3.0,
       "quality_score": 1.2,
       "quality": [
@@ -38809,7 +39113,7 @@
       "pre_news_move": -12.1,
       "pre_news_vol_x": 1.13,
       "leaky": true,
-      "conviction_tag": "Retail Spike",
+      "conviction_tag": "Neutral",
       "timing_score": 3.5,
       "quality_score": 7.5,
       "quality": [
@@ -39081,303 +39385,6 @@
           "source": "Business Standard",
           "link": "https://www.business-standard.com/markets/news/new-f-o-stocks-groww-hits-new-high-wochkardt-gains-3-cupid-tanks-10-126123000235_1.html",
           "published": "2026-12-30T05:20:49+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
-      "symbol": "SAGCEM",
-      "name": "Sagar Cements Limited",
-      "sector": "Basic Materials",
-      "event": "Fundraise",
-      "mode": "heat",
-      "mentions": 2,
-      "sources": 2,
-      "heat": 10,
-      "news_age_days": 0,
-      "usual_move": 1.7,
-      "priced_in": 0,
-      "price": 128.93,
-      "rsi": 38.0,
-      "d50": -5.1,
-      "d200": -20.2,
-      "high_gap": 40.9,
-      "volume_x": 1.5,
-      "vol_persist": true,
-      "close_str": 0.24,
-      "move_since_news": -4.8,
-      "nifty_move": -0.8,
-      "alpha_since_news": -4.0,
-      "pre_news_move": 2.5,
-      "pre_news_vol_x": 0.79,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 3.0,
-      "quality_score": 6.7,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 1.31,
-          "own": 0.95,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 1.01,
-          "own": 0.77,
-          "own_years": 3,
-          "peer": null,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": 5.81,
-          "own": null,
-          "own_years": 0,
-          "peer": null,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 1.88,
-          "own": -0.86,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 2,
-        "to": 3,
-        "bp": 0,
-        "tp": 0
-      },
-      "metrics": {
-        "roce": [
-          1.3,
-          15.0
-        ],
-        "margin": [
-          1.9,
-          14.0
-        ],
-        "debt": [
-          65,
-          75
-        ],
-        "cf": [
-          100,
-          70
-        ],
-        "val": [
-          60,
-          60
-        ]
-      },
-      "peers": [],
-      "pe": null,
-      "pe_peer": null,
-      "series": [
-        100.0,
-        96.5,
-        96.78,
-        95.79,
-        95.02,
-        94.75,
-        94.4,
-        94.39,
-        93.48,
-        91.76,
-        91.73,
-        90.02,
-        91.86,
-        90.34,
-        94.04,
-        89.48
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-12-02",
-          "o": 142.0,
-          "h": 143.0,
-          "l": 139.01,
-          "c": 142.01,
-          "v": 15172
-        },
-        {
-          "d": "2026-12-03",
-          "o": 140.0,
-          "h": 143.48,
-          "l": 140.0,
-          "c": 142.54,
-          "v": 5362
-        },
-        {
-          "d": "2026-12-04",
-          "o": 144.18,
-          "h": 144.18,
-          "l": 141.95,
-          "c": 142.71,
-          "v": 10536
-        },
-        {
-          "d": "2026-12-07",
-          "o": 140.2,
-          "h": 143.8,
-          "l": 140.2,
-          "c": 142.03,
-          "v": 25252
-        },
-        {
-          "d": "2026-12-08",
-          "o": 142.03,
-          "h": 145.0,
-          "l": 140.7,
-          "c": 144.09,
-          "v": 23690
-        },
-        {
-          "d": "2026-12-09",
-          "o": 144.09,
-          "h": 144.09,
-          "l": 137.49,
-          "c": 139.05,
-          "v": 35871
-        },
-        {
-          "d": "2026-12-10",
-          "o": 138.12,
-          "h": 142.02,
-          "l": 135.15,
-          "c": 139.45,
-          "v": 36526
-        },
-        {
-          "d": "2026-12-11",
-          "o": 138.9,
-          "h": 139.99,
-          "l": 137.0,
-          "c": 138.02,
-          "v": 7383
-        },
-        {
-          "d": "2026-12-14",
-          "o": 139.0,
-          "h": 140.0,
-          "l": 134.14,
-          "c": 136.91,
-          "v": 83896
-        },
-        {
-          "d": "2026-12-15",
-          "o": 135.25,
-          "h": 138.8,
-          "l": 135.0,
-          "c": 136.52,
-          "v": 10947
-        },
-        {
-          "d": "2026-12-16",
-          "o": 137.97,
-          "h": 137.97,
-          "l": 136.0,
-          "c": 136.02,
-          "v": 10990
-        },
-        {
-          "d": "2026-12-17",
-          "o": 136.02,
-          "h": 137.0,
-          "l": 135.61,
-          "c": 136.01,
-          "v": 8241
-        },
-        {
-          "d": "2026-12-18",
-          "o": 136.01,
-          "h": 136.92,
-          "l": 133.56,
-          "c": 134.69,
-          "v": 14102
-        },
-        {
-          "d": "2026-12-21",
-          "o": 136.0,
-          "h": 136.0,
-          "l": 131.1,
-          "c": 132.22,
-          "v": 16002
-        },
-        {
-          "d": "2026-12-22",
-          "o": 133.66,
-          "h": 134.0,
-          "l": 128.46,
-          "c": 132.18,
-          "v": 16721
-        },
-        {
-          "d": "2026-12-23",
-          "o": 129.11,
-          "h": 131.98,
-          "l": 129.0,
-          "c": 129.71,
-          "v": 23362
-        },
-        {
-          "d": "2026-12-24",
-          "o": 129.72,
-          "h": 133.0,
-          "l": 129.67,
-          "c": 132.36,
-          "v": 16786
-        },
-        {
-          "d": "2026-12-28",
-          "o": 132.36,
-          "h": 132.36,
-          "l": 128.01,
-          "c": 130.17,
-          "v": 15732
-        },
-        {
-          "d": "2026-12-29",
-          "o": 128.5,
-          "h": 139.4,
-          "l": 128.02,
-          "c": 135.5,
-          "v": 56941
-        },
-        {
-          "d": "2026-12-30",
-          "o": 135.5,
-          "h": 138.92,
-          "l": 125.85,
-          "c": 128.93,
-          "v": 33388
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "IPO Listings Today: Sagar Defence vs Krishna Buildspace vs Supreet Chemicals - Check gains, discount vs share price band",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/ipo-listings-today-sagar-defence-vs-krishna-buildspace-vs-supreet-chemicals-check-gains-discount-vs-share-price-band-11798616761734.html",
-          "published": "2026-12-30T08:50:04+00:00",
-          "roundup": false
-        },
-        {
-          "title": "Sagar Defence Engineering shares see a soft start, list at 7% premium",
-          "source": "Business Standard",
-          "link": "https://www.business-standard.com/markets/news/sagar-defence-engineering-shares-see-a-soft-start-list-at-7-premium-126123000185_1.html",
-          "published": "2026-12-30T04:30:55+00:00",
           "roundup": false
         }
       ]
