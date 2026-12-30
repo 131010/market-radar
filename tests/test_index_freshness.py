@@ -133,7 +133,7 @@ class IndexFreshnessTests(unittest.TestCase):
         self.assertEqual(result["as_of"], "2026-12-29")
         self.assertEqual(result["data_status"], "current")
         self.assertEqual(result["refresh_status"], "official_archive")
-        self.assertEqual(result["series"], [101.0, 25274.85])
+        self.assertEqual(result["series"], [25390.65, 25274.85])
 
     def test_official_bse_archive_fallback_builds_current_sensex_snapshot(self):
         archive = pd.DataFrame({
