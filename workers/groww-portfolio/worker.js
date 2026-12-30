@@ -340,7 +340,23 @@ export default {
       "access-control-allow-origin":SITE_ORIGIN,"access-control-allow-methods":"GET,POST,OPTIONS",
       "access-control-allow-headers":"content-type,authorization","access-control-max-age":"86400","vary":"Origin"
     }});
-    if (url.pathname === "/health" && request.method === "GET") return response({ok:true,service:"market-radar-groww-portfolio"});
+    if (url.pathname === "/health" && request.method === "GET") {
+      try {
+        const cached = await readPortfolioCache(env);
+        const published = await getJson(DATA_URL + "?portfolio_health=" + Date.now(), {"Accept":"application/json","Cache-Control":"no-cache"});
+        const expected = published.market?.breadth?.as_of || null;
+        const cachedAsOf = cached?.source_market_as_of || cached?.market_as_of || null;
+        return response({
+          ok: true, service: "market-radar-groww-portfolio",
+          cache_present: Boolean(cached), portfolio_status: cached?.status || "missing",
+          source_market_as_of: cachedAsOf, expected_market_as_of: expected,
+          refreshed_at: cached?.refreshed_at || null, unpriced_count: cached?.unpriced_count ?? null,
+          stale: Boolean(expected && (!cachedAsOf || cachedAsOf < expected))
+        });
+      } catch (e) {
+        return response({ok:false,service:"market-radar-groww-portfolio",error:String(e.message||e)},503);
+      }
+    }
     if(url.pathname==="/passkey/status"&&request.method==="GET"){
       try{return response({enrolled:Boolean(await readPasskey(env))});}
       catch(e){return response({error:String(e.message||e)},503);}
