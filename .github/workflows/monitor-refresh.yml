@@ -261,6 +261,11 @@ jobs:
                       "suspect": news_snapshot.get("suspect") or [],
                       "empty": news_snapshot.get("empty") or [],
                       "stale": news_snapshot.get("stale") or [],
+                      "feed_diagnostics": [
+                          {key: feed.get(key) for key in ("source", "status", "diagnosis", "items", "raw_items", "http_status", "content_type", "attempts", "newest_item_at", "snippet")}
+                          for feed in (news_snapshot.get("feeds") or [])
+                          if feed.get("freshness_status") != "fresh"
+                      ],
                   }
                   news_problem = "One or more News feeds are unhealthy: " + json.dumps(details, sort_keys=True)
               stamp = news_snapshot.get("generated_at")
@@ -282,7 +287,7 @@ jobs:
                   "A feed is only healthy when its latest fetch is within 20 minutes "
                   "and its newest published item is within that source's freshness window.\n\n"
                   f"**Finding:** {news_problem}\n\n"
-                  f"**Health snapshot:** {json.dumps(news_snapshot, sort_keys=True)[:12000]}\n\n"
+                  f"**Health snapshot:** {json.dumps(news_snapshot, sort_keys=True)[:30000]}\n\n"
                   "The Worker is scheduled every five minutes. This alert does not dispatch "
                   "the market-data workflow; investigate the affected News feeds and Worker logs."
               )
