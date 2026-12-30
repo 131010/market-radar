@@ -137,8 +137,12 @@ class IndexFreshnessTests(unittest.TestCase):
 
     def test_official_bse_archive_fallback_builds_current_sensex_snapshot(self):
         archive = pd.DataFrame({
-            "Index Name": ["SENSEX"], "Date": ["29/12/2026"],
-            "Close": [82181.98], "Prev Close": [82519.50], "Change %": [-0.41],
+            "Index Name": ["BSE 100", "SENSEX", "BSE 500"],
+            "Date": ["29/12/2026"] * 3,
+            "Close": [26100.0, 82181.98, 37200.0],
+            "Prev Close": [26000.0, 82519.50, 37000.0],
+            "Change": [100.0, -337.52, 200.0],
+            "Change %": [0.38, -0.41, 0.54],
         })
         with patch.object(radar_data, "_official_index_csv", return_value=archive):
             result = radar_data._official_index_snapshot("sensex", "SENSEX", "2026-12-29")
