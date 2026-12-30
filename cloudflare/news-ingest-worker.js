@@ -42,16 +42,16 @@ const DEFAULT_FEEDS = [
   { name: "RBI — Publications", url: "https://rbi.org.in/Publication_rss.xml" },
   // Yahoo Finance symbol feeds are supplementary only; NSE/BSE feeds above
   // remain the market-wide source for all listed-company announcements.
-  { name: "Yahoo Finance — NIFTY 50", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5ENSEI&region=IN&lang=en-IN" },
-  { name: "Yahoo Finance — BSE Sensex", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EBSESN&region=IN&lang=en-IN" },
-  { name: "Yahoo Finance — Bank Nifty", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5ENSEBANK&region=IN&lang=en-IN" },
-  { name: "Yahoo Finance — Reliance", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=RELIANCE.NS&region=IN&lang=en-IN" },
-  { name: "Yahoo Finance — HDFC Bank", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=HDFCBANK.NS&region=IN&lang=en-IN" },
-  { name: "Yahoo Finance — ICICI Bank", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=ICICIBANK.NS&region=IN&lang=en-IN" },
-  { name: "Yahoo Finance — Infosys", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=INFY.NS&region=IN&lang=en-IN" },
-  { name: "Yahoo Finance — TCS", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=TCS.NS&region=IN&lang=en-IN" },
-  { name: "Yahoo Finance — SBI", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=SBIN.NS&region=IN&lang=en-IN" },
-  { name: "Yahoo Finance — L&T", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=LT.NS&region=IN&lang=en-IN" }
+  { name: "Yahoo Finance — NIFTY 50", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5ENSEI&region=IN&lang=en-IN", fallbackUrls: ["https://news.google.com/rss/search?q=site%3Afinance.yahoo.com+NIFTY+50&hl=en-IN&gl=IN&ceid=IN%3Aen"], fallbackSourceName: "Yahoo Finance (Google News fallback) — NIFTY 50", maxAgeDays: 7 },
+  { name: "Yahoo Finance — BSE Sensex", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EBSESN&region=IN&lang=en-IN", fallbackUrls: ["https://news.google.com/rss/search?q=site%3Afinance.yahoo.com+Sensex&hl=en-IN&gl=IN&ceid=IN%3Aen"], fallbackSourceName: "Yahoo Finance (Google News fallback) — BSE Sensex", maxAgeDays: 7 },
+  { name: "Yahoo Finance — Bank Nifty", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5ENSEBANK&region=IN&lang=en-IN", fallbackUrls: ["https://news.google.com/rss/search?q=site%3Afinance.yahoo.com+%22Bank+Nifty%22+OR+%22Nifty+Bank%22&hl=en-IN&gl=IN&ceid=IN%3Aen"], fallbackSourceName: "Yahoo Finance (Google News fallback) — Bank Nifty", maxAgeDays: 7 },
+  { name: "Yahoo Finance — Reliance", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=RELIANCE.NS&region=IN&lang=en-IN", fallbackUrls: ["https://news.google.com/rss/search?q=site%3Afinance.yahoo.com+%22Reliance+Industries%22&hl=en-IN&gl=IN&ceid=IN%3Aen"], fallbackSourceName: "Yahoo Finance (Google News fallback) — Reliance", maxAgeDays: 7 },
+  { name: "Yahoo Finance — HDFC Bank", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=HDFCBANK.NS&region=IN&lang=en-IN", fallbackUrls: ["https://news.google.com/rss/search?q=site%3Afinance.yahoo.com+%22HDFC+Bank%22&hl=en-IN&gl=IN&ceid=IN%3Aen"], fallbackSourceName: "Yahoo Finance (Google News fallback) — HDFC Bank", maxAgeDays: 7 },
+  { name: "Yahoo Finance — ICICI Bank", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=ICICIBANK.NS&region=IN&lang=en-IN", fallbackUrls: ["https://news.google.com/rss/search?q=site%3Afinance.yahoo.com+%22ICICI+Bank%22&hl=en-IN&gl=IN&ceid=IN%3Aen"], fallbackSourceName: "Yahoo Finance (Google News fallback) — ICICI Bank", maxAgeDays: 7 },
+  { name: "Yahoo Finance — Infosys", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=INFY.NS&region=IN&lang=en-IN", fallbackUrls: ["https://news.google.com/rss/search?q=site%3Afinance.yahoo.com+Infosys&hl=en-IN&gl=IN&ceid=IN%3Aen"], fallbackSourceName: "Yahoo Finance (Google News fallback) — Infosys", maxAgeDays: 7 },
+  { name: "Yahoo Finance — TCS", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=TCS.NS&region=IN&lang=en-IN", fallbackUrls: ["https://news.google.com/rss/search?q=site%3Afinance.yahoo.com+%22Tata+Consultancy+Services%22&hl=en-IN&gl=IN&ceid=IN%3Aen"], fallbackSourceName: "Yahoo Finance (Google News fallback) — TCS", maxAgeDays: 7 },
+  { name: "Yahoo Finance — SBI", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=SBIN.NS&region=IN&lang=en-IN", fallbackUrls: ["https://news.google.com/rss/search?q=site%3Afinance.yahoo.com+%22State+Bank+of+India%22&hl=en-IN&gl=IN&ceid=IN%3Aen"], fallbackSourceName: "Yahoo Finance (Google News fallback) — SBI", maxAgeDays: 7 },
+  { name: "Yahoo Finance — L&T", url: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=LT.NS&region=IN&lang=en-IN", fallbackUrls: ["https://news.google.com/rss/search?q=site%3Afinance.yahoo.com+%22Larsen+and+Toubro%22+OR+%22L%26T%22&hl=en-IN&gl=IN&ceid=IN%3Aen"], fallbackSourceName: "Yahoo Finance (Google News fallback) — L&T", maxAgeDays: 7 }
 ];
 
 // RSS parser compatibility fix (kept Worker-native; no DOMParser dependency).
@@ -291,14 +291,22 @@ async function ingest(env) {
     let usedHost = null;
     let diag = {};
     try {
-      const candidateUrls = [feed.url, ...(Array.isArray(feed.fallbackUrls) ? feed.fallbackUrls : [])];
+      const candidateUrls = [
+        { url: feed.url, sourceName: feed.name },
+        ...(Array.isArray(feed.fallbackUrls) ? feed.fallbackUrls.map((url) => ({
+          url, sourceName: feed.fallbackSourceName || feed.name
+        })) : [])
+      ];
       let parsed = null;
       let lastError = null;
-      for (const candidateUrl of candidateUrls) {
+      let bestCandidate = null;
+      const freshnessWindowMs = (Number(feed.maxAgeDays) || 7) * 24 * 60 * 60 * 1000;
+      for (const candidate of candidateUrls) {
+        const candidateUrl = candidate.url;
         const host = new URL(candidateUrl).host;
         for (let attempt = 1; attempt <= 2; attempt++) {
           let bodyText = "";
-          diag = {};
+          let candidateDiag = {};
           try {
             const isPib = /pib\.gov\.in/i.test(candidateUrl);
             const response = await fetch(candidateUrl, {
@@ -311,33 +319,47 @@ async function ingest(env) {
               signal: AbortSignal.timeout(12000)
             });
             bodyText = await response.text();
-            diag = { http_status: response.status, content_type: (response.headers.get("content-type") || "").slice(0,80), body_bytes: new TextEncoder().encode(bodyText).length };
+            candidateDiag = { http_status: response.status, content_type: (response.headers.get("content-type") || "").slice(0,80), body_bytes: new TextEncoder().encode(bodyText).length };
             if (!response.ok) {
               const httpError = new Error("HTTP " + response.status);
               httpError.status = response.status;
               throw httpError;
             }
-            const detail = parseFeedDetailed(bodyText, feed.name);
-            parsed = detail.items;
-            diag.raw_items = detail.raw;
-            diag.skipped = detail.skipped;
-            diag.rejected_sample = detail.rejected_sample;
-            if (!parsed.length) diag.snippet = snippetOf(bodyText);
-            usedHost = host;
+            const detail = parseFeedDetailed(bodyText, candidate.sourceName);
+            const candidateItems = detail.items;
+            const newest = candidateItems.reduce((m, item) => item.published_at > m ? item.published_at : m, "");
+            candidateDiag.raw_items = detail.raw;
+            candidateDiag.skipped = detail.skipped;
+            candidateDiag.rejected_sample = detail.rejected_sample;
+            if (!candidateItems.length) candidateDiag.snippet = snippetOf(bodyText);
+            const candidateResult = { items: candidateItems, diag: candidateDiag, host, sourceName: candidate.sourceName, newest: newest || null };
+            if (!bestCandidate || (newest && (!bestCandidate.newest || newest > bestCandidate.newest))) bestCandidate = candidateResult;
+            const ageMs = newest ? Date.now() - Date.parse(newest) : Infinity;
+            if (newest && ageMs >= -10 * 60 * 1000 && ageMs <= freshnessWindowMs) {
+              bestCandidate = candidateResult;
+              break;
+            }
+            // Empty or stale Yahoo responses trigger the Google News fallback.
             break;
           } catch (error) {
-            diag.snippet = snippetOf(bodyText);
+            candidateDiag.snippet = snippetOf(bodyText);
             lastError = error;
             attempts.push(host + " #" + attempt + ": " + String(error.message || error).slice(0, 80));
-            // Retry once for transient failures (5xx, 429, timeouts); never for 4xx blocks.
             const retryable = !error.status || error.status >= 500 || error.status === 429;
             if (!retryable || attempt === 2) break;
             await new Promise((resolve) => setTimeout(resolve, 400));
           }
         }
-        if (parsed !== null) break;
+        if (bestCandidate && bestCandidate.newest) {
+          const ageMs = Date.now() - Date.parse(bestCandidate.newest);
+          if (ageMs >= -10 * 60 * 1000 && ageMs <= freshnessWindowMs) break;
+        }
       }
-      if (parsed === null) throw lastError || new Error("All feed endpoints failed");
+      if (!bestCandidate) throw lastError || new Error("All feed endpoints failed");
+      parsed = bestCandidate.items;
+      diag = bestCandidate.diag;
+      usedHost = bestCandidate.host;
+      if (bestCandidate.sourceName !== feed.name) attempts.push("fresh fallback selected: " + bestCandidate.sourceName);
       const newest = parsed.reduce((m, i) => (i.published_at > m ? i.published_at : m), "");
       const windowStart = Date.now() - 7 * 24 * 60 * 60 * 1000;
       telemetry.push({
@@ -851,14 +873,40 @@ export default {
       if (!response.ok) return Response.json({ ok: false, error: "Feed status unavailable" }, { status: 502, headers: cors });
       const rows = await response.json();
       const nowMs = Date.now();
-      const feeds = rows.map((f) => ({
-        ...f, minutes_since_success: f.last_success_at ? Math.round((nowMs - Date.parse(f.last_success_at)) / 60000) : null
+      const freshnessPolicy = (source) => {
+        if (/^(NSE|BSE)/i.test(source)) return 7 * 24 * 60;
+        if (/^PIB/i.test(source) || /^RBI — (Press releases|Notifications)/i.test(source)) return 14 * 24 * 60;
+        if (/^RBI — Publications/i.test(source)) return 45 * 24 * 60;
+        if (/^RBI — Speeches/i.test(source)) return 90 * 24 * 60;
+        if (/^Yahoo Finance/i.test(source)) return 7 * 24 * 60;
+        return 14 * 24 * 60;
+      };
+      const feeds = rows.map((f) => {
+        const minutesSinceSuccess = f.last_success_at ? Math.max(0, Math.round((nowMs - Date.parse(f.last_success_at)) / 60000)) : null;
+        const minutesSinceItem = f.newest_item_at ? Math.max(0, Math.round((nowMs - Date.parse(f.newest_item_at)) / 60000)) : null;
+        const maxArticleAgeMinutes = freshnessPolicy(f.source);
+        let freshnessReason = null;
+        if (f.status !== "ok") freshnessReason = "latest_fetch_failed";
+        else if (minutesSinceSuccess === null || minutesSinceSuccess > 20) freshnessReason = "fetch_stale";
+        else if (minutesSinceItem === null) freshnessReason = "no_published_items";
+        else if (minutesSinceItem > maxArticleAgeMinutes) freshnessReason = "latest_article_stale";
+        return {
+          ...f, minutes_since_success: minutesSinceSuccess,
+          minutes_since_latest_item: minutesSinceItem, max_article_age_minutes: maxArticleAgeMinutes,
+          freshness_status: freshnessReason ? "stale" : "fresh", freshness_reason: freshnessReason
+        };
+      });
+      const failing = feeds.filter((f) => f.status !== "ok").map((f) => f.source);
+      const suspect = feeds.filter((f) => ["all_items_rejected", "partial_rejection", "not_a_feed"].includes(f.diagnosis)).map((f) => f.source);
+      const empty = feeds.filter((f) => f.diagnosis === "empty_feed").map((f) => f.source);
+      const stale = feeds.filter((f) => f.freshness_status !== "fresh").map((f) => ({
+        source: f.source, reason: f.freshness_reason, minutes_since_success: f.minutes_since_success,
+        minutes_since_latest_item: f.minutes_since_latest_item, max_article_age_minutes: f.max_article_age_minutes
       }));
+      const healthy = feeds.length >= DEFAULT_FEEDS.length && !failing.length && !suspect.length && !stale.length;
       return Response.json({
-        ok: true, generated_at: new Date(nowMs).toISOString(), total: feeds.length,
-        failing: feeds.filter((f) => f.status !== "ok").map((f) => f.source),
-        suspect: feeds.filter((f) => ["all_items_rejected", "partial_rejection", "not_a_feed"].includes(f.diagnosis)).map((f) => f.source),
-        empty: feeds.filter((f) => f.diagnosis === "empty_feed").map((f) => f.source), feeds
+        ok: true, healthy, generated_at: new Date(nowMs).toISOString(), total: feeds.length,
+        failing, suspect, empty, stale, feeds
       }, { headers: { ...cors, "Cache-Control": "public, max-age=30, s-maxage=30" } });
     }
 
