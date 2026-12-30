@@ -100,7 +100,7 @@ jobs:
               # Check the portfolio service's non-sensitive freshness metadata.
               try:
                   portfolio_health = request("https://market-radar-groww-portfolio.hanshulrao789.workers.dev/health?check=" + str(int(now.timestamp())))
-                  if (not portfolio_health.get("ok") or portfolio_health.get("stale") or not portfolio_health.get("cache_present")):
+                  if (not portfolio_health.get("ok") or portfolio_health.get("stale") or not portfolio_health.get("cache_present") or portfolio_health.get("portfolio_status") != "ok" or (portfolio_health.get("unpriced_count") or 0) > 0):
                       problem = "Groww portfolio freshness check failed: " + json.dumps(portfolio_health, sort_keys=True)
               except Exception as exc:
                   problem = "Groww portfolio health endpoint unavailable: " + str(exc)
