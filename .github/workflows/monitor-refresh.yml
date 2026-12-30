@@ -63,7 +63,7 @@ jobs:
 
           now = datetime.now(timezone.utc)
           title = "Market Radar published data stale or refresh failed"
-          max_age_minutes = 105
+          max_age_minutes = 60
           problem = None
           published_at = None
           published_age = None
