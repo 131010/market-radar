@@ -121,7 +121,7 @@ class IndexFreshnessTests(unittest.TestCase):
         archive = pd.DataFrame({
             "Index Name": ["Nifty 50", "Nifty Bank", "Nifty IT"],
             "Index Date": ["29-Dec-2026"] * 3,
-            "Closing": [25274.85, 62500.0, 31800.0],
+            "Closing Index Value": [25274.85, 62500.0, 31800.0],
             "Points Change": [-115.80, -500.0, -200.0],
             "Change(%)": [-0.46, -0.79, -0.63],
         })
