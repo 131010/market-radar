@@ -368,8 +368,17 @@ def _official_index_csv(expected_as_of, exchange):
                 "dtToDate": dt.strftime("%d/%m/%Y"),
                 "period": "D",
             }
-            headers = {**UA, "Referer": "https://www.bseindia.com/indices/IndexArchiveData.html"}
-            response = requests.get(url, params=params, headers=headers, timeout=20)
+            headers = {
+                **UA,
+                "Accept": "text/csv,application/json,text/plain,*/*",
+                "Origin": "https://www.bseindia.com",
+                "Referer": "https://www.bseindia.com/indices/IndexArchiveData.html",
+            }
+            session = requests.Session()
+            session.headers.update(headers)
+            # BSE's public archive endpoint expects a browser-origin session.
+            session.get("https://www.bseindia.com/indices/IndexArchiveData.html", timeout=15)
+            response = session.get(url, params=params, timeout=20)
         response.raise_for_status()
         frame = pd.read_csv(io.StringIO(response.text))
         if frame.empty:
@@ -391,7 +400,7 @@ def _official_index_snapshot(key, label, expected_as_of, hist=None):
     columns = {re.sub(r"[^a-z0-9]", "", str(col).lower()): col for col in frame.columns}
     if exchange == "NSE":
         name_col = columns.get("indexname") or columns.get("index")
-        close_col = columns.get("closing") or columns.get("close")
+        close_col = columns.get("closingindexvalue") or columns.get("closing") or columns.get("close")
         points_col = columns.get("pointschange")
         pct_col = columns.get("change")
         aliases = {
