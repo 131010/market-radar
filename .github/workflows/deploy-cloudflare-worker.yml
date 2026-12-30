@@ -84,4 +84,4 @@ jobs:
           echo "$company_news" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True, d; assert d.get("company",{}).get("symbol")=="RELIANCE", d; assert isinstance(d.get("items"), list), d; print("Watchlist company news lookup: OK; matches:", len(d["items"]))'
 
           feeds="$(curl --fail --silent --show-error --max-time 30 "$BASE_URL/feeds")"
-          echo "$feeds" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True, d; assert isinstance(d.get("feeds"), list), d; print("News feed health endpoint: OK; feeds:", len(d["feeds"]))'
+          echo "$feeds" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True, d; assert isinstance(d.get("feeds"), list), d; assert isinstance(d.get("healthy"), bool), d; assert isinstance(d.get("stale"), list), d; assert all(isinstance(x.get("freshness_status"), str) for x in d["feeds"]), d; print("News feed health endpoint: OK; feeds:", len(d["feeds"]), "; healthy:", d["healthy"], "; stale:", len(d["stale"]))'
