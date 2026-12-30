@@ -93,6 +93,13 @@ jobs:
                       bad.append(key)
               if bad:
                   problem = "Index integrity check failed for " + ", ".join(bad) + "; expected official session " + str(expected_session)
+              # Check the portfolio service's non-sensitive freshness metadata.
+              try:
+                  portfolio_health = request("https://market-radar-groww-portfolio.hanshulrao789.workers.dev/health")
+                  if (not portfolio_health.get("ok") or portfolio_health.get("stale") or not portfolio_health.get("cache_present")):
+                      problem = "Groww portfolio freshness check failed: " + json.dumps(portfolio_health, sort_keys=True)
+              except Exception as exc:
+                  problem = "Groww portfolio health endpoint unavailable: " + str(exc)
           except Exception as exc:
               problem = f"Could not verify the live published data.json timestamp: {type(exc).__name__}: {exc}"
 
