@@ -1,248 +1,137 @@
 {
-  "generated_at_utc": "2026-12-30T17:00:37.993094+00:00",
-  "as_of_date": "2026-12-30",
+  "generated_at_utc": "2026-12-30T22:03:52.815658+00:00",
+  "as_of_date": "2026-12-31",
   "source": "NSE/BSE public issue endpoints; EJI and Today GMP (InvestorGain) GMP feeds (unofficial)",
-  "open": [
+  "open": [],
+  "closed": [
     {
-      "company_name": "Conceptia Technologies Limited",
-      "symbol": "CONCEPTIA",
-      "segment": "SME",
+      "company_name": "Shriram Food Industry Limited",
+      "symbol": "SFIL",
+      "segment": "Mainboard",
       "exchange": "NSE",
-      "exchanges": [
-        "NSE"
-      ],
       "start_date": "2026-12-28",
       "end_date": "2026-12-30",
-      "price_low": 77.0,
-      "price_high": 81.0,
-      "price_band": "Rs.77 to Rs.81",
-      "lot_size": 1600,
-      "min_investment": 129600.0,
-      "issue_type": "Fresh Issue",
-      "issue_category": "IPO",
-      "status": "open",
-      "issue_size": "34.69 lakh shares",
-      "issue_size_raw": "\"Initial Public Offer comprising of Fresh issue of up to 26,01,600 Equity Shares (including Market Maker portion of 1,31,200 Equity Shares and Anchor Allocation 7,36,000 Equity Shares)\"",
-      "subscription_total": 0.0,
-      "subscription_categories": [
-        {
-          "name": "Qualified Institutional Buyers(QIBs)",
-          "times": 0.0
-        },
-        {
-          "name": "Foreign Institutional Investors(FIIs)",
-          "times": null
-        },
-        {
-          "name": "Domestic Financial Institutions(Banks/ Financial Institutions(FIs)/ Insurance Companies)",
-          "times": null
-        },
-        {
-          "name": "Mutual funds",
-          "times": null
-        },
-        {
-          "name": "Others",
-          "times": null
-        },
-        {
-          "name": "Non Institutional Investors",
-          "times": 0.0
-        },
-        {
-          "name": "Non Institutional Investors(Bid amount of more than Ten Lakh Rupees)",
-          "times": 0.0
-        },
-        {
-          "name": "Corporates",
-          "times": null
-        },
-        {
-          "name": "Individuals(Other than RIIs)",
-          "times": null
-        },
-        {
-          "name": "Non Institutional Investors(Bid amount of more than Two Lakh Rupees upto Ten Lakh Rupees)",
-          "times": 0.0
-        },
-        {
-          "name": "Individuals(IND category bidding for more than 2 Lots)",
-          "times": null
-        },
-        {
-          "name": "Individual Investors (IND category bidding for 2 Lots)",
-          "times": null
-        }
-      ],
+      "issue_price": 57.0,
+      "price_low": 52.0,
+      "price_high": 57.0,
+      "listing_date": null,
+      "listing_price": null,
+      "listing_price_basis": null,
+      "listing_gain": null,
+      "listing_gain_pct": null,
       "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
-      "gmp": 52.0,
-      "gmp_pct": 64.2,
-      "gmp_implied_price": 133.0,
-      "gmp_as_of": "2026-12-30T17:00:00+00:00",
+      "gmp": 3.0,
+      "gmp_pct": 5.26,
+      "gmp_implied_price": 60.0,
+      "gmp_as_of": "2026-12-30T06:26:00+00:00",
       "gmp_source": "Today GMP (InvestorGain)",
-      "gmp_source_url": "https://todaygmp.online/active-ipo-gmp-today",
-      "gmp_freshness": "fresh",
-      "gmp_age_hours": 0.01,
+      "gmp_source_url": "https://www.investorgain.com/",
+      "gmp_freshness": "delayed",
+      "gmp_age_hours": 15.63,
       "gmp_history": [
-        {
-          "as_of": "2026-12-25T10:07:00+00:00",
-          "captured_at": "2026-12-25T10:07:24.429602+00:00",
-          "gmp": 50.0,
-          "gmp_pct": 61.73,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-25T10:32:00+00:00",
-          "captured_at": "2026-12-25T10:32:40.104952+00:00",
-          "gmp": 50.0,
-          "gmp_pct": 61.73,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-25T18:43:00+00:00",
-          "captured_at": "2026-12-25T18:43:45.796624+00:00",
-          "gmp": 50.0,
-          "gmp_pct": 61.73,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-26T01:12:00+00:00",
-          "captured_at": "2026-12-26T01:12:09.505125+00:00",
-          "gmp": 50.0,
-          "gmp_pct": 61.73,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-26T09:59:00+00:00",
-          "captured_at": "2026-12-26T09:59:05.429769+00:00",
-          "gmp": 50.0,
-          "gmp_pct": 61.73,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-26T17:41:00+00:00",
-          "captured_at": "2026-12-26T17:41:29.801421+00:00",
-          "gmp": 50.0,
-          "gmp_pct": 61.73,
-          "source": "Today GMP (InvestorGain)"
-        },
         {
           "as_of": "2026-12-26T21:50:00+00:00",
           "captured_at": "2026-12-26T21:50:35.982810+00:00",
-          "gmp": 50.0,
-          "gmp_pct": 61.73,
+          "gmp": 3.0,
+          "gmp_pct": 5.26,
           "source": "Today GMP (InvestorGain)"
         },
         {
           "as_of": "2026-12-27T05:46:00+00:00",
           "captured_at": "2026-12-27T05:46:18.046284+00:00",
-          "gmp": 50.0,
-          "gmp_pct": 61.73,
+          "gmp": 3.0,
+          "gmp_pct": 5.26,
           "source": "Today GMP (InvestorGain)"
         },
         {
           "as_of": "2026-12-27T13:16:00+00:00",
           "captured_at": "2026-12-27T13:16:59.021209+00:00",
-          "gmp": 50.0,
-          "gmp_pct": 61.73,
+          "gmp": 3.0,
+          "gmp_pct": 5.26,
           "source": "Today GMP (InvestorGain)"
         },
         {
           "as_of": "2026-12-27T19:47:00+00:00",
           "captured_at": "2026-12-27T19:47:10.968735+00:00",
-          "gmp": 50.0,
-          "gmp_pct": 61.73,
+          "gmp": 4.0,
+          "gmp_pct": 7.89,
           "source": "Today GMP (InvestorGain)"
         },
         {
           "as_of": "2026-12-28T01:06:00+00:00",
-          "captured_at": "2026-12-28T01:06:08.907011+00:00",
-          "gmp": 50.0,
-          "gmp_pct": 61.73,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-28T11:29:00+00:00",
           "captured_at": "2026-12-28T11:29:57.715862+00:00",
-          "gmp": 45.0,
-          "gmp_pct": 55.56,
+          "gmp": 4.0,
+          "gmp_pct": 7.89,
           "source": "Today GMP (InvestorGain)"
         },
         {
           "as_of": "2026-12-28T18:23:00+00:00",
           "captured_at": "2026-12-28T18:23:07.759408+00:00",
-          "gmp": 45.0,
-          "gmp_pct": 55.56,
+          "gmp": 4.0,
+          "gmp_pct": 7.02,
           "source": "Today GMP (InvestorGain)"
         },
         {
           "as_of": "2026-12-28T22:28:00+00:00",
           "captured_at": "2026-12-28T22:28:48.185711+00:00",
-          "gmp": 45.0,
-          "gmp_pct": 55.56,
+          "gmp": 4.0,
+          "gmp_pct": 7.02,
           "source": "Today GMP (InvestorGain)"
         },
         {
           "as_of": "2026-12-29T03:34:00+00:00",
           "captured_at": "2026-12-29T03:34:58.496619+00:00",
-          "gmp": 45.0,
-          "gmp_pct": 55.56,
+          "gmp": 4.0,
+          "gmp_pct": 7.02,
           "source": "Today GMP (InvestorGain)"
         },
         {
           "as_of": "2026-12-29T07:07:00+00:00",
           "captured_at": "2026-12-29T07:07:26.412237+00:00",
-          "gmp": 45.0,
-          "gmp_pct": 55.56,
+          "gmp": 3.0,
+          "gmp_pct": 5.26,
           "source": "Today GMP (InvestorGain)"
         },
         {
           "as_of": "2026-12-29T12:19:00+00:00",
           "captured_at": "2026-12-29T12:19:24.462828+00:00",
-          "gmp": 45.0,
-          "gmp_pct": 55.56,
+          "gmp": 3.0,
+          "gmp_pct": 5.26,
           "source": "Today GMP (InvestorGain)"
         },
         {
           "as_of": "2026-12-29T17:16:00+00:00",
           "captured_at": "2026-12-29T17:16:30.998057+00:00",
-          "gmp": 45.0,
-          "gmp_pct": 55.56,
+          "gmp": 3.0,
+          "gmp_pct": 5.26,
           "source": "Today GMP (InvestorGain)"
         },
         {
           "as_of": "2026-12-29T22:19:00+00:00",
           "captured_at": "2026-12-29T22:19:37.241949+00:00",
-          "gmp": 45.0,
-          "gmp_pct": 55.56,
+          "gmp": 3.0,
+          "gmp_pct": 5.26,
           "source": "Today GMP (InvestorGain)"
         },
         {
           "as_of": "2026-12-29T23:39:00+00:00",
           "captured_at": "2026-12-29T23:39:37.744709+00:00",
-          "gmp": 45.0,
-          "gmp_pct": 55.56,
+          "gmp": 3.0,
+          "gmp_pct": 5.26,
           "source": "Today GMP (InvestorGain)"
         },
         {
           "as_of": "2026-12-30T04:49:00+00:00",
           "captured_at": "2026-12-30T04:49:15.578158+00:00",
-          "gmp": 45.0,
-          "gmp_pct": 55.56,
+          "gmp": 3.0,
+          "gmp_pct": 5.26,
           "source": "Today GMP (InvestorGain)"
         },
         {
-          "as_of": "2026-12-30T11:34:00+00:00",
-          "captured_at": "2026-12-30T11:34:02.548414+00:00",
-          "gmp": 45.0,
-          "gmp_pct": 55.56,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-30T17:00:00+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
-          "gmp": 52.0,
-          "gmp_pct": 64.2,
+          "as_of": "2026-12-30T06:26:00+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
+          "gmp": 3.0,
+          "gmp_pct": 5.26,
           "source": "Today GMP (InvestorGain)"
         }
       ]
@@ -251,87 +140,26 @@
       "company_name": "Oswal Cables Limited",
       "symbol": "OSWALCABLE",
       "segment": "Mainboard",
-      "exchange": "BSE/NSE",
-      "exchanges": [
-        "BSE",
-        "NSE"
-      ],
+      "exchange": "NSE",
       "start_date": "2026-12-28",
       "end_date": "2026-12-30",
+      "issue_price": 106.0,
       "price_low": 100.0,
       "price_high": 106.0,
-      "price_band": "Rs.100 to Rs.106",
-      "lot_size": 141,
-      "min_investment": 14946.0,
-      "issue_type": "Offer for Sale + Fresh Issue",
-      "issue_category": "IPO",
-      "status": "open",
-      "issue_size": "₹300.00 Cr",
-      "issue_size_raw": "\"Initial Public offer comprising of Fresh issue aggregating up to Rs. 3,000.00 million and Offer for Sale of up to 12,736,000 Equity shares (Anchor Allocation portion of 1,23,11,365 Equity Shares)\"",
-      "subscription_total": 5.89,
-      "subscription_categories": [
-        {
-          "name": "Qualified Institutional Buyers(QIBs)",
-          "times": 1.44
-        },
-        {
-          "name": "Foreign Institutional Investors(FIIs)",
-          "times": null
-        },
-        {
-          "name": "Domestic Financial Institutions(Banks/ Financial Institutions(FIs)/ Insurance Companies)",
-          "times": null
-        },
-        {
-          "name": "Mutual funds",
-          "times": null
-        },
-        {
-          "name": "Others",
-          "times": null
-        },
-        {
-          "name": "Non Institutional Investors",
-          "times": 14.01
-        },
-        {
-          "name": "Non Institutional Investors(Bid amount of more than Ten Lakh Rupees)",
-          "times": 14.3
-        },
-        {
-          "name": "Corporates",
-          "times": null
-        },
-        {
-          "name": "Individuals(Other than RIIs)",
-          "times": null
-        },
-        {
-          "name": "Non Institutional Investors(Bid amount of more than Two Lakh Rupees upto Ten Lakh Rupees)",
-          "times": 13.44
-        },
-        {
-          "name": "Retail Individual Investors(RIIs)",
-          "times": 4.89
-        },
-        {
-          "name": "Cut Off",
-          "times": null
-        },
-        {
-          "name": "Price bids",
-          "times": null
-        }
-      ],
+      "listing_date": null,
+      "listing_price": null,
+      "listing_price_basis": null,
+      "listing_gain": null,
+      "listing_gain_pct": null,
       "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
       "gmp": 1.0,
       "gmp_pct": 0.66,
       "gmp_implied_price": 107.0,
       "gmp_as_of": "2026-12-30T17:00:00+00:00",
       "gmp_source": "Today GMP (InvestorGain)",
-      "gmp_source_url": "https://todaygmp.online/active-ipo-gmp-today",
+      "gmp_source_url": "https://www.investorgain.com/",
       "gmp_freshness": "fresh",
-      "gmp_age_hours": 0.01,
+      "gmp_age_hours": 5.06,
       "gmp_history": [
         {
           "as_of": "2026-12-25T10:07:00+00:00",
@@ -489,210 +317,9 @@
         },
         {
           "as_of": "2026-12-30T17:00:00+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 1.0,
           "gmp_pct": 0.66,
-          "source": "Today GMP (InvestorGain)"
-        }
-      ]
-    },
-    {
-      "company_name": "Shriram Food Industry Limited",
-      "symbol": "SFIL",
-      "segment": "Mainboard",
-      "exchange": "BSE/NSE",
-      "exchanges": [
-        "BSE",
-        "NSE"
-      ],
-      "start_date": "2026-12-28",
-      "end_date": "2026-12-30",
-      "price_low": 52.0,
-      "price_high": 57.0,
-      "price_band": "Rs.52 to Rs.57",
-      "lot_size": 260,
-      "min_investment": 14820.0,
-      "issue_type": "Offer for Sale + Fresh Issue",
-      "issue_category": "IPO",
-      "status": "open",
-      "issue_size": "265.00 lakh shares",
-      "issue_size_raw": "\"Initial Public offer comprising of Fresh issue up to 2,12,00,000 Equity Shares and Offer for Sale upto 52,00,000 Equity Shares (Including Employee Reservation upto 1,00,000 Equity Shares)\"",
-      "subscription_total": 12.51,
-      "subscription_categories": [
-        {
-          "name": "Qualified Institutional Buyers(QIBs)",
-          "times": 23.03
-        },
-        {
-          "name": "Foreign Institutional Investors(FIIs)",
-          "times": null
-        },
-        {
-          "name": "Domestic Financial Institutions(Banks/ Financial Institutions(FIs)/ Insurance Companies)",
-          "times": null
-        },
-        {
-          "name": "Mutual funds",
-          "times": null
-        },
-        {
-          "name": "Others",
-          "times": null
-        },
-        {
-          "name": "Non Institutional Investors",
-          "times": 24.68
-        },
-        {
-          "name": "Non Institutional Investors(Bid amount of more than Ten Lakh Rupees)",
-          "times": 29.97
-        },
-        {
-          "name": "Corporates",
-          "times": null
-        },
-        {
-          "name": "Individuals(Other than RIIs)",
-          "times": null
-        },
-        {
-          "name": "Non Institutional Investors(Bid amount of more than Two Lakh Rupees upto Ten Lakh Rupees)",
-          "times": 14.1
-        },
-        {
-          "name": "Retail Individual Investors(RIIs)",
-          "times": 7.34
-        },
-        {
-          "name": "Cut Off",
-          "times": null
-        },
-        {
-          "name": "Price bids",
-          "times": null
-        },
-        {
-          "name": "Employees",
-          "times": 9.24
-        },
-        {
-          "name": "Price Bids",
-          "times": null
-        }
-      ],
-      "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
-      "gmp": 3.0,
-      "gmp_pct": 5.26,
-      "gmp_implied_price": 60.0,
-      "gmp_as_of": "2026-12-30T06:26:00+00:00",
-      "gmp_source": "Today GMP (InvestorGain)",
-      "gmp_source_url": "https://www.investorgain.com/",
-      "gmp_freshness": "delayed",
-      "gmp_age_hours": 10.58,
-      "gmp_history": [
-        {
-          "as_of": "2026-12-26T21:50:00+00:00",
-          "captured_at": "2026-12-26T21:50:35.982810+00:00",
-          "gmp": 3.0,
-          "gmp_pct": 5.26,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-27T05:46:00+00:00",
-          "captured_at": "2026-12-27T05:46:18.046284+00:00",
-          "gmp": 3.0,
-          "gmp_pct": 5.26,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-27T13:16:00+00:00",
-          "captured_at": "2026-12-27T13:16:59.021209+00:00",
-          "gmp": 3.0,
-          "gmp_pct": 5.26,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-27T19:47:00+00:00",
-          "captured_at": "2026-12-27T19:47:10.968735+00:00",
-          "gmp": 4.0,
-          "gmp_pct": 7.89,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-28T01:06:00+00:00",
-          "captured_at": "2026-12-28T11:29:57.715862+00:00",
-          "gmp": 4.0,
-          "gmp_pct": 7.89,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-28T18:23:00+00:00",
-          "captured_at": "2026-12-28T18:23:07.759408+00:00",
-          "gmp": 4.0,
-          "gmp_pct": 7.02,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-28T22:28:00+00:00",
-          "captured_at": "2026-12-28T22:28:48.185711+00:00",
-          "gmp": 4.0,
-          "gmp_pct": 7.02,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-29T03:34:00+00:00",
-          "captured_at": "2026-12-29T03:34:58.496619+00:00",
-          "gmp": 4.0,
-          "gmp_pct": 7.02,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-29T07:07:00+00:00",
-          "captured_at": "2026-12-29T07:07:26.412237+00:00",
-          "gmp": 3.0,
-          "gmp_pct": 5.26,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-29T12:19:00+00:00",
-          "captured_at": "2026-12-29T12:19:24.462828+00:00",
-          "gmp": 3.0,
-          "gmp_pct": 5.26,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-29T17:16:00+00:00",
-          "captured_at": "2026-12-29T17:16:30.998057+00:00",
-          "gmp": 3.0,
-          "gmp_pct": 5.26,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-29T22:19:00+00:00",
-          "captured_at": "2026-12-29T22:19:37.241949+00:00",
-          "gmp": 3.0,
-          "gmp_pct": 5.26,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-29T23:39:00+00:00",
-          "captured_at": "2026-12-29T23:39:37.744709+00:00",
-          "gmp": 3.0,
-          "gmp_pct": 5.26,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-30T04:49:00+00:00",
-          "captured_at": "2026-12-30T04:49:15.578158+00:00",
-          "gmp": 3.0,
-          "gmp_pct": 5.26,
-          "source": "Today GMP (InvestorGain)"
-        },
-        {
-          "as_of": "2026-12-30T06:26:00+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
-          "gmp": 3.0,
-          "gmp_pct": 5.26,
           "source": "Today GMP (InvestorGain)"
         }
       ]
@@ -701,87 +328,26 @@
       "company_name": "Transline Technologies Limited",
       "symbol": "TRANSLINE",
       "segment": "Mainboard",
-      "exchange": "BSE/NSE",
-      "exchanges": [
-        "BSE",
-        "NSE"
-      ],
+      "exchange": "NSE",
       "start_date": "2026-12-28",
       "end_date": "2026-12-30",
+      "issue_price": 265.0,
       "price_low": 252.0,
       "price_high": 265.0,
-      "price_band": "Rs.252 to Rs.265",
-      "lot_size": 56,
-      "min_investment": 14840.0,
-      "issue_type": "Offer for Sale",
-      "issue_category": "IPO",
-      "status": "open",
-      "issue_size": "161.91 lakh shares",
-      "issue_size_raw": "\"Initial Public Offering comprising of Offer of sale up to 16,191,500 Equity Shares. (Including Anchor allocation portion of 48,57,450 Equity Shares)\"",
-      "subscription_total": 12.2,
-      "subscription_categories": [
-        {
-          "name": "Qualified Institutional Buyers(QIBs)",
-          "times": 1.64
-        },
-        {
-          "name": "Foreign Institutional Investors(FIIs)",
-          "times": null
-        },
-        {
-          "name": "Domestic Financial Institutions(Banks/ Financial Institutions(FIs)/ Insurance Companies)",
-          "times": null
-        },
-        {
-          "name": "Mutual funds",
-          "times": null
-        },
-        {
-          "name": "Others",
-          "times": null
-        },
-        {
-          "name": "Non Institutional Investors",
-          "times": 36.42
-        },
-        {
-          "name": "Non Institutional Investors(Bid amount of more than Ten Lakh Rupees)",
-          "times": 42.58
-        },
-        {
-          "name": "Corporates",
-          "times": null
-        },
-        {
-          "name": "Individuals(Other than RIIs)",
-          "times": null
-        },
-        {
-          "name": "Non Institutional Investors(Bid amount of more than Two Lakh Rupees upto Ten Lakh Rupees)",
-          "times": 24.12
-        },
-        {
-          "name": "Retail Individual Investors(RIIs)",
-          "times": 7.86
-        },
-        {
-          "name": "Cut Off",
-          "times": null
-        },
-        {
-          "name": "Price bids",
-          "times": null
-        }
-      ],
+      "listing_date": null,
+      "listing_price": null,
+      "listing_price_basis": null,
+      "listing_gain": null,
+      "listing_gain_pct": null,
       "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
       "gmp": 2.0,
       "gmp_pct": 0.66,
       "gmp_implied_price": 267.0,
       "gmp_as_of": "2026-12-30T17:00:00+00:00",
       "gmp_source": "Today GMP (InvestorGain)",
-      "gmp_source_url": "https://todaygmp.online/active-ipo-gmp-today",
+      "gmp_source_url": "https://www.investorgain.com/",
       "gmp_freshness": "fresh",
-      "gmp_age_hours": 0.01,
+      "gmp_age_hours": 5.06,
       "gmp_history": [
         {
           "as_of": "2026-12-25T10:07:00+00:00",
@@ -939,15 +505,201 @@
         },
         {
           "as_of": "2026-12-30T17:00:00+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 2.0,
           "gmp_pct": 0.66,
           "source": "Today GMP (InvestorGain)"
         }
       ]
-    }
-  ],
-  "closed": [
+    },
+    {
+      "company_name": "Conceptia Technologies Limited",
+      "symbol": "CONCEPTIA",
+      "segment": "SME",
+      "exchange": "NSE",
+      "start_date": "2026-12-28",
+      "end_date": "2026-12-30",
+      "issue_price": 81.0,
+      "price_low": 77.0,
+      "price_high": 81.0,
+      "listing_date": null,
+      "listing_price": null,
+      "listing_price_basis": null,
+      "listing_gain": null,
+      "listing_gain_pct": null,
+      "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
+      "gmp": 52.0,
+      "gmp_pct": 64.2,
+      "gmp_implied_price": 133.0,
+      "gmp_as_of": "2026-12-30T17:00:00+00:00",
+      "gmp_source": "Today GMP (InvestorGain)",
+      "gmp_source_url": "https://www.investorgain.com/",
+      "gmp_freshness": "fresh",
+      "gmp_age_hours": 5.06,
+      "gmp_history": [
+        {
+          "as_of": "2026-12-25T10:07:00+00:00",
+          "captured_at": "2026-12-25T10:07:24.429602+00:00",
+          "gmp": 50.0,
+          "gmp_pct": 61.73,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-25T10:32:00+00:00",
+          "captured_at": "2026-12-25T10:32:40.104952+00:00",
+          "gmp": 50.0,
+          "gmp_pct": 61.73,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-25T18:43:00+00:00",
+          "captured_at": "2026-12-25T18:43:45.796624+00:00",
+          "gmp": 50.0,
+          "gmp_pct": 61.73,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-26T01:12:00+00:00",
+          "captured_at": "2026-12-26T01:12:09.505125+00:00",
+          "gmp": 50.0,
+          "gmp_pct": 61.73,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-26T09:59:00+00:00",
+          "captured_at": "2026-12-26T09:59:05.429769+00:00",
+          "gmp": 50.0,
+          "gmp_pct": 61.73,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-26T17:41:00+00:00",
+          "captured_at": "2026-12-26T17:41:29.801421+00:00",
+          "gmp": 50.0,
+          "gmp_pct": 61.73,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-26T21:50:00+00:00",
+          "captured_at": "2026-12-26T21:50:35.982810+00:00",
+          "gmp": 50.0,
+          "gmp_pct": 61.73,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-27T05:46:00+00:00",
+          "captured_at": "2026-12-27T05:46:18.046284+00:00",
+          "gmp": 50.0,
+          "gmp_pct": 61.73,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-27T13:16:00+00:00",
+          "captured_at": "2026-12-27T13:16:59.021209+00:00",
+          "gmp": 50.0,
+          "gmp_pct": 61.73,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-27T19:47:00+00:00",
+          "captured_at": "2026-12-27T19:47:10.968735+00:00",
+          "gmp": 50.0,
+          "gmp_pct": 61.73,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-28T01:06:00+00:00",
+          "captured_at": "2026-12-28T01:06:08.907011+00:00",
+          "gmp": 50.0,
+          "gmp_pct": 61.73,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-28T11:29:00+00:00",
+          "captured_at": "2026-12-28T11:29:57.715862+00:00",
+          "gmp": 45.0,
+          "gmp_pct": 55.56,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-28T18:23:00+00:00",
+          "captured_at": "2026-12-28T18:23:07.759408+00:00",
+          "gmp": 45.0,
+          "gmp_pct": 55.56,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-28T22:28:00+00:00",
+          "captured_at": "2026-12-28T22:28:48.185711+00:00",
+          "gmp": 45.0,
+          "gmp_pct": 55.56,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-29T03:34:00+00:00",
+          "captured_at": "2026-12-29T03:34:58.496619+00:00",
+          "gmp": 45.0,
+          "gmp_pct": 55.56,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-29T07:07:00+00:00",
+          "captured_at": "2026-12-29T07:07:26.412237+00:00",
+          "gmp": 45.0,
+          "gmp_pct": 55.56,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-29T12:19:00+00:00",
+          "captured_at": "2026-12-29T12:19:24.462828+00:00",
+          "gmp": 45.0,
+          "gmp_pct": 55.56,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-29T17:16:00+00:00",
+          "captured_at": "2026-12-29T17:16:30.998057+00:00",
+          "gmp": 45.0,
+          "gmp_pct": 55.56,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-29T22:19:00+00:00",
+          "captured_at": "2026-12-29T22:19:37.241949+00:00",
+          "gmp": 45.0,
+          "gmp_pct": 55.56,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-29T23:39:00+00:00",
+          "captured_at": "2026-12-29T23:39:37.744709+00:00",
+          "gmp": 45.0,
+          "gmp_pct": 55.56,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-30T04:49:00+00:00",
+          "captured_at": "2026-12-30T04:49:15.578158+00:00",
+          "gmp": 45.0,
+          "gmp_pct": 55.56,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-30T11:34:00+00:00",
+          "captured_at": "2026-12-30T11:34:02.548414+00:00",
+          "gmp": 45.0,
+          "gmp_pct": 55.56,
+          "source": "Today GMP (InvestorGain)"
+        },
+        {
+          "as_of": "2026-12-30T17:00:00+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
+          "gmp": 52.0,
+          "gmp_pct": 64.2,
+          "source": "Today GMP (InvestorGain)"
+        }
+      ]
+    },
     {
       "company_name": "Krishna Buildspace Limited",
       "symbol": "KBUILD",
@@ -971,7 +723,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 212.11,
+      "gmp_age_hours": 217.16,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:09+00:00",
@@ -982,57 +734,9 @@
         },
         {
           "as_of": "2026-12-21T20:54:08+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 7.0,
           "gmp_pct": 5.15,
-          "source": "IPO Guru"
-        }
-      ]
-    },
-    {
-      "company_name": "Sagar Defence Engineering Limited",
-      "symbol": "SDE",
-      "segment": "Mainboard",
-      "exchange": "NSE",
-      "start_date": "2026-12-22",
-      "end_date": "2026-12-24",
-      "issue_price": 98.0,
-      "price_low": 93.0,
-      "price_high": 98.0,
-      "listing_date": "2026-12-30",
-      "listing_price": 105.0,
-      "listing_price_basis": "NSE bhavcopy",
-      "listing_gain": 7.0,
-      "listing_gain_pct": 7.14,
-      "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
-      "gmp": 3.0,
-      "gmp_pct": 3.06,
-      "gmp_implied_price": 101.0,
-      "gmp_as_of": "2026-12-21T20:54:08+00:00",
-      "gmp_source": "IPO Guru",
-      "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
-      "gmp_freshness": "stale",
-      "gmp_age_hours": 212.11,
-      "gmp_history": [
-        {
-          "as_of": "2026-12-20T23:54:10+00:00",
-          "captured_at": "2026-12-21T00:25:00.312507+00:00",
-          "gmp": 4.0,
-          "gmp_pct": 4.08,
-          "source": "IPO Guru"
-        },
-        {
-          "as_of": "2026-12-17T08:02:00",
-          "captured_at": "2026-12-22T02:09:30.003873+00:00",
-          "gmp": 27.0,
-          "gmp_pct": 27.55,
-          "source": "investorgain.com"
-        },
-        {
-          "as_of": "2026-12-21T20:54:08+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
-          "gmp": 3.0,
-          "gmp_pct": 3.06,
           "source": "IPO Guru"
         }
       ]
@@ -1060,7 +764,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 217.4,
+      "gmp_age_hours": 222.45,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:11+00:00",
@@ -1071,9 +775,57 @@
         },
         {
           "as_of": "2026-12-21T15:36:47+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 13.0,
           "gmp_pct": 9.2,
+          "source": "IPO Guru"
+        }
+      ]
+    },
+    {
+      "company_name": "Sagar Defence Engineering Limited",
+      "symbol": "SDE",
+      "segment": "Mainboard",
+      "exchange": "NSE",
+      "start_date": "2026-12-22",
+      "end_date": "2026-12-24",
+      "issue_price": 98.0,
+      "price_low": 93.0,
+      "price_high": 98.0,
+      "listing_date": "2026-12-30",
+      "listing_price": 105.0,
+      "listing_price_basis": "NSE bhavcopy",
+      "listing_gain": 7.0,
+      "listing_gain_pct": 7.14,
+      "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
+      "gmp": 3.0,
+      "gmp_pct": 3.06,
+      "gmp_implied_price": 101.0,
+      "gmp_as_of": "2026-12-21T20:54:08+00:00",
+      "gmp_source": "IPO Guru",
+      "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
+      "gmp_freshness": "stale",
+      "gmp_age_hours": 217.16,
+      "gmp_history": [
+        {
+          "as_of": "2026-12-20T23:54:10+00:00",
+          "captured_at": "2026-12-21T00:25:00.312507+00:00",
+          "gmp": 4.0,
+          "gmp_pct": 4.08,
+          "source": "IPO Guru"
+        },
+        {
+          "as_of": "2026-12-17T08:02:00",
+          "captured_at": "2026-12-22T02:09:30.003873+00:00",
+          "gmp": 27.0,
+          "gmp_pct": 27.55,
+          "source": "investorgain.com"
+        },
+        {
+          "as_of": "2026-12-21T20:54:08+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
+          "gmp": 3.0,
+          "gmp_pct": 3.06,
           "source": "IPO Guru"
         }
       ]
@@ -1101,7 +853,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 212.11,
+      "gmp_age_hours": 217.16,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:16+00:00",
@@ -1112,7 +864,7 @@
         },
         {
           "as_of": "2026-12-21T20:54:10+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 23.0,
           "gmp_pct": 21.3,
           "source": "IPO Guru"
@@ -1142,7 +894,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 215.4,
+      "gmp_age_hours": 220.45,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:08+00:00",
@@ -1160,146 +912,9 @@
         },
         {
           "as_of": "2026-12-21T17:36:54+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 279.0,
           "gmp_pct": 51.8,
-          "source": "IPO Guru"
-        }
-      ]
-    },
-    {
-      "company_name": "Hotel Polo Towers Limited",
-      "symbol": "HOTELPOLO",
-      "segment": "Mainboard",
-      "exchange": "NSE",
-      "start_date": "2026-12-17",
-      "end_date": "2026-12-21",
-      "issue_price": 268.0,
-      "price_low": 255.0,
-      "price_high": 268.0,
-      "listing_date": "2026-12-24",
-      "listing_price": 240.0,
-      "listing_price_basis": "NSE bhavcopy",
-      "listing_gain": -28.0,
-      "listing_gain_pct": -10.45,
-      "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
-      "gmp": 0.0,
-      "gmp_pct": 0.0,
-      "gmp_implied_price": 268.0,
-      "gmp_as_of": "2026-12-21T20:54:07+00:00",
-      "gmp_source": "IPO Guru",
-      "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
-      "gmp_freshness": "stale",
-      "gmp_age_hours": 212.11,
-      "gmp_history": [
-        {
-          "as_of": "2026-12-20T23:54:06+00:00",
-          "captured_at": "2026-12-21T00:25:00.312507+00:00",
-          "gmp": 0.0,
-          "gmp_pct": 0.0,
-          "source": "IPO Guru"
-        },
-        {
-          "as_of": "2026-12-21T20:54:07+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
-          "gmp": 0.0,
-          "gmp_pct": 0.0,
-          "source": "IPO Guru"
-        }
-      ]
-    },
-    {
-      "company_name": "Carlsberg India Limited",
-      "symbol": "CARLINDIA",
-      "segment": "Mainboard",
-      "exchange": "NSE",
-      "start_date": "2026-12-17",
-      "end_date": "2026-12-21",
-      "issue_price": 425.0,
-      "price_low": 404.0,
-      "price_high": 425.0,
-      "listing_date": "2026-12-24",
-      "listing_price": 509.0,
-      "listing_price_basis": "NSE bhavcopy",
-      "listing_gain": 84.0,
-      "listing_gain_pct": 19.76,
-      "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
-      "gmp": 110.0,
-      "gmp_pct": 25.9,
-      "gmp_implied_price": 535.0,
-      "gmp_as_of": "2026-12-21T17:36:56+00:00",
-      "gmp_source": "IPO Guru",
-      "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
-      "gmp_freshness": "stale",
-      "gmp_age_hours": 215.39,
-      "gmp_history": [
-        {
-          "as_of": "2026-12-20T23:54:07+00:00",
-          "captured_at": "2026-12-21T00:25:00.312507+00:00",
-          "gmp": 88.0,
-          "gmp_pct": 20.71,
-          "source": "IPO Guru"
-        },
-        {
-          "as_of": "2026-12-17T08:02:00",
-          "captured_at": "2026-12-21T10:35:16.359255+00:00",
-          "gmp": 90.0,
-          "gmp_pct": 21.18,
-          "source": "investorgain.com"
-        },
-        {
-          "as_of": "2026-12-21T17:36:56+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
-          "gmp": 110.0,
-          "gmp_pct": 25.9,
-          "source": "IPO Guru"
-        }
-      ]
-    },
-    {
-      "company_name": "APPL Containers Limited",
-      "symbol": "APPLCONTNR",
-      "segment": "Mainboard",
-      "exchange": "NSE",
-      "start_date": "2026-12-17",
-      "end_date": "2026-12-21",
-      "issue_price": 819.0,
-      "price_low": 774.0,
-      "price_high": 819.0,
-      "listing_date": "2026-12-24",
-      "listing_price": 850.0,
-      "listing_price_basis": "NSE bhavcopy",
-      "listing_gain": 31.0,
-      "listing_gain_pct": 3.79,
-      "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
-      "gmp": 25.0,
-      "gmp_pct": 3.05,
-      "gmp_implied_price": 844.0,
-      "gmp_as_of": "2026-12-21T20:54:07+00:00",
-      "gmp_source": "IPO Guru",
-      "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
-      "gmp_freshness": "stale",
-      "gmp_age_hours": 212.11,
-      "gmp_history": [
-        {
-          "as_of": "2026-12-20T23:54:05+00:00",
-          "captured_at": "2026-12-21T00:25:00.312507+00:00",
-          "gmp": 30.0,
-          "gmp_pct": 3.66,
-          "source": "IPO Guru"
-        },
-        {
-          "as_of": "2026-12-17T08:02:00",
-          "captured_at": "2026-12-21T10:35:16.359255+00:00",
-          "gmp": 26.0,
-          "gmp_pct": 3.17,
-          "source": "investorgain.com"
-        },
-        {
-          "as_of": "2026-12-21T20:54:07+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
-          "gmp": 25.0,
-          "gmp_pct": 3.05,
           "source": "IPO Guru"
         }
       ]
@@ -1327,7 +942,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 212.11,
+      "gmp_age_hours": 217.16,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:07+00:00",
@@ -1345,9 +960,146 @@
         },
         {
           "as_of": "2026-12-21T20:54:07+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 7.0,
           "gmp_pct": 4.58,
+          "source": "IPO Guru"
+        }
+      ]
+    },
+    {
+      "company_name": "APPL Containers Limited",
+      "symbol": "APPLCONTNR",
+      "segment": "Mainboard",
+      "exchange": "NSE",
+      "start_date": "2026-12-17",
+      "end_date": "2026-12-21",
+      "issue_price": 819.0,
+      "price_low": 774.0,
+      "price_high": 819.0,
+      "listing_date": "2026-12-24",
+      "listing_price": 850.0,
+      "listing_price_basis": "NSE bhavcopy",
+      "listing_gain": 31.0,
+      "listing_gain_pct": 3.79,
+      "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
+      "gmp": 25.0,
+      "gmp_pct": 3.05,
+      "gmp_implied_price": 844.0,
+      "gmp_as_of": "2026-12-21T20:54:07+00:00",
+      "gmp_source": "IPO Guru",
+      "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
+      "gmp_freshness": "stale",
+      "gmp_age_hours": 217.16,
+      "gmp_history": [
+        {
+          "as_of": "2026-12-20T23:54:05+00:00",
+          "captured_at": "2026-12-21T00:25:00.312507+00:00",
+          "gmp": 30.0,
+          "gmp_pct": 3.66,
+          "source": "IPO Guru"
+        },
+        {
+          "as_of": "2026-12-17T08:02:00",
+          "captured_at": "2026-12-21T10:35:16.359255+00:00",
+          "gmp": 26.0,
+          "gmp_pct": 3.17,
+          "source": "investorgain.com"
+        },
+        {
+          "as_of": "2026-12-21T20:54:07+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
+          "gmp": 25.0,
+          "gmp_pct": 3.05,
+          "source": "IPO Guru"
+        }
+      ]
+    },
+    {
+      "company_name": "Carlsberg India Limited",
+      "symbol": "CARLINDIA",
+      "segment": "Mainboard",
+      "exchange": "NSE",
+      "start_date": "2026-12-17",
+      "end_date": "2026-12-21",
+      "issue_price": 425.0,
+      "price_low": 404.0,
+      "price_high": 425.0,
+      "listing_date": "2026-12-24",
+      "listing_price": 509.0,
+      "listing_price_basis": "NSE bhavcopy",
+      "listing_gain": 84.0,
+      "listing_gain_pct": 19.76,
+      "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
+      "gmp": 110.0,
+      "gmp_pct": 25.9,
+      "gmp_implied_price": 535.0,
+      "gmp_as_of": "2026-12-21T17:36:56+00:00",
+      "gmp_source": "IPO Guru",
+      "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
+      "gmp_freshness": "stale",
+      "gmp_age_hours": 220.45,
+      "gmp_history": [
+        {
+          "as_of": "2026-12-20T23:54:07+00:00",
+          "captured_at": "2026-12-21T00:25:00.312507+00:00",
+          "gmp": 88.0,
+          "gmp_pct": 20.71,
+          "source": "IPO Guru"
+        },
+        {
+          "as_of": "2026-12-17T08:02:00",
+          "captured_at": "2026-12-21T10:35:16.359255+00:00",
+          "gmp": 90.0,
+          "gmp_pct": 21.18,
+          "source": "investorgain.com"
+        },
+        {
+          "as_of": "2026-12-21T17:36:56+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
+          "gmp": 110.0,
+          "gmp_pct": 25.9,
+          "source": "IPO Guru"
+        }
+      ]
+    },
+    {
+      "company_name": "Hotel Polo Towers Limited",
+      "symbol": "HOTELPOLO",
+      "segment": "Mainboard",
+      "exchange": "NSE",
+      "start_date": "2026-12-17",
+      "end_date": "2026-12-21",
+      "issue_price": 268.0,
+      "price_low": 255.0,
+      "price_high": 268.0,
+      "listing_date": "2026-12-24",
+      "listing_price": 240.0,
+      "listing_price_basis": "NSE bhavcopy",
+      "listing_gain": -28.0,
+      "listing_gain_pct": -10.45,
+      "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
+      "gmp": 0.0,
+      "gmp_pct": 0.0,
+      "gmp_implied_price": 268.0,
+      "gmp_as_of": "2026-12-21T20:54:07+00:00",
+      "gmp_source": "IPO Guru",
+      "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
+      "gmp_freshness": "stale",
+      "gmp_age_hours": 217.16,
+      "gmp_history": [
+        {
+          "as_of": "2026-12-20T23:54:06+00:00",
+          "captured_at": "2026-12-21T00:25:00.312507+00:00",
+          "gmp": 0.0,
+          "gmp_pct": 0.0,
+          "source": "IPO Guru"
+        },
+        {
+          "as_of": "2026-12-21T20:54:07+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
+          "gmp": 0.0,
+          "gmp_pct": 0.0,
           "source": "IPO Guru"
         }
       ]
@@ -1375,7 +1127,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 212.11,
+      "gmp_age_hours": 217.16,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:14+00:00",
@@ -1386,50 +1138,9 @@
         },
         {
           "as_of": "2026-12-21T20:54:10+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 0.0,
           "gmp_pct": 0.0,
-          "source": "IPO Guru"
-        }
-      ]
-    },
-    {
-      "company_name": "Svatantra Microfin Limited",
-      "symbol": "SVATANTRA",
-      "segment": "Mainboard",
-      "exchange": "NSE",
-      "start_date": "2026-12-16",
-      "end_date": "2026-12-18",
-      "issue_price": 110.0,
-      "price_low": 104.0,
-      "price_high": 110.0,
-      "listing_date": "2026-12-23",
-      "listing_price": 112.0,
-      "listing_price_basis": "NSE bhavcopy",
-      "listing_gain": 2.0,
-      "listing_gain_pct": 1.82,
-      "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
-      "gmp": 1.5,
-      "gmp_pct": 1.36,
-      "gmp_implied_price": 111.5,
-      "gmp_as_of": "2026-12-21T20:54:06+00:00",
-      "gmp_source": "IPO Guru",
-      "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
-      "gmp_freshness": "stale",
-      "gmp_age_hours": 212.11,
-      "gmp_history": [
-        {
-          "as_of": "2026-12-20T23:54:03+00:00",
-          "captured_at": "2026-12-21T00:25:00.312507+00:00",
-          "gmp": 1.5,
-          "gmp_pct": 1.36,
-          "source": "IPO Guru"
-        },
-        {
-          "as_of": "2026-12-21T20:54:06+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
-          "gmp": 1.5,
-          "gmp_pct": 1.36,
           "source": "IPO Guru"
         }
       ]
@@ -1457,7 +1168,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 216.4,
+      "gmp_age_hours": 221.45,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:04+00:00",
@@ -1468,9 +1179,50 @@
         },
         {
           "as_of": "2026-12-21T16:36:54+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 2.5,
           "gmp_pct": 3.5,
+          "source": "IPO Guru"
+        }
+      ]
+    },
+    {
+      "company_name": "Svatantra Microfin Limited",
+      "symbol": "SVATANTRA",
+      "segment": "Mainboard",
+      "exchange": "NSE",
+      "start_date": "2026-12-16",
+      "end_date": "2026-12-18",
+      "issue_price": 110.0,
+      "price_low": 104.0,
+      "price_high": 110.0,
+      "listing_date": "2026-12-23",
+      "listing_price": 112.0,
+      "listing_price_basis": "NSE bhavcopy",
+      "listing_gain": 2.0,
+      "listing_gain_pct": 1.82,
+      "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
+      "gmp": 1.5,
+      "gmp_pct": 1.36,
+      "gmp_implied_price": 111.5,
+      "gmp_as_of": "2026-12-21T20:54:06+00:00",
+      "gmp_source": "IPO Guru",
+      "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
+      "gmp_freshness": "stale",
+      "gmp_age_hours": 217.16,
+      "gmp_history": [
+        {
+          "as_of": "2026-12-20T23:54:03+00:00",
+          "captured_at": "2026-12-21T00:25:00.312507+00:00",
+          "gmp": 1.5,
+          "gmp_pct": 1.36,
+          "source": "IPO Guru"
+        },
+        {
+          "as_of": "2026-12-21T20:54:06+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
+          "gmp": 1.5,
+          "gmp_pct": 1.36,
           "source": "IPO Guru"
         }
       ]
@@ -1498,7 +1250,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 212.11,
+      "gmp_age_hours": 217.16,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:13+00:00",
@@ -1509,7 +1261,7 @@
         },
         {
           "as_of": "2026-12-21T20:54:10+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 2.0,
           "gmp_pct": 1.03,
           "source": "IPO Guru"
@@ -1539,7 +1291,7 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 212.11,
+      "gmp_age_hours": 217.16,
       "gmp_history": [
         {
           "as_of": "2026-12-20T23:54:13+00:00",
@@ -1550,7 +1302,7 @@
         },
         {
           "as_of": "2026-12-21T20:54:09+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 2.0,
           "gmp_pct": 1.69,
           "source": "IPO Guru"
@@ -1580,11 +1332,11 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 325.51,
+      "gmp_age_hours": 330.56,
       "gmp_history": [
         {
           "as_of": "2026-12-17T03:30:13+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 49.0,
           "gmp_pct": 38.58,
           "source": "IPO Guru"
@@ -1618,40 +1370,6 @@
       "gmp_history": []
     },
     {
-      "company_name": "Social Worth Technologies Limited",
-      "symbol": "FIBE",
-      "segment": "Mainboard",
-      "exchange": "NSE",
-      "start_date": "2026-12-10",
-      "end_date": "2026-12-14",
-      "issue_price": 179.0,
-      "price_low": 170.0,
-      "price_high": 179.0,
-      "listing_date": "2026-12-17",
-      "listing_price": 177.95,
-      "listing_price_basis": "NSE bhavcopy",
-      "listing_gain": -1.05,
-      "listing_gain_pct": -0.59,
-      "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
-      "gmp": 3.0,
-      "gmp_pct": 1.68,
-      "gmp_implied_price": 182.0,
-      "gmp_as_of": "2026-12-17T02:54:04+00:00",
-      "gmp_source": "IPO Guru",
-      "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
-      "gmp_freshness": "stale",
-      "gmp_age_hours": 326.11,
-      "gmp_history": [
-        {
-          "as_of": "2026-12-17T02:54:04+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
-          "gmp": 3.0,
-          "gmp_pct": 1.68,
-          "source": "IPO Guru"
-        }
-      ]
-    },
-    {
       "company_name": "Lalbaba Engineering Limited",
       "symbol": "LALBABA",
       "segment": "Mainboard",
@@ -1674,11 +1392,11 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 326.11,
+      "gmp_age_hours": 331.16,
       "gmp_history": [
         {
           "as_of": "2026-12-17T02:54:04+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 114.0,
           "gmp_pct": 27.01,
           "source": "IPO Guru"
@@ -1686,35 +1404,35 @@
       ]
     },
     {
-      "company_name": "InCred Holdings Limited",
-      "symbol": "INCRDFIN",
+      "company_name": "Social Worth Technologies Limited",
+      "symbol": "FIBE",
       "segment": "Mainboard",
       "exchange": "NSE",
-      "start_date": "2026-12-09",
-      "end_date": "2026-12-11",
-      "issue_price": 130.0,
-      "price_low": 123.0,
-      "price_high": 130.0,
-      "listing_date": "2026-12-16",
-      "listing_price": 129.8,
+      "start_date": "2026-12-10",
+      "end_date": "2026-12-14",
+      "issue_price": 179.0,
+      "price_low": 170.0,
+      "price_high": 179.0,
+      "listing_date": "2026-12-17",
+      "listing_price": 177.95,
       "listing_price_basis": "NSE bhavcopy",
-      "listing_gain": -0.2,
-      "listing_gain_pct": -0.15,
+      "listing_gain": -1.05,
+      "listing_gain_pct": -0.59,
       "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
-      "gmp": -3.0,
-      "gmp_pct": -2.31,
-      "gmp_implied_price": 127.0,
-      "gmp_as_of": "2026-12-16T02:54:03+00:00",
+      "gmp": 3.0,
+      "gmp_pct": 1.68,
+      "gmp_implied_price": 182.0,
+      "gmp_as_of": "2026-12-17T02:54:04+00:00",
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 350.11,
+      "gmp_age_hours": 331.16,
       "gmp_history": [
         {
-          "as_of": "2026-12-16T02:54:03+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
-          "gmp": -3.0,
-          "gmp_pct": -2.31,
+          "as_of": "2026-12-17T02:54:04+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
+          "gmp": 3.0,
+          "gmp_pct": 1.68,
           "source": "IPO Guru"
         }
       ]
@@ -1742,13 +1460,47 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 350.11,
+      "gmp_age_hours": 355.16,
       "gmp_history": [
         {
           "as_of": "2026-12-16T02:54:03+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 0.0,
           "gmp_pct": 0.0,
+          "source": "IPO Guru"
+        }
+      ]
+    },
+    {
+      "company_name": "InCred Holdings Limited",
+      "symbol": "INCRDFIN",
+      "segment": "Mainboard",
+      "exchange": "NSE",
+      "start_date": "2026-12-09",
+      "end_date": "2026-12-11",
+      "issue_price": 130.0,
+      "price_low": 123.0,
+      "price_high": 130.0,
+      "listing_date": "2026-12-16",
+      "listing_price": 129.8,
+      "listing_price_basis": "NSE bhavcopy",
+      "listing_gain": -0.2,
+      "listing_gain_pct": -0.15,
+      "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
+      "gmp": -3.0,
+      "gmp_pct": -2.31,
+      "gmp_implied_price": 127.0,
+      "gmp_as_of": "2026-12-16T02:54:03+00:00",
+      "gmp_source": "IPO Guru",
+      "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
+      "gmp_freshness": "stale",
+      "gmp_age_hours": 355.16,
+      "gmp_history": [
+        {
+          "as_of": "2026-12-16T02:54:03+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
+          "gmp": -3.0,
+          "gmp_pct": -2.31,
           "source": "IPO Guru"
         }
       ]
@@ -1776,11 +1528,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 348.89,
+      "gmp_age_hours": 353.95,
       "gmp_history": [
         {
           "as_of": "2026-12-16T09:37:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 0.5,
           "gmp_pct": 0.47,
           "source": "investorgain.com"
@@ -1810,11 +1562,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 372.89,
+      "gmp_age_hours": 377.95,
       "gmp_history": [
         {
           "as_of": "2026-12-15T09:37:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 6.0,
           "gmp_pct": 2.7,
           "source": "investorgain.com"
@@ -1844,11 +1596,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 372.89,
+      "gmp_age_hours": 377.95,
       "gmp_history": [
         {
           "as_of": "2026-12-15T09:37:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 26.0,
           "gmp_pct": 10.83,
           "source": "investorgain.com"
@@ -1878,11 +1630,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 396.89,
+      "gmp_age_hours": 401.95,
       "gmp_history": [
         {
           "as_of": "2026-12-14T09:37:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 0.5,
           "gmp_pct": 0.33,
           "source": "investorgain.com"
@@ -1912,11 +1664,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 396.89,
+      "gmp_age_hours": 401.95,
       "gmp_history": [
         {
           "as_of": "2026-12-14T09:37:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 3.0,
           "gmp_pct": 4.29,
           "source": "investorgain.com"
@@ -1946,47 +1698,13 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 396.89,
+      "gmp_age_hours": 401.95,
       "gmp_history": [
         {
           "as_of": "2026-12-14T09:37:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 1.0,
           "gmp_pct": 1.23,
-          "source": "investorgain.com"
-        }
-      ]
-    },
-    {
-      "company_name": "Integris Medtech Limited",
-      "symbol": "INTEGRIS",
-      "segment": "Mainboard",
-      "exchange": "NSE",
-      "start_date": "2026-12-04",
-      "end_date": "2026-12-08",
-      "issue_price": 473.0,
-      "price_low": 450.0,
-      "price_high": 473.0,
-      "listing_date": "2026-12-11",
-      "listing_price": 480.0,
-      "listing_price_basis": "NSE bhavcopy",
-      "listing_gain": 7.0,
-      "listing_gain_pct": 1.48,
-      "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
-      "gmp": 12.0,
-      "gmp_pct": 2.54,
-      "gmp_implied_price": 485.0,
-      "gmp_as_of": "2026-12-11T09:37:00",
-      "gmp_source": "investorgain.com",
-      "gmp_source_url": null,
-      "gmp_freshness": "stale",
-      "gmp_age_hours": 468.89,
-      "gmp_history": [
-        {
-          "as_of": "2026-12-11T09:37:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
-          "gmp": 12.0,
-          "gmp_pct": 2.54,
           "source": "investorgain.com"
         }
       ]
@@ -2014,11 +1732,11 @@
       "gmp_source": "IPO Guru",
       "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
       "gmp_freshness": "stale",
-      "gmp_age_hours": 470.11,
+      "gmp_age_hours": 475.16,
       "gmp_history": [
         {
           "as_of": "2026-12-11T02:54:04+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 0.0,
           "gmp_pct": 0.0,
           "source": "IPO Guru"
@@ -2048,13 +1766,47 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 468.89,
+      "gmp_age_hours": 473.95,
       "gmp_history": [
         {
           "as_of": "2026-12-11T09:37:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 14.0,
           "gmp_pct": 2.18,
+          "source": "investorgain.com"
+        }
+      ]
+    },
+    {
+      "company_name": "Integris Medtech Limited",
+      "symbol": "INTEGRIS",
+      "segment": "Mainboard",
+      "exchange": "NSE",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-08",
+      "issue_price": 473.0,
+      "price_low": 450.0,
+      "price_high": 473.0,
+      "listing_date": "2026-12-11",
+      "listing_price": 480.0,
+      "listing_price_basis": "NSE bhavcopy",
+      "listing_gain": 7.0,
+      "listing_gain_pct": 1.48,
+      "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
+      "gmp": 12.0,
+      "gmp_pct": 2.54,
+      "gmp_implied_price": 485.0,
+      "gmp_as_of": "2026-12-11T09:37:00",
+      "gmp_source": "investorgain.com",
+      "gmp_source_url": null,
+      "gmp_freshness": "stale",
+      "gmp_age_hours": 473.95,
+      "gmp_history": [
+        {
+          "as_of": "2026-12-11T09:37:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
+          "gmp": 12.0,
+          "gmp_pct": 2.54,
           "source": "investorgain.com"
         }
       ]
@@ -2108,11 +1860,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 492.89,
+      "gmp_age_hours": 497.95,
       "gmp_history": [
         {
           "as_of": "2026-12-10T09:37:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 213.0,
           "gmp_pct": 32.42,
           "source": "investorgain.com"
@@ -2142,11 +1894,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 516.89,
+      "gmp_age_hours": 521.95,
       "gmp_history": [
         {
           "as_of": "2026-12-09T09:37:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 1.3,
           "gmp_pct": 1.17,
           "source": "investorgain.com"
@@ -2176,11 +1928,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 516.89,
+      "gmp_age_hours": 521.95,
       "gmp_history": [
         {
           "as_of": "2026-12-09T09:37:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 12.75,
           "gmp_pct": 19.62,
           "source": "investorgain.com"
@@ -2210,11 +1962,11 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 540.83,
+      "gmp_age_hours": 545.88,
       "gmp_history": [
         {
           "as_of": "2026-12-08T09:41:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 13.0,
           "gmp_pct": 7.56,
           "source": "investorgain.com"
@@ -2244,48 +1996,14 @@
       "gmp_source": "investorgain.com",
       "gmp_source_url": null,
       "gmp_freshness": "stale",
-      "gmp_age_hours": 540.83,
+      "gmp_age_hours": 545.88,
       "gmp_history": [
         {
           "as_of": "2026-12-08T09:41:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
+          "captured_at": "2026-12-30T22:03:52.811667+00:00",
           "gmp": 13.0,
           "gmp_pct": 7.22,
           "source": "investorgain.com"
-        }
-      ]
-    },
-    {
-      "company_name": "Airpro Technology India Limited",
-      "symbol": "AIRPRO",
-      "segment": "SME",
-      "exchange": "NSE",
-      "start_date": "2026-11-27",
-      "end_date": "2026-12-01",
-      "issue_price": 99.0,
-      "price_low": 99.0,
-      "price_high": 99.0,
-      "listing_date": "2026-12-04",
-      "listing_price": null,
-      "listing_price_basis": null,
-      "listing_gain": null,
-      "listing_gain_pct": null,
-      "source_url": "https://www.nseindia.in/market-data/all-upcoming-issues-ipo",
-      "gmp": 0.0,
-      "gmp_pct": 0.0,
-      "gmp_implied_price": 99.0,
-      "gmp_as_of": "2026-12-04T02:54:05+00:00",
-      "gmp_source": "IPO Guru",
-      "gmp_source_url": "https://www.ipoguru.in/ipo-gmp",
-      "gmp_freshness": "stale",
-      "gmp_age_hours": 638.11,
-      "gmp_history": [
-        {
-          "as_of": "2026-12-04T02:54:05+00:00",
-          "captured_at": "2026-12-30T17:00:37.987160+00:00",
-          "gmp": 0.0,
-          "gmp_pct": 0.0,
-          "source": "IPO Guru"
         }
       ]
     }
@@ -2304,17 +2022,19 @@
     "method": "Latest timestamped GMP strictly before 10:00 IST on listing day vs actual listing-day opening premium; retrospective only."
   },
   "gmp_summary": {
-    "matched": 4,
-    "fresh": 3,
-    "delayed": 1,
+    "matched": 0,
+    "fresh": 0,
+    "delayed": 0,
     "stale": 0,
     "missing": 0
   },
-  "source_errors": [],
+  "source_errors": [
+    "BSE public issues: endpoint returned no Table rows"
+  ],
   "notes": {
     "closed_visibility_days": 30,
     "listing_gain_basis": "Listing-day opening price less issue price; upper price band is used if final issue price is not published.",
-    "gmp": "Matched 4/4 open issues; 3 fresh, 1 delayed, 0 stale. EJI/Today GMP feeds; unofficial.",
+    "gmp": "Matched 0/0 open issues; 0 fresh, 0 delayed, 0 stale. EJI/Today GMP feeds; unofficial.",
     "gmp_warning": "GMP is unofficial, off-exchange, unverified and may be wrong, late or missing. Always inspect the source timestamp.",
     "gmp_history": "Timestamped observations retained for 365 days; duplicate source timestamps are deduplicated.",
     "gmp_sources": "EJI (InvestorGain-derived) and optional IPO Guru API. IPO Guru attribution is required when its API is enabled.",
