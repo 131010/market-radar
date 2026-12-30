@@ -369,15 +369,16 @@ def _official_index_csv(expected_as_of, exchange):
                 "period": "D",
             }
             headers = {
-                **UA,
-                "Accept": "text/csv,application/json,text/plain,*/*",
-                "Origin": "https://www.bseindia.com",
-                "Referer": "https://www.bseindia.com/indices/IndexArchiveData.html",
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36",
+                "Accept": "application/json, text/plain, */*",
+                "Accept-Language": "en-US,en;q=0.5",
+                "Origin": "https://www.bseindia.com/",
+                "Referer": "https://www.bseindia.com/",
+                "Connection": "keep-alive",
+                "Sec-Fetch-Site": "same-site",
             }
             session = requests.Session()
             session.headers.update(headers)
-            # BSE's public archive endpoint expects a browser-origin session.
-            session.get("https://www.bseindia.com/indices/IndexArchiveData.html", timeout=15)
             response = session.get(url, params=params, timeout=20)
         response.raise_for_status()
         frame = pd.read_csv(io.StringIO(response.text))
