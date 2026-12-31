@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T21:32:01.701910+00:00",
+  "generated_at": "2026-12-31T21:47:13.061898+00:00",
   "universe_count": 3264,
   "market": {
     "regime": "calm",
@@ -10,7 +10,7 @@
       "previous_as_of": "2026-12-30",
       "price_source": "NSE official bhavcopy",
       "provider_detail": "Supabase public.price_bars (provider=nse_bhavcopy)",
-      "data_status": "stale_cached",
+      "data_status": "current",
       "change_method": "NSE official close versus previous NSE bhavcopy close; common trading sessions",
       "universe_count": 3264,
       "valid_count": 3049,
@@ -30509,8 +30509,7 @@
           "as_of": "2026-12-31",
           "previous_as_of": "2026-12-30"
         }
-      ],
-      "refresh_error": "APIError: {'message': 'canceling statement due to statement timeout', 'code': '57014', 'hint': None, 'details': None}"
+      ]
     },
     "indices": {
       "nifty_50": {
@@ -30519,8 +30518,8 @@
         "change_pct": 0.92,
         "as_of": "2026-12-31",
         "data_status": "current",
-        "refresh_status": "official_archive",
-        "detail": "Official NSE daily index archive for 2026-12-31.",
+        "refresh_status": "cached_same_session",
+        "detail": "Retained last verified close for official NSE session 2026-12-31; Yahoo history temporarily unavailable.",
         "series": [
           25227.95,
           25514.3,
@@ -30569,8 +30568,8 @@
         "change_pct": 0.49,
         "as_of": "2026-12-31",
         "data_status": "current",
-        "refresh_status": "official_archive",
-        "detail": "Official NSE daily index archive for 2026-12-31.",
+        "refresh_status": "cached_same_session",
+        "detail": "Retained last verified close for official NSE session 2026-12-31; Yahoo history temporarily unavailable.",
         "series": [
           62038.65,
           63063.0,
@@ -30610,8 +30609,8 @@
         "change_pct": 1.09,
         "as_of": "2026-12-31",
         "data_status": "current",
-        "refresh_status": "official_archive",
-        "detail": "Official NSE daily index archive for 2026-12-31.",
+        "refresh_status": "cached_same_session",
+        "detail": "Retained last verified close for official NSE session 2026-12-31; Yahoo history temporarily unavailable.",
         "series": [
           31262.3,
           30919.45,
@@ -30677,35 +30676,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 42,
-      "latency_ms": 133,
+      "latency_ms": 55,
       "detail": "42 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 49,
+      "latency_ms": 250,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 106,
-      "latency_ms": 1161,
+      "latency_ms": 1074,
       "detail": "106 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 34,
-      "latency_ms": 197,
+      "latency_ms": 49,
       "detail": "34 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 33,
-      "latency_ms": 92,
+      "latency_ms": 72,
       "detail": "33 headlines"
     }
   ],
