@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T23:38:10.409821+00:00",
+  "generated_at": "2026-12-31T23:46:49.165304+00:00",
   "universe_count": 3264,
   "market": {
     "regime": "calm",
@@ -30676,35 +30676,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 42,
-      "latency_ms": 255,
+      "latency_ms": 116,
       "detail": "42 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 359,
+      "latency_ms": 81,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 106,
-      "latency_ms": 349,
+      "latency_ms": 302,
       "detail": "106 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 34,
-      "latency_ms": 140,
+      "latency_ms": 201,
       "detail": "34 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 33,
-      "latency_ms": 79,
+      "latency_ms": 102,
       "detail": "33 headlines"
     }
   ],
@@ -42774,6 +42774,296 @@
           "source": "Zerodha Pulse",
           "link": "https://www.ndtvprofit.com/india/130-burgers-in-noida-15-cakes-for-rs-35-941-in-puducherry-swiggys-wildest-new-years-eve-orders-so-far-12536114#publisher=newsstand",
           "published": "2026-12-31T16:51:27+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "GERMAN",
+      "name": "German Green Steel and Power Limited",
+      "sector": "Basic Materials",
+      "event": "M&A or stake",
+      "mode": "silent",
+      "mentions": 1,
+      "sources": 1,
+      "heat": 5,
+      "news_age_days": 0,
+      "usual_move": 2.4,
+      "priced_in": 0,
+      "price": 100.11,
+      "rsi": 34.1,
+      "d50": -6.3,
+      "d200": null,
+      "high_gap": 22.0,
+      "volume_x": 1.1,
+      "vol_persist": false,
+      "close_str": 0.22,
+      "move_since_news": 0.0,
+      "nifty_move": 0.0,
+      "alpha_since_news": 0.0,
+      "pre_news_move": -7.3,
+      "pre_news_vol_x": 0.23,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 4.5,
+      "quality_score": 7.5,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 20.84,
+          "own": 22.38,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 0.81,
+          "own": 1.13,
+          "own_years": 3,
+          "peer": null,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": 1.76,
+          "own": 1.26,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 8.73,
+          "own": 6.67,
+          "own_years": 2,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 3,
+        "to": 4,
+        "bp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "roce": [
+          20.8,
+          15.0
+        ],
+        "margin": [
+          8.7,
+          14.0
+        ],
+        "debt": [
+          72,
+          75
+        ],
+        "cf": [
+          100,
+          70
+        ],
+        "val": [
+          95,
+          65
+        ]
+      },
+      "peers": [],
+      "pe": 9.1,
+      "pe_peer": null,
+      "series": [
+        100.0,
+        100.7,
+        100.29,
+        98.1,
+        97.31,
+        96.52,
+        97.44,
+        98.0,
+        97.78,
+        96.25,
+        100.12,
+        101.83,
+        99.51,
+        96.56,
+        95.1,
+        92.81
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-12-02",
+          "o": 109.26,
+          "h": 113.34,
+          "l": 108.32,
+          "c": 110.01,
+          "v": 376791
+        },
+        {
+          "d": "2026-12-03",
+          "o": 109.5,
+          "h": 110.58,
+          "l": 107.24,
+          "c": 109.36,
+          "v": 202620
+        },
+        {
+          "d": "2026-12-04",
+          "o": 108.69,
+          "h": 111.69,
+          "l": 108.18,
+          "c": 109.46,
+          "v": 226112
+        },
+        {
+          "d": "2026-12-07",
+          "o": 109.77,
+          "h": 110.88,
+          "l": 108.5,
+          "c": 109.66,
+          "v": 170517
+        },
+        {
+          "d": "2026-12-08",
+          "o": 109.4,
+          "h": 110.45,
+          "l": 107.5,
+          "c": 107.87,
+          "v": 190160
+        },
+        {
+          "d": "2026-12-09",
+          "o": 108.86,
+          "h": 109.25,
+          "l": 107.8,
+          "c": 108.62,
+          "v": 183627
+        },
+        {
+          "d": "2026-12-10",
+          "o": 108.79,
+          "h": 109.3,
+          "l": 107.3,
+          "c": 108.18,
+          "v": 193741
+        },
+        {
+          "d": "2026-12-11",
+          "o": 107.5,
+          "h": 108.41,
+          "l": 104.65,
+          "c": 105.82,
+          "v": 208318
+        },
+        {
+          "d": "2026-12-14",
+          "o": 105.78,
+          "h": 106.9,
+          "l": 103.97,
+          "c": 104.97,
+          "v": 212894
+        },
+        {
+          "d": "2026-12-15",
+          "o": 105.99,
+          "h": 106.2,
+          "l": 103.8,
+          "c": 104.12,
+          "v": 101890
+        },
+        {
+          "d": "2026-12-16",
+          "o": 104.0,
+          "h": 107.65,
+          "l": 103.66,
+          "c": 105.11,
+          "v": 228249
+        },
+        {
+          "d": "2026-12-17",
+          "o": 105.2,
+          "h": 106.11,
+          "l": 104.3,
+          "c": 105.71,
+          "v": 165583
+        },
+        {
+          "d": "2026-12-18",
+          "o": 105.82,
+          "h": 108.94,
+          "l": 104.5,
+          "c": 105.47,
+          "v": 349613
+        },
+        {
+          "d": "2026-12-21",
+          "o": 105.47,
+          "h": 105.98,
+          "l": 102.9,
+          "c": 103.82,
+          "v": 259274
+        },
+        {
+          "d": "2026-12-22",
+          "o": 103.94,
+          "h": 108.9,
+          "l": 100.91,
+          "c": 108.0,
+          "v": 538630
+        },
+        {
+          "d": "2026-12-23",
+          "o": 108.29,
+          "h": 116.9,
+          "l": 108.29,
+          "c": 109.84,
+          "v": 1803875
+        },
+        {
+          "d": "2026-12-24",
+          "o": 110.73,
+          "h": 111.5,
+          "l": 106.91,
+          "c": 107.34,
+          "v": 162935
+        },
+        {
+          "d": "2026-12-28",
+          "o": 106.0,
+          "h": 106.8,
+          "l": 103.3,
+          "c": 104.16,
+          "v": 227428
+        },
+        {
+          "d": "2026-12-29",
+          "o": 103.8,
+          "h": 104.7,
+          "l": 101.5,
+          "c": 102.58,
+          "v": 298711
+        },
+        {
+          "d": "2026-12-30",
+          "o": 103.01,
+          "h": 103.95,
+          "l": 99.01,
+          "c": 100.11,
+          "v": 347535
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Raymond shares rise over 3% as subsidiary to acquire German aerospace firm",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/raymond-shares-rise-over-3-as-subsidiary-to-acquire-german-aerospace-firm-126123100512_1.html",
+          "published": "2026-12-31T09:20:51+00:00",
           "roundup": false
         }
       ]
