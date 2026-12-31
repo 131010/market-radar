@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T19:07:14.468097+00:00",
+  "generated_at": "2026-12-31T19:16:59.805657+00:00",
   "universe_count": 3263,
   "market": {
     "regime": "calm",
@@ -30750,35 +30750,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 42,
-      "latency_ms": 87,
+      "latency_ms": 237,
       "detail": "42 headlines"
     },
     {
       "name": "Moneycontrol",
-      "status": "warn",
+      "status": "ok",
       "count": 0,
-      "latency_ms": 481,
+      "latency_ms": 302,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 106,
-      "latency_ms": 382,
+      "latency_ms": 347,
       "detail": "106 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 34,
-      "latency_ms": 69,
+      "latency_ms": 284,
       "detail": "34 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 33,
-      "latency_ms": 126,
+      "latency_ms": 99,
       "detail": "33 headlines"
     }
   ],
@@ -38088,322 +38088,6 @@
       ]
     },
     {
-      "symbol": "CUPID",
-      "name": "Cupid Limited",
-      "sector": "Fast Moving Consumer Goods",
-      "event": "Capital action",
-      "mode": "heat",
-      "mentions": 3,
-      "sources": 2,
-      "heat": 11,
-      "news_age_days": 1,
-      "usual_move": 2.5,
-      "priced_in": 0,
-      "price": 292.05,
-      "rsi": 25.5,
-      "d50": -23.4,
-      "d200": 21.8,
-      "high_gap": 37.9,
-      "volume_x": 5.2,
-      "vol_persist": true,
-      "close_str": 0.18,
-      "move_since_news": -23.0,
-      "nifty_move": -0.8,
-      "alpha_since_news": -22.2,
-      "pre_news_move": -12.1,
-      "pre_news_vol_x": 1.13,
-      "leaky": true,
-      "conviction_tag": "Retail Spike",
-      "timing_score": 3.0,
-      "quality_score": 7.5,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 30.79,
-          "own": 19.67,
-          "own_years": 3,
-          "peer": 19.39,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 0.13,
-          "own": 0.05,
-          "own_years": 3,
-          "peer": 0.73,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": 0.43,
-          "own": 0.32,
-          "own_years": 3,
-          "peer": 1.58,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 31.64,
-          "own": 24.17,
-          "own_years": 3,
-          "peer": 7.74,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 3,
-        "to": 4,
-        "bp": 3,
-        "tp": 4
-      },
-      "metrics": {
-        "roce": [
-          30.8,
-          19.4
-        ],
-        "margin": [
-          31.6,
-          7.7
-        ],
-        "debt": [
-          95,
-          74
-        ],
-        "cf": [
-          34,
-          100
-        ],
-        "val": [
-          15,
-          68
-        ]
-      },
-      "peers": [
-        "ABDL",
-        "AVANTIFEED",
-        "AWL",
-        "BALRAMCHIN"
-      ],
-      "pe": 234.3,
-      "pe_peer": 26.6,
-      "series": [
-        100.0,
-        105.86,
-        106.0,
-        104.89,
-        98.7,
-        99.72,
-        100.54,
-        97.17,
-        99.85,
-        97.34,
-        90.85,
-        92.05,
-        91.4,
-        84.25,
-        85.52,
-        65.85
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-12-02",
-          "o": 433.7,
-          "h": 439.0,
-          "l": 425.4,
-          "c": 431.15,
-          "v": 12141656
-        },
-        {
-          "d": "2026-12-03",
-          "o": 434.0,
-          "h": 434.5,
-          "l": 411.15,
-          "c": 429.15,
-          "v": 6819615
-        },
-        {
-          "d": "2026-12-04",
-          "o": 428.75,
-          "h": 440.5,
-          "l": 427.4,
-          "c": 439.9,
-          "v": 12300916
-        },
-        {
-          "d": "2026-12-07",
-          "o": 442.15,
-          "h": 454.0,
-          "l": 438.0,
-          "c": 453.75,
-          "v": 19571657
-        },
-        {
-          "d": "2026-12-08",
-          "o": 455.65,
-          "h": 459.25,
-          "l": 441.0,
-          "c": 443.5,
-          "v": 12781040
-        },
-        {
-          "d": "2026-12-09",
-          "o": 444.0,
-          "h": 469.95,
-          "l": 433.15,
-          "c": 469.5,
-          "v": 28232436
-        },
-        {
-          "d": "2026-12-10",
-          "o": 469.0,
-          "h": 475.0,
-          "l": 456.75,
-          "c": 470.1,
-          "v": 13283439
-        },
-        {
-          "d": "2026-12-11",
-          "o": 469.0,
-          "h": 473.0,
-          "l": 462.2,
-          "c": 465.2,
-          "v": 6890919
-        },
-        {
-          "d": "2026-12-14",
-          "o": 466.6,
-          "h": 467.9,
-          "l": 433.2,
-          "c": 437.75,
-          "v": 21189407
-        },
-        {
-          "d": "2026-12-15",
-          "o": 439.3,
-          "h": 444.7,
-          "l": 408.6,
-          "c": 442.25,
-          "v": 37227163
-        },
-        {
-          "d": "2026-12-16",
-          "o": 444.0,
-          "h": 452.0,
-          "l": 441.0,
-          "c": 445.9,
-          "v": 11487626
-        },
-        {
-          "d": "2026-12-17",
-          "o": 444.25,
-          "h": 444.5,
-          "l": 428.0,
-          "c": 430.95,
-          "v": 7594123
-        },
-        {
-          "d": "2026-12-18",
-          "o": 432.45,
-          "h": 446.0,
-          "l": 420.55,
-          "c": 442.85,
-          "v": 8396283
-        },
-        {
-          "d": "2026-12-21",
-          "o": 442.85,
-          "h": 444.25,
-          "l": 430.0,
-          "c": 431.7,
-          "v": 5133573
-        },
-        {
-          "d": "2026-12-22",
-          "o": 434.0,
-          "h": 438.45,
-          "l": 396.15,
-          "c": 402.9,
-          "v": 24204181
-        },
-        {
-          "d": "2026-12-23",
-          "o": 404.1,
-          "h": 412.9,
-          "l": 392.7,
-          "c": 408.25,
-          "v": 14039515
-        },
-        {
-          "d": "2026-12-24",
-          "o": 410.0,
-          "h": 410.85,
-          "l": 392.0,
-          "c": 405.35,
-          "v": 8372007
-        },
-        {
-          "d": "2026-12-28",
-          "o": 402.0,
-          "h": 405.0,
-          "l": 371.0,
-          "c": 373.65,
-          "v": 21211792
-        },
-        {
-          "d": "2026-12-29",
-          "o": 377.0,
-          "h": 404.95,
-          "l": 375.6,
-          "c": 379.3,
-          "v": 34779784
-        },
-        {
-          "d": "2026-12-30",
-          "o": 379.8,
-          "h": 381.85,
-          "l": 273.0,
-          "c": 292.05,
-          "v": 85259740
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "CUPID shares crash:  ₹28,550 crore gone in a month! 5 lessons for investors after a multibagger rally",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/cupid-shares-crash-rs-28-550-crore-gone-in-a-month-5-lessons-for-investors-after-a-multibagger-rally-11798708028299.html",
-          "published": "2026-12-31T11:58:07+00:00",
-          "roundup": false
-        },
-        {
-          "title": "Sharp fall: Cupid tanks 41% in 2 days; Baazar Style sheds 29% in 4 days",
-          "source": "Business Standard",
-          "link": "https://www.business-standard.com/markets/news/sharp-fall-cupid-tanks-41-in-2-days-baazar-style-sheds-29-in-4-days-126123100325_1.html",
-          "published": "2026-12-31T06:57:03+00:00",
-          "roundup": true
-        },
-        {
-          "title": "Cupid share price crashes another 20% after F&amp;O debut. Should you buy multibagger stock after 51% fall or avoid?",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/cupid-share-price-stock-crashes-another-20-after-f-o-debut-should-you-buy-the-multibagger-after-51-fall-or-avoid-11798694977769.html",
-          "published": "2026-12-31T05:56:03+00:00",
-          "roundup": false
-        },
-        {
-          "title": "F&O debut, buyback limbo drag Cupid, Patanjali Foods shares down 23%",
-          "source": "Business Standard",
-          "link": "https://www.business-standard.com/markets/news/f-o-debut-buyback-limbo-drag-cupid-patanjali-foods-shares-down-23-126123000995_1.html",
-          "published": "2026-12-30T17:21:33+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
       "symbol": "PATANJALI",
       "name": "Patanjali Foods Limited",
       "sector": "Fast Moving Consumer Goods",
@@ -39320,6 +39004,315 @@
           "link": "https://economictimes.indiatimes.com/markets/stocks/news/tata-motors-pv-and-tcs-among-6-tata-group-stocks-that-fell-over-20-in-2026-how-many-do-you-own/slideshow/137164791.cms",
           "published": "2026-12-30T07:55:28+00:00",
           "roundup": true
+        }
+      ]
+    },
+    {
+      "symbol": "CUPID",
+      "name": "Cupid Limited",
+      "sector": "Fast Moving Consumer Goods",
+      "event": "Capital action",
+      "mode": "heat",
+      "mentions": 2,
+      "sources": 2,
+      "heat": 10,
+      "news_age_days": 1,
+      "usual_move": 2.5,
+      "priced_in": 0,
+      "price": 292.05,
+      "rsi": 25.5,
+      "d50": -23.4,
+      "d200": 21.8,
+      "high_gap": 37.9,
+      "volume_x": 5.2,
+      "vol_persist": true,
+      "close_str": 0.18,
+      "move_since_news": -23.0,
+      "nifty_move": -0.8,
+      "alpha_since_news": -22.2,
+      "pre_news_move": -12.1,
+      "pre_news_vol_x": 1.13,
+      "leaky": true,
+      "conviction_tag": "Retail Spike",
+      "timing_score": 3.0,
+      "quality_score": 7.5,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 30.79,
+          "own": 19.67,
+          "own_years": 3,
+          "peer": 19.39,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 0.13,
+          "own": 0.05,
+          "own_years": 3,
+          "peer": 0.73,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": 0.43,
+          "own": 0.32,
+          "own_years": 3,
+          "peer": 1.58,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 31.64,
+          "own": 24.17,
+          "own_years": 3,
+          "peer": 7.74,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 3,
+        "to": 4,
+        "bp": 3,
+        "tp": 4
+      },
+      "metrics": {
+        "roce": [
+          30.8,
+          19.4
+        ],
+        "margin": [
+          31.6,
+          7.7
+        ],
+        "debt": [
+          95,
+          74
+        ],
+        "cf": [
+          34,
+          100
+        ],
+        "val": [
+          15,
+          68
+        ]
+      },
+      "peers": [
+        "ABDL",
+        "AVANTIFEED",
+        "AWL",
+        "BALRAMCHIN"
+      ],
+      "pe": 234.3,
+      "pe_peer": 26.6,
+      "series": [
+        100.0,
+        105.86,
+        106.0,
+        104.89,
+        98.7,
+        99.72,
+        100.54,
+        97.17,
+        99.85,
+        97.34,
+        90.85,
+        92.05,
+        91.4,
+        84.25,
+        85.52,
+        65.85
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-12-02",
+          "o": 433.7,
+          "h": 439.0,
+          "l": 425.4,
+          "c": 431.15,
+          "v": 12141656
+        },
+        {
+          "d": "2026-12-03",
+          "o": 434.0,
+          "h": 434.5,
+          "l": 411.15,
+          "c": 429.15,
+          "v": 6819615
+        },
+        {
+          "d": "2026-12-04",
+          "o": 428.75,
+          "h": 440.5,
+          "l": 427.4,
+          "c": 439.9,
+          "v": 12300916
+        },
+        {
+          "d": "2026-12-07",
+          "o": 442.15,
+          "h": 454.0,
+          "l": 438.0,
+          "c": 453.75,
+          "v": 19571657
+        },
+        {
+          "d": "2026-12-08",
+          "o": 455.65,
+          "h": 459.25,
+          "l": 441.0,
+          "c": 443.5,
+          "v": 12781040
+        },
+        {
+          "d": "2026-12-09",
+          "o": 444.0,
+          "h": 469.95,
+          "l": 433.15,
+          "c": 469.5,
+          "v": 28232436
+        },
+        {
+          "d": "2026-12-10",
+          "o": 469.0,
+          "h": 475.0,
+          "l": 456.75,
+          "c": 470.1,
+          "v": 13283439
+        },
+        {
+          "d": "2026-12-11",
+          "o": 469.0,
+          "h": 473.0,
+          "l": 462.2,
+          "c": 465.2,
+          "v": 6890919
+        },
+        {
+          "d": "2026-12-14",
+          "o": 466.6,
+          "h": 467.9,
+          "l": 433.2,
+          "c": 437.75,
+          "v": 21189407
+        },
+        {
+          "d": "2026-12-15",
+          "o": 439.3,
+          "h": 444.7,
+          "l": 408.6,
+          "c": 442.25,
+          "v": 37227163
+        },
+        {
+          "d": "2026-12-16",
+          "o": 444.0,
+          "h": 452.0,
+          "l": 441.0,
+          "c": 445.9,
+          "v": 11487626
+        },
+        {
+          "d": "2026-12-17",
+          "o": 444.25,
+          "h": 444.5,
+          "l": 428.0,
+          "c": 430.95,
+          "v": 7594123
+        },
+        {
+          "d": "2026-12-18",
+          "o": 432.45,
+          "h": 446.0,
+          "l": 420.55,
+          "c": 442.85,
+          "v": 8396283
+        },
+        {
+          "d": "2026-12-21",
+          "o": 442.85,
+          "h": 444.25,
+          "l": 430.0,
+          "c": 431.7,
+          "v": 5133573
+        },
+        {
+          "d": "2026-12-22",
+          "o": 434.0,
+          "h": 438.45,
+          "l": 396.15,
+          "c": 402.9,
+          "v": 24204181
+        },
+        {
+          "d": "2026-12-23",
+          "o": 404.1,
+          "h": 412.9,
+          "l": 392.7,
+          "c": 408.25,
+          "v": 14039515
+        },
+        {
+          "d": "2026-12-24",
+          "o": 410.0,
+          "h": 410.85,
+          "l": 392.0,
+          "c": 405.35,
+          "v": 8372007
+        },
+        {
+          "d": "2026-12-28",
+          "o": 402.0,
+          "h": 405.0,
+          "l": 371.0,
+          "c": 373.65,
+          "v": 21211792
+        },
+        {
+          "d": "2026-12-29",
+          "o": 377.0,
+          "h": 404.95,
+          "l": 375.6,
+          "c": 379.3,
+          "v": 34779784
+        },
+        {
+          "d": "2026-12-30",
+          "o": 379.8,
+          "h": 381.85,
+          "l": 273.0,
+          "c": 292.05,
+          "v": 85259740
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "CUPID shares crash:  ₹28,550 crore gone in a month! 5 lessons for investors after a multibagger rally",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/cupid-shares-crash-rs-28-550-crore-gone-in-a-month-5-lessons-for-investors-after-a-multibagger-rally-11798708028299.html",
+          "published": "2026-12-31T11:58:07+00:00",
+          "roundup": false
+        },
+        {
+          "title": "Sharp fall: Cupid tanks 41% in 2 days; Baazar Style sheds 29% in 4 days",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/sharp-fall-cupid-tanks-41-in-2-days-baazar-style-sheds-29-in-4-days-126123100325_1.html",
+          "published": "2026-12-31T06:57:03+00:00",
+          "roundup": true
+        },
+        {
+          "title": "F&O debut, buyback limbo drag Cupid, Patanjali Foods shares down 23%",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/f-o-debut-buyback-limbo-drag-cupid-patanjali-foods-shares-down-23-126123000995_1.html",
+          "published": "2026-12-30T17:21:33+00:00",
+          "roundup": false
         }
       ]
     },
@@ -42855,6 +42848,296 @@
           "source": "Zerodha Pulse",
           "link": "https://www.ndtvprofit.com/india/130-burgers-in-noida-15-cakes-for-rs-35-941-in-puducherry-swiggys-wildest-new-years-eve-orders-so-far-12536114#publisher=newsstand",
           "published": "2026-12-31T16:51:27+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "GERMAN",
+      "name": "German Green Steel and Power Limited",
+      "sector": "Basic Materials",
+      "event": "M&A or stake",
+      "mode": "silent",
+      "mentions": 1,
+      "sources": 1,
+      "heat": 5,
+      "news_age_days": 0,
+      "usual_move": 2.4,
+      "priced_in": 0,
+      "price": 100.11,
+      "rsi": 34.1,
+      "d50": -6.3,
+      "d200": null,
+      "high_gap": 22.0,
+      "volume_x": 1.1,
+      "vol_persist": false,
+      "close_str": 0.22,
+      "move_since_news": 0.0,
+      "nifty_move": 0.0,
+      "alpha_since_news": 0.0,
+      "pre_news_move": -7.3,
+      "pre_news_vol_x": 0.23,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 4.5,
+      "quality_score": 7.5,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 20.84,
+          "own": 22.38,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 0.81,
+          "own": 1.13,
+          "own_years": 3,
+          "peer": null,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": 1.76,
+          "own": 1.26,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 8.73,
+          "own": 6.67,
+          "own_years": 2,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 3,
+        "to": 4,
+        "bp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "roce": [
+          20.8,
+          15.0
+        ],
+        "margin": [
+          8.7,
+          14.0
+        ],
+        "debt": [
+          72,
+          75
+        ],
+        "cf": [
+          100,
+          70
+        ],
+        "val": [
+          95,
+          65
+        ]
+      },
+      "peers": [],
+      "pe": 9.1,
+      "pe_peer": null,
+      "series": [
+        100.0,
+        100.7,
+        100.29,
+        98.1,
+        97.31,
+        96.52,
+        97.44,
+        98.0,
+        97.78,
+        96.25,
+        100.12,
+        101.83,
+        99.51,
+        96.56,
+        95.1,
+        92.81
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-12-02",
+          "o": 109.26,
+          "h": 113.34,
+          "l": 108.32,
+          "c": 110.01,
+          "v": 376791
+        },
+        {
+          "d": "2026-12-03",
+          "o": 109.5,
+          "h": 110.58,
+          "l": 107.24,
+          "c": 109.36,
+          "v": 202620
+        },
+        {
+          "d": "2026-12-04",
+          "o": 108.69,
+          "h": 111.69,
+          "l": 108.18,
+          "c": 109.46,
+          "v": 226112
+        },
+        {
+          "d": "2026-12-07",
+          "o": 109.77,
+          "h": 110.88,
+          "l": 108.5,
+          "c": 109.66,
+          "v": 170517
+        },
+        {
+          "d": "2026-12-08",
+          "o": 109.4,
+          "h": 110.45,
+          "l": 107.5,
+          "c": 107.87,
+          "v": 190160
+        },
+        {
+          "d": "2026-12-09",
+          "o": 108.86,
+          "h": 109.25,
+          "l": 107.8,
+          "c": 108.62,
+          "v": 183627
+        },
+        {
+          "d": "2026-12-10",
+          "o": 108.79,
+          "h": 109.3,
+          "l": 107.3,
+          "c": 108.18,
+          "v": 193741
+        },
+        {
+          "d": "2026-12-11",
+          "o": 107.5,
+          "h": 108.41,
+          "l": 104.65,
+          "c": 105.82,
+          "v": 208318
+        },
+        {
+          "d": "2026-12-14",
+          "o": 105.78,
+          "h": 106.9,
+          "l": 103.97,
+          "c": 104.97,
+          "v": 212894
+        },
+        {
+          "d": "2026-12-15",
+          "o": 105.99,
+          "h": 106.2,
+          "l": 103.8,
+          "c": 104.12,
+          "v": 101890
+        },
+        {
+          "d": "2026-12-16",
+          "o": 104.0,
+          "h": 107.65,
+          "l": 103.66,
+          "c": 105.11,
+          "v": 228249
+        },
+        {
+          "d": "2026-12-17",
+          "o": 105.2,
+          "h": 106.11,
+          "l": 104.3,
+          "c": 105.71,
+          "v": 165583
+        },
+        {
+          "d": "2026-12-18",
+          "o": 105.82,
+          "h": 108.94,
+          "l": 104.5,
+          "c": 105.47,
+          "v": 349613
+        },
+        {
+          "d": "2026-12-21",
+          "o": 105.47,
+          "h": 105.98,
+          "l": 102.9,
+          "c": 103.82,
+          "v": 259274
+        },
+        {
+          "d": "2026-12-22",
+          "o": 103.94,
+          "h": 108.9,
+          "l": 100.91,
+          "c": 108.0,
+          "v": 538630
+        },
+        {
+          "d": "2026-12-23",
+          "o": 108.29,
+          "h": 116.9,
+          "l": 108.29,
+          "c": 109.84,
+          "v": 1803875
+        },
+        {
+          "d": "2026-12-24",
+          "o": 110.73,
+          "h": 111.5,
+          "l": 106.91,
+          "c": 107.34,
+          "v": 162935
+        },
+        {
+          "d": "2026-12-28",
+          "o": 106.0,
+          "h": 106.8,
+          "l": 103.3,
+          "c": 104.16,
+          "v": 227428
+        },
+        {
+          "d": "2026-12-29",
+          "o": 103.8,
+          "h": 104.7,
+          "l": 101.5,
+          "c": 102.58,
+          "v": 298711
+        },
+        {
+          "d": "2026-12-30",
+          "o": 103.01,
+          "h": 103.95,
+          "l": 99.01,
+          "c": 100.11,
+          "v": 347535
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Raymond shares rise over 3% as subsidiary to acquire German aerospace firm",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/raymond-shares-rise-over-3-as-subsidiary-to-acquire-german-aerospace-firm-126123100512_1.html",
+          "published": "2026-12-31T09:20:51+00:00",
           "roundup": false
         }
       ]
