@@ -106,7 +106,19 @@ def validate(new_dir, prev_dir, now=None):
             continue
         value, change, session = item.get("value"), item.get("change_pct"), item.get("as_of")
         if value is None:
-            index_contract_errors.append(key + ": required index quote is unavailable")
+            # An unavailable index is acceptable only when the generator has
+            # explicitly refused stale/mismatched provider data. Never publish
+            # an old quote under the current breadth session just to pass CI.
+            unavailable_is_explicit = (
+                item.get("data_status") == "unavailable"
+                and change is None
+                and session is None
+                and isinstance(item.get("detail"), str)
+                and bool(item.get("detail").strip())
+                and item.get("series") == []
+            )
+            if not unavailable_is_explicit:
+                index_contract_errors.append(key + ": missing quote is not explicitly marked unavailable")
         else:
             if (not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0
                     or not isinstance(change, (int, float)) or not math.isfinite(change)
