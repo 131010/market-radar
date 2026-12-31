@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T15:16:47.900178+00:00",
+  "generated_at": "2026-12-31T15:32:18.249420+00:00",
   "universe_count": 3263,
   "market": {
     "regime": "calm",
@@ -10,7 +10,7 @@
       "previous_as_of": "2026-12-29",
       "price_source": "NSE official bhavcopy",
       "provider_detail": "Supabase public.price_bars (provider=nse_bhavcopy)",
-      "data_status": "current",
+      "data_status": "stale_cached",
       "change_method": "NSE official close versus previous NSE bhavcopy close; common trading sessions",
       "universe_count": 3263,
       "valid_count": 3054,
@@ -30559,7 +30559,8 @@
           "as_of": "2026-12-30",
           "previous_as_of": "2026-12-29"
         }
-      ]
+      ],
+      "refresh_error": "APIError: {'message': 'canceling statement due to statement timeout', 'code': '57014', 'hint': None, 'details': None}"
     },
     "indices": {
       "nifty_50": {
@@ -30750,35 +30751,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 42,
-      "latency_ms": 113,
+      "latency_ms": 60,
       "detail": "42 headlines"
     },
     {
       "name": "Moneycontrol",
-      "status": "ok",
+      "status": "warn",
       "count": 0,
-      "latency_ms": 494,
+      "latency_ms": 501,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 105,
-      "latency_ms": 414,
+      "latency_ms": 392,
       "detail": "105 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 34,
-      "latency_ms": 233,
+      "latency_ms": 70,
       "detail": "34 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 33,
-      "latency_ms": 100,
+      "latency_ms": 74,
       "detail": "33 headlines"
     }
   ],
@@ -38771,8 +38772,8 @@
         },
         {
           "label": "Operating margin",
-          "now": 8.82,
-          "own": 0.81,
+          "now": 8.79,
+          "own": 0.79,
           "own_years": 1,
           "peer": 15.62,
           "hi": true,
@@ -38813,7 +38814,7 @@
         "DEVYANI",
         "DMART"
       ],
-      "pe": 161.5,
+      "pe": 159.9,
       "pe_peer": 50.5,
       "series": [
         100.0,
