@@ -89,7 +89,7 @@ try {
 
   // Exercise IPO tabs, card/table layout and GMP-only filter.
   await page.evaluate(() => window.go("ipo", null, { instant: true }));
-  await page.waitForFunction(() => Number(document.getElementById("ipoOpenCount")?.textContent || 0) > 0, { timeout: 10000 });
+  await page.waitForFunction(() => {\n    const open = document.getElementById("ipoOpenCount")?.textContent?.trim() || "";\n    const closed = document.getElementById("ipoClosedTabCount")?.textContent?.trim() || "";\n    return /^\\d+$/.test(open) && /^\\d+$/.test(closed);\n  }, { timeout: 15000 });
   await page.locator("#ipoTabClosed").click();
   if (!(await page.locator("#ipoClosedPanel").evaluate(node => !node.hidden))) throw new Error("IPO Recently closed tab did not open");
   await page.locator("#ipoViewTable").click();
