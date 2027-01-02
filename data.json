@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T15:16:54.433633+00:00",
+  "generated_at": "2027-01-02T15:32:13.968615+00:00",
   "universe_count": 3264,
   "market": {
     "regime": "calm",
@@ -30436,8 +30436,8 @@
         "change_pct": -0.19,
         "as_of": "2027-01-01",
         "data_status": "current",
-        "refresh_status": "official_archive",
-        "detail": "Official NSE daily index archive for 2027-01-01.",
+        "refresh_status": "cached_same_session",
+        "detail": "Retained last verified close for official NSE session 2027-01-01; Yahoo history temporarily unavailable.",
         "series": [
           63063.0,
           64635.2,
@@ -30477,8 +30477,8 @@
         "change_pct": -0.65,
         "as_of": "2027-01-01",
         "data_status": "current",
-        "refresh_status": "official_archive",
-        "detail": "Official NSE daily index archive for 2027-01-01.",
+        "refresh_status": "cached_same_session",
+        "detail": "Retained last verified close for official NSE session 2027-01-01; Yahoo history temporarily unavailable.",
         "series": [
           30919.45,
           31322.65,
@@ -30544,35 +30544,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 39,
-      "latency_ms": 233,
+      "latency_ms": 51,
       "detail": "39 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 79,
+      "latency_ms": 59,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 95,
-      "latency_ms": 329,
+      "latency_ms": 283,
       "detail": "95 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 35,
-      "latency_ms": 169,
+      "latency_ms": 67,
       "detail": "35 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 118,
+      "latency_ms": 70,
       "detail": "35 headlines"
     }
   ],
