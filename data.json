@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T16:16:51.334528+00:00",
+  "generated_at": "2027-01-02T16:32:13.765721+00:00",
   "universe_count": 3264,
   "market": {
     "regime": "calm",
@@ -30544,35 +30544,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 39,
-      "latency_ms": 203,
+      "latency_ms": 105,
       "detail": "39 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 126,
+      "latency_ms": 90,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 93,
-      "latency_ms": 328,
+      "latency_ms": 329,
       "detail": "93 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 35,
-      "latency_ms": 142,
+      "latency_ms": 152,
       "detail": "35 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 247,
+      "latency_ms": 93,
       "detail": "35 headlines"
     }
   ],
@@ -40119,296 +40119,6 @@
       ]
     },
     {
-      "symbol": "SSWL",
-      "name": "Steel Strips Wheels Limited",
-      "sector": "Consumer Cyclical",
-      "event": "Price move",
-      "mode": "heat",
-      "mentions": 1,
-      "sources": 1,
-      "heat": 5,
-      "news_age_days": 1,
-      "usual_move": null,
-      "priced_in": null,
-      "price": 514.15,
-      "rsi": 61.1,
-      "d50": 5.3,
-      "d200": 58.2,
-      "high_gap": 10.2,
-      "volume_x": 4.9,
-      "vol_persist": false,
-      "close_str": 0.87,
-      "move_since_news": 8.9,
-      "nifty_move": -0.1,
-      "alpha_since_news": 9.0,
-      "pre_news_move": 5.9,
-      "pre_news_vol_x": 0.34,
-      "leaky": true,
-      "conviction_tag": "Quiet Accumulation",
-      "timing_score": 6.5,
-      "quality_score": 5.0,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 16.98,
-          "own": 28.41,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 0.46,
-          "own": 0.6,
-          "own_years": 3,
-          "peer": null,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": 1.74,
-          "own": 1.58,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 7.39,
-          "own": 8.69,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 2,
-        "to": 4,
-        "bp": 0,
-        "tp": 0
-      },
-      "metrics": {
-        "roce": [
-          17.0,
-          15.0
-        ],
-        "margin": [
-          7.4,
-          14.0
-        ],
-        "debt": [
-          84,
-          75
-        ],
-        "cf": [
-          100,
-          70
-        ],
-        "val": [
-          84,
-          65
-        ]
-      },
-      "peers": [],
-      "pe": 27.4,
-      "pe_peer": null,
-      "series": [
-        100.0,
-        101.67,
-        99.85,
-        105.18,
-        108.75,
-        112.51,
-        109.78,
-        109.22,
-        105.12,
-        103.13,
-        110.06,
-        112.52,
-        109.63,
-        108.06,
-        109.18,
-        118.92
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-12-04",
-          "o": 451.95,
-          "h": 452.4,
-          "l": 433.65,
-          "c": 439.95,
-          "v": 380972
-        },
-        {
-          "d": "2026-12-07",
-          "o": 439.95,
-          "h": 445.45,
-          "l": 425.4,
-          "c": 432.0,
-          "v": 467439
-        },
-        {
-          "d": "2026-12-08",
-          "o": 428.0,
-          "h": 431.95,
-          "l": 415.5,
-          "c": 424.15,
-          "v": 829212
-        },
-        {
-          "d": "2026-12-09",
-          "o": 426.5,
-          "h": 444.0,
-          "l": 420.0,
-          "c": 431.7,
-          "v": 633050
-        },
-        {
-          "d": "2026-12-10",
-          "o": 431.05,
-          "h": 435.0,
-          "l": 428.45,
-          "c": 432.35,
-          "v": 218644
-        },
-        {
-          "d": "2026-12-11",
-          "o": 432.7,
-          "h": 448.6,
-          "l": 424.15,
-          "c": 439.55,
-          "v": 460668
-        },
-        {
-          "d": "2026-12-14",
-          "o": 444.05,
-          "h": 449.2,
-          "l": 430.15,
-          "c": 431.7,
-          "v": 245595
-        },
-        {
-          "d": "2026-12-15",
-          "o": 439.8,
-          "h": 464.0,
-          "l": 430.65,
-          "c": 454.75,
-          "v": 1092126
-        },
-        {
-          "d": "2026-12-16",
-          "o": 455.0,
-          "h": 474.85,
-          "l": 437.05,
-          "c": 470.2,
-          "v": 1284008
-        },
-        {
-          "d": "2026-12-17",
-          "o": 474.0,
-          "h": 489.35,
-          "l": 460.65,
-          "c": 486.45,
-          "v": 1023286
-        },
-        {
-          "d": "2026-12-18",
-          "o": 488.45,
-          "h": 488.45,
-          "l": 471.5,
-          "c": 474.65,
-          "v": 609170
-        },
-        {
-          "d": "2026-12-21",
-          "o": 480.0,
-          "h": 497.85,
-          "l": 466.1,
-          "c": 472.2,
-          "v": 1173195
-        },
-        {
-          "d": "2026-12-22",
-          "o": 472.0,
-          "h": 472.0,
-          "l": 451.05,
-          "c": 454.5,
-          "v": 689548
-        },
-        {
-          "d": "2026-12-23",
-          "o": 454.5,
-          "h": 459.6,
-          "l": 443.1,
-          "c": 445.9,
-          "v": 316823
-        },
-        {
-          "d": "2026-12-24",
-          "o": 444.0,
-          "h": 486.5,
-          "l": 437.5,
-          "c": 475.85,
-          "v": 984500
-        },
-        {
-          "d": "2026-12-28",
-          "o": 476.35,
-          "h": 493.05,
-          "l": 472.1,
-          "c": 486.5,
-          "v": 815295
-        },
-        {
-          "d": "2026-12-29",
-          "o": 487.0,
-          "h": 490.7,
-          "l": 471.1,
-          "c": 474.0,
-          "v": 330280
-        },
-        {
-          "d": "2026-12-30",
-          "o": 476.0,
-          "h": 490.0,
-          "l": 464.1,
-          "c": 467.2,
-          "v": 638624
-        },
-        {
-          "d": "2026-12-31",
-          "o": 467.2,
-          "h": 477.95,
-          "l": 461.0,
-          "c": 472.05,
-          "v": 529042
-        },
-        {
-          "d": "2027-01-01",
-          "o": 472.0,
-          "h": 521.4,
-          "l": 464.0,
-          "c": 514.15,
-          "v": 3250442
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Steel Strips Wheels shares rally over 9% as December sales hit record high",
-          "source": "Business Standard",
-          "link": "https://www.business-standard.com/markets/news/steel-strips-wheels-shares-rally-over-9-as-december-sales-hit-record-high-127010100379_1.html",
-          "published": "2027-01-01T07:43:34+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
       "symbol": "WHEELS",
       "name": "Wheels India Limited",
       "sector": "Consumer Cyclical",
@@ -40685,6 +40395,296 @@
           "l": 1901.0,
           "c": 1922.4,
           "v": 72111
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Steel Strips Wheels shares rally over 9% as December sales hit record high",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/steel-strips-wheels-shares-rally-over-9-as-december-sales-hit-record-high-127010100379_1.html",
+          "published": "2027-01-01T07:43:34+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "SSWL",
+      "name": "Steel Strips Wheels Limited",
+      "sector": "Consumer Cyclical",
+      "event": "Price move",
+      "mode": "heat",
+      "mentions": 1,
+      "sources": 1,
+      "heat": 5,
+      "news_age_days": 1,
+      "usual_move": null,
+      "priced_in": null,
+      "price": 514.15,
+      "rsi": 61.1,
+      "d50": 5.3,
+      "d200": 58.2,
+      "high_gap": 10.2,
+      "volume_x": 4.9,
+      "vol_persist": false,
+      "close_str": 0.87,
+      "move_since_news": 8.9,
+      "nifty_move": -0.1,
+      "alpha_since_news": 9.0,
+      "pre_news_move": 5.9,
+      "pre_news_vol_x": 0.34,
+      "leaky": true,
+      "conviction_tag": "Quiet Accumulation",
+      "timing_score": 6.5,
+      "quality_score": 5.0,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 16.98,
+          "own": 28.41,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 0.46,
+          "own": 0.6,
+          "own_years": 3,
+          "peer": null,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": 1.74,
+          "own": 1.58,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 7.39,
+          "own": 8.69,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 2,
+        "to": 4,
+        "bp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "roce": [
+          17.0,
+          15.0
+        ],
+        "margin": [
+          7.4,
+          14.0
+        ],
+        "debt": [
+          84,
+          75
+        ],
+        "cf": [
+          100,
+          70
+        ],
+        "val": [
+          84,
+          65
+        ]
+      },
+      "peers": [],
+      "pe": 27.4,
+      "pe_peer": null,
+      "series": [
+        100.0,
+        101.67,
+        99.85,
+        105.18,
+        108.75,
+        112.51,
+        109.78,
+        109.22,
+        105.12,
+        103.13,
+        110.06,
+        112.52,
+        109.63,
+        108.06,
+        109.18,
+        118.92
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-12-04",
+          "o": 451.95,
+          "h": 452.4,
+          "l": 433.65,
+          "c": 439.95,
+          "v": 380972
+        },
+        {
+          "d": "2026-12-07",
+          "o": 439.95,
+          "h": 445.45,
+          "l": 425.4,
+          "c": 432.0,
+          "v": 467439
+        },
+        {
+          "d": "2026-12-08",
+          "o": 428.0,
+          "h": 431.95,
+          "l": 415.5,
+          "c": 424.15,
+          "v": 829212
+        },
+        {
+          "d": "2026-12-09",
+          "o": 426.5,
+          "h": 444.0,
+          "l": 420.0,
+          "c": 431.7,
+          "v": 633050
+        },
+        {
+          "d": "2026-12-10",
+          "o": 431.05,
+          "h": 435.0,
+          "l": 428.45,
+          "c": 432.35,
+          "v": 218644
+        },
+        {
+          "d": "2026-12-11",
+          "o": 432.7,
+          "h": 448.6,
+          "l": 424.15,
+          "c": 439.55,
+          "v": 460668
+        },
+        {
+          "d": "2026-12-14",
+          "o": 444.05,
+          "h": 449.2,
+          "l": 430.15,
+          "c": 431.7,
+          "v": 245595
+        },
+        {
+          "d": "2026-12-15",
+          "o": 439.8,
+          "h": 464.0,
+          "l": 430.65,
+          "c": 454.75,
+          "v": 1092126
+        },
+        {
+          "d": "2026-12-16",
+          "o": 455.0,
+          "h": 474.85,
+          "l": 437.05,
+          "c": 470.2,
+          "v": 1284008
+        },
+        {
+          "d": "2026-12-17",
+          "o": 474.0,
+          "h": 489.35,
+          "l": 460.65,
+          "c": 486.45,
+          "v": 1023286
+        },
+        {
+          "d": "2026-12-18",
+          "o": 488.45,
+          "h": 488.45,
+          "l": 471.5,
+          "c": 474.65,
+          "v": 609170
+        },
+        {
+          "d": "2026-12-21",
+          "o": 480.0,
+          "h": 497.85,
+          "l": 466.1,
+          "c": 472.2,
+          "v": 1173195
+        },
+        {
+          "d": "2026-12-22",
+          "o": 472.0,
+          "h": 472.0,
+          "l": 451.05,
+          "c": 454.5,
+          "v": 689548
+        },
+        {
+          "d": "2026-12-23",
+          "o": 454.5,
+          "h": 459.6,
+          "l": 443.1,
+          "c": 445.9,
+          "v": 316823
+        },
+        {
+          "d": "2026-12-24",
+          "o": 444.0,
+          "h": 486.5,
+          "l": 437.5,
+          "c": 475.85,
+          "v": 984500
+        },
+        {
+          "d": "2026-12-28",
+          "o": 476.35,
+          "h": 493.05,
+          "l": 472.1,
+          "c": 486.5,
+          "v": 815295
+        },
+        {
+          "d": "2026-12-29",
+          "o": 487.0,
+          "h": 490.7,
+          "l": 471.1,
+          "c": 474.0,
+          "v": 330280
+        },
+        {
+          "d": "2026-12-30",
+          "o": 476.0,
+          "h": 490.0,
+          "l": 464.1,
+          "c": 467.2,
+          "v": 638624
+        },
+        {
+          "d": "2026-12-31",
+          "o": 467.2,
+          "h": 477.95,
+          "l": 461.0,
+          "c": 472.05,
+          "v": 529042
+        },
+        {
+          "d": "2027-01-01",
+          "o": 472.0,
+          "h": 521.4,
+          "l": 464.0,
+          "c": 514.15,
+          "v": 3250442
         }
       ],
       "candle_news_index": 19,
