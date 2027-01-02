@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T09:46:42.091955+00:00",
+  "generated_at": "2027-01-02T10:02:23.500443+00:00",
   "universe_count": 3264,
   "market": {
     "regime": "calm",
@@ -30544,41 +30544,41 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 42,
-      "latency_ms": 115,
+      "latency_ms": 111,
       "detail": "42 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 403,
+      "latency_ms": 337,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
-      "count": 100,
-      "latency_ms": 315,
-      "detail": "100 headlines"
+      "count": 99,
+      "latency_ms": 342,
+      "detail": "99 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 35,
-      "latency_ms": 167,
+      "latency_ms": 165,
       "detail": "35 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 149,
+      "latency_ms": 93,
       "detail": "35 headlines"
     }
   ],
   "scorecard": {
     "status": "ready",
-    "total_tracked": 939,
+    "total_tracked": 940,
     "matured_count": 684,
     "early_avg_5d": 0.37,
     "early_avg_15d": 0.21,
@@ -42180,6 +42180,296 @@
           "source": "Business Standard",
           "link": "https://www.business-standard.com/markets/news/steel-strips-wheels-shares-rally-over-9-as-december-sales-hit-record-high-127010100379_1.html",
           "published": "2027-01-01T07:43:34+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
+      "symbol": "STYLAMIND",
+      "name": "Stylam Industries Limited",
+      "sector": "Consumer Cyclical",
+      "event": "Capital action",
+      "mode": "silent",
+      "mentions": 1,
+      "sources": 1,
+      "heat": 5,
+      "news_age_days": 0,
+      "usual_move": 2.5,
+      "priced_in": 0,
+      "price": 3242.8,
+      "rsi": 50.4,
+      "d50": 1.6,
+      "d200": 6.5,
+      "high_gap": 13.2,
+      "volume_x": 0.3,
+      "vol_persist": false,
+      "close_str": 0.77,
+      "move_since_news": 0.0,
+      "nifty_move": 0.0,
+      "alpha_since_news": 0.0,
+      "pre_news_move": 0.6,
+      "pre_news_vol_x": 0.45,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 10.0,
+      "quality_score": 7.5,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 24.64,
+          "own": 28.48,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 0.04,
+          "own": 0.05,
+          "own_years": 3,
+          "peer": null,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": 1.18,
+          "own": 0.81,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 17.8,
+          "own": 15.9,
+          "own_years": 3,
+          "peer": null,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 3,
+        "to": 4,
+        "bp": 0,
+        "tp": 0
+      },
+      "metrics": {
+        "roce": [
+          24.6,
+          15.0
+        ],
+        "margin": [
+          17.8,
+          14.0
+        ],
+        "debt": [
+          99,
+          75
+        ],
+        "cf": [
+          94,
+          70
+        ],
+        "val": [
+          81,
+          65
+        ]
+      },
+      "peers": [],
+      "pe": 31.5,
+      "pe_peer": null,
+      "series": [
+        100.0,
+        100.88,
+        101.62,
+        100.99,
+        101.61,
+        100.39,
+        97.02,
+        97.96,
+        98.27,
+        97.99,
+        98.58,
+        99.36,
+        100.29,
+        96.41,
+        97.7,
+        99.18
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-12-04",
+          "o": 3265.0,
+          "h": 3304.4,
+          "l": 3235.0,
+          "c": 3261.8,
+          "v": 16853
+        },
+        {
+          "d": "2026-12-07",
+          "o": 3245.5,
+          "h": 3394.4,
+          "l": 3219.2,
+          "c": 3362.6,
+          "v": 57527
+        },
+        {
+          "d": "2026-12-08",
+          "o": 3380.0,
+          "h": 3423.9,
+          "l": 3342.6,
+          "c": 3371.9,
+          "v": 21726
+        },
+        {
+          "d": "2026-12-09",
+          "o": 3371.9,
+          "h": 3385.0,
+          "l": 3340.0,
+          "c": 3366.4,
+          "v": 12512
+        },
+        {
+          "d": "2026-12-10",
+          "o": 3361.0,
+          "h": 3399.0,
+          "l": 3252.0,
+          "c": 3269.5,
+          "v": 36425
+        },
+        {
+          "d": "2026-12-11",
+          "o": 3269.5,
+          "h": 3314.4,
+          "l": 3232.3,
+          "c": 3298.4,
+          "v": 16122
+        },
+        {
+          "d": "2026-12-14",
+          "o": 3333.2,
+          "h": 3333.2,
+          "l": 3269.0,
+          "c": 3322.6,
+          "v": 18467
+        },
+        {
+          "d": "2026-12-15",
+          "o": 3352.6,
+          "h": 3352.6,
+          "l": 3277.4,
+          "c": 3301.8,
+          "v": 13199
+        },
+        {
+          "d": "2026-12-16",
+          "o": 3286.0,
+          "h": 3335.0,
+          "l": 3267.5,
+          "c": 3322.2,
+          "v": 12802
+        },
+        {
+          "d": "2026-12-17",
+          "o": 3322.2,
+          "h": 3344.8,
+          "l": 3264.0,
+          "c": 3282.4,
+          "v": 11756
+        },
+        {
+          "d": "2026-12-18",
+          "o": 3282.4,
+          "h": 3299.0,
+          "l": 3160.0,
+          "c": 3172.2,
+          "v": 18358
+        },
+        {
+          "d": "2026-12-21",
+          "o": 3259.9,
+          "h": 3269.0,
+          "l": 3180.0,
+          "c": 3202.9,
+          "v": 27765
+        },
+        {
+          "d": "2026-12-22",
+          "o": 3219.0,
+          "h": 3233.6,
+          "l": 3181.4,
+          "c": 3213.1,
+          "v": 12286
+        },
+        {
+          "d": "2026-12-23",
+          "o": 3228.0,
+          "h": 3229.0,
+          "l": 3182.0,
+          "c": 3203.9,
+          "v": 36372
+        },
+        {
+          "d": "2026-12-24",
+          "o": 3210.0,
+          "h": 3243.9,
+          "l": 3180.0,
+          "c": 3223.1,
+          "v": 15842
+        },
+        {
+          "d": "2026-12-28",
+          "o": 3226.4,
+          "h": 3256.4,
+          "l": 3199.7,
+          "c": 3248.7,
+          "v": 14096
+        },
+        {
+          "d": "2026-12-29",
+          "o": 3248.7,
+          "h": 3295.0,
+          "l": 3230.2,
+          "c": 3279.0,
+          "v": 18205
+        },
+        {
+          "d": "2026-12-30",
+          "o": 3285.2,
+          "h": 3295.6,
+          "l": 3131.1,
+          "c": 3152.1,
+          "v": 21006
+        },
+        {
+          "d": "2026-12-31",
+          "o": 3155.3,
+          "h": 3203.9,
+          "l": 3108.8,
+          "c": 3194.4,
+          "v": 13219
+        },
+        {
+          "d": "2027-01-01",
+          "o": 3218.0,
+          "h": 3259.6,
+          "l": 3187.5,
+          "c": 3242.8,
+          "v": 7112
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Stock split, bonus next week: Sheetal Cool Products, Stylam Industries shares in focus; check record date",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/stock-split-bonus-next-week-sheetal-cool-products-stylam-industries-shares-in-focus-check-record-date-11798883124507.html",
+          "published": "2027-01-02T09:53:24+00:00",
           "roundup": false
         }
       ]
