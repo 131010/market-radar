@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T05:16:42.428069+00:00",
+  "generated_at": "2027-01-02T05:31:58.179722+00:00",
   "universe_count": 3264,
   "market": {
     "regime": "calm",
@@ -30543,36 +30543,36 @@
     {
       "name": "Economic Times",
       "status": "ok",
-      "count": 36,
-      "latency_ms": 135,
-      "detail": "36 headlines"
+      "count": 37,
+      "latency_ms": 180,
+      "detail": "37 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 356,
+      "latency_ms": 335,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 101,
-      "latency_ms": 354,
+      "latency_ms": 538,
       "detail": "101 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 35,
-      "latency_ms": 222,
+      "latency_ms": 147,
       "detail": "35 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 134,
+      "latency_ms": 180,
       "detail": "35 headlines"
     }
   ],
@@ -37468,308 +37468,6 @@
   },
   "stocks": [
     {
-      "symbol": "EICHERMOT",
-      "name": "Eicher Motors Limited",
-      "sector": "Automobile and Auto Components",
-      "event": "Other",
-      "mode": "heat",
-      "mentions": 2,
-      "sources": 2,
-      "heat": 10,
-      "news_age_days": 0,
-      "usual_move": null,
-      "priced_in": null,
-      "price": 8485.5,
-      "rsi": 64.3,
-      "d50": 7.3,
-      "d200": 13.1,
-      "high_gap": 0.0,
-      "volume_x": 1.1,
-      "vol_persist": false,
-      "close_str": 0.87,
-      "move_since_news": 0.0,
-      "nifty_move": -0.1,
-      "alpha_since_news": 0.1,
-      "pre_news_move": 1.0,
-      "pre_news_vol_x": 0.56,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 6.5,
-      "quality_score": 5.0,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 26.43,
-          "own": 25.67,
-          "own_years": 3,
-          "peer": 9.3,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 0.02,
-          "own": 0.02,
-          "own_years": 3,
-          "peer": 0.24,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": 0.87,
-          "own": 0.91,
-          "own_years": 3,
-          "peer": 1.46,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 21.57,
-          "own": 21.97,
-          "own_years": 3,
-          "peer": 7.99,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 1,
-        "to": 4,
-        "bp": 3,
-        "tp": 4
-      },
-      "metrics": {
-        "roce": [
-          26.4,
-          9.3
-        ],
-        "margin": [
-          21.6,
-          8.0
-        ],
-        "debt": [
-          99,
-          92
-        ],
-        "cf": [
-          70,
-          100
-        ],
-        "val": [
-          15,
-          68
-        ]
-      },
-      "peers": [
-        "APOLLOTYRE",
-        "ARE&M",
-        "ASAHIINDIA",
-        "ATHERENERG"
-      ],
-      "pe": 37.8,
-      "pe_peer": 15.9,
-      "series": [
-        100.0,
-        100.28,
-        100.87,
-        101.2,
-        102.81,
-        102.44,
-        101.54,
-        102.21,
-        101.63,
-        101.62,
-        102.13,
-        101.29,
-        102.56,
-        102.08,
-        101.62,
-        103.12
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-12-03",
-          "o": 8100.0,
-          "h": 8172.0,
-          "l": 8051.0,
-          "c": 8172.0,
-          "v": 421147
-        },
-        {
-          "d": "2026-12-04",
-          "o": 8160.0,
-          "h": 8167.5,
-          "l": 8055.0,
-          "c": 8100.0,
-          "v": 347000
-        },
-        {
-          "d": "2026-12-07",
-          "o": 8070.0,
-          "h": 8220.0,
-          "l": 8040.0,
-          "c": 8110.0,
-          "v": 396899
-        },
-        {
-          "d": "2026-12-08",
-          "o": 8180.0,
-          "h": 8285.0,
-          "l": 8160.0,
-          "c": 8246.0,
-          "v": 426902
-        },
-        {
-          "d": "2026-12-09",
-          "o": 8214.5,
-          "h": 8244.0,
-          "l": 8110.0,
-          "c": 8229.0,
-          "v": 422789
-        },
-        {
-          "d": "2026-12-10",
-          "o": 8190.0,
-          "h": 8269.0,
-          "l": 8190.0,
-          "c": 8252.0,
-          "v": 226436
-        },
-        {
-          "d": "2026-12-11",
-          "o": 8240.0,
-          "h": 8400.0,
-          "l": 8190.0,
-          "c": 8301.0,
-          "v": 343301
-        },
-        {
-          "d": "2026-12-14",
-          "o": 8340.0,
-          "h": 8349.0,
-          "l": 8198.0,
-          "c": 8328.0,
-          "v": 231146
-        },
-        {
-          "d": "2026-12-15",
-          "o": 8300.0,
-          "h": 8525.0,
-          "l": 8290.0,
-          "c": 8460.0,
-          "v": 535301
-        },
-        {
-          "d": "2026-12-16",
-          "o": 8471.0,
-          "h": 8525.0,
-          "l": 8361.5,
-          "c": 8430.0,
-          "v": 319594
-        },
-        {
-          "d": "2026-12-17",
-          "o": 8400.0,
-          "h": 8405.0,
-          "l": 8262.0,
-          "c": 8356.0,
-          "v": 223257
-        },
-        {
-          "d": "2026-12-18",
-          "o": 8400.0,
-          "h": 8490.0,
-          "l": 8356.5,
-          "c": 8411.0,
-          "v": 426403
-        },
-        {
-          "d": "2026-12-21",
-          "o": 8490.0,
-          "h": 8530.0,
-          "l": 8363.0,
-          "c": 8363.0,
-          "v": 454548
-        },
-        {
-          "d": "2026-12-22",
-          "o": 8363.0,
-          "h": 8410.0,
-          "l": 8296.0,
-          "c": 8362.5,
-          "v": 165374
-        },
-        {
-          "d": "2026-12-23",
-          "o": 8350.5,
-          "h": 8404.0,
-          "l": 8314.0,
-          "c": 8404.0,
-          "v": 247952
-        },
-        {
-          "d": "2026-12-24",
-          "o": 8400.0,
-          "h": 8425.0,
-          "l": 8333.0,
-          "c": 8335.0,
-          "v": 175729
-        },
-        {
-          "d": "2026-12-28",
-          "o": 8365.0,
-          "h": 8439.5,
-          "l": 8261.5,
-          "c": 8439.5,
-          "v": 246115
-        },
-        {
-          "d": "2026-12-29",
-          "o": 8455.0,
-          "h": 8510.0,
-          "l": 8379.5,
-          "c": 8400.0,
-          "v": 301580
-        },
-        {
-          "d": "2026-12-30",
-          "o": 8421.0,
-          "h": 8524.0,
-          "l": 8362.5,
-          "c": 8362.5,
-          "v": 290631
-        },
-        {
-          "d": "2026-12-31",
-          "o": 8400.0,
-          "h": 8521.0,
-          "l": 8247.0,
-          "c": 8485.5,
-          "v": 389969
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Eicher Motors shares spurt 5%, hit new peak on best-ever monthly sales",
-          "source": "Business Standard",
-          "link": "https://www.business-standard.com/markets/news/eicher-motors-shares-spurt-5-hit-new-peak-on-best-ever-monthly-sales-127010100348_1.html",
-          "published": "2027-01-01T07:39:08+00:00",
-          "roundup": false
-        },
-        {
-          "title": "Bajaj Auto, TVS, Eicher: Here's why analyst is bullish on 2-wheeler stocks",
-          "source": "Business Standard",
-          "link": "https://www.business-standard.com/markets/news/bajaj-auto-tvs-eicher-here-s-why-analyst-is-bullish-on-2-wheeler-stocks-127010100251_1.html",
-          "published": "2027-01-01T05:55:12+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
       "symbol": "TCS",
       "name": "Tata Consultancy Services Limited",
       "sector": "Information Technology",
@@ -38075,6 +37773,308 @@
           "link": "https://economictimes.indiatimes.com/markets/stocks/news/tata-motors-pv-and-tcs-among-6-tata-group-stocks-that-fell-over-20-in-2026-how-many-do-you-own/slideshow/137164791.cms",
           "published": "2026-12-30T07:55:28+00:00",
           "roundup": true
+        }
+      ]
+    },
+    {
+      "symbol": "EICHERMOT",
+      "name": "Eicher Motors Limited",
+      "sector": "Automobile and Auto Components",
+      "event": "Other",
+      "mode": "heat",
+      "mentions": 2,
+      "sources": 2,
+      "heat": 10,
+      "news_age_days": 0,
+      "usual_move": null,
+      "priced_in": null,
+      "price": 8485.5,
+      "rsi": 64.3,
+      "d50": 7.3,
+      "d200": 13.1,
+      "high_gap": 0.0,
+      "volume_x": 1.1,
+      "vol_persist": false,
+      "close_str": 0.87,
+      "move_since_news": 0.0,
+      "nifty_move": -0.1,
+      "alpha_since_news": 0.1,
+      "pre_news_move": 1.0,
+      "pre_news_vol_x": 0.56,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 6.5,
+      "quality_score": 5.0,
+      "quality": [
+        {
+          "label": "ROCE",
+          "now": 26.43,
+          "own": 25.67,
+          "own_years": 3,
+          "peer": 9.3,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Debt to equity",
+          "now": 0.02,
+          "own": 0.02,
+          "own_years": 3,
+          "peer": 0.24,
+          "hi": false,
+          "unit": "×"
+        },
+        {
+          "label": "Cash flow ÷ profit",
+          "now": 0.87,
+          "own": 0.91,
+          "own_years": 3,
+          "peer": 1.46,
+          "hi": true,
+          "unit": "×"
+        },
+        {
+          "label": "Operating margin",
+          "now": 21.57,
+          "own": 21.97,
+          "own_years": 3,
+          "peer": 7.99,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 1,
+        "to": 4,
+        "bp": 3,
+        "tp": 4
+      },
+      "metrics": {
+        "roce": [
+          26.4,
+          9.3
+        ],
+        "margin": [
+          21.6,
+          8.0
+        ],
+        "debt": [
+          99,
+          92
+        ],
+        "cf": [
+          70,
+          100
+        ],
+        "val": [
+          15,
+          68
+        ]
+      },
+      "peers": [
+        "APOLLOTYRE",
+        "ARE&M",
+        "ASAHIINDIA",
+        "ATHERENERG"
+      ],
+      "pe": 37.8,
+      "pe_peer": 15.9,
+      "series": [
+        100.0,
+        100.28,
+        100.87,
+        101.2,
+        102.81,
+        102.44,
+        101.54,
+        102.21,
+        101.63,
+        101.62,
+        102.13,
+        101.29,
+        102.56,
+        102.08,
+        101.62,
+        103.12
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-12-03",
+          "o": 8100.0,
+          "h": 8172.0,
+          "l": 8051.0,
+          "c": 8172.0,
+          "v": 421147
+        },
+        {
+          "d": "2026-12-04",
+          "o": 8160.0,
+          "h": 8167.5,
+          "l": 8055.0,
+          "c": 8100.0,
+          "v": 347000
+        },
+        {
+          "d": "2026-12-07",
+          "o": 8070.0,
+          "h": 8220.0,
+          "l": 8040.0,
+          "c": 8110.0,
+          "v": 396899
+        },
+        {
+          "d": "2026-12-08",
+          "o": 8180.0,
+          "h": 8285.0,
+          "l": 8160.0,
+          "c": 8246.0,
+          "v": 426902
+        },
+        {
+          "d": "2026-12-09",
+          "o": 8214.5,
+          "h": 8244.0,
+          "l": 8110.0,
+          "c": 8229.0,
+          "v": 422789
+        },
+        {
+          "d": "2026-12-10",
+          "o": 8190.0,
+          "h": 8269.0,
+          "l": 8190.0,
+          "c": 8252.0,
+          "v": 226436
+        },
+        {
+          "d": "2026-12-11",
+          "o": 8240.0,
+          "h": 8400.0,
+          "l": 8190.0,
+          "c": 8301.0,
+          "v": 343301
+        },
+        {
+          "d": "2026-12-14",
+          "o": 8340.0,
+          "h": 8349.0,
+          "l": 8198.0,
+          "c": 8328.0,
+          "v": 231146
+        },
+        {
+          "d": "2026-12-15",
+          "o": 8300.0,
+          "h": 8525.0,
+          "l": 8290.0,
+          "c": 8460.0,
+          "v": 535301
+        },
+        {
+          "d": "2026-12-16",
+          "o": 8471.0,
+          "h": 8525.0,
+          "l": 8361.5,
+          "c": 8430.0,
+          "v": 319594
+        },
+        {
+          "d": "2026-12-17",
+          "o": 8400.0,
+          "h": 8405.0,
+          "l": 8262.0,
+          "c": 8356.0,
+          "v": 223257
+        },
+        {
+          "d": "2026-12-18",
+          "o": 8400.0,
+          "h": 8490.0,
+          "l": 8356.5,
+          "c": 8411.0,
+          "v": 426403
+        },
+        {
+          "d": "2026-12-21",
+          "o": 8490.0,
+          "h": 8530.0,
+          "l": 8363.0,
+          "c": 8363.0,
+          "v": 454548
+        },
+        {
+          "d": "2026-12-22",
+          "o": 8363.0,
+          "h": 8410.0,
+          "l": 8296.0,
+          "c": 8362.5,
+          "v": 165374
+        },
+        {
+          "d": "2026-12-23",
+          "o": 8350.5,
+          "h": 8404.0,
+          "l": 8314.0,
+          "c": 8404.0,
+          "v": 247952
+        },
+        {
+          "d": "2026-12-24",
+          "o": 8400.0,
+          "h": 8425.0,
+          "l": 8333.0,
+          "c": 8335.0,
+          "v": 175729
+        },
+        {
+          "d": "2026-12-28",
+          "o": 8365.0,
+          "h": 8439.5,
+          "l": 8261.5,
+          "c": 8439.5,
+          "v": 246115
+        },
+        {
+          "d": "2026-12-29",
+          "o": 8455.0,
+          "h": 8510.0,
+          "l": 8379.5,
+          "c": 8400.0,
+          "v": 301580
+        },
+        {
+          "d": "2026-12-30",
+          "o": 8421.0,
+          "h": 8524.0,
+          "l": 8362.5,
+          "c": 8362.5,
+          "v": 290631
+        },
+        {
+          "d": "2026-12-31",
+          "o": 8400.0,
+          "h": 8521.0,
+          "l": 8247.0,
+          "c": 8485.5,
+          "v": 389969
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Eicher Motors shares spurt 5%, hit new peak on best-ever monthly sales",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/eicher-motors-shares-spurt-5-hit-new-peak-on-best-ever-monthly-sales-127010100348_1.html",
+          "published": "2027-01-01T07:39:08+00:00",
+          "roundup": false
+        },
+        {
+          "title": "Bajaj Auto, TVS, Eicher: Here's why analyst is bullish on 2-wheeler stocks",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/bajaj-auto-tvs-eicher-here-s-why-analyst-is-bullish-on-2-wheeler-stocks-127010100251_1.html",
+          "published": "2027-01-01T05:55:12+00:00",
+          "roundup": false
         }
       ]
     },
@@ -38970,7 +38970,7 @@
       "mentions": 1,
       "sources": 2,
       "heat": 9,
-      "news_age_days": 0,
+      "news_age_days": 1,
       "usual_move": null,
       "priced_in": null,
       "price": 277.95,
