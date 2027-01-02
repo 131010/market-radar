@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T06:46:41.611654+00:00",
+  "generated_at": "2027-01-02T07:02:17.885280+00:00",
   "universe_count": 3264,
   "market": {
     "regime": "calm",
@@ -30543,36 +30543,36 @@
     {
       "name": "Economic Times",
       "status": "ok",
-      "count": 39,
-      "latency_ms": 372,
-      "detail": "39 headlines"
+      "count": 40,
+      "latency_ms": 237,
+      "detail": "40 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 57,
+      "latency_ms": 425,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 100,
-      "latency_ms": 342,
+      "latency_ms": 1505,
       "detail": "100 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 35,
-      "latency_ms": 127,
+      "latency_ms": 149,
       "detail": "35 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 69,
+      "latency_ms": 236,
       "detail": "35 headlines"
     }
   ],
@@ -37468,6 +37468,299 @@
   },
   "stocks": [
     {
+      "symbol": "MOTILALOFS",
+      "name": "Motilal Oswal Financial Services Limited",
+      "sector": "Financial Services",
+      "event": "Results",
+      "mode": "heat",
+      "mentions": 2,
+      "sources": 3,
+      "heat": 14,
+      "news_age_days": 1,
+      "usual_move": 1.5,
+      "priced_in": 7,
+      "price": 1352.0,
+      "rsi": 69.2,
+      "d50": 14.4,
+      "d200": 40.0,
+      "high_gap": 0.0,
+      "volume_x": 0.8,
+      "vol_persist": false,
+      "close_str": 0.92,
+      "move_since_news": 0.0,
+      "nifty_move": -0.1,
+      "alpha_since_news": 0.1,
+      "pre_news_move": 3.5,
+      "pre_news_vol_x": 0.97,
+      "leaky": false,
+      "conviction_tag": "Neutral",
+      "timing_score": 6.5,
+      "quality_score": 3.3,
+      "quality": [
+        {
+          "label": "Return on equity",
+          "now": 14.5,
+          "own": 21.81,
+          "own_years": 3,
+          "peer": 12.67,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Return on assets",
+          "now": 4.3,
+          "own": 6.36,
+          "own_years": 3,
+          "peer": 3.54,
+          "hi": true,
+          "unit": "%"
+        },
+        {
+          "label": "Net profit margin",
+          "now": 19.94,
+          "own": 28.89,
+          "own_years": 3,
+          "peer": 26.14,
+          "hi": true,
+          "unit": "%"
+        }
+      ],
+      "quality_summary": {
+        "bo": 0,
+        "to": 3,
+        "bp": 2,
+        "tp": 3
+      },
+      "metrics": {
+        "roce": [
+          14.5,
+          12.7
+        ],
+        "margin": [
+          19.9,
+          26.1
+        ],
+        "debt": [
+          75,
+          75
+        ],
+        "cf": [
+          70,
+          70
+        ],
+        "val": [
+          48,
+          68
+        ]
+      },
+      "peers": [
+        "360ONE",
+        "AADHARHFC",
+        "AAVAS",
+        "ABCAPITAL"
+      ],
+      "pe": 30.0,
+      "pe_peer": 19.4,
+      "series": [
+        100.0,
+        100.27,
+        101.24,
+        102.34,
+        101.98,
+        98.25,
+        100.56,
+        102.91,
+        102.31,
+        101.58,
+        102.14,
+        100.77,
+        101.25,
+        103.56,
+        103.56,
+        105.67
+      ],
+      "news_index": 15,
+      "candles": [
+        {
+          "d": "2026-12-03",
+          "o": 1220.0,
+          "h": 1252.9,
+          "l": 1217.1,
+          "c": 1248.0,
+          "v": 1139559
+        },
+        {
+          "d": "2026-12-04",
+          "o": 1252.2,
+          "h": 1264.1,
+          "l": 1215.4,
+          "c": 1240.7,
+          "v": 1470610
+        },
+        {
+          "d": "2026-12-07",
+          "o": 1245.0,
+          "h": 1245.8,
+          "l": 1200.7,
+          "c": 1223.9,
+          "v": 996715
+        },
+        {
+          "d": "2026-12-08",
+          "o": 1223.0,
+          "h": 1248.9,
+          "l": 1213.0,
+          "c": 1224.9,
+          "v": 840102
+        },
+        {
+          "d": "2026-12-09",
+          "o": 1226.6,
+          "h": 1290.9,
+          "l": 1220.6,
+          "c": 1279.5,
+          "v": 3625202
+        },
+        {
+          "d": "2026-12-10",
+          "o": 1279.5,
+          "h": 1284.2,
+          "l": 1260.8,
+          "c": 1283.0,
+          "v": 1175583
+        },
+        {
+          "d": "2026-12-11",
+          "o": 1273.0,
+          "h": 1301.0,
+          "l": 1252.1,
+          "c": 1295.4,
+          "v": 1220248
+        },
+        {
+          "d": "2026-12-14",
+          "o": 1297.5,
+          "h": 1317.5,
+          "l": 1282.6,
+          "c": 1309.5,
+          "v": 1732152
+        },
+        {
+          "d": "2026-12-15",
+          "o": 1311.0,
+          "h": 1330.0,
+          "l": 1288.9,
+          "c": 1304.8,
+          "v": 1451090
+        },
+        {
+          "d": "2026-12-16",
+          "o": 1300.0,
+          "h": 1300.0,
+          "l": 1252.4,
+          "c": 1257.1,
+          "v": 917504
+        },
+        {
+          "d": "2026-12-17",
+          "o": 1258.0,
+          "h": 1323.8,
+          "l": 1236.9,
+          "c": 1286.7,
+          "v": 2800483
+        },
+        {
+          "d": "2026-12-18",
+          "o": 1292.0,
+          "h": 1318.0,
+          "l": 1285.5,
+          "c": 1316.7,
+          "v": 1031685
+        },
+        {
+          "d": "2026-12-21",
+          "o": 1302.0,
+          "h": 1315.0,
+          "l": 1296.3,
+          "c": 1309.0,
+          "v": 877341
+        },
+        {
+          "d": "2026-12-22",
+          "o": 1309.0,
+          "h": 1311.6,
+          "l": 1271.8,
+          "c": 1299.7,
+          "v": 875584
+        },
+        {
+          "d": "2026-12-23",
+          "o": 1293.3,
+          "h": 1313.6,
+          "l": 1288.8,
+          "c": 1306.9,
+          "v": 694690
+        },
+        {
+          "d": "2026-12-24",
+          "o": 1303.0,
+          "h": 1312.0,
+          "l": 1287.9,
+          "c": 1289.4,
+          "v": 787874
+        },
+        {
+          "d": "2026-12-28",
+          "o": 1290.0,
+          "h": 1299.6,
+          "l": 1268.6,
+          "c": 1295.5,
+          "v": 636354
+        },
+        {
+          "d": "2026-12-29",
+          "o": 1293.8,
+          "h": 1327.3,
+          "l": 1281.8,
+          "c": 1325.0,
+          "v": 1388291
+        },
+        {
+          "d": "2026-12-30",
+          "o": 1326.2,
+          "h": 1358.9,
+          "l": 1318.7,
+          "c": 1325.0,
+          "v": 2438422
+        },
+        {
+          "d": "2026-12-31",
+          "o": 1316.3,
+          "h": 1355.9,
+          "l": 1305.3,
+          "c": 1352.0,
+          "v": 1095290
+        }
+      ],
+      "candle_news_index": 19,
+      "headlines": [
+        {
+          "title": "Mrs Bectors Food Specialities Shares: Motilal Oswal sees 17% returns in FMCG stock as firm targets 2x revenue by 2031",
+          "source": "Mint",
+          "link": "https://www.livemint.com/market/stock-market-news/mrs-bectors-food-specialities-shares-motilal-oswal-sees-17-returns-in-fmcg-stock-as-firm-targets-2x-revenue-by-2031-11798785339335.html",
+          "published": "2027-01-01T06:47:55+00:00",
+          "roundup": false
+        },
+        {
+          "title": "BSE, RBL: Motilal Oswal Wealth Management shares 6 fundamental stock ideas",
+          "source": "Business Standard",
+          "link": "https://www.business-standard.com/markets/news/stocks-to-buy-bse-rbl-motilal-oswal-wealth-research-shares-6-fundamental-stock-ideas-127010100064_1.html",
+          "published": "2027-01-01T02:20:38+00:00",
+          "roundup": false
+        }
+      ]
+    },
+    {
       "symbol": "TCS",
       "name": "Tata Consultancy Services Limited",
       "sector": "Information Technology",
@@ -38372,299 +38665,6 @@
       ]
     },
     {
-      "symbol": "MOTILALOFS",
-      "name": "Motilal Oswal Financial Services Limited",
-      "sector": "Financial Services",
-      "event": "Results",
-      "mode": "heat",
-      "mentions": 2,
-      "sources": 2,
-      "heat": 10,
-      "news_age_days": 1,
-      "usual_move": 1.5,
-      "priced_in": 7,
-      "price": 1352.0,
-      "rsi": 69.2,
-      "d50": 14.4,
-      "d200": 40.0,
-      "high_gap": 0.0,
-      "volume_x": 0.8,
-      "vol_persist": false,
-      "close_str": 0.92,
-      "move_since_news": 0.0,
-      "nifty_move": -0.1,
-      "alpha_since_news": 0.1,
-      "pre_news_move": 3.5,
-      "pre_news_vol_x": 0.97,
-      "leaky": false,
-      "conviction_tag": "Neutral",
-      "timing_score": 6.5,
-      "quality_score": 3.3,
-      "quality": [
-        {
-          "label": "Return on equity",
-          "now": 14.5,
-          "own": 21.81,
-          "own_years": 3,
-          "peer": 12.67,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Return on assets",
-          "now": 4.3,
-          "own": 6.36,
-          "own_years": 3,
-          "peer": 3.54,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Net profit margin",
-          "now": 19.94,
-          "own": 28.89,
-          "own_years": 3,
-          "peer": 26.14,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 0,
-        "to": 3,
-        "bp": 2,
-        "tp": 3
-      },
-      "metrics": {
-        "roce": [
-          14.5,
-          12.7
-        ],
-        "margin": [
-          19.9,
-          26.1
-        ],
-        "debt": [
-          75,
-          75
-        ],
-        "cf": [
-          70,
-          70
-        ],
-        "val": [
-          48,
-          68
-        ]
-      },
-      "peers": [
-        "360ONE",
-        "AADHARHFC",
-        "AAVAS",
-        "ABCAPITAL"
-      ],
-      "pe": 30.0,
-      "pe_peer": 19.4,
-      "series": [
-        100.0,
-        100.27,
-        101.24,
-        102.34,
-        101.98,
-        98.25,
-        100.56,
-        102.91,
-        102.31,
-        101.58,
-        102.14,
-        100.77,
-        101.25,
-        103.56,
-        103.56,
-        105.67
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-12-03",
-          "o": 1220.0,
-          "h": 1252.9,
-          "l": 1217.1,
-          "c": 1248.0,
-          "v": 1139559
-        },
-        {
-          "d": "2026-12-04",
-          "o": 1252.2,
-          "h": 1264.1,
-          "l": 1215.4,
-          "c": 1240.7,
-          "v": 1470610
-        },
-        {
-          "d": "2026-12-07",
-          "o": 1245.0,
-          "h": 1245.8,
-          "l": 1200.7,
-          "c": 1223.9,
-          "v": 996715
-        },
-        {
-          "d": "2026-12-08",
-          "o": 1223.0,
-          "h": 1248.9,
-          "l": 1213.0,
-          "c": 1224.9,
-          "v": 840102
-        },
-        {
-          "d": "2026-12-09",
-          "o": 1226.6,
-          "h": 1290.9,
-          "l": 1220.6,
-          "c": 1279.5,
-          "v": 3625202
-        },
-        {
-          "d": "2026-12-10",
-          "o": 1279.5,
-          "h": 1284.2,
-          "l": 1260.8,
-          "c": 1283.0,
-          "v": 1175583
-        },
-        {
-          "d": "2026-12-11",
-          "o": 1273.0,
-          "h": 1301.0,
-          "l": 1252.1,
-          "c": 1295.4,
-          "v": 1220248
-        },
-        {
-          "d": "2026-12-14",
-          "o": 1297.5,
-          "h": 1317.5,
-          "l": 1282.6,
-          "c": 1309.5,
-          "v": 1732152
-        },
-        {
-          "d": "2026-12-15",
-          "o": 1311.0,
-          "h": 1330.0,
-          "l": 1288.9,
-          "c": 1304.8,
-          "v": 1451090
-        },
-        {
-          "d": "2026-12-16",
-          "o": 1300.0,
-          "h": 1300.0,
-          "l": 1252.4,
-          "c": 1257.1,
-          "v": 917504
-        },
-        {
-          "d": "2026-12-17",
-          "o": 1258.0,
-          "h": 1323.8,
-          "l": 1236.9,
-          "c": 1286.7,
-          "v": 2800483
-        },
-        {
-          "d": "2026-12-18",
-          "o": 1292.0,
-          "h": 1318.0,
-          "l": 1285.5,
-          "c": 1316.7,
-          "v": 1031685
-        },
-        {
-          "d": "2026-12-21",
-          "o": 1302.0,
-          "h": 1315.0,
-          "l": 1296.3,
-          "c": 1309.0,
-          "v": 877341
-        },
-        {
-          "d": "2026-12-22",
-          "o": 1309.0,
-          "h": 1311.6,
-          "l": 1271.8,
-          "c": 1299.7,
-          "v": 875584
-        },
-        {
-          "d": "2026-12-23",
-          "o": 1293.3,
-          "h": 1313.6,
-          "l": 1288.8,
-          "c": 1306.9,
-          "v": 694690
-        },
-        {
-          "d": "2026-12-24",
-          "o": 1303.0,
-          "h": 1312.0,
-          "l": 1287.9,
-          "c": 1289.4,
-          "v": 787874
-        },
-        {
-          "d": "2026-12-28",
-          "o": 1290.0,
-          "h": 1299.6,
-          "l": 1268.6,
-          "c": 1295.5,
-          "v": 636354
-        },
-        {
-          "d": "2026-12-29",
-          "o": 1293.8,
-          "h": 1327.3,
-          "l": 1281.8,
-          "c": 1325.0,
-          "v": 1388291
-        },
-        {
-          "d": "2026-12-30",
-          "o": 1326.2,
-          "h": 1358.9,
-          "l": 1318.7,
-          "c": 1325.0,
-          "v": 2438422
-        },
-        {
-          "d": "2026-12-31",
-          "o": 1316.3,
-          "h": 1355.9,
-          "l": 1305.3,
-          "c": 1352.0,
-          "v": 1095290
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Mrs Bectors Food Specialities Shares: Motilal Oswal sees 17% returns in FMCG stock as firm targets 2x revenue by 2031",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/mrs-bectors-food-specialities-shares-motilal-oswal-sees-17-returns-in-fmcg-stock-as-firm-targets-2x-revenue-by-2031-11798785339335.html",
-          "published": "2027-01-01T06:47:55+00:00",
-          "roundup": false
-        },
-        {
-          "title": "BSE, RBL: Motilal Oswal Wealth Management shares 6 fundamental stock ideas",
-          "source": "Business Standard",
-          "link": "https://www.business-standard.com/markets/news/stocks-to-buy-bse-rbl-motilal-oswal-wealth-research-shares-6-fundamental-stock-ideas-127010100064_1.html",
-          "published": "2027-01-01T02:20:38+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
       "symbol": "BAJEL",
       "name": "Bajel Projects Limited",
       "sector": "Utilities",
@@ -38673,7 +38673,7 @@
       "mentions": 2,
       "sources": 2,
       "heat": 10,
-      "news_age_days": 0,
+      "news_age_days": 1,
       "usual_move": 2.2,
       "priced_in": 5,
       "price": 126.26,
@@ -43669,7 +43669,7 @@
       "mentions": 1,
       "sources": 1,
       "heat": 5,
-      "news_age_days": 0,
+      "news_age_days": 1,
       "usual_move": null,
       "priced_in": null,
       "price": 550.15,
