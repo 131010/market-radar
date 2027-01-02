@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T09:16:42.317400+00:00",
+  "generated_at": "2027-01-02T09:32:10.696639+00:00",
   "universe_count": 3264,
   "market": {
     "regime": "calm",
@@ -30544,35 +30544,35 @@
       "name": "Economic Times",
       "status": "ok",
       "count": 41,
-      "latency_ms": 478,
+      "latency_ms": 182,
       "detail": "41 headlines"
     },
     {
       "name": "Moneycontrol",
       "status": "ok",
       "count": 0,
-      "latency_ms": 358,
+      "latency_ms": 58,
       "detail": "0 headlines"
     },
     {
       "name": "Zerodha Pulse",
       "status": "ok",
       "count": 100,
-      "latency_ms": 371,
+      "latency_ms": 372,
       "detail": "100 headlines"
     },
     {
       "name": "Business Standard",
       "status": "ok",
       "count": 35,
-      "latency_ms": 150,
+      "latency_ms": 205,
       "detail": "35 headlines"
     },
     {
       "name": "Mint",
       "status": "ok",
       "count": 35,
-      "latency_ms": 129,
+      "latency_ms": 117,
       "detail": "35 headlines"
     }
   ],
@@ -43057,296 +43057,6 @@
           "source": "Mint",
           "link": "https://www.livemint.com/market/stock-market-news/star-cement-shares-rally-14-after-recent-crash-biggest-1-day-surge-in-over-5-years-what-triggered-the-turnaround-11798788731286.html",
           "published": "2027-01-01T07:47:04+00:00",
-          "roundup": false
-        }
-      ]
-    },
-    {
-      "symbol": "HIRECT",
-      "name": "Hirect Limited",
-      "sector": "Industrials",
-      "event": "Price move",
-      "mode": "silent",
-      "mentions": 1,
-      "sources": 1,
-      "heat": 5,
-      "news_age_days": 1,
-      "usual_move": null,
-      "priced_in": null,
-      "price": 656.65,
-      "rsi": 39.5,
-      "d50": -21.1,
-      "d200": -35.3,
-      "high_gap": 51.0,
-      "volume_x": 62.0,
-      "vol_persist": true,
-      "close_str": 0.97,
-      "move_since_news": 19.4,
-      "nifty_move": -0.1,
-      "alpha_since_news": 19.5,
-      "pre_news_move": -14.1,
-      "pre_news_vol_x": 1.92,
-      "leaky": false,
-      "conviction_tag": "Quiet Accumulation",
-      "timing_score": 3.5,
-      "quality_score": 7.5,
-      "quality": [
-        {
-          "label": "ROCE",
-          "now": 26.3,
-          "own": 16.89,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        },
-        {
-          "label": "Debt to equity",
-          "now": 1.17,
-          "own": 1.02,
-          "own_years": 3,
-          "peer": null,
-          "hi": false,
-          "unit": "×"
-        },
-        {
-          "label": "Cash flow ÷ profit",
-          "now": 1.91,
-          "own": 1.83,
-          "own_years": 2,
-          "peer": null,
-          "hi": true,
-          "unit": "×"
-        },
-        {
-          "label": "Operating margin",
-          "now": 7.43,
-          "own": 7.19,
-          "own_years": 3,
-          "peer": null,
-          "hi": true,
-          "unit": "%"
-        }
-      ],
-      "quality_summary": {
-        "bo": 3,
-        "to": 4,
-        "bp": 0,
-        "tp": 0
-      },
-      "metrics": {
-        "roce": [
-          26.3,
-          15.0
-        ],
-        "margin": [
-          7.4,
-          14.0
-        ],
-        "debt": [
-          59,
-          75
-        ],
-        "cf": [
-          100,
-          70
-        ],
-        "val": [
-          61,
-          65
-        ]
-      },
-      "peers": [],
-      "pe": 64.5,
-      "pe_peer": null,
-      "series": [
-        100.0,
-        96.97,
-        89.03,
-        83.24,
-        81.53,
-        81.56,
-        79.88,
-        80.93,
-        76.56,
-        76.39,
-        76.93,
-        74.98,
-        70.17,
-        66.52,
-        65.59,
-        78.28
-      ],
-      "news_index": 15,
-      "candles": [
-        {
-          "d": "2026-12-04",
-          "o": 878.85,
-          "h": 878.9,
-          "l": 856.6,
-          "c": 861.5,
-          "v": 23944
-        },
-        {
-          "d": "2026-12-07",
-          "o": 858.8,
-          "h": 865.0,
-          "l": 830.0,
-          "c": 843.5,
-          "v": 29923
-        },
-        {
-          "d": "2026-12-08",
-          "o": 840.0,
-          "h": 856.4,
-          "l": 839.3,
-          "c": 847.45,
-          "v": 13310
-        },
-        {
-          "d": "2026-12-09",
-          "o": 854.6,
-          "h": 865.0,
-          "l": 842.0,
-          "c": 846.9,
-          "v": 32203
-        },
-        {
-          "d": "2026-12-10",
-          "o": 846.9,
-          "h": 866.9,
-          "l": 834.95,
-          "c": 838.8,
-          "v": 22662
-        },
-        {
-          "d": "2026-12-11",
-          "o": 837.95,
-          "h": 850.05,
-          "l": 806.6,
-          "c": 813.4,
-          "v": 86941
-        },
-        {
-          "d": "2026-12-14",
-          "o": 812.9,
-          "h": 812.9,
-          "l": 739.0,
-          "c": 746.75,
-          "v": 374545
-        },
-        {
-          "d": "2026-12-15",
-          "o": 759.9,
-          "h": 759.9,
-          "l": 695.0,
-          "c": 698.2,
-          "v": 158176
-        },
-        {
-          "d": "2026-12-16",
-          "o": 700.0,
-          "h": 710.0,
-          "l": 681.0,
-          "c": 683.85,
-          "v": 60900
-        },
-        {
-          "d": "2026-12-17",
-          "o": 683.85,
-          "h": 695.0,
-          "l": 673.5,
-          "c": 684.15,
-          "v": 49060
-        },
-        {
-          "d": "2026-12-18",
-          "o": 690.0,
-          "h": 699.9,
-          "l": 662.0,
-          "c": 670.0,
-          "v": 59006
-        },
-        {
-          "d": "2026-12-21",
-          "o": 676.9,
-          "h": 704.9,
-          "l": 669.95,
-          "c": 678.8,
-          "v": 179389
-        },
-        {
-          "d": "2026-12-22",
-          "o": 675.9,
-          "h": 675.9,
-          "l": 639.0,
-          "c": 642.15,
-          "v": 59135
-        },
-        {
-          "d": "2026-12-23",
-          "o": 642.2,
-          "h": 651.9,
-          "l": 636.55,
-          "c": 640.8,
-          "v": 25989
-        },
-        {
-          "d": "2026-12-24",
-          "o": 642.0,
-          "h": 649.95,
-          "l": 630.0,
-          "c": 645.25,
-          "v": 27741
-        },
-        {
-          "d": "2026-12-28",
-          "o": 649.6,
-          "h": 649.6,
-          "l": 624.1,
-          "c": 628.9,
-          "v": 21090
-        },
-        {
-          "d": "2026-12-29",
-          "o": 630.0,
-          "h": 635.35,
-          "l": 582.9,
-          "c": 588.55,
-          "v": 184753
-        },
-        {
-          "d": "2026-12-30",
-          "o": 588.0,
-          "h": 603.1,
-          "l": 552.7,
-          "c": 557.95,
-          "v": 188429
-        },
-        {
-          "d": "2026-12-31",
-          "o": 561.7,
-          "h": 567.45,
-          "l": 544.75,
-          "c": 550.15,
-          "v": 153380
-        },
-        {
-          "d": "2027-01-01",
-          "o": 555.5,
-          "h": 660.15,
-          "l": 550.2,
-          "c": 656.65,
-          "v": 5491149
-        }
-      ],
-      "candle_news_index": 19,
-      "headlines": [
-        {
-          "title": "Hirect shares jump 18% on massive volumes; multibagger stock up 436% in 5 years - should you buy?",
-          "source": "Mint",
-          "link": "https://www.livemint.com/market/stock-market-news/hirect-shares-jump-18-on-massive-volumes-multibagger-stock-up-436-in-5-years-should-you-buy-11798785640881.html",
-          "published": "2027-01-01T07:00:39+00:00",
           "roundup": false
         }
       ]
